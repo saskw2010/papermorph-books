@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عملية التنفس الخلوي</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141e26'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23f2a65a'/%3E%3Cellipse cx='32' cy='32' rx='22' ry='9' fill='none' stroke='%234db6e5' stroke-width='3' transform='rotate(-30 32 32)'/%3E%3Cellipse cx='32' cy='32' rx='22' ry='9' fill='none' stroke='%2352d197' stroke-width='3' transform='rotate(30 32 32)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/voice-picker.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/science.js"></script>
+<script src="audio/ar/timings.js"></script>
+<script>window.TIMINGS_AR = window.TIMINGS;</script>
+<script src="audio/ar-m/timings.js"></script>
+<script>window.TIMINGS_ARM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'ar-m') ? window.TIMINGS_ARM : window.TIMINGS_AR;</script>
+<script>
+'use strict';
+const CHAPTER = { number: 9, title: 'عملية التنفس الخلوي', minutes: 5, language: 'ar', next: '../ch10/' };
+
+const ch_tx = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'middle', weight = 600, dur = 0.5 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
+  if (t0 !== null) show(e, t0, dur);
+  return e;
+};
+const ch_s = v => { const x = Math.max(0, Math.min(1, v)); return x * x * (3 - 2 * x); };
+
+const BEATS = [
+  ['intro', 'عملية التنفس الخلوي', (m, D) => {
+    const p = panel(0);
+    const mt = SCI.mitochondria(p, 800, 620, 320, 140);
+    put(mt.el, { o: 0 }); show(mt.el, 0.25, 0.7);
+    clockRun(t => mt.update(t, 0.9), D, { tail: true });
+
+    const g = G(p, { y: 20, o: 0 });
+    T(g, 'الوحدة الثالثة · الدرس الثاني', { x: 800, y: 270, size: 30, fill: SCI.C.energy, weight: 600, anchor: 'middle' });
+    T(g, 'عملية التنفس الخلوي', { x: 800, y: 385, size: 88, fill: COL.chalk, weight: 700, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, 0.15, 0.8, out);
+    const sub = ch_tx(p, 'مثل صراف آلي يحوّل رصيد الغذاء إلى طاقة حيوية', 800, 480, m('sub'), { size: 32, fill: COL.dim, weight: 500 });
+    tw(g, { o: 0, y: -16 }, Math.max(2, D - 0.8), 0.7); hide(sub, Math.max(2, D - 0.8), 0.7); hide(mt.el, Math.max(2, D - 0.8), 0.7);
+  }],
+
+  ['exchange', 'التبادل الغازي وتجربة الناقوس', (m, D) => {
+    const p = panel(0);
+    ch_tx(p, 'التبادل الغازي عبر الثغور (نهاراً وليلاً)', 800, 86, 0.15, { size: 40 });
+
+    const top = SCI.badge(p, 'التنفس: نهاراً وليلاً في جميع الخلايا  |  البناء الضوئي: نهاراً فقط', 800, 178, SCI.C.liquid, { w: 940, h: 62, size: 25, o: 0 });
+    show(top, m('daynight', -0.25), 0.55);
+
+    // 3 بطاقات لكواشف الناقوس الزجاجي (يمين ← يسار)
+    [
+      { x: 1200, col: '#dce6ed', title: 'ماء الجير الرائق', sub: 'يتعكر ليلاً بـ CO₂', mark: 'lime', bg: '#202b33' },
+      { x: 800, col: '#4db6e5', title: 'أزرق الميثيلين', sub: 'يزول لونه ليلاً بنقص O₂', mark: 'meth', bg: '#182534' },
+      { x: 400, col: '#f2a65a', title: 'الجير الصودي', sub: 'يمتص CO₂ فيمنع البناء الضوئي', mark: 'meth', bg: '#262119' },
+    ].forEach(c => {
+      const g = G(p, { x: c.x, y: 470, o: 0 });
+      mk('rect', { x: -185, y: -175, width: 370, height: 350, rx: 24, fill: c.bg, stroke: c.col, 'stroke-width': 2.5 }, g);
+      // ناقوس زجاجي مبسط
+      mk('path', { d: 'M -86 52 L -86 -20 Q -86 -108 0 -108 Q 86 -108 86 -20 L 86 52 Z', fill: 'rgba(190,230,250,0.1)', stroke: '#9bd2ee', 'stroke-width': 3 }, g);
+      mk('rect', { x: -34, y: -18, width: 68, height: 64, rx: 8, fill: c.col, 'fill-opacity': 0.55, stroke: c.col, 'stroke-width': 2 }, g);
+      T(g, c.title, { x: 0, y: 98, size: 26, fill: c.col, weight: 700, anchor: 'middle' });
+      T(g, c.sub, { x: 0, y: 138, size: 21, fill: COL.chalk, anchor: 'middle' });
+      show(g, m(c.mark, -0.2), 0.55);
+    });
+  }],
+
+  ['mito', 'تركيب الميتوكوندريا', (m, D) => {
+    const p = panel(0);
+    ch_tx(p, 'الميتوكوندريا: محطة إنتاج الطاقة', 800, 86, 0.15, { size: 42, fill: SCI.C.energy });
+    const mt = SCI.mitochondria(p, 800, 390, 620, 290);
+
+    const b1 = SCI.badge(p, 'غشاء خارجي مستوي', 1320, 270, SCI.C.energy, { w: 280, sub: 'حماية وتنظيم المرور', o: 0 });
+    const b2 = SCI.badge(p, 'الأعراف (ثنيات داخلية)', 280, 330, SCI.C.solid, { w: 330, sub: 'زيادة مساحة السطح والطاقة', o: 0 });
+    const b3 = SCI.badge(p, 'الحشوة (Matrix)', 1320, 460, '#ffe066', { w: 280, sub: 'إنزيمات التفاعلات', o: 0 });
+    show(b1, m('outer', -0.2), 0.5);
+    show(b2, m('cristae', -0.2), 0.5);
+    show(b3, m('matrix', -0.2), 0.5);
+
+    const cells = SCI.badge(p, 'يكثر عددها في خلايا العضلات والكبد لارتفاع حاجتها للطاقة', 800, 675, SCI.C.gas, { w: 860, h: 66, size: 25, o: 0 });
+    show(cells, m('name', 0.4), 0.55);
+
+    const tAct = m('cristae', -0.2);
+    clockRun(t => mt.update(t, ch_s((t - tAct) / 1.0)), D, { tail: true });
+  }],
+
+  ['q1', 'اختبار سريع (1)', (m, D) => {
+    const p = panel(0);
+    ch_tx(p, 'تأمل الغشاء الداخلي المتعرج للميتوكوندريا', 800, 96, 0.1, { size: 36 });
+    const mt = SCI.mitochondria(p, 800, 315, 520, 240);
+    clockRun(t => mt.update(t, 0.9), D, { tail: true });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'c-cristae',
+      prompt: ['ما فائدة وجود ثنيات (الأعراف) في الغشاء الداخلي للميتوكوندريا؟'],
+      build: choice(
+        [['زيادة مساحة السطح لإنتاج طاقة أكبر'], ['تقليل حجم الخلية'], ['امتصاص ضوء الشمس'], ['تخزين النشا']],
+        0, 'أحسنت! كلما زادت الثنيات زادت مساحة السطح الداخلي لحدوث التفاعلات وإنتاج الطاقة.',
+        [null, 'الأعراف وظيفتها إنتاج الطاقة لا تصغير الخلية.', 'الكلوروفيل بالبلاستيدة هو المسؤول عن الضوء.', 'تخزين النشا يحدث بالبلاستيدات.']
+      ),
+    }], done, 'اختبار سريع'),
+  }],
+
+  ['stages', 'مراحل التنفس الخلوي', (m, D) => {
+    const p = panel(0);
+    ch_tx(p, 'مرحلتا التنفس الخلوي', 800, 86, 0.15, { size: 42 });
+
+    const s1 = G(p, { x: 1140, y: 375, o: 0 });
+    mk('rect', { x: -275, y: -155, width: 550, height: 310, rx: 26, fill: '#182530', stroke: SCI.C.liquid, 'stroke-width': 3 }, s1);
+    T(s1, 'المرحلة الأولى (السيتوبلازم)', { x: 0, y: -96, size: 28, fill: SCI.C.liquid, weight: 700, anchor: 'middle' });
+    T(s1, 'في غياب الأكسجين', { x: 0, y: -48, size: 22, fill: SCI.C.energy, weight: 600, anchor: 'middle' });
+    T(s1, 'جلوكوز  ←  2 حمض البيروفيك', { x: 0, y: 20, size: 26, fill: COL.chalk, weight: 700, anchor: 'middle' });
+    T(s1, '+ طاقة محدودة', { x: 0, y: 80, size: 24, fill: SCI.C.solid, weight: 600, anchor: 'middle' });
+    show(s1, m('cyto', -0.25), 0.55);
+
+    const arr = SCI.sciArrow(p, 855, 375, 745, 375, SCI.C.solid, 'انتقال', { o: 0, ly: -24, size: 22 });
+    show(arr, m('pyruvic', 0.2), 0.45);
+
+    const s2 = G(p, { x: 460, y: 375, o: 0 });
+    mk('rect', { x: -275, y: -155, width: 550, height: 310, rx: 26, fill: '#2c1d1c', stroke: SCI.C.energy, 'stroke-width': 3 }, s2);
+    T(s2, 'المرحلة الثانية (الميتوكوندريا)', { x: 0, y: -96, size: 28, fill: SCI.C.energy, weight: 700, anchor: 'middle' });
+    T(s2, 'في وجود الأكسجين', { x: 0, y: -48, size: 22, fill: SCI.C.gas, weight: 600, anchor: 'middle' });
+    T(s2, 'تفاعلات ← ماء + ثاني أكسيد الكربون', { x: 0, y: 20, size: 24, fill: COL.chalk, weight: 700, anchor: 'middle' });
+    T(s2, '+ كمية كبيرة من الطاقة !', { x: 0, y: 80, size: 25, fill: '#ffe066', weight: 700, anchor: 'middle' });
+    show(s2, m('o2', -0.35), 0.55);
+
+    const eq = SCI.badge(p, 'جلوكوز + أكسجين  ←  ثاني أكسيد الكربون + ماء + طاقة', 800, 650, SCI.C.solid, { w: 980, h: 78, size: 30, o: 0 });
+    show(eq, m('eq', -0.2), 0.6);
+  }],
+
+  ['metabolism', 'الأيض: البناء والهدم', (m, D) => {
+    const p = panel(0);
+    ch_tx(p, 'عمليات التمثيل الغذائي (الأيض — Metabolism)', 800, 86, 0.15, { size: 40 });
+
+    // البناء (يمين)
+    const a = G(p, { x: 1120, y: 380, o: 0 });
+    mk('rect', { x: -275, y: -165, width: 550, height: 330, rx: 26, fill: '#172b24', stroke: SCI.C.gas, 'stroke-width': 3 }, a);
+    T(a, 'عمليات البناء (Anabolism)', { x: 0, y: -112, size: 28, fill: SCI.C.gas, weight: 700, anchor: 'middle' });
+    [-120, -60, 0].forEach(bx => mk('circle', { cx: bx, cy: -18, r: 16, fill: SCI.C.gas }, a));
+    SCI.sciArrow(a, 38, -18, 92, -18, SCI.C.solid, '', { width: 5, head: 14 });
+    mk('rect', { x: 108, y: -42, width: 92, height: 48, rx: 12, fill: SCI.C.gas, 'fill-opacity': 0.8 }, a);
+    T(a, 'تستهلك طاقة', { x: 0, y: 56, size: 25, fill: '#ffe066', weight: 700, anchor: 'middle' });
+    T(a, 'بناء البروتين · التئام الجروح · البناء الضوئي', { x: 0, y: 108, size: 21, fill: COL.chalk, anchor: 'middle' });
+    show(a, m('anab', -0.25), 0.55);
+
+    // الهدم (يسار)
+    const c = G(p, { x: 480, y: 380, o: 0 });
+    mk('rect', { x: -275, y: -165, width: 550, height: 330, rx: 26, fill: '#2c1e1d', stroke: SCI.C.energy, 'stroke-width': 3 }, c);
+    T(c, 'عمليات الهدم (Catabolism)', { x: 0, y: -112, size: 28, fill: SCI.C.energy, weight: 700, anchor: 'middle' });
+    mk('rect', { x: -195, y: -42, width: 92, height: 48, rx: 12, fill: SCI.C.energy, 'fill-opacity': 0.8 }, c);
+    SCI.sciArrow(c, -86, -18, -32, -18, SCI.C.solid, '', { width: 5, head: 14 });
+    [12, 72, 132].forEach(bx => mk('circle', { cx: bx, cy: -18, r: 16, fill: SCI.C.energy }, c));
+    T(c, 'تُطلق طاقة', { x: 0, y: 56, size: 25, fill: '#ffe066', weight: 700, anchor: 'middle' });
+    T(c, 'التنفس الخلوي · حرق الدهون لإنتاج طاقة', { x: 0, y: 108, size: 21, fill: COL.chalk, anchor: 'middle' });
+    show(c, m('catab', -0.25), 0.55);
+
+    const tech = SCI.badge(p, 'تطبيق تكنولوجي: جهاز محلل معدل الأيض لتخطيط الغذاء والرياضة', 800, 668, SCI.C.liquid, { w: 940, h: 68, size: 25, o: 0 });
+    show(tech, m('analyzer', -0.25), 0.55);
+  }],
+
+  ['q2', 'اختبار سريع (2)', (m, D) => {
+    const p = panel(0);
+    ch_tx(p, 'صنّف كل عملية حيوية: بناء أم هدم؟', 800, 120, 0.1, { size: 38 });
+    SCI.badge(p, 'البناء = يستهلك طاقة لتكوين جزيئات معقدة', 1080, 260, SCI.C.gas, { w: 510, h: 72, size: 24 });
+    SCI.badge(p, 'الهدم = يطلق طاقة بتكسير جزيئات كبيرة', 520, 260, SCI.C.energy, { w: 510, h: 72, size: 24 });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'c-meta',
+      prompt: ['صنّف العمليات التالية إلى بناء أو هدم:'],
+      build: grid([
+        { parts: ['التئام الجروح وبناء البروتين'], ans: ['a'], why: 'عمليات بناء تستهلك طاقة لتكوين أنسجة وجزيئات أكبر.' },
+        { parts: ['التنفس الخلوي'], ans: ['c'], why: 'عملية هدم للجلوكوز لإطلاق الطاقة.' },
+        { parts: ['تحويل الدهون إلى طاقة'], ans: ['c'], why: 'هدم جزيئات الدهون الكبيرة لتحرير الطاقة.' },
+      ], [['a', 'بناء', SCI.C.gas, '1'], ['c', 'هدم', SCI.C.energy, '2']], { multi: false, text: true }),
+    }], done, 'البناء والهدم'),
+  }],
+
+  ['wrap', 'ملخص الدرس', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'ملخص عملية التنفس الخلوي', 800, 118, 0.15, { size: 44 });
+    [
+      ['التنفس يحدث نهاراً وليلاً لاستخلاص الطاقة من الجلوكوز.', 'w1', SCI.C.liquid],
+      ['الأعراف في الميتوكوندريا تزيد مساحة السطح وتحوي حشوتها إنزيمات.', 'w2', SCI.C.energy],
+      ['المرحلة الأولى بالسيتوبلازم (بلا O₂) والثانية بالميتوكوندريا (مع O₂).', 'w3', SCI.C.solid],
+      ['الأيض يشمل البناء المستهلك للطاقة والهدم المطلق للطاقة.', 'w4', SCI.C.gas],
+    ].forEach(([str, mark, col], i) => {
+      const g = G(p, { x: 24, y: 265 + i * 136, o: 0 });
+      mk('rect', { x: 160, y: -44, width: 1280, height: 88, rx: 22, fill: '#182530', stroke: col, 'stroke-width': 2.5 }, g);
+      mk('circle', { cx: 1382, cy: 0, r: 28, fill: col }, g);
+      T(g, String(i + 1), { x: 1382, y: 10, size: 30, fill: '#0e161d', weight: 800, anchor: 'middle' });
+      T(g, str, { x: 1324, y: 10, size: 28, fill: COL.chalk, weight: 600, anchor: 'end' });
+      tw(g, { o: 1, x: 0 }, m(mark, -0.15), 0.55, out);
+    });
+  }],
+
+  ['final1', 'تقييم التنفس الخلوي', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      { id: 'p-when', prompt: ['متى يحدث التنفس الخلوي في خلايا النباتات؟'],
+        build: choice([['نهاراً وليلاً في جميع الخلايا'], ['نهاراً فقط مثل البناء الضوئي'], ['ليلاً فقط'], ['في الجذور فقط']], 0, 'صحيح! تحتاج الخلايا إلى طاقة باستمرار طوال الليل والنهار.', [null, 'البناء الضوئي نهاراً فقط، أما التنفس فدائم.', 'التنفس يحدث في النهار أيضاً.', 'يحدث في جميع الخلايا الحية.']) },
+      { id: 'p-sim', prompt: ['ما وجه الشبه بين البلاستيدة الخضراء والميتوكوندريا؟'],
+        build: choice([['كلاهما يحتوي إنزيمات في الحشوة تحفّز التفاعلات'], ['كلاهما يمتص الضوء الأخضر'], ['كلاهما ينتج أكسجيناً'], ['كلاهما يستهلك CO₂ فقط']], 0, 'ممتاز! الحشوة (الستروما والماتركس) في كل منهما تحتوي إنزيمات ضرورية.', [null, 'الكلوروفيل بالبلاستيدة فقط.', 'البلاستيدة تنتج الأكسجين، الميتوكوندريا تستهلكه.', 'الميتوكوندريا تطلق CO₂ لا تستهلكه.']) },
+      { id: 'p-meth', prompt: ['في أنبوبة تحتوي نباتاً وأزرق ميثيلين، ماذا يحدث عند تغطيتها بغطاء أسود؟'],
+        build: choice([['يزول اللون الأزرق لاستهلاك الأكسجين في التنفس'], ['يزداد اللون الأزرق لإنتاج الأكسجين'], ['يتحول للون البنفسجي'], ['لا يتغير أبداً']], 0, 'رائع! في الظلام يتوقف البناء الضوئي ويستمر التنفس فيُستهلك O₂.', [null, 'لا ضوء فلا إنتاج للأكسجين.', 'مؤشر أزرق الميثيلين يزول لونه عند غياب O₂.', 'يتغير فعلاً مع استهلاك الأكسجين.']) },
+      { id: 'p-muscle', prompt: ['لماذا يكثر عدد الميتوكوندريا في خلايا العضلات والكبد؟'],
+        build: choice([['لأنها تحتاج إلى كمية كبيرة من الطاقة باستمرار'], ['لتخزين الماء'], ['لإجراء البناء الضوئي'], ['لصنع العظام']], 0, 'أحسنت! النشاط الحيوي العالي في العضلات والكبد يتطلب طاقة ضخمة.', [null, 'ليست مخزناً للماء.', 'الخلايا الحيوانية لا تقوم بالبناء الضوئي.', 'ليست وظيفتها.']) },
+    ], done, 'تقييم الدرس الثاني'),
+  }],
+
+  ['finish', 'نهاية الدرس', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+if (window.VOICE_PICK) window.VOICE_PICK.apply(CHAPTER);
+boot();
+</script>
+</body>
+</html>

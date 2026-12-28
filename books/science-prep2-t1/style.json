@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "tier": 2,
+  "book": {
+    "title": "العلوم — الصف الثاني الإعدادي (الترم الأول)",
+    "slug": "science-prep2-t1",
+    "language": "ar",
+    "readers": "طلاب الصف الثاني الإعدادي (13 سنة، منهج العلوم المصري، الترم الأول)",
+    "pilot": "ch01",
+    "use": "classroom"
+  },
+  "words": [
+    "اعملهم كلهم",
+    "عاوز رقم 2 وعاوز المستوى الاول مترابطين كانه كتاب وبضغط تشتغل المشاهد واللقطات وايضا تظهر الصور فاهمنى",
+    "اختيار الإعدادات المقترحة: سبورة علمية داكنة أنيقة مع رسوم SVG حية، صوت سلمى المصري ar-EG-SalmaNeural، ومكتبة أدوات المختبر ومحرك الجسيمات وأسهم القوى والطاقة",
+    "نعم تم — تحفة شغلك — يلا كمل"
+  ],
+  "look": {
+    "palette": {
+      "board": "#141e26",
+      "ink": "#f3f1ea",
+      "accent": ["#f2a65a", "#4db6e5", "#9b72cf", "#52d197", "#ff6b6b"]
+    },
+    "meaning": {
+      "solid": "#f2a65a",
+      "liquid": "#4db6e5",
+      "gas": "#52d197",
+      "plasma": "#c77dff",
+      "energy": "#ff6b6b"
+    },
+    "fonts": {
+      "text": "'Segoe UI', 'Tahoma', 'Cairo', system-ui, sans-serif",
+      "math": "serif (engine default)"
+    },
+    "notation": "مصطلحات عربية مع الإنجليزية عند التعريف الأول؛ أرقام واضحة في الشاشة ونطقها بدون فواصل آلاف عربية في النص الصوتي؛ letter-spacing: 0 للعربية"
+  },
+  "voice": {
+    "engine": "edge",
+    "voice": "ar-EG-SalmaNeural",
+    "male_voice": "ar-SA-HamedNeural",
+    "switcher": "site/science-prep2-t1/lib/voice-picker.js (سلمى / حامد)",
+    "rate": "-4%"
+  },
+  "pacing": {
+    "minutes": [6, 9],
+    "checks": "اختباران سريعان داخل الدرس + تقييم شامل في النهاية"
+  },
+  "engine": {
+    "source": "DozenTwelve/Papermorph",
+    "ref": "engine-v2.17"
+  },
+  "models": {
+    "extract": "flash_lite",
+    "narration": "flash",
+    "picture": "pro",
+    "checks": "flash_lite",
+    "review": "flash",
+    "rework": "pro",
+    "register": "flash_lite"
+  },
+  "scenes": {
+    "art": "سبورة علمية داكنة مع مشاهد وتجارب مصوّرة ومتحركة بالكود (SVG) ومخططات تفاعلية مترابطة",
+    "cast": [],
+    "storyboard": "مراجعة لوحة المشاهد (storyboard sheet) مع المستخدم في الدرس التجريبي الأول ثم الفحص الذاتي لباقي الدروس"
+  },
+  "components": [
+    { "name": "SCI.beaker", "file": "site/science-prep2-t1/lib/science.js", "what": "كأس زجاجي مدرج مع سائل قابل لتغيير اللون والمستوى" },
+    { "name": "SCI.syringe", "file": "site/science-prep2-t1/lib/science.js", "what": "محقن مغلق بسدادة ومكبس متحرك (رمل / ماء / هواء)" },
+    { "name": "SCI.balloon", "file": "site/science-prep2-t1/lib/science.js", "what": "بالون منفوخ مع تيار هواء عند التفريغ" },
+    { "name": "SCI.particleBox", "file": "site/science-prep2-t1/lib/science.js", "what": "إطار مجهري متحرك للجسيمات في الحالات الصلبة والسائلة والغازية" },
+    { "name": "SCI.brownianBox", "file": "site/science-prep2-t1/lib/science.js", "what": "محاكاة الحركة البراونية ومسار التصادم المتعرج" },
+    { "name": "SCI.plasmaChamber", "file": "site/science-prep2-t1/lib/science.js", "what": "حجرة تأيّن الغاز إلى أيونات موجبة وإلكترونات حرة" },
+    { "name": "SCI.plasticBottle", "file": "site/science-prep2-t1/lib/science.js", "what": "زجاجة بلاستيكية مغلقة تنضغط باليد وتقارب جزيئات الهواء بداخلها" },
+    { "name": "SCI.badge", "file": "site/science-prep2-t1/lib/science.js", "what": "بطاقة عنوان علمية بالعربية والإنجليزية" },
+    { "name": "SCI.arrow", "file": "site/science-prep2-t1/lib/science.js", "what": "سهم قوى واتجاهات مع عنوان واضح" }
+  ],
+  "images": {
+    "sources": [
+      "drawn in code (SVG)",
+      "optional CC0/CC-BY science images credited in img/CREDITS.md"
+    ]
+  },
+  "approved": [{ "chapter": "ch01", "why": "اعتمدها المستخدم؛ لوحة علمية داكنة واضحة، صوت سلمى المصري، محاكاة حية واختبارات سلسة" }]
+}
