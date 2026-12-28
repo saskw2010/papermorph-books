@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>طرق انتقال الحرارة</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141e26'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23f2a65a'/%3E%3Cellipse cx='32' cy='32' rx='22' ry='9' fill='none' stroke='%234db6e5' stroke-width='3' transform='rotate(-30 32 32)'/%3E%3Cellipse cx='32' cy='32' rx='22' ry='9' fill='none' stroke='%2352d197' stroke-width='3' transform='rotate(30 32 32)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/voice-picker.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/science.js"></script>
+<script src="audio/ar/timings.js"></script>
+<script>window.TIMINGS_AR = window.TIMINGS;</script>
+<script src="audio/ar-m/timings.js"></script>
+<script>window.TIMINGS_ARM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'ar-m') ? window.TIMINGS_ARM : window.TIMINGS_AR;</script>
+<script>
+'use strict';
+const CHAPTER = { number: 4, title: 'طرق انتقال الحرارة', minutes: 5, language: 'ar', next: '../ch05/' };
+const ch_tx = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'middle', weight = 600, dur = 0.5 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
+  if (t0 !== null) show(e, t0, dur);
+  return e;
+};
+
+const BEATS = [
+  ['intro', 'طرق انتقال الحرارة', (m, D) => {
+    const p = panel(0);
+    const g = G(p, { y: 20, o: 0 });
+    T(g, 'الوحدة الأولى · الدرس الرابع', { x: 800, y: 315, size: 30, fill: SCI.C.energy, weight: 600, anchor: 'middle' });
+    T(g, 'طرق انتقال الحرارة', { x: 800, y: 432, size: 88, fill: COL.chalk, weight: 700, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, 0.15, 0.85, out);
+    const sub = ch_tx(p, 'التوصيل · الحمل · الإشعاع والاتزان الحراري', 800, 560, m('sub'), { size: 34, fill: COL.dim, weight: 500 });
+    tw(g, { o: 0, y: -18 }, Math.max(2, D - 0.8), 0.7); hide(sub, Math.max(2, D - 0.8), 0.7);
+  }],
+
+  ['equilibrium', 'الاتزان الحراري', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'سريان الحرارة والاتزان الحراري', 800, 86, 0.15, { size: 42 });
+    const hot = SCI.badge(p, '80°C (ساخن)', 1220, 340, SCI.C.energy, { w: 280, h: 100, size: 30 });
+    const cold = SCI.badge(p, '30°C (بارد)', 380, 340, SCI.C.liquid, { w: 280, h: 100, size: 30 });
+    SCI.sciArrow(p, 1055, 340, 545, 340, SCI.C.solid, 'انتقال الحرارة (من الأعلى للأقل)', { ly: -28, size: 25 });
+    const eq = SCI.badge(p, 'الاتزان الحراري: تتساوى الحرارتان ← 55°C (عند تساوي الكتلتين)', 800, 560, SCI.C.gas, { w: 880, h: 80, size: 26, o: 0 });
+    show(eq, m('eq', -0.25), 0.55);
+  }],
+
+  ['conduction', 'التوصيل الحراري', (m, D) => {
+    const p = panel(0);
+    ch_tx(p, '1) التوصيل (Conduction) — في المواد الصلبة', 800, 86, 0.15, { size: 40, fill: SCI.C.energy });
+    const hm = SCI.heatModes(p, 800, 340, 840, 290, 'conduction');
+    const r = SCI.badge(p, 'ترتيب التوصيلية الطبيعية: الماس > الفضة > النحاس', 800, 560, SCI.C.solid, { w: 780, h: 70, size: 26, o: 0 });
+    const ins = SCI.badge(p, 'العوازل: الخشب · البولي إستيرين · الطوب المفرغ (تبريد الفضة للإلكترونيات)', 800, 665, SCI.C.liquid, { w: 1040, h: 66, size: 23, o: 0 });
+    show(r, m('diamond', -0.25), 0.55); show(ins, m('insul', -0.25), 0.55);
+    clockRun(t => hm.update(t), D, { tail: true });
+  }],
+
+  ['q1', 'اختبار سريع (1)', () => {
+    const p = panel(0);
+    ch_tx(p, 'جسم A (20°C) وجسم B (10°C) متماثلان ومتلامسان', 800, 120, 0.1, { size: 36 });
+    SCI.badge(p, 'A: 20°C', 1020, 290, SCI.C.energy, { w: 220, h: 80, size: 30 });
+    SCI.badge(p, 'B: 10°C', 580, 290, SCI.C.liquid, { w: 220, h: 80, size: 30 });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'c-eq',
+      prompt: ['ما درجة حرارة الاتزان المتوقعة عند تلامس الجسمين المتماثلين؟'],
+      build: choice([['15°C'], ['30°C'], ['10°C'], ['20°C']], 0, 'أحسنت! المتوسط (20 + 10) ÷ 2 = 15°C.', [null, 'الحرارة لا تتضاعف بالجمع.', 'ترتفع حرارة B ولا تبقى 10°C.', 'تنخفض حرارة A ولا تبقى 20°C.']),
+    }], done, 'الاتزان الحراري'),
+  }],
+
+  ['convection', 'الحمل الحراري ونسيم البحر', (m, D) => {
+    const p = panel(0);
+    ch_tx(p, '2) الحمل (Convection) — في السوائل والغازات', 800, 86, 0.15, { size: 40, fill: SCI.C.liquid });
+    const hm = SCI.heatModes(p, 800, 355, 840, 300, 'convection');
+    const b1 = SCI.badge(p, 'الساخن تقل كثافته فيصعد · البارد أعلى كثافة فيهبط', 800, 570, SCI.C.energy, { w: 780, h: 66, size: 25, o: 0 });
+    const b2 = SCI.badge(p, 'تطبيقات: تحليق النسر · وضع المدفأة بالأرض · نسيم البحر نهاراً', 800, 668, SCI.C.gas, { w: 940, h: 66, size: 24, o: 0 });
+    show(b1, m('conv', 0.2), 0.55); show(b2, m('breeze', -0.25), 0.55);
+    clockRun(t => hm.update(t), D, { tail: true });
+  }],
+
+  ['radiation', 'الإشعاع الحراري', (m, D) => {
+    const p = panel(0);
+    ch_tx(p, '3) الإشعاع (Radiation) — موجات كهرومغناطيسية', 800, 86, 0.15, { size: 40, fill: SCI.C.solid });
+    const hm = SCI.heatModes(p, 800, 355, 840, 290, 'radiation');
+    const b1 = SCI.badge(p, 'الأسود يمتص الأشعة (سخان شمسي) · الفضي يعكسها (رجال الإطفاء)', 800, 570, SCI.C.solid, { w: 960, h: 66, size: 24, o: 0 });
+    const b2 = SCI.badge(p, 'التصوير الحراري (الترموجراف) · مستشعرات الثعابين الليلية', 800, 668, SCI.C.plasma, { w: 900, h: 66, size: 24, o: 0 });
+    show(b1, m('fire', -0.25), 0.55); show(b2, m('thermo', -0.25), 0.55);
+    clockRun(t => hm.update(t), D, { tail: true });
+  }],
+
+  ['q2', 'اختبار سريع (2)', () => {
+    const p = panel(0);
+    ch_tx(p, 'طابق كل ظاهرة بطريقة انتقال الحرارة', 800, 120, 0.1, { size: 38 });
+    SCI.badge(p, 'توصيل', 1120, 250, SCI.C.energy, { w: 200 });
+    SCI.badge(p, 'حمل', 800, 250, SCI.C.liquid, { w: 200 });
+    SCI.badge(p, 'إشعاع', 480, 250, SCI.C.solid, { w: 200 });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'c-modes',
+      prompt: ['طابق التطبيق بطريقة انتقال الحرارة الأساسية:'],
+      build: grid([
+        { parts: ['سخونة ملعقة معدنية في شاي ساخن'], ans: ['c'], why: 'انتقال عبر جسم صلب بالتصادم والاهتزاز.' },
+        { parts: ['ظاهرة نسيم البحر والمدفأة الأرضية'], ans: ['v'], why: 'تيارات صاعدة وهابطة في الموائع.' },
+        { parts: ['وصول حرارة الشمس عبر الفراغ'], ans: ['r'], why: 'موجات كهرومغناطيسية لا تحتاج وسطاً مادياً.' },
+      ], [['c', 'توصيل', SCI.C.energy, '1'], ['v', 'حمل', SCI.C.liquid, '2'], ['r', 'إشعاع', SCI.C.solid, '3']], { multi: false, text: true }),
+    }], done, 'انتقال الحرارة'),
+  }],
+
+  ['wrap', 'ملخص الدرس', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'ملخص طرق انتقال الحرارة', 800, 118, 0.15, { size: 44 });
+    [
+      ['الحرارة تنتقل من الأعلى للأقل حرارة حتى الاتزان الحراري.', 'w1', SCI.C.solid],
+      ['التوصيل في الصلب دون انتقال الجسيمات وأعلاها الماس والفضة والنحاس.', 'w2', SCI.C.energy],
+      ['الحمل في الموائع يصعد فيه الساخن ويهبط البارد كنسيم البحر.', 'w3', SCI.C.liquid],
+      ['الإشعاع ينتقل بالفراغ (300000 km/s) وتستشعره كاميرات الترموجراف.', 'w4', SCI.C.plasma],
+    ].forEach(([str, mark, col], i) => {
+      const g = G(p, { x: 24, y: 265 + i * 136, o: 0 });
+      mk('rect', { x: 160, y: -44, width: 1280, height: 88, rx: 22, fill: '#182530', stroke: col, 'stroke-width': 2.5 }, g);
+      mk('circle', { cx: 1382, cy: 0, r: 28, fill: col }, g);
+      T(g, String(i + 1), { x: 1382, y: 10, size: 30, fill: '#0e161d', weight: 800, anchor: 'middle' });
+      T(g, str, { x: 1324, y: 10, size: 28, fill: COL.chalk, weight: 600, anchor: 'end' });
+      tw(g, { o: 1, x: 0 }, m(mark, -0.15), 0.55, out);
+    });
+  }],
+
+  ['final1', 'تقييم انتقال الحرارة', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      { id: 'p-diam', prompt: ['أي العناصر الطبيعية التالية هو الأعلى في التوصيلية الحرارية؟'],
+        build: choice([['الماس'], ['الخشب'], ['الهواء'], ['البلاستيك']], 0, 'صحيح! الترتيب: الماس > الفضة > النحاس.', [null, 'عازل حراري.', 'عازل حراري.', 'عازل حراري.']) },
+      { id: 'p-vac', prompt: ['كيف تنتقل الحرارة عبر الفراغ بين جدارَي الترمس أو من الشمس إلى الأرض؟'],
+        build: choice([['بالإشعاع فقط'], ['بالتوصيل'], ['بالحمل'], ['بالانتشار']], 0, 'ممتاز! الإشعاع وحده لا يحتاج إلى وسط مادي.', [null, 'يحتاج جسماً صلباً.', 'يحتاج مائعاً.', 'ليس طريقة انتقال حرارة في الفراغ.']) },
+      { id: 'p-breeze', prompt: ['لماذا يتحرك الهواء البارد من البحر نحو اليابس نهاراً في نسيم البحر؟'],
+        build: choice([['لأن اليابس يسخن أسرع فيصعد هواؤه ويحل هواء البحر محله'], ['لأن البحر أسخن نهاراً'], ['بسبب الإشعاع فقط'], ['لا يتحرك الهواء نهاراً']], 0, 'رائع! تيارات الحمل الصاعدة فوق اليابس تسحب هواء البحر البارد.', [null, 'العكس نهاراً.', 'تيارات الحمل هي الآلية.', 'يتحرك بنشاط نهاراً.']) },
+      { id: 'p-suit', prompt: ['لماذا يرتدي رجال الإطفاء ملابس فضية لامعة؟'],
+        build: choice([['لعكس الأشعة تحت الحمراء وتقليل امتصاص الحرارة'], ['لامتصاص أكبر حرارة'], ['لأنها أثقل'], ['لزيادة التوصيل']], 0, 'أحسنت! الأسطح اللامعة تعكس الإشعاع الحراري.', [null, 'الأسود يمتص لا الفضي.', 'ليست الغاية.', 'نريد العزل لا التوصيل.']) },
+    ], done, 'تقييم الدرس الرابع'),
+  }],
+
+  ['finish', 'نهاية الدرس', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+if (window.VOICE_PICK) window.VOICE_PICK.apply(CHAPTER);
+boot();
+</script>
+</body>
+</html>

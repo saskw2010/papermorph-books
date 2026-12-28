@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كيمياء التغذية</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141e26'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23f2a65a'/%3E%3Cellipse cx='32' cy='32' rx='22' ry='9' fill='none' stroke='%234db6e5' stroke-width='3' transform='rotate(-30 32 32)'/%3E%3Cellipse cx='32' cy='32' rx='22' ry='9' fill='none' stroke='%2352d197' stroke-width='3' transform='rotate(30 32 32)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/voice-picker.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/science.js"></script>
+<script src="audio/ar/timings.js"></script>
+<script>window.TIMINGS_AR = window.TIMINGS;</script>
+<script src="audio/ar-m/timings.js"></script>
+<script>window.TIMINGS_ARM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'ar-m') ? window.TIMINGS_ARM : window.TIMINGS_AR;</script>
+<script>
+'use strict';
+const CHAPTER = { number: 7, title: 'كيمياء التغذية', minutes: 5, language: 'ar', next: '../ch08/' };
+const ch_tx = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'middle', weight = 600, dur = 0.5 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
+  if (t0 !== null) show(e, t0, dur);
+  return e;
+};
+
+const BEATS = [
+  ['intro', 'كيمياء التغذية', (m, D) => {
+    const p = panel(0);
+    const g = G(p, { y: 20, o: 0 });
+    T(g, 'الوحدة الثانية · الدرس الثالث', { x: 800, y: 315, size: 30, fill: SCI.C.gas, weight: 600, anchor: 'middle' });
+    T(g, 'كيمياء التغذية', { x: 800, y: 432, size: 92, fill: COL.chalk, weight: 700, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, 0.15, 0.85, out);
+    const sub = ch_tx(p, 'الكربوهيدرات والدهون والبروتينات وكواشفها المعملية', 800, 560, m('sub'), { size: 34, fill: COL.dim, weight: 500 });
+    tw(g, { o: 0, y: -18 }, Math.max(2, D - 0.8), 0.7); hide(sub, Math.max(2, D - 0.8), 0.7);
+  }],
+
+  ['carbs', 'الكربوهيدرات وأنواعها', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'أولاً: الكربوهيدرات (C, H, O)', 800, 86, 0.15, { size: 42, fill: SCI.C.solid });
+    [
+      ['سكريات أحادية', 'جلوكوز · فركتوز', 1270, 320, SCI.C.gas, 'mono'],
+      ['سكريات ثنائية', 'سكروز · مالتوز', 955, 320, SCI.C.liquid, 'mono'],
+      ['سكريات محدودة', '3–9 وحدات (رافينوز)', 645, 320, SCI.C.solid, 'poly'],
+      ['سكريات عديدة', 'أكثر من 9 (نشا · سليلوز)', 330, 320, SCI.C.plasma, 'poly'],
+    ].forEach(([t, s, x, y, c, mkName]) => {
+      const b = SCI.badge(p, t, x, y, c, { w: 285, h: 120, size: 24, sub: s, o: 0 });
+      show(b, m(mkName, -0.25), 0.55);
+    });
+    const info = SCI.badge(p, 'أهميتها: مصدر سريع للطاقة ودعم الدماغ والجدر النباتية (السليلوز)', 800, 535, SCI.C.solid, { w: 960, h: 72, size: 25, o: 0 });
+    const diab = SCI.badge(p, 'تراكم الجلوكوز لنقص هرمون الإنسولين يسبب مرض السكري', 800, 645, SCI.C.energy, { w: 860, h: 70, size: 25, o: 0 });
+    show(info, m('carb', 0.4), 0.55); show(diab, m('poly', 0.6), 0.55);
+  }],
+
+  ['carb_tests', 'الكشف عن الجلوكوز والنشا', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'كواشف الكربوهيدرات في المختبر', 800, 86, 0.15, { size: 40 });
+    // بندكت 4 أنابيب
+    ch_tx(p, 'محلول بندكت (الجلوكوز + تسخين 5 دقائق)', 1060, 175, m('benedict', -0.2), { size: 28, fill: SCI.C.liquid });
+    [['#2b8ae6', 'لا يوجد'], ['#3cc47c', 'منخفض'], ['#f2994a', 'متوسط'], ['#e53935', 'مرتفع']].forEach(([col, lbl], i) => {
+      const tt = SCI.testTube(p, 1290 - i * 150, 395, { liquidColor: col, label: lbl, labelColor: col, o: 0 });
+      show(tt.el, m('benedict', -0.1 + i * 0.3), 0.45);
+    });
+    // اليود
+    ch_tx(p, 'محلول اليود (النشا)', 340, 175, m('iodine', -0.2), { size: 28, fill: SCI.C.solid });
+    const io = SCI.testTube(p, 340, 395, { liquidColor: '#1d2b64', liquidOpacity: 0.92, label: 'أزرق قاتم', labelColor: '#86a9ff', o: 0 });
+    show(io.el, m('iodine', 0.1), 0.5);
+  }],
+
+  ['q1', 'اختبار سريع (1)', () => {
+    const p = panel(0);
+    ch_tx(p, 'تدرج ألوان محلول بندكت عند التسخين', 800, 110, 0.1, { size: 36 });
+    [['#2b8ae6', 'لا يوجد'], ['#3cc47c', 'منخفض'], ['#f2994a', 'متوسط'], ['#e53935', 'مرتفع']].forEach(([col, lbl], i) => {
+      SCI.testTube(p, 1025 - i * 150, 325, { w: 58, h: 160, liquidColor: col, label: lbl, labelColor: col });
+    });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'c-benedict',
+      prompt: ['ما اللون الناتج عند وجود تركيز مرتفع من الجلوكوز مع محلول بندكت الساخن؟'],
+      build: choice([['أحمر'], ['أزرق'], ['بنفسجي'], ['عديم اللون']], 0, 'أحسنت! يتدرج من الأزرق ← الأخضر ← البرتقالي ← الأحمر.', [null, 'الأزرق يعني عدم وجود جلوكوز.', 'البنفسجي نتيجة كاشف بيوريت للبروتين.', 'غير صحيح.']),
+    }], done, 'كاشف بندكت'),
+  }],
+
+  ['fats', 'الدهون والكشف عنها', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'ثانياً: الدهون (C, H, O — طاقة أعلى من الكربوهيدرات)', 800, 86, 0.15, { size: 38, fill: SCI.C.solid });
+    const sd = SCI.testTube(p, 1140, 405, { liquidColor: '#d9d3c4', precipColor: '', label: 'سودان 4: طبقة حمراء', labelColor: SCI.C.energy, o: 0 });
+    mk('rect', { x: -28, y: -32, width: 56, height: 22, rx: 4, fill: '#e53935' }, sd.el);
+    show(sd.el, m('sudan', -0.2), 0.55);
+
+    const b1 = SCI.badge(p, 'الفائض يُخزن كجليكوجين أو دهون', 500, 315, SCI.C.solid, { w: 560, h: 80, size: 25, o: 0 });
+    const b2 = SCI.badge(p, 'الكوليسترول: ترسبه يسد الشرايين', 500, 435, SCI.C.energy, { w: 560, h: 80, size: 25, sub: 'قلّل المقليات · مارس الرياضة · اشرب الماء', o: 0 });
+    show(b1, m('fat', 0.2), 0.5); show(b2, m('chol', -0.25), 0.55);
+  }],
+
+  ['proteins', 'البروتينات والكشف عنها', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'ثالثاً: البروتينات (C, H, O + النيتروجين N)', 800, 86, 0.15, { size: 40, fill: SCI.C.plasma });
+    const bi = SCI.testTube(p, 1140, 405, { liquidColor: '#9b5de5', liquidOpacity: 0.88, label: 'بيوريت: أزرق ← بنفسجي', labelColor: SCI.C.plasma, o: 0 });
+    show(bi.el, m('biuret', -0.2), 0.55);
+
+    const b1 = SCI.badge(p, 'وحدتها البنائية: الأحماض الأمينية', 500, 290, SCI.C.plasma, { w: 560, h: 78, size: 25, o: 0 });
+    const b2 = SCI.badge(p, 'العضلات · الإنزيمات · الأجسام المضادة', 500, 400, SCI.C.gas, { w: 560, h: 78, size: 24, sub: 'صناعياً: الجيلاتين · الإنسولين · مساحيق الغسيل', o: 0 });
+    const b3 = SCI.badge(p, 'تحذير: الإفراط في المكملات يضر الكلى والكبد', 500, 520, SCI.C.energy, { w: 560, h: 76, size: 23, o: 0 });
+    show(b1, m('amino', -0.2), 0.5); show(b2, m('prot', 0.4), 0.5); show(b3, m('biuret', 0.8), 0.5);
+  }],
+
+  ['q2', 'اختبار سريع (2)', () => {
+    const p = panel(0);
+    ch_tx(p, 'طابق كل كاشف بالمادة الغذائية', 800, 120, 0.1, { size: 38 });
+    SCI.badge(p, 'الجلوكوز', 1120, 250, SCI.C.energy, { w: 220 });
+    SCI.badge(p, 'النشا', 800, 250, SCI.C.solid, { w: 220 });
+    SCI.badge(p, 'البروتين', 480, 250, SCI.C.plasma, { w: 220 });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'c-tests',
+      prompt: ['طابق الكاشف بالمادة التي يكشف عنها:'],
+      build: grid([
+        { parts: ['محلول بندكت الساخن'], ans: ['g'], why: 'يكشف الجلوكوز بتدرج لوني للأحمر.' },
+        { parts: ['محلول اليود البني المصفر'], ans: ['s'], why: 'يكشف النشا بتحوله للأزرق القاتم.' },
+        { parts: ['محلول بيوريت الأزرق'], ans: ['p'], why: 'يكشف البروتين بتحوله للبنفسجي.' },
+      ], [['g', 'جلوكوز', SCI.C.energy, '1'], ['s', 'نشا', SCI.C.solid, '2'], ['p', 'بروتين', SCI.C.plasma, '3']], { multi: false, text: true }),
+    }], done, 'كواشف التغذية'),
+  }],
+
+  ['wrap', 'ملخص الدرس', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'ملخص كيمياء التغذية', 800, 118, 0.15, { size: 44 });
+    [
+      ['الكربوهيدرات (C, H, O): أحادية وثنائية ومحدودة وعديدة.', 'w1', SCI.C.solid],
+      ['بندكت يكشف الجلوكوز بالأحمر، واليود يكشف النشا بالأزرق القاتم.', 'w2', SCI.C.liquid],
+      ['الدهون (C, H, O) أعلى طاقة، ويكشف عنها سودان 4 باللون الأحمر.', 'w3', SCI.C.energy],
+      ['البروتينات تضم النيتروجين والأحماض الأمينية، وبيوريت يكشفها بالبنفسجي.', 'w4', SCI.C.plasma],
+    ].forEach(([str, mark, col], i) => {
+      const g = G(p, { x: 24, y: 265 + i * 136, o: 0 });
+      mk('rect', { x: 160, y: -44, width: 1280, height: 88, rx: 22, fill: '#182530', stroke: col, 'stroke-width': 2.5 }, g);
+      mk('circle', { cx: 1382, cy: 0, r: 28, fill: col }, g);
+      T(g, String(i + 1), { x: 1382, y: 10, size: 30, fill: '#0e161d', weight: 800, anchor: 'middle' });
+      T(g, str, { x: 1324, y: 10, size: 28, fill: COL.chalk, weight: 600, anchor: 'end' });
+      tw(g, { o: 1, x: 0 }, m(mark, -0.15), 0.55, out);
+    });
+  }],
+
+  ['final1', 'تقييم كيمياء التغذية', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      { id: 'p-elem', prompt: ['ما العنصر الذي يميز تركيب البروتينات عن الكربوهيدرات والدهون؟'],
+        build: choice([['النيتروجين (N)'], ['الكربون (C)'], ['الهيدروجين (H)'], ['الأكسجين (O)']], 0, 'صحيح! البروتينات تضم C, H, O, N.', [null, 'موجود في الثلاثة.', 'موجود في الثلاثة.', 'موجود في الثلاثة.']) },
+      { id: 'p-sample', prompt: ['عينة غذائية أعطت أزرق قاتماً مع اليود، وأزرق مع بيوريت، وأحمر مع سودان 4. ماذا تحتوي؟'],
+        build: choice([['نشا ودهون دون بروتين'], ['بروتين ونشا دون دهون'], ['جلوكوز فقط'], ['بروتين فقط']], 0, 'ممتاز! بقاء بيوريت أزرق يعني غياب البروتين.', [null, 'بيوريت لم يتحول للبنفسجي.', 'كاشفا اليود وسودان 4 موجبان.', 'غير صحيح.']) },
+      { id: 'p-amino', prompt: ['ما الوحدة البنائية الأساسية لتكوين البروتينات؟'],
+        build: choice([['الأحماض الأمينية'], ['الجلوكوز'], ['النشا'], ['الكوليسترول']], 0, 'رائع! ترتبط الأحماض الأمينية لتكوين سلاسل البروتين.', [null, 'وحدة الكربوهيدرات.', 'سكر عديد.', 'مادة دهنية.']) },
+      { id: 'p-energy', prompt: ['أي المجموعات التالية تمد الجسم بكمية طاقة أكبر لكل جرام؟'],
+        build: choice([['الدهون والزيوت'], ['الماء'], ['الأملاح المعدنية'], ['النشا']], 0, 'أحسنت! الدهون تختزن طاقة أعلى من الكربوهيدرات.', [null, 'الماء لا يعطي طاقة.', 'ليست مصدراً للسعرات.', 'أقل طاقة من الدهون.']) },
+    ], done, 'تقييم الدرس الثالث'),
+  }],
+
+  ['finish', 'نهاية الدرس', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+if (window.VOICE_PICK) window.VOICE_PICK.apply(CHAPTER);
+boot();
+</script>
+</body>
+</html>

@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدرس الأول: حالات المادة</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141e26'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23f2a65a'/%3E%3Cellipse cx='32' cy='32' rx='22' ry='9' fill='none' stroke='%234db6e5' stroke-width='3' transform='rotate(-30 32 32)'/%3E%3Cellipse cx='32' cy='32' rx='22' ry='9' fill='none' stroke='%2352d197' stroke-width='3' transform='rotate(30 32 32)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/voice-picker.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/science.js"></script>
+<script src="audio/ar/timings.js"></script>
+<script>window.TIMINGS_AR = window.TIMINGS;</script>
+<script src="audio/ar-m/timings.js"></script>
+<script>window.TIMINGS_ARM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'ar-m') ? window.TIMINGS_ARM : window.TIMINGS_AR;</script>
+<script>
+'use strict';
+const CHAPTER = { number: 1, title: 'حالات المادة', minutes: 7, language: 'ar', next: '../ch02/' };
+
+/* ---------- مساعدات رسم خاصة بهذا الدرس (بادئة ch_ لتجنب أي تعارض) ---------- */
+const ch_tx = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'middle', weight = 600, dur = 0.55 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
+  if (t0 !== null) show(e, t0, dur);
+  return e;
+};
+const ch_clamp01 = v => Math.max(0, Math.min(1, v));
+const ch_smooth = v => { const x = ch_clamp01(v); return x * x * (3 - 2 * x); };
+
+/* ---------- المشاهد واللقطات (BEATS) ---------- */
+const BEATS = [
+  /* 1. شاشة العنوان الافتتاحية */
+  ['intro', 'حالات المادة', (m, D) => {
+    const p = panel(0);
+    // مدارات وجسيمات متوهجة تدور بهدوء حول العنوان
+    const orbit = G(p, { x: 800, y: 400, o: 0 });
+    mk('ellipse', { cx: 0, cy: 0, rx: 520, ry: 210, fill: 'none', stroke: SCI.C.liquid, 'stroke-width': 2, 'stroke-opacity': 0.2, 'stroke-dasharray': '12 10' }, orbit);
+    mk('ellipse', { cx: 0, cy: 0, rx: 460, ry: 170, fill: 'none', stroke: SCI.C.gas, 'stroke-width': 2, 'stroke-opacity': 0.18, transform: 'rotate(-8)' }, orbit);
+    const orbs = [
+      { el: mk('circle', { r: 10, fill: SCI.C.solid }, orbit), rx: 520, ry: 210, sp: 0.45, ph: 0.3 },
+      { el: mk('circle', { r: 9, fill: SCI.C.liquid }, orbit), rx: 520, ry: 210, sp: 0.45, ph: 3.4 },
+      { el: mk('circle', { r: 8, fill: SCI.C.gas }, orbit), rx: 460, ry: 170, sp: -0.55, ph: 1.4 },
+      { el: mk('circle', { r: 11, fill: SCI.C.plasma }, orbit), rx: 460, ry: 170, sp: -0.55, ph: 4.5 },
+    ];
+    show(orbit, 0.1, 0.9);
+    clockRun(t => {
+      orbs.forEach(o => {
+        o.el.setAttribute('cx', (Math.cos(t * o.sp + o.ph) * o.rx).toFixed(1));
+        o.el.setAttribute('cy', (Math.sin(t * o.sp + o.ph) * o.ry).toFixed(1));
+      });
+    }, D, { tail: true });
+
+    const g = G(p, { y: 24, o: 0 });
+    T(g, 'الوحدة الأولى · الدرس الأول', { x: 800, y: 310, size: 30, fill: SCI.C.liquid, weight: 600, anchor: 'middle' });
+    T(g, 'حالات المادة', { x: 800, y: 428, size: 104, fill: COL.chalk, weight: 700, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, 0.15, 0.9, out);
+
+    const sub = ch_tx(p, 'من الأجسام حولنا إلى عالم الجسيمات وحالة البلازما', 800, 560, m('sub'), {
+      size: 34, fill: COL.dim, weight: 500, anchor: 'middle',
+    });
+    tw(g, { o: 0, y: -20 }, Math.max(2, D - 0.8), 0.7);
+    hide(sub, Math.max(2, D - 0.8), 0.7);
+    hide(orbit, Math.max(2, D - 0.8), 0.7);
+  }],
+
+  /* 2. الحالات الثلاث والموائع */
+  ['states', 'الحالات الثلاث والموائع', (m, D) => {
+    const p = panel(0);
+    ch_tx(p, 'الحالات الفيزيائية الشائعة للمادة', 800, 96, 0.15, { size: 42, fill: COL.chalk });
+
+    // الترتيب من اليمين إلى اليسار للقارئ العربي: صلب (1270) ← سائل (800) ← غاز (330)
+    const cSolid = G(p, { x: 1270, y: 390, o: 0, s: 0.92 });
+    mk('rect', { x: -195, y: -220, width: 390, height: 420, rx: 28, fill: '#182530', stroke: SCI.C.solid, 'stroke-width': 3 }, cSolid);
+    SCI.iceDish(cSolid, 0, -52);
+    SCI.badge(cSolid, 'الحالة الصلبة', 0, 108, SCI.C.solid, { w: 280, sub: 'Solid' });
+    T(cSolid, 'شكل ثابت · حجم ثابت', { x: 0, y: 176, size: 24, fill: COL.dim, anchor: 'middle', weight: 600 });
+    tw(cSolid, { o: 1, s: 1 }, m('solid', -0.25), 0.65, out);
+
+    const cLiq = G(p, { x: 800, y: 390, o: 0, s: 0.92 });
+    mk('rect', { x: -195, y: -220, width: 390, height: 420, rx: 28, fill: '#182530', stroke: SCI.C.liquid, 'stroke-width': 3 }, cLiq);
+    const pour = SCI.pouringLiquid(cLiq, 0, -54);
+    SCI.badge(cLiq, 'الحالة السائلة', 0, 108, SCI.C.liquid, { w: 280, sub: 'Liquid' });
+    T(cLiq, 'شكل الإناء · حجم ثابت', { x: 0, y: 176, size: 24, fill: COL.dim, anchor: 'middle', weight: 600 });
+    tw(cLiq, { o: 1, s: 1 }, m('liquid', -0.25), 0.65, out);
+
+    const cGas = G(p, { x: 330, y: 390, o: 0, s: 0.92 });
+    mk('rect', { x: -195, y: -220, width: 390, height: 420, rx: 28, fill: '#182530', stroke: SCI.C.gas, 'stroke-width': 3 }, cGas);
+    const bal = SCI.balloon(cGas, 0, -68, SCI.C.gas);
+    SCI.badge(cGas, 'الحالة الغازية', 0, 108, SCI.C.gas, { w: 280, sub: 'Gas' });
+    T(cGas, 'شكل وحجم الإناء', { x: 0, y: 176, size: 24, fill: COL.dim, anchor: 'middle', weight: 600 });
+    tw(cGas, { o: 1, s: 1 }, m('gas', -0.25), 0.65, out);
+
+    // قوس يجمع السائل والغاز باسم «الموائع»
+    const fl = G(p, { o: 0 });
+    mk('path', {
+      d: 'M 155 616 L 155 642 Q 155 656 175 656 L 955 656 Q 975 656 975 642 L 975 616',
+      fill: 'none', stroke: SCI.C.liquid, 'stroke-width': 4, 'stroke-linecap': 'round',
+    }, fl);
+    SCI.badge(fl, 'الموائع: قابلة للانسياب وتغيّر الشكل', 565, 728, SCI.C.liquid, { w: 540, sub: 'Fluids (S + G)' });
+    show(fl, m('fluids', -0.3), 0.65);
+
+    clockRun(t => {
+      pour.update(t);
+      bal.update(t);
+    }, D, { tail: true });
+  }],
+
+  /* 3. تجربة المحاقن وقابلية الانضغاط */
+  ['syringes', 'تجربة المحاقن والانضغاط', (m, D) => {
+    const p = panel(0);
+    const cam = camera(p, D, { x: 800, y: 450, z: 1 });
+    ch_tx(p, 'تجربة الضغط على ثلاثة محاقن مغلقة', 800, 86, 0.15, { size: 40, fill: COL.chalk });
+
+    // الترتيب من اليمين إلى اليسار: رمل ناعم (1180) ← ماء (800) ← هواء (420)
+    const sSand = SCI.syringe(cam.world, 1180, 455, { fillType: 'sand', label: 'رمل ناعم (صلب)', color: SCI.C.solid });
+    const sWater = SCI.syringe(cam.world, 800, 455, { fillType: 'water', label: 'ماء (سائل)', color: SCI.C.liquid });
+    const sAir = SCI.syringe(cam.world, 420, 455, { fillType: 'air', label: 'هواء (غاز)', color: SCI.C.gas });
+
+    put(sSand.el, { o: 0 }); put(sWater.el, { o: 0 }); put(sAir.el, { o: 0 });
+    show(sSand.el, m('sand', -0.25), 0.5);
+    show(sWater.el, m('water', -0.25), 0.5);
+    show(sAir.el, m('air', -0.25), 0.5);
+
+    const aSand = SCI.sciArrow(cam.world, 1180, 152, 1180, 212, SCI.C.energy, 'ضغط', { o: 0, lx: 58, ly: 8 });
+    const aWater = SCI.sciArrow(cam.world, 800, 152, 800, 212, SCI.C.energy, 'ضغط', { o: 0, lx: 58, ly: 8 });
+    const aAir = SCI.sciArrow(cam.world, 420, 152, 420, 224, SCI.C.gas, 'ضغط', { o: 0, lx: -58, ly: 8 });
+
+    const tPush = m('push', 0);
+    show(aSand, tPush, 0.4);
+    show(aWater, tPush + 0.3, 0.4);
+    show(aAir, tPush + 0.6, 0.4);
+
+    // شارات النتيجة
+    const rSand = SCI.badge(cam.world, 'لا ينضغط', 1180, 745, SCI.C.solid, { w: 200, h: 50, size: 24, o: 0 });
+    const rWater = SCI.badge(cam.world, 'لا ينضغط', 800, 745, SCI.C.liquid, { w: 200, h: 50, size: 24, o: 0 });
+    const rAir = SCI.badge(cam.world, 'قابل للانضغاط ✓', 420, 745, SCI.C.gas, { w: 240, h: 50, size: 24, o: 0 });
+    show(rSand, tPush + 1.1, 0.45);
+    show(rWater, tPush + 1.6, 0.45);
+    show(rAir, tPush + 3.2, 0.55);
+
+    // تقريب لطيف نحو محقن الهواء مع إبقاء المحاقن الثلاثة والعنوان واضحة
+    cam.to({ x: 700, y: 472, z: 1.09 }, tPush + 2.8, 1.3, soft);
+    cam.to({ x: 800, y: 450, z: 1.0 }, Math.max(tPush + 6.5, D - 2.6), 1.4, soft);
+
+    clockRun(t => {
+      const airPress = ch_smooth((t - (tPush + 2.6)) / 2.2) * 0.55;
+      sSand.setPress(0, t);
+      sWater.setPress(0, t);
+      sAir.setPress(airPress, t);
+      put(aAir, { y: airPress * 165 });
+    }, D, { tail: true });
+  }],
+
+  /* 4. اختبار سريع 1 (الزجاجة البلاستيكية المغلقة) */
+  ['q1', 'اختبار سريع (1)', (m, D) => {
+    const p = panel(0);
+    ch_tx(p, 'زجاجة بلاستيكية مغلقة ومملوءة بالهواء', 800, 96, 0.1, { size: 36, fill: COL.chalk });
+    const bot = SCI.plasticBottle(p, 800, 326);
+    S.q1Bottle = bot.el;
+    const al = SCI.sciArrow(p, 600, 326, 695, 326, SCI.C.energy, 'ضغط', { ly: -20 });
+    const ar = SCI.sciArrow(p, 1000, 326, 905, 326, SCI.C.energy, 'ضغط', { ly: -20 });
+    ch_tx(p, 'ماذا حدث للهواء داخل الزجاجة؟', 800, 520, 0.25, { size: 28, fill: SCI.C.gas });
+
+    clockRun(t => {
+      const sq = 0.5 + 0.5 * Math.sin(t * 2.1 - 1.2);
+      bot.update(sq, t);
+      put(al, { x: sq * 26 });
+      put(ar, { x: -sq * 26 });
+    }, D, { tail: true });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'c-bottle',
+      prompt: ['ما سبب انكماش الزجاجة المغلقة عند الضغط عليها؟'],
+      build: choice(
+        [
+          ['انضغاط الهواء'],
+          ['خروج الهواء'],
+          ['زيادة حجم الهواء'],
+          ['انسياب الهواء'],
+        ],
+        0,
+        'أحسنت! الهواء غاز بين جسيماته مسافات كبيرة، لذا ينضغط ويقل حجمه عند الضغط على الزجاجة.',
+        [
+          null,
+          'الزجاجة مغلقة بالغطاء، فلا يمكن للهواء الخروج منها.',
+          'الضغط يقلل المسافات بين جزيئات الغاز، فلا يزداد حجمه.',
+          'الانسياب يعني تغير الشكل فقط، لكن ما صغّر حجم الزجاجة هو الانضغاط.',
+        ],
+        () => pulseFx(S.q1Bottle, 1.15)
+      ),
+    }], done, 'اختبار سريع'),
+  }],
+
+  /* 5. قابلية الانتشار */
+  ['diffusion', 'الانتشار في حالات المادة', (m, D) => {
+    const p = panel(0);
+    ch_tx(p, 'ظاهرة الانتشار (Diffusion)', 800, 88, 0.15, { size: 42, fill: COL.chalk });
+
+    // الكأس على اليمين (موقع مناسب للعين العربية)
+    const bk = SCI.beaker(p, 1140, 445, 290, 340, { liquidFrac: 0.72, liquidColor: '#3697d4', liquidOpacity: 0.42 });
+    ch_tx(p, 'كأس به ماء + بلورات بنفسجية', 1140, 672, 0.25, { size: 26, fill: COL.dim });
+
+    // البلورات المتساقطة
+    const cryst = G(p, { x: 1140, y: 205, o: 0 });
+    mk('polygon', { points: '-8,-8 8,-10 12,4 -4,10', fill: '#a94cff', stroke: '#e8ccff', 'stroke-width': 1.5 }, cryst);
+    mk('circle', { cx: 18, cy: 12, r: 7, fill: '#9430eb' }, cryst);
+    mk('circle', { cx: -16, cy: 18, r: 6, fill: '#ba68ff' }, cryst);
+
+    // سحب الانتشار البنفسجية داخل حدود الكأس الزجاجي
+    const plume = mk('circle', { cx: 1140, cy: 506, r: 14, fill: '#9d4edd', 'fill-opacity': 0 }, p);
+    const plume2 = mk('circle', { cx: 1140, cy: 468, r: 10, fill: '#b366ff', 'fill-opacity': 0 }, p);
+    const parts = Array.from({ length: 24 }, (_, i) => {
+      const ang = (i / 24) * Math.PI * 2;
+      return {
+        el: mk('circle', { cx: 1140, cy: 506, r: 6.2, fill: '#d199ff', 'fill-opacity': 0 }, p),
+        ang, dist: 34 + (i % 4) * 20,
+      };
+    });
+
+    const tDrop = m('drop', 0);
+    const tSpread = m('spread', 0);
+    show(cryst, tDrop - 0.3, 0.3);
+    tw(cryst, { y: 552 }, tDrop, 0.9, io);
+    hide(cryst, tDrop + 1.0, 0.45);
+
+    // لوحة مقارنة سرعة الانتشار على اليسار
+    const panelL = G(p, { x: 470, y: 410, o: 0 });
+    mk('rect', { x: -350, y: -210, width: 700, height: 420, rx: 26, fill: '#182530', stroke: SCI.C.edge, 'stroke-width': 2.5 }, panelL);
+    T(panelL, 'سرعة الانتشار حسب حالة المادة', { x: 0, y: -158, size: 30, fill: COL.chalk, weight: 700, anchor: 'middle' });
+
+    const bars = [
+      { label: 'في الغازات — سريعة جداً', y: -62, w: 520, color: SCI.C.gas },
+      { label: 'في السوائل — متوسطة', y: 38, w: 300, color: SCI.C.liquid },
+      { label: 'في الصلب — بطيئة جداً', y: 138, w: 92, color: SCI.C.solid },
+    ].map(b => {
+      T(panelL, b.label, { x: 260, y: b.y - 22, size: 24, fill: b.color, weight: 700, anchor: 'end' });
+      mk('rect', { x: -260, y: b.y - 8, width: 520, height: 28, rx: 14, fill: '#0e171e' }, panelL);
+      const fill = mk('rect', { x: 260, y: b.y - 8, width: 0, height: 28, rx: 14, fill: b.color }, panelL);
+      return { ...b, fill };
+    });
+
+    const tBars = m('gas_bar', -0.2);
+    show(panelL, tBars - 0.35, 0.55);
+
+    const tempNote = SCI.badge(p, 'تزداد السرعة بارتفاع الحرارة ونقص كتلة الجزيئات', 470, 700, SCI.C.energy, { w: 690, h: 64, size: 24, o: 0 });
+    show(tempNote, m('temp', -0.25), 0.55);
+
+    clockRun(t => {
+      const f = ch_smooth((t - tSpread) / 5.5);
+      plume.setAttribute('r', (12 + f * 82).toFixed(1));
+      plume.setAttribute('fill-opacity', (f * 0.44).toFixed(2));
+      plume2.setAttribute('r', (8 + f * 68).toFixed(1));
+      plume2.setAttribute('fill-opacity', (f * 0.34).toFixed(2));
+      if (f > 0.05) {
+        const tint = f > 0.65 ? '#9447e0' : f > 0.3 ? '#6c6be0' : '#3697d4';
+        bk.setColor(tint, 0.42 + f * 0.25);
+      }
+      parts.forEach(pt => {
+        const px = Math.max(1022, Math.min(1258, 1140 + Math.cos(pt.ang + t * 0.4) * pt.dist * f));
+        const py = Math.max(392, Math.min(586, 496 + Math.sin(pt.ang + t * 0.4) * pt.dist * 0.95 * f));
+        pt.el.setAttribute('cx', px.toFixed(1));
+        pt.el.setAttribute('cy', py.toFixed(1));
+        pt.el.setAttribute('fill-opacity', (f * 0.85).toFixed(2));
+      });
+      bars.forEach((b, i) => {
+        const bf = ch_smooth((t - (tBars + i * 0.6)) / 1.1);
+        const curW = b.w * bf;
+        b.fill.setAttribute('x', (260 - curW).toFixed(1));
+        b.fill.setAttribute('width', curW.toFixed(1));
+      });
+    }, D, { tail: true });
+  }],
+
+  /* 6. نظرية الجسيمات للمادة */
+  ['particles', 'نظرية الجسيمات', (m, D) => {
+    const p = panel(0);
+    ch_tx(p, 'نظرية الجسيمات للمادة (Particle Theory)', 800, 88, 0.15, { size: 42, fill: COL.chalk });
+
+    const bSolid = SCI.particleBox(p, 1245, 420, 390, 300, 'solid', SCI.C.solid, { title: 'صلب', sub: 'تجاذب قوي جداً' });
+    const bLiquid = SCI.particleBox(p, 800, 420, 390, 300, 'liquid', SCI.C.liquid, { title: 'سائل', sub: 'تجاذب ضعيف نسبياً' });
+    const bGas = SCI.particleBox(p, 355, 420, 390, 300, 'gas', SCI.C.gas, { title: 'غاز', sub: 'تجاذب ضعيف جداً' });
+
+    const caps = [
+      ch_tx(p, 'تهتز في مكانها · مسافات صغيرة جداً', 1245, 622, m('solid', -0.2), { size: 22, fill: SCI.C.solid }),
+      ch_tx(p, 'تنزلق بحرية · متماسكة نسبياً', 800, 622, m('liquid', -0.2), { size: 22, fill: SCI.C.liquid }),
+      ch_tx(p, 'حركة عشوائية سريعة · مسافات كبيرة', 355, 622, m('gas', -0.2), { size: 22, fill: SCI.C.gas }),
+    ];
+    void caps;
+
+    const note = SCI.badge(p, 'كلما ضعفت قوى التجاذب ← زادت المسافات البينية وحرية الحركة', 800, 725, SCI.C.gas, { w: 860, h: 66, size: 26, o: 0 });
+    show(note, m('space', -0.25), 0.6);
+
+    clockRun(t => {
+      bSolid.update(t);
+      bLiquid.update(t);
+      bGas.update(t);
+    }, D, { tail: true });
+  }],
+
+  /* 7. الحركة البراونية */
+  ['brownian', 'الحركة البراونية', (m, D) => {
+    const p = panel(0);
+    ch_tx(p, 'الحركة البراونية (Brownian Motion)', 800, 88, 0.15, { size: 42, fill: COL.chalk });
+
+    const br = SCI.brownianBox(p, 800, 395, 860, 440);
+    const l1 = SCI.badge(p, 'حبيبة غبار / لقاح', 1390, 320, SCI.C.solid, { w: 260, h: 64, size: 23, o: 0 });
+    const l2 = SCI.badge(p, 'جزيئات المائع تصطدم بها', 1390, 430, SCI.C.liquid, { w: 280, h: 64, size: 22, o: 0 });
+    show(l1, 0.4, 0.5);
+    show(l2, m('hit', -0.2), 0.5);
+
+    const zigNote = SCI.badge(p, 'مسار متعرج عشوائي في جميع الجهات', 800, 680, SCI.C.solid, { w: 540, h: 58, size: 25, o: 0 });
+    show(zigNote, m('zig', -0.2), 0.5);
+
+    const compNote = SCI.badge(p, 'المسافات البينية الكبيرة تفسّر قابلية انضغاط الغازات', 800, 760, SCI.C.gas, { w: 720, h: 58, size: 24, o: 0 });
+    show(compNote, m('compress', -0.2), 0.55);
+
+    const tZig = m('zig', -0.4);
+    clockRun(t => {
+      br.update(t, ch_smooth((t - tZig) / 0.8));
+    }, D, { tail: true });
+  }],
+
+  /* 8. اختبار سريع 2 (تصنيف الخصائص) */
+  ['q2', 'اختبار سريع (2)', (m, D) => {
+    const p = panel(0);
+    ch_tx(p, 'طابق كل خاصية مع حالة المادة المناسبة', 800, 82, 0.1, { size: 36, fill: COL.chalk });
+    const miniS = SCI.particleBox(p, 1180, 265, 250, 180, 'solid', SCI.C.solid, { title: 'صلبة' });
+    const miniL = SCI.particleBox(p, 800, 265, 250, 180, 'liquid', SCI.C.liquid, { title: 'سائلة' });
+    const miniG = SCI.particleBox(p, 420, 265, 250, 180, 'gas', SCI.C.gas, { title: 'غازية' });
+    clockRun(t => {
+      miniS.update(t); miniL.update(t); miniG.update(t);
+    }, D, { tail: true });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'c-grid',
+      prompt: ['صنّف كل خاصية من الخصائص التالية إلى حالة المادة:'],
+      build: grid(
+        [
+          { parts: ['شكل وحجم ثابتان لا يتغيران'], ans: ['s'], why: 'قوى التجاذب القوية تثبّت شكل وحجم المادة الصلبة.' },
+          { parts: ['قابلية الانضغاط وتقليل الحجم'], ans: ['g'], why: 'المسافات البينية الكبيرة في الغاز تسمح بانضغاطه.' },
+          { parts: ['حجم ثابت وشكل الإناء الحاوي'], ans: ['l'], why: 'السائل ينساب ليأخذ شكل الإناء لكن حجمه ثابت.' },
+        ],
+        [
+          ['s', 'صلبة', SCI.C.solid, '1'],
+          ['l', 'سائلة', SCI.C.liquid, '2'],
+          ['g', 'غازية', SCI.C.gas, '3'],
+        ],
+        { multi: false, text: true }
+      ),
+    }], done, 'تصنيف الخصائص'),
+  }],
+
+  /* 9. حالة البلازما (الحالة الرابعة) */
+  ['plasma', 'حالة البلازما', (m, D) => {
+    const p = panel(0);
+    ch_tx(p, 'الحالة الرابعة للمادة: البلازما (Plasma)', 800, 84, 0.15, { size: 42, fill: SCI.C.plasma });
+
+    const cham = SCI.plasmaChamber(p, 800, 315, 760, 290);
+    ch_tx(p, 'أيونات موجبة (+) وإلكترونات حرة (e⁻) — توصيل كهربي عالٍ جداً', 800, 498, m('ionize', 0.2), {
+      size: 26, fill: SCI.C.plasma,
+    });
+
+    // ثلاث بطاقات لأمثلة وتطبيقات البلازما (من اليمين لليسار)
+    const cardA = G(p, { x: 1200, y: 668, o: 0 });
+    mk('rect', { x: -195, y: -92, width: 390, height: 184, rx: 22, fill: '#14232d', stroke: SCI.C.gas, 'stroke-width': 2.5 }, cardA);
+    // موجة شفق قطبي مبسطة
+    mk('path', { d: 'M -150 -10 Q -80 -58 0 -18 T 150 -36', fill: 'none', stroke: SCI.C.gas, 'stroke-width': 10, 'stroke-opacity': 0.55, 'stroke-linecap': 'round' }, cardA);
+    mk('path', { d: 'M -140 8 Q -60 -36 15 -2 T 150 -16', fill: 'none', stroke: SCI.C.plasma, 'stroke-width': 7, 'stroke-opacity': 0.6, 'stroke-linecap': 'round' }, cardA);
+    T(cardA, 'الشفق القطبي (الأورورا)', { x: 0, y: 42, size: 26, fill: COL.chalk, weight: 700, anchor: 'middle' });
+    T(cardA, 'تصادم الجسيمات المشحونة', { x: 0, y: 74, size: 20, fill: COL.dim, anchor: 'middle' });
+    show(cardA, m('aurora', -0.25), 0.55);
+
+    const cardB = G(p, { x: 800, y: 668, o: 0 });
+    mk('rect', { x: -195, y: -92, width: 390, height: 184, rx: 22, fill: '#221c2c', stroke: SCI.C.solid, 'stroke-width': 2.5 }, cardB);
+    mk('circle', { cx: -40, cy: -34, r: 28, fill: SCI.C.solid, 'fill-opacity': 0.85 }, cardB);
+    mk('path', { d: 'M 38 -62 L 18 -20 L 42 -20 L 22 18', fill: 'none', stroke: '#ffe66d', 'stroke-width': 6, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, cardB);
+    T(cardB, 'الشمس والنجوم والبرق', { x: 0, y: 42, size: 26, fill: COL.chalk, weight: 700, anchor: 'middle' });
+    T(cardB, 'معظم مادة الكون بلازما', { x: 0, y: 74, size: 20, fill: COL.dim, anchor: 'middle' });
+    show(cardB, m('stars', -0.25), 0.55);
+
+    const cardC = G(p, { x: 400, y: 668, o: 0 });
+    mk('rect', { x: -195, y: -92, width: 390, height: 184, rx: 22, fill: '#172330', stroke: SCI.C.liquid, 'stroke-width': 2.5 }, cardC);
+    mk('rect', { x: -75, y: -62, width: 150, height: 52, rx: 12, fill: '#25394a', stroke: SCI.C.liquid, 'stroke-width': 2.5 }, cardC);
+    mk('line', { x1: -50, y1: -22, x2: 50, y2: -22, stroke: SCI.C.gas, 'stroke-width': 4, 'stroke-linecap': 'round' }, cardC);
+    T(cardC, 'تكييف البلازما', { x: 0, y: 42, size: 26, fill: COL.chalk, weight: 700, anchor: 'middle' });
+    T(cardC, 'تفكيك الملوثات وتنقية الهواء', { x: 0, y: 74, size: 20, fill: COL.dim, anchor: 'middle' });
+    show(cardC, m('ac', -0.25), 0.55);
+
+    const tIon = m('ionize', -0.2);
+    clockRun(t => {
+      cham.update(t, ch_smooth((t - tIon) / 1.4));
+    }, D, { tail: true });
+  }],
+
+  /* 10. ملخص الدرس */
+  ['wrap', 'ملخص الدرس', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'أهم أفكار الدرس الأول', 800, 118, 0.15, { size: 44, fill: COL.chalk });
+
+    [
+      ['الصلب ثابت الشكل والحجم، بينما السوائل والغازات موائع قابلة للانسياب.', 'w1', SCI.C.solid],
+      ['الغازات وحدها قابلة للانضغاط وتنتشر بسرعة كبيرة جداً.', 'w2', SCI.C.gas],
+      ['قوى التجاذب والمسافات البينية تفسّر خصائص كل حالة والحركة البراونية.', 'w3', SCI.C.liquid],
+      ['البلازما هي الحالة الرابعة وتضم أيونات موجبة وإلكترونات حرة.', 'w4', SCI.C.plasma],
+    ].forEach(([str, mark, col], i) => {
+      const y = 265 + i * 136;
+      const g = G(p, { x: 24, y, o: 0 });
+      mk('rect', { x: 180, y: -44, width: 1240, height: 88, rx: 22, fill: '#182530', stroke: col, 'stroke-width': 2.5 }, g);
+      mk('circle', { cx: 1362, cy: 0, r: 28, fill: col }, g);
+      T(g, String(i + 1), { x: 1362, y: 10, size: 30, fill: '#0e161d', weight: 800, anchor: 'middle' });
+      T(g, str, { x: 1304, y: 10, size: 30, fill: COL.chalk, weight: 600, anchor: 'end' });
+      tw(g, { o: 1, x: 0 }, m(mark, -0.15), 0.55, out);
+    });
+  }],
+
+  /* 11. التقييم الشامل (بملء الشاشة) */
+  ['final1', 'تقييم الدرس الأول', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      {
+        id: 'p-syringe',
+        prompt: ['محقن مغلق يحتوي على ماء وهواء معاً. عند دفع المكبس لأسفل، ماذا يحدث لحجم كل من الماء والهواء على الترتيب؟'],
+        build: choice(
+          [
+            ['لا يتغير حجم الماء، ويقل حجم الهواء'],
+            ['يقل حجم الماء، ويقل حجم الهواء'],
+            ['يزداد حجم الماء، ويقل حجم الهواء'],
+            ['لا يتغير حجم أي منهما'],
+          ],
+          0,
+          'إجابة صحيحة! الماء سائل غير قابل للانضغاط، أما الهواء فغاز تنقص مسافاته البينية فيقل حجمه.',
+          [
+            null,
+            'السوائل مثل الماء غير قابلة للانضغاط تقريباً.',
+            'الضغط لا يزيد حجم الماء أبداً.',
+            'الهواء غاز، والغازات قابلة للانضغاط بسهولة.',
+          ]
+        ),
+      },
+      {
+        id: 'p-tilt',
+        prompt: ['عند إمالة إناء يحتوي على طبقة علوية X مالت مع الإناء، وطبقة سفلية Y بقيت ثابتة كما هي. فما حالة كل منهما؟'],
+        build: choice(
+          [
+            ['X: سائل ، Y: صلب'],
+            ['X: صلب ، Y: سائل'],
+            ['X: سائل ، Y: سائل'],
+            ['X: صلب ، Y: غاز'],
+          ],
+          0,
+          'ممتاز! الطبقة التي تنساب وتميل مع الإناء سائلة (مائع)، والثابتة صلبة.',
+          [
+            null,
+            'انتبه: المادة الصلبة تحتفظ بشكلها ولا تنساب مع الإناء.',
+            'لو كانت Y سائلة لانسابت ومالت مع الإناء مثل X.',
+            'الغاز لا يبقى ثابتاً أسفل الإناء بل ينتشر ليملأه.',
+          ]
+        ),
+      },
+      {
+        id: 'p-diff',
+        prompt: ['لماذا يكون انتشار الغازات أسرع بكثير من انتشار السوائل والمواد الصلبة؟'],
+        build: choice(
+          [
+            ['لأن قوى التجاذب ضعيفة جداً والمسافات البينية كبيرة فتتحرك بسرعة عشوائياً'],
+            ['لأن جسيمات الغاز أثقل من جسيمات المواد الصلبة'],
+            ['لأن جسيمات الغاز تهتز في موضعها فقط'],
+            ['لأن الغازات ليس لها كتلة أو حجم'],
+          ],
+          0,
+          'رائع! ضعف التجاذب وكبر المسافات البينية يسمحان للغاز بالانطلاق والانتشار سريعاً.',
+          [
+            null,
+            'العكس صحيح: الجزيئات الأخف والأسرع تنتشر أسرع.',
+            'الاهتزاز في الموضع يميز الحالة الصلبة لا الغازية.',
+            'كل مادة لها كتلة وتشغل حيزاً، بما في ذلك الغازات.',
+          ]
+        ),
+      },
+      {
+        id: 'p-plasma',
+        prompt: ['ما الصفة التي تميز حالة البلازما عن الحالات الثلاث الشائعة للمادة؟'],
+        build: choice(
+          [
+            ['تتكون من أيونات موجبة وإلكترونات حرة عالية التوصيل الكهربائي'],
+            ['لا تشغل حيزاً من الفراغ وليس لها كتلة'],
+            ['جسيماتها متراصة تماماً وتهتز في مكانها فقط'],
+            ['لا توجد في الطبيعة خارج المختبر'],
+          ],
+          0,
+          'أحسنت! البلازما غاز متأين يحتوي أيونات موجبة وإلكترونات حرة تجعلها عالية التوصيل للكهرباء.',
+          [
+            null,
+            'البلازما مادة حقيقية لها كتلة وتشغل حيزاً.',
+            'هذا وصف الحالة الصلبة، وليس البلازما.',
+            'معظم مادة الكون (الشمس والنجوم والبرق والشفق القطبي) في حالة بلازما.',
+          ]
+        ),
+      },
+    ], done, 'تقييم الدرس الأول'),
+  }],
+
+  /* 12. بطاقة النهاية والنتيجة */
+  ['finish', 'نهاية الدرس', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+if (window.VOICE_PICK) window.VOICE_PICK.apply(CHAPTER);
+boot();
+</script>
+</body>
+</html>

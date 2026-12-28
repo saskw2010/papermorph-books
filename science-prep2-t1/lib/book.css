@@ -1,0 +1,92 @@
+/* الهوية البصرية لكتاب العلوم — الصف الثاني الإعدادي (الترم الأول) */
+:root {
+  --page: #0e161d;
+  --board: #141e26;
+  --panel: #1b2833;
+  --edge: #2b3d4c;
+  --chalk: #f3f1ea;
+  --dim: #a8b7c4;
+  --faint: #677a8a;
+  --task: #f2a65a;
+  --quiz: #4db6e5;
+  --good: #52d197;
+  --bad: #ff6b6b;
+  --on-fill: #0e161d;
+  --vignette: rgba(0, 0, 0, .38);
+  --rule: #263744;
+  --track: #223240;
+  --track-ask: #1f3c4e;
+  --bar-edge: #233340;
+  --hover: #21303d;
+  --veil: #091016;
+  --ui: "Segoe UI", "Tahoma", "Cairo", "Noto Sans Arabic", system-ui, sans-serif;
+  --caption-chars: 52;
+  color-scheme: dark;
+}
+
+/* تحسين قراءة العربية وإلغاء التباعد بين الحروف المتصلة */
+:root .cover-k,
+:root .cover-t,
+:root .kicker,
+:root h1,
+:root h2,
+:root h3,
+:root .btn,
+:root .card,
+:root .caption,
+:root .paused-mark div {
+  letter-spacing: 0;
+  font-family: var(--ui);
+}
+
+:root .cover-t {
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+:root .card {
+  line-height: 1.5;
+}
+
+:root .caption {
+  font-size: 27px;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+/* منح نص السؤال في البطاقة السفلية عرضاً مريحاً لقراءة العربية */
+:root .card.band {
+  grid-template-columns: auto minmax(420px, 1.3fr) auto auto;
+}
+
+/* زر تبديل صوت الراوي (سلمى / شاكر) داخل شريط التحكم */
+:root .voice-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #1f313f;
+  border: 1.5px solid #3d5d73;
+  color: var(--chalk);
+  font-size: 18px;
+  font-weight: 600;
+  font-family: var(--ui);
+  letter-spacing: 0;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .2s, border-color .2s, transform .15s;
+}
+:root .voice-btn:hover {
+  background: #274052;
+  border-color: var(--quiz);
+}
+:root .voice-btn[data-voice="ar-m"] {
+  border-color: #52d197;
+}
+:root .bar-voice {
+  height: 36px;
+  margin-inline: 4px;
+  font-size: 16px;
+  padding: 0 12px;
+}
