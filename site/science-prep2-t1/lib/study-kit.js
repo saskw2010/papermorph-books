@@ -1,0 +1,440 @@
+// أدوات الدراسة والمختبر التفاعلي المشتركة لكتاب العلوم — الصف الثاني الإعدادي
+// تُصدّر كائناً واحداً فقط: window.SCI_STUDY (لتفادي أي تعارض مع متغيرات engine.js)
+'use strict';
+
+window.SCI_STUDY = (() => {
+  let activeSheet = null;
+  let modalEl = null;
+  let activeTab = 'terms';
+  let keyBound = false;
+
+  function el(tag, cls, text) {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+
+  function isTypingTarget(t) {
+    if (!t) return false;
+    const tag = (t.tagName || '').toLowerCase();
+    return tag === 'input' || tag === 'textarea' || tag === 'select' || t.isContentEditable;
+  }
+
+  function renderTabContent(container, sheet, tab) {
+    container.replaceChildren();
+    if (!sheet) {
+      container.append(el('p', 'study-empty', 'لا توجد بيانات ملخص لهذا الدرس بعد.'));
+      return;
+    }
+
+    if (tab === 'terms') {
+      const list = sheet.terms || [];
+      if (!list.length) {
+        container.append(el('p', 'study-empty', 'لا توجد مصطلحات مسجلة.'));
+        return;
+      }
+      const grid = el('div', 'study-terms-grid');
+      list.forEach(([ar, en, def]) => {
+        const card = el('div', 'study-term-card');
+        const head = el('div', 'study-term-head');
+        head.append(el('strong', 'study-term-ar', ar));
+        if (en) {
+          const enSpan = el('span', 'study-term-en', en);
+          enSpan.dir = 'ltr';
+          head.append(enSpan);
+        }
+        card.append(head);
+        if (def) card.append(el('p', 'study-term-def', def));
+        grid.append(card);
+      });
+      container.append(grid);
+      return;
+    }
+
+    if (tab === 'laws') {
+      const list = sheet.laws || [];
+      if (!list.length) {
+        container.append(el('p', 'study-empty', 'لا توجد قوانين أو أرقام مسجلة.'));
+        return;
+      }
+      const wrap = el('div', 'study-laws-list');
+      list.forEach(([title, formula, note]) => {
+        const item = el('div', 'study-law-card');
+        item.append(el('div', 'study-law-title', title));
+        if (formula) {
+          const f = el('div', 'study-law-formula', formula);
+          f.dir = 'auto';
+          item.append(f);
+        }
+        if (note) item.append(el('div', 'study-law-note', note));
+        wrap.append(item);
+      });
+      container.append(wrap);
+      return;
+    }
+
+    if (tab === 'comparisons') {
+      const tables = sheet.comparisons || [];
+      if (!tables.length) {
+        container.append(el('p', 'study-empty', 'لا توجد مقارنات مسجلة.'));
+        return;
+      }
+      tables.forEach(tb => {
+        const sec = el('div', 'study-comp-sec');
+        if (tb.title) sec.append(el('h3', 'study-comp-title', tb.title));
+        const scroller = el('div', 'study-table-wrap');
+        const table = el('table', 'study-table');
+        if (tb.headers && tb.headers.length) {
+          const thead = document.createElement('thead');
+          const tr = document.createElement('tr');
+          tb.headers.forEach(hd => tr.append(el('th', '', hd)));
+          thead.append(tr);
+          table.append(thead);
+        }
+        const tbody = document.createElement('tbody');
+        (tb.rows || []).forEach(r => {
+          const tr = document.createElement('tr');
+          r.forEach((cell, idx) => tr.append(el('td', idx === 0 ? 'study-td-key' : '', cell)));
+          tbody.append(tr);
+        });
+        table.append(tbody);
+        scroller.append(table);
+        sec.append(scroller);
+        container.append(sec);
+      });
+      return;
+    }
+
+    if (tab === 'why') {
+      const list = sheet.whyList || [];
+      if (!list.length) {
+        container.append(el('p', 'study-empty', 'لا توجد أسئلة علّل أو ماذا يحدث لو مسجلة.'));
+        return;
+      }
+      const wrap = el('div', 'study-why-list');
+      list.forEach(([q, a], i) => {
+        const item = el('div', 'study-why-item');
+        const qRow = el('div', 'study-why-q');
+        qRow.append(el('span', 'study-why-num', String(i + 1)));
+        qRow.append(el('span', '', q));
+        item.append(qRow);
+        item.append(el('div', 'study-why-a', a));
+        wrap.append(item);
+      });
+      container.append(wrap);
+    }
+  }
+
+  function closeSheet() {
+    if (!modalEl) return;
+    modalEl.remove();
+    modalEl = null;
+  }
+
+  function openSheet(initialTab) {
+    if (!activeSheet) return;
+    if (typeof P === 'object' && P && P.playing && typeof togglePlay === 'function') {
+      togglePlay();
+    }
+    if (initialTab) activeTab = initialTab;
+    closeSheet();
+
+    const backdrop = el('div', 'study-modal-backdrop');
+    backdrop.setAttribute('dir', 'rtl');
+    backdrop.setAttribute('role', 'dialog');
+    backdrop.setAttribute('aria-modal', 'true');
+    backdrop.setAttribute('aria-label', activeSheet.title || 'ملخص وقوانين الدرس');
+
+    const modal = el('div', 'study-modal');
+
+    // الترويسة
+    const header = el('div', 'study-modal-head');
+    const titles = el('div', 'study-modal-titles');
+    titles.append(el('h2', '', `📘 ${activeSheet.title || 'ملخص وقوانين الدرس'}`));
+    if (activeSheet.subtitle) titles.append(el('p', '', activeSheet.subtitle));
+    header.append(titles);
+
+    const actions = el('div', 'study-modal-actions');
+    const printBtn = el('button', 'study-act-btn', '🖨️ طباعة الملخص');
+    printBtn.type = 'button';
+    printBtn.addEventListener('click', () => window.print());
+    const closeBtn = el('button', 'study-act-btn study-close-btn', '✕ إغلاق');
+    closeBtn.type = 'button';
+    closeBtn.addEventListener('click', closeSheet);
+    actions.append(printBtn, closeBtn);
+    header.append(actions);
+    modal.append(header);
+
+    // التبويبات
+    const tabsBar = el('div', 'study-tabs');
+    tabsBar.setAttribute('role', 'tablist');
+    const body = el('div', 'study-modal-body');
+
+    const tabDefs = [
+      ['terms', 'المصطلحات'],
+      ['laws', 'القوانين والأرقام'],
+      ['comparisons', 'مقارنات'],
+      ['why', 'علّل وماذا يحدث لو'],
+    ];
+
+    const tabButtons = [];
+    const setTab = key => {
+      activeTab = key;
+      tabButtons.forEach(([k, b]) => {
+        const on = k === key;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      renderTabContent(body, activeSheet, key);
+      body.scrollTop = 0;
+    };
+
+    tabDefs.forEach(([key, label]) => {
+      const b = el('button', 'study-tab', label);
+      b.type = 'button';
+      b.setAttribute('role', 'tab');
+      b.dataset.tab = key;
+      b.addEventListener('click', () => setTab(key));
+      tabButtons.push([key, b]);
+      tabsBar.append(b);
+    });
+
+    modal.append(tabsBar);
+    modal.append(body);
+
+    // تذييل قصير
+    const foot = el('div', 'study-modal-foot', 'اختصار سريع: اضغط M لفتح الملخص أو Esc للإغلاق — متاح في أي لحظة أثناء الدرس.');
+    modal.append(foot);
+
+    backdrop.append(modal);
+    backdrop.addEventListener('click', ev => {
+      if (ev.target === backdrop) closeSheet();
+    });
+
+    document.body.append(backdrop);
+    modalEl = backdrop;
+    setTab(activeTab);
+    closeBtn.focus();
+  }
+
+  function mountButton() {
+    if (!activeSheet) return;
+    const bar = document.getElementById('bar');
+    if (!bar || bar.querySelector('.study-btn')) return;
+    const btn = el('button', 'study-btn bar-study', '📘 ملخص وقوانين');
+    btn.type = 'button';
+    btn.title = 'فتح ملخص الدرس والقوانين والمقارنات (M)';
+    btn.setAttribute('aria-label', 'فتح ملخص وقوانين الدرس');
+    btn.addEventListener('click', ev => {
+      ev.preventDefault();
+      ev.stopPropagation();
+      if (modalEl) closeSheet();
+      else openSheet();
+    });
+    const voiceBtn = bar.querySelector('.voice-btn');
+    if (voiceBtn && voiceBtn.parentNode === bar) {
+      bar.insertBefore(btn, voiceBtn);
+    } else {
+      const anchor = document.getElementById('bSpeed') || document.getElementById('bCap') || bar.lastElementChild;
+      if (anchor && anchor.parentNode === bar) bar.insertBefore(btn, anchor);
+      else bar.append(btn);
+    }
+  }
+
+  function bindKeys() {
+    if (keyBound) return;
+    keyBound = true;
+    document.addEventListener('keydown', ev => {
+      if (modalEl) {
+        if (ev.key === 'Escape') {
+          ev.preventDefault();
+          ev.stopPropagation();
+          closeSheet();
+        } else if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', ' '].includes(ev.key) && !isTypingTarget(ev.target)) {
+          ev.stopPropagation();
+        }
+        return;
+      }
+      if (!activeSheet || isTypingTarget(ev.target) || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+      if (ev.key === 'm' || ev.key === 'M' || ev.key === 'ة') {
+        ev.preventDefault();
+        ev.stopPropagation();
+        openSheet();
+      }
+    }, true);
+  }
+
+  function register(sheet) {
+    activeSheet = sheet || null;
+    bindKeys();
+    mountButton();
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => {
+        mountButton();
+        setTimeout(mountButton, 250);
+        setTimeout(mountButton, 700);
+      });
+    } else {
+      setTimeout(mountButton, 250);
+      setTimeout(mountButton, 700);
+    }
+  }
+
+  // بناء شريط المختبر التفاعلي داخل منطقة BAND دون تغطية الرسم العلوي
+  function labAsk(cfg) {
+    return done => {
+      const c = card(BAND, 'lab-card');
+      const state = Object.assign({}, cfg.initial || {});
+      const updaters = [];
+
+      const top = el('div', 'lab-top');
+      const titleWrap = el('div', 'lab-title-wrap');
+      titleWrap.append(el('span', 'lab-tag', '🧪 مختبر تفاعلي'));
+      titleWrap.append(el('span', 'lab-title', cfg.title || 'جرّب بنفسك'));
+      top.append(titleWrap);
+
+      const readout = el('div', 'lab-readout', '');
+      top.append(readout);
+
+      const acts = el('div', 'lab-acts');
+      const resetBtn = el('button', 'btn quiet lab-reset', '↺ إعادة الضبط');
+      resetBtn.type = 'button';
+      const nextBtn = el('button', 'btn go lab-done', cfg.doneLabel || 'أكملت التجربة ←');
+      nextBtn.type = 'button';
+      acts.append(resetBtn, nextBtn);
+      top.append(acts);
+      c.append(top);
+
+      if (cfg.prompt) {
+        c.append(el('div', 'lab-prompt', cfg.prompt));
+      }
+
+      const controlsWrap = el('div', 'lab-controls');
+      (cfg.controls || []).forEach(ctrl => {
+        const box = el('div', `lab-ctrl lab-ctrl-${ctrl.type}`);
+        if (ctrl.label) box.append(el('span', 'lab-ctrl-label', ctrl.label));
+
+        if (ctrl.type === 'range') {
+          const inp = document.createElement('input');
+          inp.type = 'range';
+          inp.className = 'lab-range';
+          inp.min = String(ctrl.min ?? 0);
+          inp.max = String(ctrl.max ?? 100);
+          inp.step = String(ctrl.step ?? 1);
+          inp.value = String(state[ctrl.key] ?? ctrl.value ?? ctrl.min ?? 0);
+          inp.style.touchAction = 'none';
+          inp.setAttribute('aria-label', ctrl.label || ctrl.key);
+
+          const valPill = el('span', 'lab-val', '');
+          valPill.dir = 'ltr';
+
+          const fmt = v => {
+            const txt = ctrl.format ? ctrl.format(v) : `${v}${ctrl.unit ? ' ' + ctrl.unit : ''}`;
+            valPill.textContent = txt;
+          };
+
+          inp.addEventListener('input', () => {
+            state[ctrl.key] = Number(inp.value);
+            fmt(state[ctrl.key]);
+            emit();
+          });
+          inp.addEventListener('keydown', ev => {
+            if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', ' '].includes(ev.key)) {
+              ev.stopPropagation();
+            }
+          });
+          updaters.push(() => {
+            inp.value = String(state[ctrl.key]);
+            fmt(state[ctrl.key]);
+          });
+          box.append(inp, valPill);
+        } else if (ctrl.type === 'pills') {
+          const row = el('div', 'lab-pills');
+          const btns = (ctrl.options || []).map(([val, text, color]) => {
+            const b = el('button', 'lab-pill', text);
+            b.type = 'button';
+            if (color) b.style.setProperty('--pill-col', color);
+            b.addEventListener('click', ev => {
+              ev.preventDefault();
+              ev.stopPropagation();
+              state[ctrl.key] = val;
+              sync();
+              emit();
+            });
+            b.addEventListener('keydown', ev => {
+              if (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') ev.stopPropagation();
+            });
+            row.append(b);
+            return [val, b];
+          });
+          updaters.push(() => {
+            btns.forEach(([val, b]) => {
+              const on = state[ctrl.key] === val;
+              b.classList.toggle('is-active', on);
+              b.setAttribute('aria-pressed', on ? 'true' : 'false');
+            });
+          });
+          box.append(row);
+        } else if (ctrl.type === 'toggle') {
+          const b = el('button', 'lab-toggle', '');
+          b.type = 'button';
+          b.addEventListener('click', ev => {
+            ev.preventDefault();
+            ev.stopPropagation();
+            state[ctrl.key] = !state[ctrl.key];
+            sync();
+            emit();
+          });
+          updaters.push(() => {
+            const on = !!state[ctrl.key];
+            b.classList.toggle('is-active', on);
+            b.setAttribute('aria-pressed', on ? 'true' : 'false');
+            b.textContent = on ? (ctrl.onText || 'مفعّل ✓') : (ctrl.offText || 'غير مفعّل');
+          });
+          box.append(b);
+        }
+        controlsWrap.append(box);
+      });
+      c.append(controlsWrap);
+
+      function sync() {
+        updaters.forEach(fn => fn());
+      }
+
+      function emit() {
+        if (typeof cfg.readout === 'function') {
+          readout.textContent = cfg.readout(state);
+        }
+        if (typeof cfg.onChange === 'function') {
+          cfg.onChange(state);
+        }
+      }
+
+      resetBtn.addEventListener('click', ev => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        Object.assign(state, cfg.initial || {});
+        sync();
+        emit();
+      });
+
+      nextBtn.addEventListener('click', ev => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        done();
+      });
+
+      sync();
+      emit();
+
+      if (typeof P === 'object' && P && Array.isArray(P.cleanup)) {
+        P.cleanup.push(() => {
+          if (typeof cfg.onLock === 'function') cfg.onLock();
+        });
+      }
+    };
+  }
+
+  return { register, openSheet, closeSheet, labAsk };
+})();

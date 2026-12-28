@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الطاقة الداخلية ودرجة الحرارة</title>
+<title>الدرس الثالث: الطاقة الداخلية ودرجة الحرارة</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141e26'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23f2a65a'/%3E%3Cellipse cx='32' cy='32' rx='22' ry='9' fill='none' stroke='%234db6e5' stroke-width='3' transform='rotate(-30 32 32)'/%3E%3Cellipse cx='32' cy='32' rx='22' ry='9' fill='none' stroke='%2352d197' stroke-width='3' transform='rotate(30 32 32)'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../lib/engine.css">
 <link rel="expect" href="#bar" blocking="render">
@@ -12,58 +12,174 @@
 <script src="../lib/voice-picker.js"></script>
 <script src="../lib/engine.js"></script>
 <script src="../lib/science.js"></script>
+<script src="../lib/study-kit.js"></script>
 <script src="audio/ar/timings.js"></script>
 <script>window.TIMINGS_AR = window.TIMINGS;</script>
 <script src="audio/ar-m/timings.js"></script>
 <script>window.TIMINGS_ARM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'ar-m') ? window.TIMINGS_ARM : window.TIMINGS_AR;</script>
 <script>
 'use strict';
-const CHAPTER = { number: 3, title: 'الطاقة الداخلية ودرجة الحرارة', minutes: 5, language: 'ar', next: '../ch04/' };
+const CHAPTER = { number: 3, title: 'الطاقة الداخلية ودرجة الحرارة', minutes: 9, language: 'ar', next: '../ch04/' };
 const ch_tx = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'middle', weight = 600, dur = 0.5 } = {}) => {
   const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
   if (t0 !== null) show(e, t0, dur);
   return e;
 };
 const ch_s = v => { const x = Math.max(0, Math.min(1, v)); return x * x * (3 - 2 * x); };
+const ch_examCard = (p, x, y, w, h, tag, q, a, col, t0) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx: 22, fill: '#16232e', stroke: col, 'stroke-width': 2.8 }, g);
+  mk('rect', { x: w / 2 - 156, y: -h / 2 + 16, width: 136, height: 32, rx: 16, fill: col, 'fill-opacity': 0.2, stroke: col, 'stroke-width': 1.6 }, g);
+  T(g, tag, { x: w / 2 - 88, y: -h / 2 + 39, size: 18, fill: col, weight: 800, anchor: 'middle' });
+  T(g, q, { x: w / 2 - 26, y: -h / 2 + 86, size: 23, fill: COL.chalk, weight: 700, anchor: 'end' });
+  T(g, a, { x: w / 2 - 26, y: -h / 2 + 132, size: 20, fill: COL.dim, weight: 600, anchor: 'end' });
+  show(g, t0, 0.55);
+  return g;
+};
+
+SCI_STUDY.register({
+  title: 'ملخص وقوانين الدرس الثالث: الطاقة الداخلية ودرجة الحرارة',
+  subtitle: 'الوحدة الأولى: المادة والطاقة — الأنظمة الحرارية والحرارة النوعية',
+  terms: [
+    ['النظام', 'System', 'أي جزء من الكون يكون موضعاً للدراسة وله حدود تفصله عن الوسط المحيط.'],
+    ['الحرارة', 'Heat', 'الطاقة الحرارية المنتقلة بين الأجسام بسبب اختلاف درجة الحرارة.'],
+    ['درجة الحرارة', 'Temperature', 'درجة سخونة أو برودة النظام، وهي مقياس لمتوسط طاقة حركة جسيماته.'],
+    ['الطاقة الداخلية', 'Internal Energy', 'مجموع طاقة الحركة وطاقة الوضع لجميع جسيمات النظام.'],
+    ['الحرارة النوعية', 'Specific Heat', 'كمية الحرارة اللازمة لرفع درجة حرارة 1 kg من المادة بمقدار 1°C.'],
+  ],
+  laws: [
+    ['معادلة الطاقة الداخلية', 'الطاقة الداخلية (U) = طاقة الحركة (KE) + طاقة الوضع (PE)', 'طاقة الوضع أعلى ما يمكن في المواد الصلبة وشبه منعدمة في الغازات.'],
+    ['متوسط طاقة الحركة (درجة الحرارة)', 'متوسط طاقة الحركة = مجموع طاقة حركة الجسيمات ÷ عدد الجسيمات', 'تساوي درجة الحرارة بين جسمين يعني تساوي متوسط طاقة الحركة فقط لا الكتلة ولا الطاقة الداخلية.'],
+    ['علاقة تغير الحرارة بالحرارة النوعية', 'ΔT = Q ÷ (m × c)', 'كلما قلّت الكتلة (m) أو قلّت الحرارة النوعية (c) زاد الارتفاع في درجة الحرارة (ΔT).'],
+    ['قيم الحرارة النوعية في الكتاب بوحدة J/(kg·°C)', 'الماء 4180 · الثلج 2090 · الزيت 2000 · الألومنيوم 900 · الحديد 450 · النحاس 385 · الزئبق 140', 'الماء هو الأعلى، والزئبق هو الأقل.'],
+    ['أدوات قياس الحرارة النوعية عملياً', 'ميزان (الكتلة) + ساعة إيقاف (الزمن) + ترمومتر (ΔT)', 'تُستخدم مع مصدر حراري ثابت القدرة.'],
+  ],
+  comparisons: [
+    {
+      title: 'أنواع الأنظمة الحرارية',
+      headers: ['نوع النظام', 'تبادل المادة', 'تبادل الطاقة', 'أمثلة الكتاب'],
+      rows: [
+        ['نظام مفتوح', 'يتبادل المادة ✓', 'يتبادل الطاقة ✓', 'إناء ماء يغلي مكشوف'],
+        ['نظام مغلق', 'لا يتبادل المادة ✕', 'يتبادل الطاقة ✓', 'عبوة مشروب غازي مغلقة في ثلج'],
+        ['نظام معزول', 'لا يتبادل المادة ✕', 'لا يتبادل الطاقة ✕', 'ترمس حافظ للحرارة'],
+      ],
+    },
+    {
+      title: 'العوامل المؤثرة في مقدار تغير درجة الحرارة (الأنشطة 2–4)',
+      headers: ['النشاط / العامل', 'المتغير المستقل', 'المتغير التابع', 'المتغيرات الضابطة'],
+      rows: [
+        ['نشاط 2: الكتلة', 'كتلة الماء (100 g vs 200 g)', 'التغير في الحرارة (ΔT)', 'نوع المادة، اللهب، الزمن، الحرارة الابتدائية'],
+        ['نشاط 3: نوع المادة', 'نوع السائل (ماء vs زيت)', 'التغير في الحرارة (ΔT)', 'الكتلة، الحرارة الابتدائية (20°C)، زمن التسخين'],
+        ['نشاط 4: حالة المادة', 'الحالة (ثلج vs ماء سائل)', 'التغير في الحرارة (ΔT)', 'الكتلة، كمية الحرارة المضافة'],
+      ],
+    },
+  ],
+  whyList: [
+    ['علّل: يُستخدم الماء في نظام تبريد محرك السيارة (الردياتير).', 'لارتفاع حرارته النوعية (4180 J/(kg·°C))، فيمتص كمية حرارة كبيرة دون ارتفاع كبير في درجة حرارته.'],
+    ['علّل: يُفضَّل الزئبق في الترمومترات والنحاس في قاع أواني الطهي.', 'لانخفاض حرارتهما النوعية (الزئبق 140، النحاس 385)، فيستجيبان بسرعة لتغيرات الحرارة.'],
+    ['علّل: يسخن الأسفلت أسرع بكثير من ماء البحر عند تعرضهما لنفس أشعة الشمس.', 'لأن الحرارة النوعية للأسفلت أقل بكثير من الحرارة النوعية للماء.'],
+    ['علّل: يختلف كوبان من الماء (500 g و100 g) عند 60°C في الطاقة الداخلية رغم تساوي حرارتهما.', 'لأنهما متساويان في متوسط طاقة الحركة (نفس الحرارة)، لكن الكتلة الأكبر تحوي عدداً أكبر من الجسيمات فطاقتها الداخلية أكبر.'],
+    ['علّل: أهمية ارتفاع الحرارة النوعية للماء داخل جسم الإنسان.', 'تساعد على ثبات درجة حرارة الجسم وعدم تأثرها بسرعة بتقلبات الجو الخارجي.'],
+    ['انتبه (سؤال رسم بياني): 3 كميات ماء سخنت بنفس اللهب، زمن غليانها A=12، B=6، C=8 min. أيهما أقل كتلة؟', 'الكمية B لأنها الأسرع وصولاً للغليان (6 دقائق فقط).'],
+  ],
+});
 
 const BEATS = [
   ['intro', 'الطاقة الداخلية ودرجة الحرارة', (m, D) => {
     const p = panel(0);
+    const orbit = G(p, { x: 800, y: 400, o: 0 });
+    mk('ellipse', { cx: 0, cy: 0, rx: 520, ry: 210, fill: 'none', stroke: SCI.C.solid, 'stroke-width': 2, 'stroke-opacity': 0.2, 'stroke-dasharray': '12 10' }, orbit);
+    mk('ellipse', { cx: 0, cy: 0, rx: 455, ry: 170, fill: 'none', stroke: SCI.C.energy, 'stroke-width': 2, 'stroke-opacity': 0.18, transform: 'rotate(-7)' }, orbit);
+    const orbs = [
+      { el: mk('circle', { r: 10, fill: SCI.C.solid }, orbit), rx: 520, ry: 210, sp: 0.48, ph: 0.5 },
+      { el: mk('circle', { r: 10, fill: SCI.C.liquid }, orbit), rx: 520, ry: 210, sp: 0.48, ph: 3.6 },
+      { el: mk('circle', { r: 9, fill: SCI.C.energy }, orbit), rx: 455, ry: 170, sp: -0.52, ph: 1.7 },
+    ];
+    show(orbit, 0.1, 0.8);
+    clockRun(t => {
+      orbs.forEach(o => {
+        o.el.setAttribute('cx', (Math.cos(t * o.sp + o.ph) * o.rx).toFixed(1));
+        o.el.setAttribute('cy', (Math.sin(t * o.sp + o.ph) * o.ry).toFixed(1));
+      });
+    }, D, { tail: true });
+
     const g = G(p, { y: 20, o: 0 });
     T(g, 'الوحدة الأولى · الدرس الثالث', { x: 800, y: 315, size: 30, fill: SCI.C.solid, weight: 600, anchor: 'middle' });
     T(g, 'الطاقة الداخلية ودرجة الحرارة', { x: 800, y: 432, size: 78, fill: COL.chalk, weight: 700, anchor: 'middle' });
     tw(g, { o: 1, y: 0 }, 0.15, 0.85, out);
-    const sub = ch_tx(p, 'الأنظمة الحرارية ومفهوم الحرارة النوعية', 800, 560, m('sub'), { size: 34, fill: COL.dim, weight: 500 });
-    tw(g, { o: 0, y: -18 }, Math.max(2, D - 0.8), 0.7); hide(sub, Math.max(2, D - 0.8), 0.7);
+    const sub = ch_tx(p, 'الأنظمة الحرارية · الحرارة النوعية · مختبر تفاعلي حي', 800, 560, m('sub'), { size: 33, fill: COL.dim, weight: 500 });
+    tw(g, { o: 0, y: -18 }, Math.max(2, D - 0.8), 0.7); hide(sub, Math.max(2, D - 0.8), 0.7); hide(orbit, Math.max(2, D - 0.8), 0.7);
   }],
 
-  ['systems', 'أنواع الأنظمة الحرارية', (m) => {
+  ['systems', 'أنواع الأنظمة الحرارية', (m, D) => {
     const p = panel(0);
-    ch_tx(p, 'النظام والوسط المحيط (3 أنواع)', 800, 86, 0.15, { size: 40 });
-    [
-      ['نظام مفتوح', 'يتبادل المادة والطاقة', 'مثال: إناء ماء يغلي', 1200, SCI.C.energy, 'open'],
-      ['نظام مغلق', 'يتبادل الطاقة فقط', 'مثال: عبوة مشروب في ثلج', 800, SCI.C.liquid, 'closed'],
-      ['نظام معزول', 'لا يتبادل مادة ولا طاقة', 'مثال: ترمس حافظ حرارة', 400, SCI.C.gas, 'iso'],
-    ].forEach(([t, s1, s2, x, c, mkName]) => {
+    ch_tx(p, 'النظام وحدوده والوسط المحيط (3 أنواع)', 800, 82, 0.12, { size: 40 });
+    const cards = [
+      ['نظام مفتوح', 'يتبادل المادة ✓ والطاقة ✓', 'إناء ماء يغلي مكشوف', 1200, SCI.C.energy, 'open'],
+      ['نظام مغلق', 'يتبادل الطاقة ✓ فقط (لا مادة ✕)', 'عبوة مشروب مغلقة في ثلج', 800, SCI.C.liquid, 'closed'],
+      ['نظام معزول', 'لا يتبادل مادة ✕ ولا طاقة ✕', 'ترمس حافظ للحرارة', 400, SCI.C.gas, 'iso'],
+    ];
+    const anims = [];
+    cards.forEach(([t, s1, s2, x, c, mkName]) => {
       const g = G(p, { x, y: 410, o: 0 });
-      mk('rect', { x: -180, y: -170, width: 360, height: 340, rx: 24, fill: '#182530', stroke: c, 'stroke-width': 3 }, g);
-      mk('circle', { cx: 0, cy: -52, r: 52, fill: c, 'fill-opacity': 0.25, stroke: c, 'stroke-width': 3 }, g);
-      T(g, t, { x: 0, y: 44, size: 30, fill: c, weight: 700, anchor: 'middle' });
-      T(g, s1, { x: 0, y: 92, size: 22, fill: COL.chalk, anchor: 'middle', weight: 600 });
-      T(g, s2, { x: 0, y: 134, size: 20, fill: COL.dim, anchor: 'middle' });
+      mk('rect', { x: -182, y: -195, width: 364, height: 390, rx: 24, fill: '#182530', stroke: c, 'stroke-width': 3 }, g);
+      // وعاء يوضح الحدود
+      mk('rect', { x: -64, y: -90, width: 128, height: 112, rx: 14, fill: c, 'fill-opacity': 0.2, stroke: c, 'stroke-width': 3.5 }, g);
+      if (mkName !== 'open') {
+        mk('rect', { x: -70, y: -102, width: 140, height: 16, rx: 6, fill: c, 'fill-opacity': 0.75 }, g);
+      }
+      if (mkName === 'iso') {
+        mk('rect', { x: -78, y: -112, width: 156, height: 146, rx: 20, fill: 'none', stroke: '#8ef0c0', 'stroke-width': 3, 'stroke-dasharray': '8 6' }, g);
+        T(g, '✕', { x: 102, y: -28, size: 28, fill: SCI.C.energy, weight: 800, anchor: 'middle' });
+        T(g, '✕', { x: -102, y: -28, size: 28, fill: SCI.C.energy, weight: 800, anchor: 'middle' });
+      } else {
+        const arr = SCI.sciArrow(g, 64, -34, 130, -34, SCI.C.solid, 'طاقة', { ly: -14, size: 17, width: 4, head: 13 });
+        anims.push({ arr, kind: 'heat', x0: 64 });
+      }
+      if (mkName === 'open') {
+        const st1 = mk('path', { fill: 'none', stroke: '#cdeeff', 'stroke-width': 4, 'stroke-linecap': 'round' }, g);
+        const st2 = mk('path', { fill: 'none', stroke: '#cdeeff', 'stroke-width': 4, 'stroke-linecap': 'round' }, g);
+        anims.push({ st1, st2, kind: 'steam' });
+      }
+      T(g, t, { x: 0, y: 72, size: 30, fill: c, weight: 700, anchor: 'middle' });
+      T(g, s1, { x: 0, y: 118, size: 21, fill: COL.chalk, anchor: 'middle', weight: 600 });
+      T(g, s2, { x: 0, y: 158, size: 19, fill: COL.dim, anchor: 'middle' });
       show(g, m(mkName, -0.25), 0.55);
     });
+    clockRun(t => {
+      anims.forEach(a => {
+        if (a.kind === 'steam') {
+          const f = (t * 0.6) % 1;
+          const y0 = -98 - f * 52;
+          a.st1.setAttribute('d', `M -22 ${y0.toFixed(1)} Q -32 ${(y0 - 14).toFixed(1)} -22 ${(y0 - 28).toFixed(1)}`);
+          a.st1.setAttribute('stroke-opacity', (0.85 * (1 - f)).toFixed(2));
+          a.st2.setAttribute('d', `M 22 ${(y0 + 10).toFixed(1)} Q 32 ${(y0 - 4).toFixed(1)} 22 ${(y0 - 18).toFixed(1)}`);
+          a.st2.setAttribute('stroke-opacity', (0.85 * (1 - f)).toFixed(2));
+        }
+      });
+    }, D, { tail: true });
   }],
 
   ['internal', 'الطاقة الداخلية مقابل درجة الحرارة', (m) => {
     const p = panel(0);
-    ch_tx(p, 'الفرق بين الطاقة الداخلية ودرجة الحرارة', 800, 86, 0.15, { size: 40 });
-    const b1 = SCI.badge(p, 'الطاقة الداخلية = طاقة الحركة + طاقة الوضع', 800, 270, SCI.C.solid, { w: 860, h: 108, size: 30, sub: 'طاقة الوضع أعلى في الصلب وشبه منعدمة في الغاز', o: 0 });
-    const b2 = SCI.badge(p, 'درجة الحرارة = متوسط طاقة حركة الجسيمات', 800, 445, SCI.C.liquid, { w: 860, h: 108, size: 30, sub: 'مجموع طاقة الحركة ÷ عدد الجسيمات', o: 0 });
-    show(b1, m('ie', -0.25), 0.55); show(b2, m('temp', -0.25), 0.55);
+    ch_tx(p, 'الفرق بين الطاقة الداخلية ودرجة الحرارة', 800, 82, 0.12, { size: 40 });
+    const b1 = SCI.badge(p, 'الطاقة الداخلية (U) = طاقة الحركة + طاقة الوضع', 800, 228, SCI.C.solid, { w: 940, h: 102, size: 29, sub: 'طاقة الوضع أعلى في الصلب وشبه منعدمة في الغاز', o: 0 });
+    const b2 = SCI.badge(p, 'درجة الحرارة = مقياس لمتوسط طاقة حركة الجسيمات', 800, 368, SCI.C.liquid, { w: 940, h: 102, size: 29, sub: 'متوسط طاقة الحركة = مجموع طاقة الحركة ÷ عدد الجسيمات', o: 0 });
+    show(b1, m('ie', -0.25), 0.55);
+    show(b2, m('temp', -0.25), 0.55);
+
+    const cmp = G(p, { x: 800, y: 585, o: 0 });
+    mk('rect', { x: -490, y: -102, width: 980, height: 204, rx: 22, fill: '#15222d', stroke: SCI.C.gas, 'stroke-width': 2.5 }, cmp);
+    SCI.beaker(cmp, 300, 4, 128, 148, { liquidFrac: 0.85, liquidColor: SCI.C.liquid });
+    T(cmp, '500 g · 60°C', { x: 300, y: -80, size: 20, fill: SCI.C.solid, weight: 700, anchor: 'middle' });
+    SCI.beaker(cmp, -300, 18, 98, 118, { liquidFrac: 0.52, liquidColor: SCI.C.liquid });
+    T(cmp, '100 g · 60°C', { x: -300, y: -62, size: 20, fill: SCI.C.solid, weight: 700, anchor: 'middle' });
+    T(cmp, 'نفس متوسط طاقة الحركة (60°C)', { x: 0, y: -22, size: 24, fill: SCI.C.gas, weight: 700, anchor: 'middle' });
+    T(cmp, 'لكن الطاقة الداخلية أكبر في الكتلة الأكبر (500 g)!', { x: 0, y: 26, size: 22, fill: COL.chalk, weight: 600, anchor: 'middle' });
+    show(cmp, m('same', -0.25), 0.55);
   }],
 
-  ['q1', 'اختبار سريع (1)', (m, D) => {
+  ['q1', 'اختبار سريع (1)', () => {
     const p = panel(0);
     ch_tx(p, 'كتلتان مختلفتان من الماء عند نفس درجة الحرارة (60°C)', 800, 100, 0.1, { size: 34 });
     SCI.beaker(p, 1040, 320, 160, 180, { liquidFrac: 0.85, liquidColor: SCI.C.liquid });
@@ -78,47 +194,64 @@ const BEATS = [
     }], done, 'درجة الحرارة'),
   }],
 
-  ['factors', 'العوامل المؤثرة في تغير الحرارة', (m, D) => {
+  ['factors', 'العوامل المؤثرة في تغير الحرارة (الأنشطة 2–4)', (m, D) => {
     const p = panel(0);
-    ch_tx(p, 'ما الذي يحدد سرعة ارتفاع درجة الحرارة؟', 800, 86, 0.15, { size: 40 });
-    const t1 = SCI.thermometer(p, 1180, 405, { label: 'كتلة أقل (أسرع)', color: SCI.C.energy });
-    const t2 = SCI.thermometer(p, 800, 405, { label: 'زيت vs ماء', color: SCI.C.solid });
-    const t3 = SCI.thermometer(p, 420, 405, { label: 'ثلج vs ماء سائل', color: SCI.C.liquid });
+    ch_tx(p, 'العوامل التي تحدد مقدار التغير في درجة الحرارة (ΔT)', 800, 82, 0.12, { size: 38 });
+    const t1 = SCI.thermometer(p, 1200, 355, { label: 'نشاط 2: الكتلة', color: SCI.C.energy, h: 195 });
+    const t2 = SCI.thermometer(p, 800, 355, { label: 'نشاط 3: نوع المادة', color: SCI.C.solid, h: 195 });
+    const t3 = SCI.thermometer(p, 400, 355, { label: 'نشاط 4: حالة المادة', color: SCI.C.liquid, h: 195 });
+
+    const b1 = SCI.badge(p, '100 g تسخن أسرع من 200 g', 1200, 560, SCI.C.energy, { w: 355, h: 72, size: 20, sub: 'المستقل: الكتلة · التابع: ΔT', o: 0 });
+    const b2 = SCI.badge(p, 'الزيت يسخن أسرع من الماء', 800, 560, SCI.C.solid, { w: 355, h: 72, size: 20, sub: 'المستقل: نوع المادة · التابع: ΔT', o: 0 });
+    const b3 = SCI.badge(p, 'الثلج يسخن أسرع من الماء السائل', 400, 560, SCI.C.liquid, { w: 355, h: 72, size: 20, sub: 'المستقل: الحالة · التابع: ΔT', o: 0 });
+    show(b1, m('mass', -0.2), 0.5);
+    show(b2, m('kind', -0.2), 0.5);
+    show(b3, m('state', -0.2), 0.5);
+
     const tM = m('mass', -0.2);
     clockRun(t => {
-      const f = ch_s((t - tM) / 2.5);
+      const f = ch_s((t - tM) / 3.0);
       t1.update(0.2 + f * 0.72, `${Math.round(20 + f * 60)}°C`);
       t2.update(0.2 + f * 0.56, `${Math.round(20 + f * 48)}°C`);
       t3.update(0.2 + f * 0.42, `${Math.round(20 + f * 32)}°C`);
     }, D, { tail: true });
   }],
 
-  ['specific_heat', 'الحرارة النوعية', (m, D) => {
+  ['specific_heat', 'الحرارة النوعية (جدول 2)', (m, D) => {
     const p = panel(0);
-    ch_tx(p, 'الحرارة النوعية J/(kg·°C) — لرفع 1 kg بمقدار 1°C', 800, 86, 0.15, { size: 38, fill: SCI.C.liquid });
+    ch_tx(p, 'الحرارة النوعية J/(kg·°C) — الطاقة لرفع 1 kg بمقدار 1°C', 800, 82, 0.12, { size: 36, fill: SCI.C.liquid });
     const data = [
       ['الماء', 4180, SCI.C.liquid], ['الثلج', 2090, '#7ec8eb'], ['زيت الذرة', 2000, SCI.C.solid],
       ['الألومنيوم', 900, SCI.C.gas], ['الحديد', 450, '#9aa8b8'], ['النحاس', 385, '#e08e5a'], ['الزئبق', 140, SCI.C.energy],
     ];
     const bars = data.map(([lbl, v, col], i) => {
-      const y = 175 + i * 62;
+      const y = 165 + i * 62;
       T(p, lbl, { x: 1320, y: y + 22, size: 23, fill: col, weight: 700, anchor: 'end' });
       mk('rect', { x: 380, y, width: 800, height: 32, rx: 10, fill: '#0e171e' }, p);
       const rect = mk('rect', { x: 1180, y, width: 0, height: 32, rx: 10, fill: col }, p);
-      const tx = T(p, String(v), { x: 350, y: y + 23, size: 22, fill: COL.chalk, weight: 700, anchor: 'end' });
-      return { v, rect, tx };
+      T(p, String(v), { x: 350, y: y + 23, size: 22, fill: COL.chalk, weight: 700, anchor: 'end' });
+      return { v, rect };
     });
-    const rad = SCI.badge(p, 'تطبيق: الماء في ردياتير السيارة وثبات حرارة الجسم والبحار', 800, 675, SCI.C.gas, { w: 860, h: 66, size: 24, o: 0 });
+    const rad = SCI.badge(p, 'تطبيق: الماء في ردياتير السيارة + ثبات حرارة الجسم والبحار', 800, 675, SCI.C.gas, { w: 880, h: 66, size: 24, o: 0 });
     show(rad, m('rad', -0.25), 0.55);
     const t0 = m('sh', -0.2);
     clockRun(t => {
-      const f = ch_s((t - t0) / 1.8);
+      const f = ch_s((t - t0) / 2.2);
       bars.forEach(b => {
         const w = (b.v / 4180) * 800 * f;
         b.rect.setAttribute('x', (1180 - w).toFixed(1));
         b.rect.setAttribute('width', w.toFixed(1));
       });
     }, D, { tail: true });
+  }],
+
+  ['why_apply', 'علّل وتطبيقات الحرارة النوعية', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'أهم أسئلة «علّل» والمقارنات في الدرس الثالث', 800, 88, 0.12, { size: 40, fill: SCI.C.solid });
+    ch_examCard(p, 1175, 290, 690, 185, 'علّل (1)', 'لماذا الماء في ردياتير السيارة والبحار؟', 'لارتفاع حرارته النوعية (4180) فيمتص طاقة كبيرة ببطء.', SCI.C.liquid, m('c1', -0.2));
+    ch_examCard(p, 425, 290, 690, 185, 'علّل (2)', 'لماذا يُفضَّل الزئبق في الترمومترات؟', 'لانخفاض حرارته النوعية (140) فيحس بأدنى تغير حراري.', SCI.C.energy, m('c2', -0.2));
+    ch_examCard(p, 1175, 530, 690, 185, 'علّل (3)', 'لماذا يسخن الأسفلت أسرع من البحر تحت الشمس؟', 'لأن الحرارة النوعية للأسفلت أقل بكثير من الماء.', SCI.C.solid, m('c3', -0.2));
+    ch_examCard(p, 425, 530, 690, 185, 'مقارنة معادن', 'أي معدن نختار لتحمّل الحرارة دون سخونة مفرطة؟', 'المعدن الأعلى حرارة نوعية (الأقل ارتفاعاً في الحرارة ΔT).', SCI.C.gas, m('c4', -0.2));
   }],
 
   ['q2', 'اختبار سريع (2)', () => {
@@ -135,26 +268,93 @@ const BEATS = [
         { parts: ['إناء ماء يغلي مكشوف'], ans: ['o'], why: 'يتبادل بخار الماء والحرارة مع الهواء.' },
         { parts: ['عبوة مشروب مغلقة في ثلج'], ans: ['c'], why: 'تتبادل الحرارة فقط دون المادة.' },
         { parts: ['ترمس حافظ للحرارة'], ans: ['i'], why: 'يعزل المادة والطاقة تقريباً.' },
+        { parts: ['ترمومتر طبي زجاجي مغلق في يدك'], ans: ['c'], why: 'ينتقل إليه الدفء (طاقة) ولا يخرج الزئبق (مادة).' },
       ], [['o', 'مفتوح', SCI.C.energy, '1'], ['c', 'مغلق', SCI.C.liquid, '2'], ['i', 'معزول', SCI.C.gas, '3']], { multi: false, text: true }),
     }], done, 'أنواع الأنظمة'),
   }],
 
+  /* مختبر الحرارة النوعية التفاعلي */
+  ['lab', 'مختبر تفاعلي: الحرارة النوعية', (m, D) => {
+    const p = panel(0);
+    ch_tx(p, 'مختبر الحرارة النوعية: ΔT = Q ÷ (m × c)', 800, 74, 0.1, { size: 36, fill: SCI.C.liquid });
+    const sim = SCI.specificHeatLab(p, 800, 355, 1140, 445);
+    S.shLab = sim;
+    clockRun(t => sim.update(t), D, { tail: true });
+  }, {
+    ask: SCI_STUDY.labAsk({
+      title: 'الحرارة النوعية',
+      prompt: 'جرّب الزئبق والنحاس مقارنة بالماء بنفس الطاقة والكتلة، ولاحظ كيف تنفجر ΔT مع المواد منخفضة c.',
+      initial: { mat: 'water', mass: 1.0, energyKJ: 20 },
+      readout: s => {
+        if (!S.shLab) return '';
+        const r = S.shLab.compute(s);
+        return `${r.mat.name}: \u2066ΔT = +${r.dT.toFixed(1)}°C\u2069 (الماء المرجعي \u2066+${r.dTWater.toFixed(1)}°C\u2069)`;
+      },
+      controls: [
+        { type: 'pills', key: 'mat', label: 'المادة:', options: [
+          ['water', 'ماء', SCI.C.liquid],
+          ['oil', 'زيت', SCI.C.solid],
+          ['al', 'ألومنيوم', SCI.C.gas],
+          ['copper', 'نحاس', '#e08e5a'],
+          ['hg', 'زئبق', SCI.C.energy],
+        ] },
+        { type: 'range', key: 'mass', label: 'الكتلة:', min: 0.5, max: 2.0, step: 0.5, unit: 'kg' },
+        { type: 'range', key: 'energyKJ', label: 'الطاقة:', min: 0, max: 80, step: 5, unit: 'kJ' },
+      ],
+      onChange: s => { if (S.shLab) S.shLab.setState(s); },
+    }),
+  }],
+
+  /* تحدٍ بصري: الشكل 9 في الكتاب (4 كؤوس ماء) */
+  ['q3', 'تحدٍ بصري (شكل 9 في الكتاب)', () => {
+    const p = panel(0);
+    ch_tx(p, 'ألقينا كتلًا معدنية متماثلة (\u206680°C\u2069) داخل 4 كؤوس ماء — أيها تسجّل أكبر ارتفاع في الحرارة؟', 800, 92, 0.1, { size: 31 });
+    const specs = [
+      { x: 1220, vol: '50 mL', temp: '20°C', frac: 0.42, col: SCI.C.liquid },
+      { x: 940, vol: '100 mL', temp: '20°C', frac: 0.84, col: SCI.C.liquid },
+      { x: 660, vol: '50 mL', temp: '80°C', frac: 0.42, col: SCI.C.energy },
+      { x: 380, vol: '100 mL', temp: '80°C', frac: 0.84, col: SCI.C.energy },
+    ];
+    S.q3Cups = specs.map((sp, i) => {
+      const g = G(p, { x: sp.x, y: 365 });
+      SCI.beaker(g, 0, 0, 155, 195, { liquidFrac: sp.frac, liquidColor: sp.col });
+      T(g, sp.vol, { x: 0, y: 132, size: 24, fill: COL.chalk, weight: 700, anchor: 'middle' });
+      T(g, sp.temp, { x: 0, y: 164, size: 22, fill: sp.col, weight: 700, anchor: 'middle' });
+      return { el: g, box: [sp.x - 95, 250, 190, 290], label: `كأس ${i + 1}: ${sp.vol} عند ${sp.temp}` };
+    });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'c-cup-pick',
+      prompt: ['اضغط مباشرة على الكأس التي تسجّل أكبر ارتفاع في درجة حرارتها (ΔT):'],
+      build: pickEls(
+        S.q3Cups,
+        0,
+        'ممتاز! أقل كتلة ماء (50 mL) وأكبر فرق حرارة مع المعدن (80 − 20 = 60°C) تعطي أكبر ارتفاع في الحرارة!',
+        i => i === 1
+          ? 'فرق الحرارة كبير (60°C) لكن الكتلة أكبر (100 mL) فتتوزع الطاقة على جسيمات أكثر.'
+          : 'الماء أصلاً عند 80°C نفس حرارة المعدن، فلا يوجد فرق حراري ولا ترتفع حرارته!'
+      ),
+    }], done, 'تحدٍ بصري'),
+  }],
+
   ['wrap', 'ملخص الدرس', (m) => {
     const p = panel(0);
-    ch_tx(p, 'ملخص الطاقة الداخلية ودرجة الحرارة', 800, 118, 0.15, { size: 44 });
+    ch_tx(p, 'ملخص الطاقة الداخلية ودرجة الحرارة', 800, 112, 0.15, { size: 44 });
     [
       ['الأنظمة الحرارية: مفتوح ومغلق ومعزول حسب تبادل المادة والطاقة.', 'w1', SCI.C.liquid],
       ['الطاقة الداخلية = الحركة + الوضع، ودرجة الحرارة = متوسط طاقة الحركة.', 'w2', SCI.C.solid],
       ['تغير درجة الحرارة يتوقف على الكتلة ونوع المادة وحالتها.', 'w3', SCI.C.plasma],
       ['الحرارة النوعية العالية للماء (4180) تجعله مثالياً للتبريد وثبات الحرارة.', 'w4', SCI.C.gas],
     ].forEach(([str, mark, col], i) => {
-      const g = G(p, { x: 24, y: 265 + i * 136, o: 0 });
-      mk('rect', { x: 160, y: -44, width: 1280, height: 88, rx: 22, fill: '#182530', stroke: col, 'stroke-width': 2.5 }, g);
+      const g = G(p, { x: 24, y: 250 + i * 126, o: 0 });
+      mk('rect', { x: 160, y: -42, width: 1280, height: 84, rx: 22, fill: '#182530', stroke: col, 'stroke-width': 2.5 }, g);
       mk('circle', { cx: 1382, cy: 0, r: 28, fill: col }, g);
       T(g, String(i + 1), { x: 1382, y: 10, size: 30, fill: '#0e161d', weight: 800, anchor: 'middle' });
       T(g, str, { x: 1324, y: 10, size: 28, fill: COL.chalk, weight: 600, anchor: 'end' });
       tw(g, { o: 1, x: 0 }, m(mark, -0.15), 0.55, out);
     });
+    const tip = SCI.badge(p, '📘 تذكير: افتح زر «ملخص وقوانين» لمراجعة الجدول الكامل للقيم وأسئلة علّل', 800, 760, SCI.C.solid, { w: 880, h: 60, size: 23, o: 0 });
+    show(tip, m('w4', 0.4), 0.55);
   }],
 
   ['final1', 'تقييم الطاقة الداخلية', () => { panel(0); }, {
@@ -167,6 +367,10 @@ const BEATS = [
         build: choice([['الزيت لأن حرارته النوعية أقل'], ['الماء لأن حرارته النوعية أقل'], ['يتساويان دائماً'], ['لا يسخن أي منهما']], 0, 'رائع! الزيت (2000) أقل من الماء (4180).', [null, 'العكس صحيح.', 'يختلفان باختلاف نوع المادة.', 'كلاهما يسخن.']) },
       { id: 'p-tools', prompt: ['ما الأدوات اللازمة لقياس الحرارة النوعية عملياً؟'],
         build: choice([['ميزان + ساعة إيقاف + ترمومتر'], ['مسطرة + بوصلة'], ['مقص + منشور'], ['شريط قياس فقط']], 0, 'أحسنت! لقياس الكتلة والزمن والتغير في درجة الحرارة.', [null, 'لا تقيس الحرارة أو الكتلة.', 'أدوات ضوء.', 'غير كافية.']) },
+      { id: 'p-asph', prompt: ['عند تعرض الأسفلت وماء البحر لنفس أشعة الشمس والزمن، أيهما ترتفع درجة حرارته أكثر ولماذا؟'],
+        build: choice([['الأسفلت لأن حرارته النوعية أقل بكثير من الماء'], ['ماء البحر لأن حرارته النوعية أقل'], ['يتساويان في الحرارة النهائية دائماً'], ['لا يسخن الأسفلت نهاراً']], 0, 'ممتاز! انخفاض الحرارة النوعية للأسفلت يجعله يسخن أسرع بكثير من الماء.', [null, 'الماء هو الأعلى حرارة نوعية (4180).', 'تختلف ΔT باختلاف الحرارة النوعية.', 'الأسفلت يسخن بشدة نهاراً.']) },
+      { id: 'p-bar', prompt: ['سُخّنت 3 كميات ماء بنفس اللهب فوصلت للغليان في الأزمنة: A = 12 min، B = 6 min، C = 8 min. أي الكميات أصغر كتلة؟'],
+        build: choice([['الكمية B'], ['الكمية A'], ['الكمية C'], ['جميعها متساوية الكتلة']], 0, 'رائع! الكتلة الأصغر تحتاج زمن تسخين أقل للوصول إلى الغليان (6 دقائق فقط).', [null, 'A استغرقت أطول زمن لذا هي الأكبر كتلة.', 'C متوسطة الكتلة.', 'اختلاف الزمن يدل على اختلاف الكتلة.']) },
     ], done, 'تقييم الدرس الثالث'),
   }],
 
