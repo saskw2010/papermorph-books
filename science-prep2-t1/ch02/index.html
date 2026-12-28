@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>تغير حالات المادة</title>
+<title>الدرس الثاني: تغير حالات المادة</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141e26'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23f2a65a'/%3E%3Cellipse cx='32' cy='32' rx='22' ry='9' fill='none' stroke='%234db6e5' stroke-width='3' transform='rotate(-30 32 32)'/%3E%3Cellipse cx='32' cy='32' rx='22' ry='9' fill='none' stroke='%2352d197' stroke-width='3' transform='rotate(30 32 32)'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../lib/engine.css">
 <link rel="expect" href="#bar" blocking="render">
@@ -12,148 +12,347 @@
 <script src="../lib/voice-picker.js"></script>
 <script src="../lib/engine.js"></script>
 <script src="../lib/science.js"></script>
+<script src="../lib/study-kit.js"></script>
 <script src="audio/ar/timings.js"></script>
 <script>window.TIMINGS_AR = window.TIMINGS;</script>
 <script src="audio/ar-m/timings.js"></script>
 <script>window.TIMINGS_ARM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'ar-m') ? window.TIMINGS_ARM : window.TIMINGS_AR;</script>
 <script>
 'use strict';
-const CHAPTER = { number: 2, title: 'تغير حالات المادة', minutes: 5, language: 'ar', next: '../ch03/' };
+const CHAPTER = { number: 2, title: 'تغير حالات المادة', minutes: 9, language: 'ar', next: '../ch03/' };
 const ch_tx = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'middle', weight = 600, dur = 0.5 } = {}) => {
   const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
   if (t0 !== null) show(e, t0, dur);
   return e;
 };
 const ch_s = v => { const x = Math.max(0, Math.min(1, v)); return x * x * (3 - 2 * x); };
+const ch_examCard = (p, x, y, w, h, tag, q, a, col, t0) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx: 22, fill: '#16232e', stroke: col, 'stroke-width': 2.8 }, g);
+  mk('rect', { x: w / 2 - 156, y: -h / 2 + 16, width: 136, height: 32, rx: 16, fill: col, 'fill-opacity': 0.2, stroke: col, 'stroke-width': 1.6 }, g);
+  T(g, tag, { x: w / 2 - 88, y: -h / 2 + 39, size: 18, fill: col, weight: 800, anchor: 'middle' });
+  T(g, q, { x: w / 2 - 26, y: -h / 2 + 86, size: 23, fill: COL.chalk, weight: 700, anchor: 'end' });
+  T(g, a, { x: w / 2 - 26, y: -h / 2 + 132, size: 20, fill: COL.dim, weight: 600, anchor: 'end' });
+  show(g, t0, 0.55);
+  return g;
+};
+
+SCI_STUDY.register({
+  title: 'ملخص وقوانين الدرس الثاني: تغير حالات المادة',
+  subtitle: 'الوحدة الأولى: المادة والطاقة — الانصهار والغليان والضغط والنقاء والتبخر',
+  terms: [
+    ['الانصهار', 'Melting', 'تحول المادة من الحالة الصلبة إلى السائلة باكتساب طاقة حرارية.'],
+    ['التجمد', 'Freezing', 'تحول المادة من السائلة إلى الصلبة بفقد طاقة حرارية.'],
+    ['التبخر', 'Evaporation', 'تحول جزيئات سطح السائل فقط إلى غاز تحت درجة الغليان دون فقاعات.'],
+    ['الغليان', 'Boiling', 'تحول جميع أجزاء السائل إلى غاز عند درجة الغليان مع تكون فقاعات بخارية.'],
+    ['التكثف', 'Condensation', 'تحول المادة من الغاز إلى السائل بفقد حرارة (مثل الندى).'],
+    ['التسامي', 'Sublimation', 'تحول الصلب إلى غاز مباشرة دون المرور بالسائل (الثلج الجاف، اليود).'],
+    ['التساقط', 'Deposition', 'تحول الغاز إلى صلب مباشرة دون المرور بالسائل (الصقيع).'],
+    ['درجة الانصهار / الغليان', 'Melting / Boiling Point', 'تبلغ للماء النقي عند 1 atm: 0°C للانصهار و 100°C للغليان.'],
+  ],
+  laws: [
+    ['تأثير الارتفاع والضغط الجوي على الغليان', 'تنخفض درجة غليان الماء ≈ 1°C لكل ارتفاع 300 m', 'عند 0 m (1 atm) = 100°C · 1800 m = 94°C · 3000 m = 90°C · 4800 m = 84°C.'],
+    ['القدر الكاتم (حلة الضغط)', '↑ الضغط الداخلي ⇒ ↑ درجة الغليان عن 100°C', 'يقلل زمن الطهي ويوفر 70% إلى 90% من الطاقة.'],
+    ['تأثير الشوائب / النقاء (مثال الجلوكوز)', '180 g جلوكوز في 1 L ماء نقي ⇒ الغليان +0.5°C والتجمد −1.86°C', 'أي يصبح الغليان 100.5°C والتجمد −1.86°C (وتُستخدم الدرجتان لفحص النقاء).'],
+    ['معادلة تحديد الحالة الفيزيائية', 'T < T_melt ⇒ صلب  |  T_melt < T < T_boil ⇒ سائل  |  T > T_boil ⇒ غاز', 'تُستخدم لتحديد حالة أي مادة نقية عند درجة حرارة معينة.'],
+  ],
+  comparisons: [
+    {
+      title: 'مقارنة الغليان مقابل التبخر',
+      headers: ['وجه المقارنة', 'الغليان (Boiling)', 'التبخر (Evaporation)'],
+      rows: [
+        ['درجة الحرارة', 'عند درجة الغليان فقط (100°C للماء)', 'تحت درجة الغليان (أي درجة)'],
+        ['مكان الحدوث', 'جميع أجزاء السائل', 'سطح السائل فقط'],
+        ['الفقاعات البخارية', 'تتكون فقاعات كثيرة', 'لا تتكون فقاعات'],
+        ['السرعة', 'سريع جداً', 'بطيء (يتأثر بـ 4 عوامل)'],
+      ],
+    },
+    {
+      title: 'تحولات المادة (تغير فيزيائي انعكاسي)',
+      headers: ['العملية', 'التحول', 'الطاقة الحرارية', 'قوى التجاذب / المسافات'],
+      rows: [
+        ['الانصهار', 'صلب ← سائل', 'اكتساب حرارة', 'تضعف قوى التجاذب وتزيد المسافات'],
+        ['الغليان / التبخر', 'سائل ← غاز', 'اكتساب حرارة', 'تضعف جداً وتكبر المسافات'],
+        ['التسامي', 'صلب ← غاز مباشرة', 'اكتساب حرارة', 'مثل الثلج الجاف CO₂ واليود'],
+        ['التجمد', 'سائل ← صلب', 'فقد حرارة', 'تزداد قوى التجاذب وتقل المسافات'],
+        ['التكثف', 'غاز ← سائل', 'فقد حرارة', 'مثل الندى وقطرات كوب بارد'],
+        ['التساقط', 'غاز ← صلب مباشرة', 'فقد حرارة', 'مثل تكوّن الصقيع'],
+      ],
+    },
+  ],
+  whyList: [
+    ['علّل: تظل درجة حرارة الماء ثابتة عند 0°C أثناء الانصهار و100°C أثناء الغليان.', 'لأن الطاقة الحرارية المكتسبة تُستهلك في إضعاف قوى التجاذب بين الجسيمات لتغيير الحالة، ولا تُستخدم في رفع طاقة الحركة.'],
+    ['علّل: يُعد تغير حالات المادة تغيراً فيزيائياً لا كيميائياً.', 'لأن تركيب جزيئات المادة (مثل H₂O) يظل كما هو ولا تتكون مواد جديدة، والعملية انعكاسية.'],
+    ['علّل: ترجّح كفة ميزان عليها وعاء ثلج بعد دقائق في جو رطب.', 'بسبب تكاثف بخار الماء الموجود في الهواء على السطح الخارجي البارد للوعاء فتزداد كتلته.'],
+    ['علّل: نشعر بالضيق في الجو الحار الرطب.', 'لأن ارتفاع نسبة الرطوبة في الهواء يقلل سرعة تبخر العرق من الجلد، فيقل تبريد الجسم.'],
+    ['علّل: تُجفّف القهوة الفورية برذاذ في هواء جاف ساخن (~250°C).', 'لأن الرذاذ يزيد مساحة السطح والهواء الجاف الساخن يقلل الرطوبة ويرفع الحرارة فيتسارع التبخر.'],
+    ['انتبه (سؤال منحنى التبريد): متى يفقد الماء حرارة عند تبريده من 30°C إلى −10°C؟', 'يفقد حرارة في جميع المقاطع الثلاثة: أثناء التبريد السائل، وأثناء الثبات عند 0°C (التجمد)، وأثناء تبريد الجليد.'],
+  ],
+});
 
 const BEATS = [
   ['intro', 'تغير حالات المادة', (m, D) => {
     const p = panel(0);
+    const orbit = G(p, { x: 800, y: 400, o: 0 });
+    mk('ellipse', { cx: 0, cy: 0, rx: 520, ry: 210, fill: 'none', stroke: SCI.C.energy, 'stroke-width': 2, 'stroke-opacity': 0.2, 'stroke-dasharray': '12 10' }, orbit);
+    mk('ellipse', { cx: 0, cy: 0, rx: 450, ry: 175, fill: 'none', stroke: SCI.C.liquid, 'stroke-width': 2, 'stroke-opacity': 0.18, transform: 'rotate(7)' }, orbit);
+    const orbs = [
+      { el: mk('circle', { r: 10, fill: SCI.C.liquid }, orbit), rx: 520, ry: 210, sp: 0.45, ph: 0.4 },
+      { el: mk('circle', { r: 10, fill: SCI.C.energy }, orbit), rx: 520, ry: 210, sp: 0.45, ph: 3.5 },
+      { el: mk('circle', { r: 9, fill: SCI.C.plasma }, orbit), rx: 450, ry: 175, sp: -0.5, ph: 1.9 },
+    ];
+    show(orbit, 0.1, 0.8);
+    clockRun(t => {
+      orbs.forEach(o => {
+        o.el.setAttribute('cx', (Math.cos(t * o.sp + o.ph) * o.rx).toFixed(1));
+        o.el.setAttribute('cy', (Math.sin(t * o.sp + o.ph) * o.ry).toFixed(1));
+      });
+    }, D, { tail: true });
+
     const g = G(p, { y: 20, o: 0 });
     T(g, 'الوحدة الأولى · الدرس الثاني', { x: 800, y: 315, size: 30, fill: SCI.C.liquid, weight: 600, anchor: 'middle' });
-    T(g, 'تغير حالات المادة', { x: 800, y: 432, size: 88, fill: COL.chalk, weight: 700, anchor: 'middle' });
+    T(g, 'تغير حالات المادة', { x: 800, y: 432, size: 92, fill: COL.chalk, weight: 700, anchor: 'middle' });
     tw(g, { o: 1, y: 0 }, 0.15, 0.85, out);
-    const sub = ch_tx(p, 'منحنى تسخين الماء · الضغط والنقاء · التسامي والتبخر', 800, 560, m('sub'), { size: 34, fill: COL.dim, weight: 500 });
-    tw(g, { o: 0, y: -18 }, Math.max(2, D - 0.8), 0.7); hide(sub, Math.max(2, D - 0.8), 0.7);
+    const sub = ch_tx(p, 'منحنى تسخين الماء · الضغط والنقاء · التسامي والتبخر · مختبر حي', 800, 560, m('sub'), { size: 32, fill: COL.dim, weight: 500 });
+    tw(g, { o: 0, y: -18 }, Math.max(2, D - 0.8), 0.7); hide(sub, Math.max(2, D - 0.8), 0.7); hide(orbit, Math.max(2, D - 0.8), 0.7);
   }],
 
-  ['heating', 'منحنى تسخين الماء', (m, D) => {
+  ['heating', 'منحنى تسخين الماء (نشاط 1)', (m, D) => {
     const p = panel(0);
-    ch_tx(p, 'منحنى تسخين الماء (ثبات الحرارة أثناء التحول)', 800, 86, 0.15, { size: 40 });
-    const gr = SCI.graphBox(p, 800, 390, 920, 380, {
-      title: 'درجة الحرارة (°C) مقابل الزمن (min)', xLabel: 'الزمن أثناء التسخين', color: SCI.C.energy,
-      points: [[0, 0.05], [0.16, 0.28], [0.36, 0.28], [0.62, 0.76], [0.84, 0.76], [1, 0.96]], initFrac: 0,
-    });
-    const mB = SCI.badge(p, 'ثبات عند 0°C (انصهار: صلب + سائل)', 610, 465, SCI.C.liquid, { w: 420, h: 56, size: 21, o: 0 });
-    const bB = SCI.badge(p, 'ثبات عند 100°C (غليان: سائل + غاز)', 1010, 295, SCI.C.solid, { w: 430, h: 56, size: 21, o: 0 });
-    show(mB, m('melt', -0.2), 0.5); show(bB, m('boil', -0.2), 0.5);
-    const note = SCI.badge(p, 'الطاقة المكتسبة تُستهلك في إضعاف قوى التجاذب بين الجسيمات', 800, 665, SCI.C.gas, { w: 860, h: 66, size: 25, o: 0 });
-    show(note, m('boil', 1.4), 0.55);
+    ch_tx(p, 'نشاط (1): منحنى تسخين الماء وثبات الحرارة أثناء التحول', 800, 82, 0.12, { size: 38 });
+    const sim = SCI.heatingLab(p, 800, 390, 1180, 460);
+    sim.setState({ heat: 0, atm: 'sea', glucose: false });
+    const mB = SCI.badge(p, 'ثبات عند 0°C: صلب + سائل (انصهار)', 535, 595, SCI.C.liquid, { w: 400, h: 48, size: 20, o: 0 });
+    const bB = SCI.badge(p, 'ثبات عند 100°C: سائل + بخار (غليان)', 1015, 595, SCI.C.energy, { w: 410, h: 48, size: 20, o: 0 });
+    const note = SCI.badge(p, 'الطاقة المكتسبة تُستهلك في إضعاف قوى التجاذب بين الجسيمات', 800, 700, SCI.C.gas, { w: 860, h: 64, size: 25, o: 0 });
+    show(mB, m('melt', -0.2), 0.5);
+    show(bB, m('boil', -0.2), 0.5);
+    show(note, m('forces', -0.25), 0.55);
+
     const t0 = m('curve', -0.25);
-    clockRun(t => gr.update(ch_s((t - t0) / 8)), D, { tail: true });
+    clockRun(t => {
+      const f = ch_s((t - t0) / 14);
+      sim.setState({ heat: Math.round(f * 96) });
+      sim.update(t);
+    }, D, { tail: true });
   }],
 
   ['pressure_purity', 'الضغط الجوي والنقاء', (m) => {
     const p = panel(0);
-    ch_tx(p, 'العوامل المؤثرة في درجتي الانصهار والغليان', 800, 86, 0.15, { size: 40 });
-    const c1 = G(p, { x: 1120, y: 390, o: 0 });
-    mk('rect', { x: -275, y: -190, width: 550, height: 380, rx: 24, fill: '#182530', stroke: SCI.C.liquid, 'stroke-width': 3 }, c1);
-    T(c1, '1) الضغط الجوي والارتفاع', { x: 0, y: -135, size: 28, fill: SCI.C.liquid, weight: 700, anchor: 'middle' });
-    ['0 m  (1 atm)  →  100°C', '1800 m (0.8 atm)  →  94°C', '3000 m (0.69 atm)  →  90°C', '4800 m (0.56 atm)  →  84°C'].forEach((row, i) => {
-      T(c1, row, { x: 0, y: -56 + i * 52, size: 24, fill: i === 0 ? SCI.C.gas : COL.chalk, weight: 600, anchor: 'middle' });
-    });
-    T(c1, 'ينخفض الغليان ~1°C لكل ارتفاع 300 m', { x: 0, y: 152, size: 21, fill: SCI.C.solid, anchor: 'middle', weight: 600 });
+    ch_tx(p, 'العوامل المؤثرة في درجتي الانصهار والغليان', 800, 82, 0.12, { size: 40 });
+
+    const c1 = G(p, { x: 1125, y: 405, o: 0 });
+    mk('rect', { x: -295, y: -225, width: 590, height: 450, rx: 24, fill: '#182530', stroke: SCI.C.liquid, 'stroke-width': 3 }, c1);
+    T(c1, '1) الضغط الجوي والارتفاع (جدول 2)', { x: 0, y: -172, size: 26, fill: SCI.C.liquid, weight: 700, anchor: 'middle' });
+    // شكل جبل مبسط يوضح تغير الحرارة مع الارتفاع
+    mk('polygon', { points: '-240,65 -140,12 -30,-68 60,12 160,-105 245,65', fill: '#223848', stroke: '#5c8aa8', 'stroke-width': 2 }, c1);
+    T(c1, '4800 m → 84°C', { x: 160, y: -116, size: 17, fill: SCI.C.gas, weight: 700, anchor: 'middle' });
+    T(c1, '3000 m → 90°C', { x: -30, y: -80, size: 17, fill: SCI.C.solid, weight: 700, anchor: 'middle' });
+    T(c1, '0 m (1 atm) → 100°C', { x: -165, y: 92, size: 18, fill: COL.chalk, weight: 700, anchor: 'middle' });
+    T(c1, '1800 m (0.8 atm) → 94°C', { x: 95, y: 92, size: 18, fill: COL.chalk, weight: 700, anchor: 'middle' });
+    SCI.badge(c1, 'ينخفض الغليان ≈ 1°C لكل ارتفاع 300 m', 0, 160, SCI.C.energy, { w: 500, h: 52, size: 21 });
     show(c1, m('press', -0.25), 0.55);
 
-    const c2 = G(p, { x: 480, y: 390, o: 0 });
-    mk('rect', { x: -275, y: -190, width: 550, height: 380, rx: 24, fill: '#28201b', stroke: SCI.C.solid, 'stroke-width': 3 }, c2);
-    T(c2, '2) القدر الكاتم ودرجة النقاء', { x: 0, y: -135, size: 28, fill: SCI.C.solid, weight: 700, anchor: 'middle' });
-    SCI.badge(c2, 'القدر الكاتم: يرفع الغليان ويوفر 70–90% طاقة', 0, -40, SCI.C.gas, { w: 480, h: 72, size: 22 });
-    SCI.badge(c2, '180 g جلوكوز في 1 L ماء:', 0, 56, SCI.C.plasma, { w: 460, h: 66, size: 22 });
-    T(c2, 'يرفع الغليان +0.5°C ويخفض التجمد −1.86°C', { x: 0, y: 138, size: 21, fill: COL.chalk, anchor: 'middle', weight: 600 });
-    show(c2, m('cooker', -0.25), 0.55);
+    const c2 = G(p, { x: 475, y: 405, o: 0 });
+    mk('rect', { x: -295, y: -225, width: 590, height: 450, rx: 24, fill: '#28201b', stroke: SCI.C.solid, 'stroke-width': 3 }, c2);
+    T(c2, '2) القدر الكاتم ودرجة نقاء المادة', { x: 0, y: -172, size: 26, fill: SCI.C.solid, weight: 700, anchor: 'middle' });
+    const cooker = G(c2, { x: 0, y: -62, o: 0 });
+    SCI.badge(cooker, 'القدر الكاتم (حلة الضغط)', 0, -24, SCI.C.gas, { w: 490, h: 66, size: 24, sub: 'يرفع الغليان > 100°C · يوفر 70–90% من الطاقة' });
+    show(cooker, m('cooker', -0.25), 0.55);
+    const pur = G(c2, { x: 0, y: 112, o: 0 });
+    SCI.badge(pur, '180 g جلوكوز في 1 L ماء نقي', 0, -34, SCI.C.plasma, { w: 490, h: 58, size: 23 });
+    T(pur, 'الغليان يرتفع: 100°C ← 100.5°C (+0.5°C)', { x: 0, y: 34, size: 21, fill: SCI.C.energy, anchor: 'middle', weight: 700 });
+    T(pur, 'التجمد ينخفض: 0°C ← −1.86°C (−1.86°C)', { x: 0, y: 74, size: 21, fill: SCI.C.liquid, anchor: 'middle', weight: 700 });
+    show(pur, m('purity', -0.25), 0.55);
+    show(c2, m('cooker', -0.4), 0.5);
   }],
 
-  ['q1', 'اختبار سريع (1)', (m, D) => {
+  /* اختبار حسابي سريع (blanks) */
+  ['q1', 'اختبار حسابي سريع', () => {
     const p = panel(0);
-    ch_tx(p, 'أثناء انصهار الجليد أو غليان الماء النقي', 800, 100, 0.1, { size: 36 });
-    const th = SCI.thermometer(p, 800, 325, { h: 200, color: SCI.C.liquid, val: '0°C ثابتة', label: 'أثناء الانصهار' });
-    clockRun(t => th.update(0.32 + Math.sin(t) * 0.005), D, { tail: true });
+    ch_tx(p, 'احسب درجة غليان الماء بدقة في الحالتين التاليتين', 800, 108, 0.1, { size: 36 });
+    SCI.badge(p, 'قاعدة الارتفاع: −1°C لكل 300 m', 1050, 260, SCI.C.liquid, { w: 430, h: 68, size: 24 });
+    SCI.badge(p, 'قاعدة الجلوكوز: +0.5°C لكل 180 g/L', 550, 260, SCI.C.plasma, { w: 450, h: 68, size: 24 });
+    ch_tx(p, 'عند مستوى سطح البحر (0 m): درجة غليان الماء النقي = 100°C', 800, 395, 0.2, { size: 25, fill: COL.dim });
   }, {
     ask: done => quiz(BAND, [{
-      id: 'c-plateau',
-      prompt: ['لماذا تظل درجة حرارة الماء ثابتة عند 100°C أثناء غليانه رغم استمرار التسخين؟'],
-      build: choice([['تُستهلك الطاقة في إضعاف قوى التجاذب'], ['تتوقف الحرارة عن الدخول'], ['يتجمد الماء بالأسفل'], ['يفقد الماء كتلته']], 0, 'أحسنت! الطاقة تُستخدم في تغيير الحالة لا في رفع درجة الحرارة.', [null, 'التسخين مستمر.', 'لا يتجمد أثناء الغليان.', 'لا يفقد الكتلة بالتحول الفيزيائي.']),
-    }], done, 'ثبات الحرارة'),
+      id: 'c-boil-calc',
+      prompt: ['أكمل القيمتين الرقميتين التاليتين:'],
+      build: blanks([
+        {
+          parts: ['درجة غليان الماء النقي عند ارتفاع 3000 m تساوي ', { box: '90' }, ' °C'],
+          why: 'ممتاز! 3000 ÷ 300 = 10°C انخفاض، إذن 100 − 10 = 90°C.',
+          hint: 'اقسم الارتفاع 3000 على 300 لتحصل على مقدار الانخفاض، ثم اطرحه من 100.',
+        },
+        {
+          parts: ['درجة غليان 1 L ماء أُذيب فيه 180 g جلوكوز تساوي ', { box: '100.5' }, ' °C'],
+          why: 'صحيح! إضافة 180 g جلوكوز ترفع درجة الغليان بمقدار 0.5°C فتصبح 100.5°C.',
+          hint: 'أضف +0.5 إلى درجة غليان الماء النقي (100°C).',
+        },
+      ]),
+    }], done, 'حساب درجة الغليان'),
   }],
 
   ['triangle', 'مثلث تحولات المادة', (m) => {
     const p = panel(0);
-    ch_tx(p, 'تحولات المادة عمليات انعكاسية (تغير فيزيائي)', 800, 86, 0.15, { size: 40 });
-    SCI.badge(p, 'غاز (Gas)', 800, 215, SCI.C.gas, { w: 260, h: 72, size: 28 });
-    SCI.badge(p, 'صلب (Solid)', 1220, 520, SCI.C.solid, { w: 260, h: 72, size: 28 });
-    SCI.badge(p, 'سائل (Liquid)', 380, 520, SCI.C.liquid, { w: 260, h: 72, size: 28 });
+    ch_tx(p, 'تحولات المادة عمليات انعكاسية (تغير فيزيائي)', 800, 82, 0.12, { size: 40 });
+    const h2o = SCI.badge(p, 'جزيئات H₂O لا تتفكك (تغير فيزيائي)', 800, 148, SCI.C.gas, { w: 500, h: 48, size: 21, o: 0 });
+    show(h2o, m('h2o', -0.2), 0.5);
+
+    SCI.badge(p, 'غاز (Gas)', 800, 255, SCI.C.gas, { w: 250, h: 68, size: 27 });
+    SCI.badge(p, 'صلب (Solid)', 1220, 520, SCI.C.solid, { w: 250, h: 68, size: 27 });
+    SCI.badge(p, 'سائل (Liquid)', 380, 520, SCI.C.liquid, { w: 250, h: 68, size: 27 });
 
     SCI.sciArrow(p, 1085, 505, 515, 505, SCI.C.energy, 'انصهار (اكتساب)', { ly: -20, size: 22 });
     SCI.sciArrow(p, 515, 540, 1085, 540, SCI.C.liquid, 'تجمد (فقد)', { ly: 32, size: 22 });
-    SCI.sciArrow(p, 460, 470, 725, 255, SCI.C.energy, 'تبخر', { lx: -45, ly: -12, size: 22 });
-    SCI.sciArrow(p, 745, 275, 480, 490, SCI.C.liquid, 'تكثف', { lx: 42, ly: 22, size: 22 });
-    SCI.sciArrow(p, 1140, 470, 875, 255, SCI.C.energy, 'تسامي', { lx: 48, ly: -12, size: 22 });
-    SCI.sciArrow(p, 855, 275, 1120, 490, SCI.C.liquid, 'تساقط', { lx: -48, ly: 22, size: 22 });
+    SCI.sciArrow(p, 460, 470, 725, 290, SCI.C.energy, 'تبخر', { lx: -45, ly: -12, size: 22 });
+    SCI.sciArrow(p, 745, 310, 480, 490, SCI.C.liquid, 'تكثف (الندى)', { lx: 64, ly: 22, size: 21 });
+    SCI.sciArrow(p, 1140, 470, 875, 290, SCI.C.energy, 'تسامي', { lx: 48, ly: -12, size: 22 });
+    SCI.sciArrow(p, 855, 310, 1120, 490, SCI.C.liquid, 'تساقط (الصقيع)', { lx: -68, ly: 22, size: 21 });
 
-    const sb = SCI.badge(p, 'التسامي: ثلج جاف (CO₂) واليود   |   التساقط: تكوّن الصقيع', 800, 675, SCI.C.plasma, { w: 880, h: 68, size: 25, o: 0 });
+    const sb = SCI.badge(p, 'التسامي: ثلج جاف (CO₂) واليود (صلب ← غاز)', 1060, 680, SCI.C.plasma, { w: 540, h: 64, size: 22, o: 0 });
+    const dp = SCI.badge(p, 'التساقط: تكوّن الصقيع ليلاً (غاز ← صلب)', 510, 680, SCI.C.liquid, { w: 510, h: 64, size: 22, o: 0 });
     show(sb, m('subl', -0.25), 0.55);
+    show(dp, m('depos', -0.25), 0.55);
   }],
 
-  ['evap_boil', 'الغليان والتبخر وعوامله', (m) => {
+  ['evap_boil', 'الغليان والتبخر وعوامله', (m, D) => {
     const p = panel(0);
-    ch_tx(p, 'الفرق بين الغليان والتبخر', 800, 86, 0.15, { size: 40 });
-    const b1 = SCI.badge(p, 'الغليان (Boiling)', 1120, 255, SCI.C.energy, { w: 480, h: 112, size: 28, sub: 'عند درجة الغليان · كل أجزاء السائل · فقاعات', o: 0 });
-    const b2 = SCI.badge(p, 'التبخر (Evaporation)', 480, 255, SCI.C.liquid, { w: 480, h: 112, size: 28, sub: 'تحت درجة الغليان · سطح السائل فقط · بلا فقاعات', o: 0 });
-    show(b1, m('boil2', -0.2), 0.5); show(b2, m('evap', -0.2), 0.5);
+    ch_tx(p, 'الفرق بين الغليان والتبخر وعوامل معدل التبخر', 800, 78, 0.12, { size: 38 });
+    const b1 = SCI.badge(p, 'الغليان (Boiling)', 1120, 210, SCI.C.energy, { w: 520, h: 98, size: 27, sub: 'عند درجة الغليان · كل أجزاء السائل · فقاعات بخارية', o: 0 });
+    const b2 = SCI.badge(p, 'التبخر (Evaporation)', 480, 210, SCI.C.liquid, { w: 520, h: 98, size: 27, sub: 'تحت درجة الغليان · سطح السائل فقط · بلا فقاعات', o: 0 });
+    show(b1, m('boil2', -0.2), 0.5);
+    show(b2, m('evap', -0.2), 0.5);
 
-    ch_tx(p, 'العوامل التي تزيد معدل التبخر:', 800, 395, m('evap', 1.2), { size: 28, fill: SCI.C.gas });
-    [['رفع الحرارة', 1240, SCI.C.energy], ['زيادة مساحة السطح', 945, SCI.C.solid], ['زيادة سرعة الرياح', 655, SCI.C.liquid], ['تقليل الرطوبة', 360, SCI.C.plasma]].forEach(([t, x, c]) => {
-      const card = SCI.badge(p, t, x, 485, c, { w: 265, h: 74, size: 22, o: 0 });
-      show(card, m('evap', 1.8), 0.5);
-    });
-    const app = SCI.badge(p, 'تطبيقات: دورة الماء في الطبيعة · تصنيع القهوة الفورية بهواء جاف (~250°C)', 800, 650, SCI.C.gas, { w: 1020, h: 72, size: 24, o: 0 });
+    const cmp = SCI.evapCompare(p, 800, 445);
+    put(cmp.el, { o: 0 });
+    show(cmp.el, m('factors', -0.25), 0.55);
+
+    const app = SCI.badge(p, 'تطبيقات: دورة الماء في الطبيعة · تصنيع القهوة الفورية بهواء جاف (~250°C)', 800, 670, SCI.C.gas, { w: 1060, h: 66, size: 23, o: 0 });
     show(app, m('coffee', -0.25), 0.55);
+    clockRun(t => cmp.update(t), D, { tail: true });
+  }],
+
+  ['why_apply', 'علّل وقراءة المنحنيات', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'أهم أسئلة «علّل» و«منحنى التبريد» في الدرس الثاني', 800, 88, 0.12, { size: 40, fill: SCI.C.solid });
+    ch_examCard(p, 1175, 290, 690, 185, 'علّل (1)', 'لماذا تجف الملابس نهاراً في يوم مشمس عاصف أسرع؟', 'لأن ارتفاع الحرارة والتيارات الهوائية يزيدان معدل التبخر.', SCI.C.energy, m('c1', -0.2));
+    ch_examCard(p, 425, 290, 690, 185, 'علّل (2)', 'لماذا نشعر بالضيق في الجو الحار الرطب؟', 'ارتفاع الرطوبة يبطئ تبخر العرق فيقل تبريد الجسم.', SCI.C.plasma, m('c2', -0.2));
+    ch_examCard(p, 1175, 530, 690, 185, 'علّل (3)', 'لماذا ترجّح كفة ميزان عليها وعاء ثلج بعد دقائق؟', 'بسبب تكاثف بخار الماء من الهواء على السطح الخارجي البارد.', SCI.C.liquid, m('c3', -0.2));
+    ch_examCard(p, 425, 530, 690, 185, 'منحنى التبريد', 'متى يفقد الماء حرارة من \u206630°C\u2069 إلى \u20660°C\u2069 ثم \u2066−10°C\u2069؟', 'يفقد حرارة في جميع المقاطع (التبريد، الثبات، والجليد).', SCI.C.gas, m('c4', -0.2));
   }],
 
   ['q2', 'اختبار سريع (2)', () => {
     const p = panel(0);
     ch_tx(p, 'صنّف كل تحول: اكتساب حرارة أم فقد حرارة؟', 800, 120, 0.1, { size: 38 });
-    SCI.badge(p, 'اكتساب حرارة', 1060, 260, SCI.C.energy, { w: 320, h: 70, size: 26 });
-    SCI.badge(p, 'فقد حرارة', 540, 260, SCI.C.liquid, { w: 320, h: 70, size: 26 });
+    SCI.badge(p, 'اكتساب حرارة (تضعف قوى التجاذب)', 1060, 260, SCI.C.energy, { w: 430, h: 68, size: 23 });
+    SCI.badge(p, 'فقد حرارة (تزداد قوى التجاذب)', 540, 260, SCI.C.liquid, { w: 430, h: 68, size: 23 });
   }, {
     ask: done => quiz(BAND, [{
       id: 'c-phase',
       prompt: ['صنّف تحولات المادة التالية:'],
       build: grid([
-        { parts: ['التسامي (صلب ← غاز)'], ans: ['g'], why: 'يحتاج امتصاص طاقة لإضعاف التجاذب.' },
+        { parts: ['التسامي (صلب ← غاز مباشرة)'], ans: ['g'], why: 'يحتاج امتصاص طاقة لإضعاف التجاذب.' },
         { parts: ['التكثف (غاز ← سائل)'], ans: ['l'], why: 'يطلق الغاز حرارة فيتحول لسائل.' },
-        { parts: ['التساقط (غاز ← صلب)'], ans: ['l'], why: 'يفقد الغاز حرارة فيتجمد مباشرة كالصقيع.' },
+        { parts: ['التساقط (غاز ← صلب مباشرة)'], ans: ['l'], why: 'يفقد الغاز حرارة فيتجمد مباشرة كالصقيع.' },
+        { parts: ['الانصهار (صلب ← سائل)'], ans: ['g'], why: 'يمتص الصلب حرارة ليتحول إلى سائل.' },
       ], [['g', 'اكتساب', SCI.C.energy, '1'], ['l', 'فقد', SCI.C.liquid, '2']], { multi: false, text: true }),
     }], done, 'تحولات المادة'),
   }],
 
+  /* مختبر تفاعلي للماء والضغط والنقاء */
+  ['lab', 'مختبر تفاعلي: منحنى التسخين', (m, D) => {
+    const p = panel(0);
+    ch_tx(p, 'مختبر تسخين الماء: غيّر الحرارة والارتفاع والنقاء', 800, 74, 0.1, { size: 36, fill: SCI.C.energy });
+    const sim = SCI.heatingLab(p, 800, 355, 1180, 450);
+    S.hLab = sim;
+    clockRun(t => sim.update(t), D, { tail: true });
+  }, {
+    ask: SCI_STUDY.labAsk({
+      title: 'منحنى تسخين الماء',
+      prompt: 'جرّب تغيير الارتفاع (الضغط الجوي) وتفعيل إضافة الجلوكوز وشاهد انزياح خطَّي الانصهار والغليان.',
+      initial: { heat: 46, atm: 'sea', glucose: false },
+      readout: s => {
+        if (!S.hLab) return '';
+        const { mp, bp } = S.hLab.thresholds(s);
+        const curT = S.hLab.tempAt(s.heat, mp, bp);
+        return `الانصهار \u2066${mp}°C\u2069 · الغليان \u2066${bp}°C\u2069 · الحرارة الحالية \u2066${curT.toFixed(1)}°C\u2069`;
+      },
+      controls: [
+        { type: 'range', key: 'heat', label: 'التسخين:', min: 0, max: 100, step: 2, unit: '%' },
+        { type: 'pills', key: 'atm', label: 'الضغط:', options: [
+          ['sea', 'مستوى البحر', SCI.C.liquid],
+          ['mtn', 'جبل 3000 m', SCI.C.solid],
+          ['cooker', 'قدر كاتم', SCI.C.energy],
+        ] },
+        { type: 'toggle', key: 'glucose', label: 'الجلوكوز:', onText: 'محلول جلوكوز ✓', offText: 'ماء نقي' },
+      ],
+      onChange: s => { if (S.hLab) S.hLab.setState(s); },
+    }),
+  }],
+
+  /* اختبار بصري: اضغط على الإناء الذي يحتفظ بأكبر كمية ماء */
+  ['q3', 'تحدٍ بصري: أثر الرطوبة والمساحة', () => {
+    const p = panel(0);
+    ch_tx(p, 'ثلاثة أوانٍ بها نفس كمية الماء (200 mL) — بعد 24 ساعة في نفس الغرفة', 800, 92, 0.1, { size: 34 });
+
+    // إناء 0: ضيق مكشوف (يمين)
+    const v0 = G(p, { x: 1180, y: 390 });
+    mk('rect', { x: -55, y: -120, width: 110, height: 220, rx: 12, fill: 'rgba(180,224,248,0.12)', stroke: SCI.C.glassStroke, 'stroke-width': 4 }, v0);
+    mk('rect', { x: -49, y: -10, width: 98, height: 104, rx: 6, fill: SCI.C.liquid, 'fill-opacity': 0.6 }, v0);
+    T(v0, 'إناء ضيق مكشوف', { x: 0, y: 145, size: 24, fill: COL.chalk, weight: 700, anchor: 'middle' });
+
+    // إناء 1: واسع مكشوف (وسط)
+    const v1 = G(p, { x: 800, y: 390 });
+    mk('rect', { x: -125, y: -40, width: 250, height: 140, rx: 14, fill: 'rgba(180,224,248,0.12)', stroke: SCI.C.glassStroke, 'stroke-width': 4 }, v1);
+    mk('rect', { x: -118, y: 30, width: 236, height: 64, rx: 6, fill: SCI.C.liquid, 'fill-opacity': 0.6 }, v1);
+    T(v1, 'إناء واسع مكشوف', { x: 0, y: 145, size: 24, fill: COL.chalk, weight: 700, anchor: 'middle' });
+
+    // إناء 2: مغطى بناقوس زجاجي (يسار) — الصحيح
+    const v2 = G(p, { x: 420, y: 390 });
+    mk('path', { d: 'M -130 100 A 130 170 0 0 1 130 100 Z', fill: 'rgba(199,125,255,0.1)', stroke: SCI.C.plasma, 'stroke-width': 4 }, v2);
+    mk('rect', { x: -75, y: -15, width: 150, height: 112, rx: 10, fill: 'rgba(180,224,248,0.15)', stroke: SCI.C.glassStroke, 'stroke-width': 3.5 }, v2);
+    mk('rect', { x: -68, y: 12, width: 136, height: 78, rx: 6, fill: SCI.C.liquid, 'fill-opacity': 0.65 }, v2);
+    T(v2, 'مغطى بناقوس زجاجي', { x: 0, y: 145, size: 24, fill: SCI.C.plasma, weight: 700, anchor: 'middle' });
+
+    S.q3Vessels = [
+      { el: v0, box: [1085, 240, 190, 325], label: 'إناء ضيق مكشوف' },
+      { el: v1, box: [655, 325, 290, 240], label: 'إناء واسع مكشوف' },
+      { el: v2, box: [275, 200, 290, 365], label: 'مغطى بناقوس زجاجي' },
+    ];
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'c-vessel-pick',
+      prompt: ['اضغط مباشرة على الإناء الذي يحتفظ بأكبر كمية ماء بعد 24 ساعة:'],
+      build: pickEls(
+        S.q3Vessels,
+        2,
+        'إجابة رائعة! الناقوس الزجاجي يحبس بخار الماء فترتفع الرطوبة ويتوقف التبخر تقريباً، فتبقى أكبر كمية ماء.',
+        i => i === 0
+          ? 'الإناء الضيق أبطأ من الواسع، لكنه مكشوف للهواء لذا سيستمر بالتبخر أكثر من المغطى.'
+          : 'الإناء الواسع المكشوف له أكبر مساحة سطح معرضة للهواء، فيفقد الماء بأسرع معدل!'
+      ),
+    }], done, 'تحدٍ بصري'),
+  }],
+
   ['wrap', 'ملخص الدرس', (m) => {
     const p = panel(0);
-    ch_tx(p, 'ملخص تغير حالات المادة', 800, 118, 0.15, { size: 44 });
+    ch_tx(p, 'ملخص تغير حالات المادة', 800, 112, 0.15, { size: 44 });
     [
       ['تثبت الحرارة عند الانصهار (0°C) والغليان (100°C) لإضعاف قوى التجاذب.', 'w1', SCI.C.energy],
       ['الضغط الجوي والنقاء يغيران درجتي الانصهار والغليان كالقدر الكاتم.', 'w2', SCI.C.liquid],
       ['التسامي يحول الصلب لغاز مباشرة، والتساقط عكسه كالصقيع.', 'w3', SCI.C.plasma],
       ['التبخر عند السطح فقط ويتأثر بالحرارة والمساحة والرياح والرطوبة.', 'w4', SCI.C.gas],
     ].forEach(([str, mark, col], i) => {
-      const g = G(p, { x: 24, y: 265 + i * 136, o: 0 });
-      mk('rect', { x: 160, y: -44, width: 1280, height: 88, rx: 22, fill: '#182530', stroke: col, 'stroke-width': 2.5 }, g);
+      const g = G(p, { x: 24, y: 250 + i * 126, o: 0 });
+      mk('rect', { x: 160, y: -42, width: 1280, height: 84, rx: 22, fill: '#182530', stroke: col, 'stroke-width': 2.5 }, g);
       mk('circle', { cx: 1382, cy: 0, r: 28, fill: col }, g);
       T(g, String(i + 1), { x: 1382, y: 10, size: 30, fill: '#0e161d', weight: 800, anchor: 'middle' });
       T(g, str, { x: 1324, y: 10, size: 28, fill: COL.chalk, weight: 600, anchor: 'end' });
       tw(g, { o: 1, x: 0 }, m(mark, -0.15), 0.55, out);
     });
+    const tip = SCI.badge(p, '📘 تذكير: افتح زر «ملخص وقوانين» لمراجعة الجدول الكامل وأسئلة علّل', 800, 760, SCI.C.solid, { w: 860, h: 60, size: 23, o: 0 });
+    show(tip, m('w4', 0.4), 0.55);
   }],
 
   ['final1', 'تقييم تغير حالات المادة', () => { panel(0); }, {
@@ -166,6 +365,10 @@ const BEATS = [
         build: choice([['بسبب تكاثف بخار الماء على السطح الخارجي البارد'], ['لأن الثلج يزيد كتلة نفسه'], ['بسبب تبخر الزجاج'], ['لا تتغير أبداً']], 0, 'رائع! يبرد البخار الملامس للوعاء فيتكثف قطرات ماء تزيد الكتلة.', [null, 'لا يصنع مادة.', 'الزجاج لا يتبخر.', 'تتغير بسبب التكثف.']) },
       { id: 'p-hum', prompt: ['أي عامل مما يلي يقلل من سرعة تبخر الماء؟'],
         build: choice([['زيادة نسبة الرطوبة في الهواء'], ['رفع درجة الحرارة'], ['زيادة مساحة السطح'], ['زيادة سرعة الرياح']], 0, 'أحسنت! الهواء المشبع بالبخار يبطئ التبخر.', [null, 'يزيد التبخر.', 'يزيد التبخر.', 'يزيد التبخر.']) },
+      { id: 'p-cool', prompt: ['في منحنى تبريد الماء من 30°C إلى 0°C (ثبات عند التجمد) ثم إلى −10°C، في أي المقاطع يفقد الماء حرارة؟'],
+        build: choice([['في جميع المقاطع الثلاثة (التبريد، الثبات، والجليد)'], ['في مقطع التبريد السائل فقط'], ['في مقطع الثبات عند 0°C فقط'], ['لا يفقد حرارة أثناء التجمد']], 0, 'ممتاز! الفقد الحراري مستمر طوال التبريد، وأثناء التجمد يُستهلك لتقوية قوى التجاذب.', [null, 'يفقد حرارة أيضاً أثناء التجمد وتبريد الجليد.', 'يفقد في جميع المقاطع.', 'التجمد عملية فقد حرارة بالأساس.']) },
+      { id: 'p-state', prompt: ['مادة نقية درجة انصهارها −10°C ودرجة غليانها 78°C. ما حالتها الفيزيائية عند درجة 100°C؟'],
+        build: choice([['غازية'], ['سائلة'], ['صلبة'], ['صلب + سائل']], 0, 'صحيح! لأن 100°C أعلى من درجة غليانها (78°C) فتكون في الحالة الغازية.', [null, 'تكون سائلة بين −10°C و78°C فقط.', 'تكون صلبة تحت −10°C فقط.', 'تكون خليطاً عند −10°C فقط.']) },
     ], done, 'تقييم الدرس الثاني'),
   }],
 

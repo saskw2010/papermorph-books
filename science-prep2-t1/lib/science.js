@@ -1053,5 +1053,622 @@ window.SCI = (() => {
     };
   }
 
-  return { C, badge, sciArrow, beaker, iceDish, pouringLiquid, balloon, syringe, plasticBottle, particleBox, brownianBox, plasmaChamber, chloroplast, mitochondria, tectonicScene, crystalLattice, graphBox, testTube, moleculeScene, scaleBalance, thermometer, heatModes };
+  // مختبر الجسيمات والضغط والحرارة التفاعلي (ch01 - lab)
+  function particleLab(parent, x, y, w = 1040, h = 440) {
+    const g = G(parent, { x, y });
+    mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx: 24, fill: '#101a22', stroke: C.edge, 'stroke-width': 3 }, g);
+
+    // الأسطوانة الزجاجية على اليمين (58% عرض)
+    const cx = 190, cy = 22, cw = 500, ch = 310;
+    const topLim = cy - ch / 2, botLim = cy + ch / 2;
+
+    mk('rect', { x: cx - cw / 2 - 12, y: topLim - 12, width: cw + 24, height: ch + 24, rx: 20, fill: '#0b141c', stroke: C.glassStroke, 'stroke-width': 3.5 }, g);
+    const fillZone = mk('rect', { x: cx - cw / 2 + 4, y: topLim + 50, width: cw - 8, height: ch - 54, rx: 10, fill: C.solid, 'fill-opacity': 0.14 }, g);
+    const piston = G(g, {});
+    const pHead = mk('rect', { x: cx - cw / 2 + 4, y: topLim + 26, width: cw - 8, height: 22, rx: 6, fill: '#3f586b', stroke: '#9cc2d9', 'stroke-width': 2 }, piston);
+    mk('rect', { x: cx - 12, y: topLim - 46, width: 24, height: 72, rx: 4, fill: '#b8cedb' }, piston);
+    mk('rect', { x: cx - 72, y: topLim - 58, width: 144, height: 18, rx: 8, fill: '#e6f0f5', stroke: '#88a4b8', 'stroke-width': 1.5 }, piston);
+    void pHead;
+
+    const pLayer = G(g, {});
+    const r = rng(707);
+    const parts = Array.from({ length: 18 }, (_, i) => {
+      const ig = G(pLayer, {});
+      const circle = mk('circle', { r: 12, fill: C.solid, stroke: '#fff', 'stroke-width': 1.5 }, ig);
+      const sign = T(ig, '+', { x: 0, y: 6, size: 18, fill: '#101a22', weight: 800, anchor: 'middle', o: 0 });
+      const elDot = mk('circle', { r: 5.5, fill: C.liquid, stroke: '#e8faff', 'stroke-width': 1.2, o: 0 }, pLayer);
+      return {
+        ig, circle, sign, elDot,
+        ix: i % 6, iy: Math.floor(i / 6),
+        u: r() * 2 - 1, v: r(),
+        vx: (r() > 0.5 ? 1 : -1) * (80 + r() * 85),
+        vy: (r() > 0.5 ? 1 : -1) * (70 + r() * 75),
+        evx: (r() > 0.5 ? 1 : -1) * (170 + r() * 110),
+        evy: (r() > 0.5 ? 1 : -1) * (140 + r() * 95),
+        ph: r() * 6.28,
+      };
+    });
+
+    // لوحة القراءات الحية على اليسار
+    const info = G(g, { x: -300, y: 0 });
+    mk('rect', { x: -185, y: -176, width: 370, height: 352, rx: 20, fill: '#15222d', stroke: C.edge, 'stroke-width': 2.5 }, info);
+    const stTitle = T(info, 'الحالة الصلبة', { x: 0, y: -124, size: 30, fill: C.solid, weight: 800, anchor: 'middle' });
+    const stAttr = T(info, 'شكل ثابت · حجم ثابت', { x: 0, y: -82, size: 21, fill: C.dim, weight: 600, anchor: 'middle' });
+
+    const volLbl = T(info, 'الحجم: 100%', { x: 155, y: -22, size: 23, fill: C.chalk, weight: 700, anchor: 'end' });
+    const compLbl = T(info, 'غير قابل للانضغاط', { x: 155, y: 18, size: 21, fill: C.solid, weight: 700, anchor: 'end' });
+    T(info, 'متوسط سرعة الجسيمات:', { x: 155, y: 68, size: 20, fill: C.dim, weight: 600, anchor: 'end' });
+    mk('rect', { x: -155, y: 86, width: 310, height: 22, rx: 11, fill: '#0c151c' }, info);
+    const spdBar = mk('rect', { x: 155, y: 86, width: 0, height: 22, rx: 11, fill: C.gas }, info);
+    const noteLbl = T(info, 'تهتز في مكانها · تجاذب قوي جداً', { x: 0, y: 144, size: 19, fill: C.chalk, weight: 600, anchor: 'middle' });
+    void volLbl;
+
+    let st = { mode: 'solid', temp: 20, press: 0 };
+
+    function tri(val, lim) {
+      const span = lim * 2;
+      const p = ((val + lim) % (span * 2) + span * 2) % (span * 2);
+      return p <= span ? p - lim : span - (p - span) - lim;
+    }
+
+    function applyMeta() {
+      const isGas = st.mode === 'gas' || st.mode === 'plasma';
+      const effPress = isGas ? Math.max(0, Math.min(0.6, st.press / 100)) : 0;
+      const col = st.mode === 'solid' ? C.solid : st.mode === 'liquid' ? C.liquid : st.mode === 'gas' ? C.gas : C.plasma;
+      const meta = {
+        solid: ['الحالة الصلبة (Solid)', 'شكل ثابت · حجم ثابت', 'تهتز في موضعها · تجاذب قوي جداً'],
+        liquid: ['الحالة السائلة (Liquid)', 'شكل الإناء · حجم ثابت', 'تنزلق بحرية · متماسكة نسبياً'],
+        gas: ['الحالة الغازية (Gas)', 'شكل وحجم الإناء (مائع)', 'حركة عشوائية سريعة · مسافات كبيرة'],
+        plasma: ['حالة البلازما (Plasma)', 'أيونات (+) وإلكترونات حرة', 'توصيل كهربائي فائق · غاز متأين'],
+      }[st.mode];
+
+      stTitle.textContent = meta[0];
+      stTitle.setAttribute('fill', col);
+      stAttr.textContent = meta[1];
+      noteLbl.textContent = meta[2];
+      fillZone.setAttribute('fill', col);
+      fillZone.setAttribute('fill-opacity', (isGas ? 0.12 + effPress * 0.25 : 0.22).toFixed(2));
+      volLbl.textContent = `الحجم داخل الأسطوانة: ${Math.round((1 - effPress) * 100)}%`;
+      if (isGas) {
+        compLbl.textContent = st.press > 5 ? `انضغطت بنسبة ${Math.round(effPress * 100)}% ✓` : 'قابلة للانضغاط (ارفع الضغط)';
+        compLbl.setAttribute('fill', C.gas);
+      } else {
+        compLbl.textContent = st.press > 5 ? 'لا ينضغط تقريباً (حجم ثابت)!' : 'غير قابلة للانضغاط تقريباً';
+        compLbl.setAttribute('fill', st.press > 5 ? C.energy : C.solid);
+      }
+
+      const spdBase = st.mode === 'solid' ? 0.18 : st.mode === 'liquid' ? 0.42 : st.mode === 'gas' ? 0.72 : 0.92;
+      const spd = Math.min(1, spdBase * (0.65 + (st.temp / 100) * 0.75));
+      const bw = 310 * spd;
+      spdBar.setAttribute('x', (155 - bw).toFixed(1));
+      spdBar.setAttribute('width', bw.toFixed(1));
+      spdBar.setAttribute('fill', col);
+
+      const pistonDy = effPress * (ch - 115);
+      piston.setAttribute('transform', `translate(0, ${pistonDy.toFixed(1)})`);
+      fillZone.setAttribute('y', (topLim + 50 + pistonDy).toFixed(1));
+      fillZone.setAttribute('height', Math.max(60, ch - 54 - pistonDy).toFixed(1));
+    }
+
+    function setState(next) {
+      st = Object.assign({}, st, next || {});
+      applyMeta();
+    }
+
+    function update(t) {
+      const isGas = st.mode === 'gas' || st.mode === 'plasma';
+      const effPress = isGas ? Math.max(0, Math.min(0.6, st.press / 100)) : 0;
+      const pistonDy = effPress * (ch - 115);
+      const yMin = topLim + 66 + pistonDy;
+      const yMax = botLim - 20;
+      const xMin = cx - cw / 2 + 24;
+      const xMax = cx + cw / 2 - 24;
+      const tempFactor = 0.5 + (st.temp / 100) * 1.45;
+      const col = st.mode === 'solid' ? C.solid : st.mode === 'liquid' ? C.liquid : st.mode === 'gas' ? C.gas : C.plasma;
+
+      parts.forEach(p => {
+        p.circle.setAttribute('fill', st.mode === 'plasma' ? C.solid : col);
+        p.sign.setAttribute('opacity', st.mode === 'plasma' ? '1' : '0');
+        p.elDot.setAttribute('opacity', st.mode === 'plasma' ? '1' : '0');
+
+        let px, py;
+        if (st.mode === 'solid') {
+          const sx = cx - 140 + p.ix * 56;
+          const sy = botLim - 42 - p.iy * 56;
+          const amp = 1.8 + (st.temp / 100) * 6.5;
+          px = sx + Math.sin(t * 10 * tempFactor + p.ph) * amp;
+          py = sy + Math.cos(t * 11 * tempFactor + p.ph * 1.3) * amp;
+        } else if (st.mode === 'liquid') {
+          const sx = cx - 190 + p.ix * 76 + (p.iy % 2 ? 18 : -10);
+          const sy = botLim - 34 - p.iy * 44;
+          px = Math.max(xMin, Math.min(xMax, sx + Math.sin(t * 1.7 * tempFactor + p.ph) * 34));
+          py = Math.max(botLim - 150, Math.min(yMax, sy + Math.cos(t * 1.5 * tempFactor + p.ph * 1.2) * 16));
+        } else {
+          const hx = (xMax - xMin) / 2;
+          const hy = Math.max(24, (yMax - yMin) / 2);
+          const midY = (yMin + yMax) / 2;
+          const spd = tempFactor * (st.mode === 'plasma' ? 1.2 : 1.0);
+          px = cx + tri(p.u * hx + p.vx * t * spd, hx);
+          py = midY + tri((p.v * 2 - 1) * hy + p.vy * t * spd, hy);
+          if (st.mode === 'plasma') {
+            const ex = cx + tri(p.u * hx + p.evx * t * spd, hx);
+            const ey = midY + tri((p.v * 2 - 1) * hy + p.evy * t * spd, hy);
+            p.elDot.setAttribute('cx', ex.toFixed(1));
+            p.elDot.setAttribute('cy', ey.toFixed(1));
+          }
+        }
+        p.ig.setAttribute('transform', `translate(${px.toFixed(1)}, ${py.toFixed(1)})`);
+      });
+    }
+
+    applyMeta();
+    update(0);
+    return { el: g, setState, update, get state() { return st; } };
+  }
+
+  // مختبر منحنى تسخين الماء والضغط والنقاء (ch02 - lab)
+  function heatingLab(parent, x, y, w = 1160, h = 460) {
+    const g = G(parent, { x, y });
+    mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx: 24, fill: '#101a22', stroke: C.edge, 'stroke-width': 3 }, g);
+
+    // 1) المنحنى على اليسار
+    const gx = -260, gy = 10, gw = 540, gh = 330;
+    mk('rect', { x: gx - gw / 2, y: gy - gh / 2, width: gw, height: gh, rx: 18, fill: '#0d161d', stroke: C.edge, 'stroke-width': 2 }, g);
+    const ox = gx - gw / 2 + 64, oy = gy + gh / 2 - 48, pw = gw - 96, ph = gh - 92;
+    mk('line', { x1: ox, y1: oy, x2: ox + pw, y2: oy, stroke: C.dim, 'stroke-width': 2.5 }, g);
+    mk('line', { x1: ox, y1: oy, x2: ox, y2: oy - ph, stroke: C.dim, 'stroke-width': 2.5 }, g);
+    T(g, 'منحنى تسخين الماء (درجة الحرارة °C × الطاقة)', { x: gx, y: gy - gh / 2 + 28, size: 21, fill: C.chalk, weight: 700, anchor: 'middle' });
+    T(g, 'الطاقة الحرارية المضافة', { x: ox + pw / 2, y: gy + gh / 2 - 14, size: 17, fill: C.dim, anchor: 'middle' });
+
+    const curvePath = mk('path', { fill: 'none', stroke: C.energy, 'stroke-width': 4.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
+    const refPath = mk('path', { fill: 'none', stroke: C.dim, 'stroke-width': 2, 'stroke-dasharray': '6 6', 'stroke-opacity': 0.45 }, g);
+    const dot = mk('circle', { r: 9.5, fill: '#ffe066', stroke: '#101a22', 'stroke-width': 3 }, g);
+    const lblMelt = T(g, '0°C', { x: ox - 10, y: oy - 60, size: 17, fill: C.liquid, weight: 700, anchor: 'end' });
+    const lblBoil = T(g, '100°C', { x: ox - 10, y: oy - 160, size: 17, fill: C.solid, weight: 700, anchor: 'end' });
+
+    // 2) الكأس المتحرك في المنتصف
+    const bx = 220, by = 18;
+    const bk = beaker(g, bx, by, 210, 250, { liquidFrac: 0.65, liquidColor: C.liquid, liquidOpacity: 0.38 });
+    const iceGroup = G(g, { x: bx, y: by + 62 });
+    const ice1 = mk('polygon', { points: '-52,0 -24,-22 4,0 -24,18', fill: '#a8e6ff', stroke: '#eaf8ff', 'stroke-width': 2 }, iceGroup);
+    const ice2 = mk('polygon', { points: '-6,4 22,-18 50,4 22,22', fill: '#7fd0f5', stroke: '#eaf8ff', 'stroke-width': 2 }, iceGroup);
+    const ice3 = mk('polygon', { points: '-26,-16 4,-38 30,-16 4,4', fill: '#c8f1ff', stroke: '#eaf8ff', 'stroke-width': 2 }, iceGroup);
+    const flame = mk('path', { d: `M ${bx} ${by + 165} Q ${bx - 24} ${by + 145} ${bx} ${by + 128} Q ${bx + 24} ${by + 145} ${bx} ${by + 165} Z`, fill: '#ff7043', stroke: '#ffe066', 'stroke-width': 2 }, g);
+    const bubbles = Array.from({ length: 12 }, (_, i) => ({
+      el: mk('circle', { r: 4 + (i % 3) * 1.8, fill: '#dff7ff', stroke: '#ffffff', 'stroke-width': 1, 'fill-opacity': 0 }, g),
+      bx: bx - 64 + (i % 5) * 32, ph: i * 0.19,
+    }));
+    const steam = Array.from({ length: 5 }, (_, i) => ({
+      el: mk('path', { fill: 'none', stroke: '#cdeeff', 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-opacity': 0 }, g),
+      sx: bx - 56 + i * 28, ph: i * 0.25,
+    }));
+    const phaseBadge = badge(g, 'ماء سائل', bx, -155, C.liquid, { w: 280, h: 52, size: 23 });
+    const phaseTx = phaseBadge.querySelector('text');
+
+    // 3) الترمومتر على اليمين
+    const th = thermometer(g, 455, 16, { h: 265, color: C.energy, val: '20°C', label: 'درجة الحرارة' });
+
+    let st = { heat: 42, atm: 'sea', glucose: false };
+
+    function thresholds(s) {
+      let mp = 0, bp = 100;
+      if (s.atm === 'mtn') { mp = 0; bp = 90; }
+      else if (s.atm === 'cooker') { mp = -0.5; bp = 112; }
+      if (s.glucose) { mp -= 1.86; bp += 0.5; }
+      return { mp: +mp.toFixed(2), bp: +bp.toFixed(1) };
+    }
+
+    function tempAt(heat, mp, bp) {
+      if (heat <= 16) return -30 + (heat / 16) * (mp - (-30));
+      if (heat <= 36) return mp;
+      if (heat <= 64) return mp + ((heat - 36) / 28) * (bp - mp);
+      if (heat <= 84) return bp;
+      return bp + ((heat - 84) / 16) * (138 - bp);
+    }
+
+    function phaseAt(heat) {
+      if (heat < 16) return ['solid', 'صلب (جليد)', C.liquid];
+      if (heat <= 36) return ['melt', 'انصهار (صلب + سائل)', '#7ec8eb'];
+      if (heat < 64) return ['liquid', 'سائل (ماء يسخن)', C.liquid];
+      if (heat <= 84) return ['boil', 'غليان (سائل + بخار)', C.energy];
+      return ['gas', 'غاز (بخار ماء ساخن)', C.gas];
+    }
+
+    function ptXY(u, temp) {
+      const clampedT = Math.max(-40, Math.min(145, temp));
+      return [ox + (u / 100) * pw, oy - ((clampedT - (-40)) / 185) * ph];
+    }
+
+    function rebuild() {
+      const { mp, bp } = thresholds(st);
+      const pts = [[0, -30], [16, mp], [36, mp], [64, bp], [84, bp], [100, 138]];
+      curvePath.setAttribute('d', 'M ' + pts.map(([u, t]) => ptXY(u, t).map(n => n.toFixed(1)).join(' ')).join(' L '));
+
+      const rPts = [[0, -30], [16, 0], [36, 0], [64, 100], [84, 100], [100, 138]];
+      refPath.setAttribute('d', 'M ' + rPts.map(([u, t]) => ptXY(u, t).map(n => n.toFixed(1)).join(' ')).join(' L '));
+
+      const [, yMp] = ptXY(0, mp);
+      const [, yBp] = ptXY(0, bp);
+      lblMelt.textContent = `${mp}°C`;
+      lblMelt.setAttribute('y', (yMp + 6).toFixed(1));
+      lblBoil.textContent = `${bp}°C`;
+      lblBoil.setAttribute('y', (yBp + 6).toFixed(1));
+
+      const curT = tempAt(st.heat, mp, bp);
+      const [dx, dy] = ptXY(st.heat, curT);
+      dot.setAttribute('cx', dx.toFixed(1));
+      dot.setAttribute('cy', dy.toFixed(1));
+
+      const [phKey, phLabel, phCol] = phaseAt(st.heat);
+      if (phaseTx) phaseTx.textContent = phLabel;
+      const rect = phaseBadge.querySelector('rect');
+      if (rect) rect.setAttribute('stroke', phCol);
+
+      th.update((curT + 40) / 180, `${curT.toFixed(1).replace(/\.0$/, '')}°C`);
+
+      // مستوى السائل والجليد داخل الكأس
+      const liqShow = phKey === 'solid' ? 0.05 : phKey === 'melt' ? 0.35 + ((st.heat - 16) / 20) * 0.32 : phKey === 'liquid' ? 0.67 : phKey === 'boil' ? 0.67 - ((st.heat - 64) / 20) * 0.35 : 0.1;
+      const fullH = 226 * liqShow;
+      bk.liqRect.setAttribute('y', (bk.bottomY - fullH).toFixed(1));
+      bk.liqRect.setAttribute('height', Math.max(4, fullH).toFixed(1));
+      bk.meniscus.setAttribute('cy', (bk.bottomY - fullH + 3).toFixed(1));
+      bk.liqRect.setAttribute('fill-opacity', phKey === 'solid' ? '0.08' : phKey === 'gas' ? '0.16' : '0.45');
+      const iceScale = phKey === 'solid' ? 1 : phKey === 'melt' ? Math.max(0.25, 1 - (st.heat - 16) / 24) : 0;
+      iceGroup.setAttribute('opacity', iceScale > 0 ? '1' : '0');
+      iceGroup.setAttribute('transform', `translate(${bx}, ${by + 62}) scale(${iceScale.toFixed(2)})`);
+      void ice1; void ice2; void ice3;
+    }
+
+    function setState(next) {
+      st = Object.assign({}, st, next || {});
+      rebuild();
+    }
+
+    function update(t) {
+      const [phKey] = phaseAt(st.heat);
+      const boilOn = phKey === 'boil' ? 1 : phKey === 'gas' ? 0.4 : 0;
+      const steamOn = phKey === 'boil' ? 0.85 : phKey === 'gas' ? 0.95 : phKey === 'liquid' && st.heat > 50 ? 0.35 : 0;
+      const fs = 0.85 + (st.heat / 100) * 0.35 + Math.sin(t * 11) * 0.08;
+      flame.setAttribute('transform', `translate(${bx}, ${by + 160}) scale(${fs.toFixed(2)}) translate(${-bx}, ${-(by + 160)})`);
+      flame.setAttribute('opacity', st.heat > 3 ? '0.95' : '0.25');
+
+      bubbles.forEach(b => {
+        const f = (t * 0.9 + b.ph) % 1;
+        b.el.setAttribute('cx', (b.bx + Math.sin(t * 5 + b.ph * 8) * 6).toFixed(1));
+        b.el.setAttribute('cy', (by + 98 - f * 135).toFixed(1));
+        b.el.setAttribute('fill-opacity', (boilOn * 0.85 * (1 - f * 0.5)).toFixed(2));
+      });
+      steam.forEach(s => {
+        const f = (t * 0.55 + s.ph) % 1;
+        const y0 = by - 90 - f * 70;
+        const d = `M ${s.sx} ${y0.toFixed(1)} Q ${s.sx - 10} ${(y0 - 18).toFixed(1)} ${s.sx} ${(y0 - 34).toFixed(1)}`;
+        s.el.setAttribute('d', d);
+        s.el.setAttribute('stroke-opacity', (steamOn * (1 - f) * 0.78).toFixed(2));
+      });
+    }
+
+    rebuild();
+    update(0);
+    return { el: g, setState, update, thresholds, tempAt, phaseAt };
+  }
+
+  // أربع بطاقات مقارنة متحركة لعوامل معدل التبخر (ch02 - evap_boil)
+  function evapCompare(parent, x, y) {
+    const g = G(parent, { x, y });
+    const items = [
+      { title: '1) درجة الحرارة', fast: 'شمس ساخنة ↑', slow: 'ظل بارد ↓', col: C.energy, cx: 480 },
+      { title: '2) مساحة السطح', fast: 'طبق واسع ↑', slow: 'كوب ضيق ↓', col: C.solid, cx: 160 },
+      { title: '3) سرعة الرياح', fast: 'هواء متحرك ↑', slow: 'هواء ساكن ↓', col: C.liquid, cx: -160 },
+      { title: '4) الرطوبة', fast: 'هواء جاف ↑', slow: 'ناقوس رطب ↓', col: C.plasma, cx: -480 },
+    ];
+    const arrows = [];
+    items.forEach(it => {
+      const cg = G(g, { x: it.cx, y: 0 });
+      mk('rect', { x: -145, y: -96, width: 290, height: 192, rx: 20, fill: '#16232e', stroke: it.col, 'stroke-width': 2.5 }, cg);
+      T(cg, it.title, { x: 0, y: -62, size: 22, fill: it.col, weight: 700, anchor: 'middle' });
+      // سطحان: يمين سريع، يسار بطيء
+      mk('rect', { x: 24, y: 20, width: 88, height: 18, rx: 6, fill: C.liquid, 'fill-opacity': 0.7 }, cg);
+      mk('rect', { x: -112, y: 20, width: 88, height: 18, rx: 6, fill: C.liquid, 'fill-opacity': 0.45 }, cg);
+      if (it.title.includes('الرطوبة')) {
+        mk('path', { d: 'M -116 38 A 48 56 0 0 1 -20 38', fill: 'rgba(199,125,255,0.12)', stroke: C.plasma, 'stroke-width': 2.5 }, cg);
+      }
+      for (let k = 0; k < 3; k++) {
+        arrows.push({ el: mk('path', { fill: 'none', stroke: it.col, 'stroke-width': 3.5, 'stroke-linecap': 'round' }, cg), x: 46 + k * 22, fast: true, ph: k * 0.33 });
+      }
+      arrows.push({ el: mk('path', { fill: 'none', stroke: C.dim, 'stroke-width': 2.5, 'stroke-linecap': 'round' }, cg), x: -68, fast: false, ph: 0.2 });
+      T(cg, it.fast, { x: 68, y: 66, size: 17, fill: C.gas, weight: 700, anchor: 'middle' });
+      T(cg, it.slow, { x: -68, y: 66, size: 17, fill: C.dim, weight: 600, anchor: 'middle' });
+    });
+    return {
+      el: g,
+      update(t) {
+        arrows.forEach(a => {
+          const sp = a.fast ? 0.85 : 0.28;
+          const f = (t * sp + a.ph) % 1;
+          const y0 = 14 - f * 48;
+          a.el.setAttribute('d', `M ${a.x} ${y0.toFixed(1)} Q ${a.x + 5} ${(y0 - 9).toFixed(1)} ${a.x} ${(y0 - 18).toFixed(1)}`);
+          a.el.setAttribute('stroke-opacity', (0.9 * (1 - f)).toFixed(2));
+        });
+      },
+    };
+  }
+
+  // مختبر الحرارة النوعية (ch03 - lab)
+  function specificHeatLab(parent, x, y, w = 1120, h = 450) {
+    const g = G(parent, { x, y });
+    mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx: 24, fill: '#101a22', stroke: C.edge, 'stroke-width': 3 }, g);
+
+    const MATS = {
+      water: { c: 4180, name: 'الماء', col: C.liquid, kind: 'liq' },
+      ice: { c: 2090, name: 'الثلج', col: '#7ec8eb', kind: 'sol' },
+      oil: { c: 2000, name: 'زيت الذرة', col: C.solid, kind: 'liq' },
+      al: { c: 900, name: 'الألومنيوم', col: C.gas, kind: 'sol' },
+      iron: { c: 450, name: 'الحديد', col: '#9aa8b8', kind: 'sol' },
+      copper: { c: 385, name: 'النحاس', col: '#e08e5a', kind: 'sol' },
+      hg: { c: 140, name: 'الزئبق', col: C.energy, kind: 'liq' },
+    };
+
+    // العينة المسخّنة على اليمين
+    const sx = 240, sy = 10;
+    const sampleBox = mk('rect', { x: sx - 90, y: sy - 70, width: 180, height: 150, rx: 18, fill: C.liquid, 'fill-opacity': 0.35, stroke: C.liquid, 'stroke-width': 4 }, g);
+    const sampleLbl = T(g, 'الماء', { x: sx, y: sy - 92, size: 28, fill: C.liquid, weight: 800, anchor: 'middle' });
+    const sampleC = T(g, 'c = 4180 J/(kg·°C)', { x: sx, y: sy + 168, size: 21, fill: C.dim, weight: 600, anchor: 'middle' });
+    const flame = mk('path', { d: `M ${sx} ${sy + 132} Q ${sx - 28} ${sy + 110} ${sx} ${sy + 86} Q ${sx + 28} ${sy + 110} ${sx} ${sy + 132} Z`, fill: '#ff7043', stroke: '#ffe066', 'stroke-width': 2 }, g);
+
+    const r = rng(909);
+    const atoms = Array.from({ length: 12 }, (_, i) => ({
+      el: mk('circle', { r: 8, fill: C.chalk, 'fill-opacity': 0.78 }, g),
+      bx: sx - 56 + (i % 4) * 38, by: sy - 36 + Math.floor(i / 4) * 38, ph: r() * 6.28,
+    }));
+
+    const th = thermometer(g, 430, 8, { h: 260, color: C.energy, val: '24.8°C', label: 'الحرارة النهائية' });
+
+    // لوحة المقارنة المرجعية مع الماء على اليسار
+    const lx = -210;
+    mk('rect', { x: lx - 280, y: -165, width: 560, height: 330, rx: 20, fill: '#15222d', stroke: C.edge, 'stroke-width': 2.5 }, g);
+    T(g, 'مقارنة ارتفاع الحرارة (ΔT) بنفس الطاقة والكتلة', { x: lx, y: -120, size: 21, fill: C.chalk, weight: 700, anchor: 'middle' });
+
+    const matRowLbl = T(g, 'الماء: ΔT = +4.8°C', { x: lx + 240, y: -52, size: 22, fill: C.liquid, weight: 700, anchor: 'end' });
+    mk('rect', { x: lx - 240, y: -36, width: 480, height: 34, rx: 12, fill: '#0c151c' }, g);
+    const matBar = mk('rect', { x: lx + 240, y: -36, width: 20, height: 34, rx: 12, fill: C.liquid }, g);
+
+    const wRowLbl = T(g, 'المرجع (الماء): ΔT = +4.8°C', { x: lx + 240, y: 42, size: 22, fill: '#7ec8eb', weight: 700, anchor: 'end' });
+    mk('rect', { x: lx - 240, y: 58, width: 480, height: 34, rx: 12, fill: '#0c151c' }, g);
+    const wBar = mk('rect', { x: lx + 240, y: 58, width: 20, height: 34, rx: 12, fill: '#4db6e5', 'fill-opacity': 0.7 }, g);
+
+    const lawTx = T(g, 'ΔT = Q ÷ (m × c)', { x: lx, y: 132, size: 23, fill: C.gas, weight: 800, anchor: 'middle' });
+    void lawTx;
+
+    let st = { mat: 'water', mass: 1.0, energyKJ: 20 };
+
+    function compute(s) {
+      const m = MATS[s.mat] || MATS.water;
+      const dT = (s.energyKJ * 1000) / (s.mass * m.c);
+      const tf = 20 + dT;
+      const dTWater = (s.energyKJ * 1000) / (s.mass * 4180);
+      return { mat: m, dT, tf, dTWater };
+    }
+
+    function apply() {
+      const { mat, dT, tf, dTWater } = compute(st);
+      sampleBox.setAttribute('fill', mat.col);
+      sampleBox.setAttribute('stroke', mat.col);
+      sampleBox.setAttribute('fill-opacity', mat.kind === 'sol' ? '0.6' : '0.36');
+      sampleLbl.textContent = mat.name;
+      sampleLbl.setAttribute('fill', mat.col);
+      sampleC.textContent = `c = ${mat.c} J/(kg·°C)`;
+
+      const scale = Math.max(40, Math.min(200, Math.max(dT, dTWater) * 1.15));
+      const mw = Math.min(480, (dT / scale) * 480);
+      const ww = Math.min(480, (dTWater / scale) * 480);
+      matBar.setAttribute('x', (lx + 240 - mw).toFixed(1));
+      matBar.setAttribute('width', Math.max(4, mw).toFixed(1));
+      matBar.setAttribute('fill', mat.col);
+      wBar.setAttribute('x', (lx + 240 - ww).toFixed(1));
+      wBar.setAttribute('width', Math.max(4, ww).toFixed(1));
+      matRowLbl.textContent = `${mat.name}: ΔT = +${dT.toFixed(1)}°C (Tf = ${tf.toFixed(1)}°C)`;
+      matRowLbl.setAttribute('fill', mat.col);
+      wRowLbl.textContent = `الماء المرجعي: ΔT = +${dTWater.toFixed(1)}°C`;
+
+      th.update(Math.min(1, Math.max(0.08, tf / 220)), `${tf.toFixed(1)}°C`);
+      atoms.forEach(a => a.el.setAttribute('fill', dT > 45 ? '#ffe066' : C.chalk));
+    }
+
+    function setState(next) {
+      st = Object.assign({}, st, next || {});
+      apply();
+    }
+
+    function update(t) {
+      const { dT } = compute(st);
+      const vib = 1.6 + Math.min(10, dT * 0.12);
+      const sp = 5 + Math.min(12, dT * 0.15);
+      atoms.forEach(a => {
+        a.el.setAttribute('cx', (a.bx + Math.sin(t * sp + a.ph) * vib).toFixed(1));
+        a.el.setAttribute('cy', (a.by + Math.cos(t * sp * 0.9 + a.ph * 1.3) * vib).toFixed(1));
+      });
+      const fs = st.energyKJ <= 0 ? 0.2 : 0.72 + (st.energyKJ / 80) * 0.55 + Math.sin(t * 10) * 0.08;
+      flame.setAttribute('transform', `translate(${sx}, ${sy + 128}) scale(${fs.toFixed(2)}) translate(${-sx}, ${-(sy + 128)})`);
+    }
+
+    apply();
+    update(0);
+    return { el: g, setState, update, compute, MATS };
+  }
+
+  // مختبر الاتزان الحراري وسباق التوصيل (ch04 - lab)
+  function heatTransferLab(parent, x, y, w = 1120, h = 445) {
+    const g = G(parent, { x, y });
+    mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx: 24, fill: '#101a22', stroke: C.edge, 'stroke-width': 3 }, g);
+
+    // وضع 1: الاتزان الحراري
+    const eqG = G(g, {});
+    const bHot = beaker(eqG, 355, 22, 165, 210, { liquidFrac: 0.72, liquidColor: C.energy, liquidOpacity: 0.55 });
+    const bCold = beaker(eqG, 125, 22, 165, 210, { liquidFrac: 0.72, liquidColor: C.liquid, liquidOpacity: 0.55 });
+    const tHotLbl = T(eqG, '80°C', { x: 355, y: -108, size: 30, fill: C.energy, weight: 800, anchor: 'middle' });
+    const tColdLbl = T(eqG, '30°C', { x: 125, y: -108, size: 30, fill: C.liquid, weight: 800, anchor: 'middle' });
+    T(eqG, 'كتلة A (ساخن)', { x: 355, y: 158, size: 22, fill: C.chalk, weight: 700, anchor: 'middle' });
+    T(eqG, 'كتلة B (بارد)', { x: 125, y: 158, size: 22, fill: C.chalk, weight: 700, anchor: 'middle' });
+    const arrowHeat = sciArrow(eqG, 290, 22, 190, 22, C.solid, 'حرارة', { ly: -20, size: 20 });
+    void bHot; void bCold;
+
+    // منحنى التقارب للاتزان الحراري
+    const gx = -265, gy = 10, gw = 490, gh = 300;
+    mk('rect', { x: gx - gw / 2, y: gy - gh / 2, width: gw, height: gh, rx: 18, fill: '#0d161d', stroke: C.edge, 'stroke-width': 2 }, eqG);
+    const ox = gx - gw / 2 + 54, oy = gy + gh / 2 - 42, pw = gw - 82, ph = gh - 84;
+    mk('line', { x1: ox, y1: oy, x2: ox + pw, y2: oy, stroke: C.dim, 'stroke-width': 2.5 }, eqG);
+    mk('line', { x1: ox, y1: oy, x2: ox, y2: oy - ph, stroke: C.dim, 'stroke-width': 2.5 }, eqG);
+    T(eqG, 'الوصول إلى الاتزان الحراري', { x: gx, y: gy - gh / 2 + 28, size: 21, fill: C.chalk, weight: 700, anchor: 'middle' });
+    const eqLine = mk('line', { x1: ox, x2: ox + pw, stroke: C.gas, 'stroke-width': 2, 'stroke-dasharray': '7 6' }, eqG);
+    const pHot = mk('path', { fill: 'none', stroke: C.energy, 'stroke-width': 4.5, 'stroke-linecap': 'round' }, eqG);
+    const pCold = mk('path', { fill: 'none', stroke: C.liquid, 'stroke-width': 4.5, 'stroke-linecap': 'round' }, eqG);
+    const eqBadge = T(eqG, 'T_eq = 55°C', { x: gx, y: gy + gh / 2 - 12, size: 20, fill: C.gas, weight: 700, anchor: 'middle' });
+
+    // وضع 2: سباق التوصيل الحراري
+    const RODS = {
+      diamond: { k: 1.0, name: 'الماس', col: '#a8e6ff', note: 'أعلى عنصر طبيعي توصيلاً للحرارة' },
+      silver: { k: 0.78, name: 'الفضة', col: '#d8e4ec', note: 'ممتازة لتبريد الإلكترونيات الدقيقة' },
+      copper: { k: 0.65, name: 'النحاس', col: '#e08e5a', note: 'موصل جيد وشائع في أواني الطهي' },
+      iron: { k: 0.28, name: 'الحديد', col: '#9aa8b8', note: 'توصيلية متوسطة مقارنة بالنحاس' },
+      glass: { k: 0.06, name: 'الزجاج', col: '#80c4d9', note: 'ضعيف التوصيل للحرارة' },
+      wood: { k: 0.02, name: 'الخشب', col: '#a67b5b', note: 'عازل حراري ممتاز للمقابض' },
+    };
+    const rodG = G(g, { o: 0 });
+    const rodBar = mk('rect', { x: -380, y: -28, width: 680, height: 56, rx: 14, fill: '#e08e5a', stroke: '#fff', 'stroke-width': 2.5 }, rodG);
+    const rodTitle = T(rodG, 'ساق النحاس', { x: -40, y: -112, size: 30, fill: '#e08e5a', weight: 800, anchor: 'middle' });
+    const rodNote = T(rodG, 'موصل جيد وشائع في أواني الطهي', { x: -40, y: -74, size: 21, fill: C.dim, weight: 600, anchor: 'middle' });
+    const flame = mk('path', { d: 'M 332 76 Q 302 28 332 -28 Q 362 28 332 76 Z', fill: '#ff7043', stroke: '#ffe066', 'stroke-width': 2.5 }, rodG);
+    const pins = Array.from({ length: 4 }, (_, i) => {
+      const px = 210 - i * 165;
+      const el = mk('line', { x1: px, y1: 28, x2: px, y2: 78, stroke: '#ffe066', 'stroke-width': 7, 'stroke-linecap': 'round' }, rodG);
+      const wax = mk('circle', { cx: px, cy: 28, r: 8, fill: '#f3f1ea' }, rodG);
+      T(rodG, String(i + 1), { x: px, y: -42, size: 20, fill: C.chalk, weight: 700, anchor: 'middle' });
+      return { el, wax, px, idx: i };
+    });
+    const pinStat = T(rodG, 'الدبابيس الساقطة: 0 / 4', { x: -40, y: 158, size: 24, fill: C.gas, weight: 700, anchor: 'middle' });
+
+    let st = { mode: 'eq', tHot: 80, tCold: 30, mix: 0, mat: 'copper', heatTime: 35 };
+
+    function yT(temp) { return oy - (Math.max(0, Math.min(100, temp)) / 100) * ph; }
+
+    function apply() {
+      eqG.setAttribute('opacity', st.mode === 'eq' ? '1' : '0');
+      rodG.setAttribute('opacity', st.mode === 'rod' ? '1' : '0');
+
+      if (st.mode === 'eq') {
+        const teq = (st.tHot + st.tCold) / 2;
+        const f = Math.max(0, Math.min(1, st.mix / 100));
+        const curH = st.tHot + (teq - st.tHot) * f;
+        const curC = st.tCold + (teq - st.tCold) * f;
+        tHotLbl.textContent = `${curH.toFixed(1).replace(/\.0$/, '')}°C`;
+        tColdLbl.textContent = `${curC.toFixed(1).replace(/\.0$/, '')}°C`;
+        eqBadge.textContent = `درجة الاتزان الحراري (T_eq) = ${teq.toFixed(1).replace(/\.0$/, '')}°C`;
+        arrowHeat.setAttribute('opacity', f >= 0.99 ? '0.15' : '1');
+
+        const ye = yT(teq);
+        eqLine.setAttribute('y1', ye.toFixed(1));
+        eqLine.setAttribute('y2', ye.toFixed(1));
+        let dH = '', dC = '';
+        for (let i = 0; i <= 20; i++) {
+          const u = (i / 20) * f;
+          const ease = 1 - Math.pow(1 - u, 2.2);
+          const x0 = ox + u * pw;
+          const th = st.tHot + (teq - st.tHot) * ease;
+          const tc = st.tCold + (teq - st.tCold) * ease;
+          dH += (i === 0 ? 'M ' : 'L ') + `${x0.toFixed(1)} ${yT(th).toFixed(1)} `;
+          dC += (i === 0 ? 'M ' : 'L ') + `${x0.toFixed(1)} ${yT(tc).toFixed(1)} `;
+        }
+        pHot.setAttribute('d', dH);
+        pCold.setAttribute('d', dC);
+      } else {
+        const rod = RODS[st.mat] || RODS.copper;
+        rodBar.setAttribute('fill', rod.col);
+        rodTitle.textContent = `ساق ${rod.name}`;
+        rodTitle.setAttribute('fill', rod.col);
+        rodNote.textContent = rod.note;
+        const reach = (st.heatTime / 100) * rod.k * 1.45;
+        let dropped = 0;
+        pins.forEach(p => {
+          const thresh = (p.idx + 1) * 0.24;
+          const isDrop = reach >= thresh;
+          if (isDrop) dropped++;
+          const dy = isDrop ? 68 : 0;
+          p.el.setAttribute('transform', `translate(0, ${dy})`);
+          p.el.setAttribute('stroke-opacity', isDrop ? '0.45' : '1');
+          p.wax.setAttribute('fill-opacity', isDrop ? '0.2' : '0.95');
+        });
+        pinStat.textContent = `الدبابيس الساقطة: ${dropped} / 4` + (dropped === 0 && rod.k < 0.1 ? ' (عازل للحرارة!)' : '');
+      }
+    }
+
+    function setState(next) {
+      st = Object.assign({}, st, next || {});
+      apply();
+    }
+
+    function update(t) {
+      if (st.mode === 'rod') {
+        const fs = 0.92 + Math.sin(t * 10) * 0.08;
+        flame.setAttribute('transform', `translate(332, 70) scale(1, ${fs.toFixed(2)}) translate(-332, -70)`);
+      }
+    }
+
+    apply();
+    update(0);
+    return { el: g, setState, update, RODS };
+  }
+
+  // شكل (23) إناء يغلي على لهب يجمع الطرق الثلاث (ch04 - q2 pickEls)
+  function potAllModes(parent, x, y) {
+    const g = G(parent, { x, y });
+    // اللهب بالأسفل
+    const fl1 = mk('path', { d: 'M -80 155 Q -55 110 -30 155 Q 0 92 30 155 Q 55 110 80 155 Z', fill: '#ff7043', stroke: '#ffe066', 'stroke-width': 2 }, g);
+    // المنطقة 0: الإشعاع الحراري أسفل الإناء
+    const zRad = G(g, {});
+    const waves = [-65, 0, 65].map(wx => mk('path', { fill: 'none', stroke: '#ffb74d', 'stroke-width': 4, 'stroke-linecap': 'round' }, zRad));
+    T(zRad, 'المنطقة (أ)', { x: -165, y: 122, size: 22, fill: C.solid, weight: 700, anchor: 'middle' });
+
+    // جسم الإناء والماء بداخله
+    mk('rect', { x: -130, y: -62, width: 260, height: 146, rx: 14, fill: '#2c3d4d', stroke: '#8fb0c7', 'stroke-width': 4 }, g);
+    mk('rect', { x: -120, y: -38, width: 240, height: 112, rx: 8, fill: '#1b6d9e', 'fill-opacity': 0.72 }, g);
+
+    // المنطقة 1: تيارات الحمل داخل الماء
+    const zConv = G(g, {});
+    mk('path', { d: 'M -52 54 C -52 -18, 52 -18, 52 54', fill: 'none', stroke: '#ff8a65', 'stroke-width': 5, 'stroke-dasharray': '10 7', 'stroke-linecap': 'round' }, zConv);
+    const cdots = Array.from({ length: 6 }, (_, i) => ({
+      el: mk('circle', { r: 7.5, fill: i % 2 ? '#ff6b6b' : '#4db6e5' }, zConv), ph: i / 6,
+    }));
+    T(zConv, 'المنطقة (ب)', { x: 0, y: -88, size: 22, fill: C.liquid, weight: 700, anchor: 'middle' });
+
+    // المنطقة 2: مقبض معدني جانبي (توصيل)
+    const zCond = G(g, {});
+    mk('rect', { x: 130, y: -42, width: 175, height: 28, rx: 10, fill: '#d97e4a', stroke: '#ffe0b2', 'stroke-width': 2.5 }, zCond);
+    T(zCond, 'المنطقة (ج)', { x: 220, y: -64, size: 22, fill: C.energy, weight: 700, anchor: 'middle' });
+
+    return {
+      el: g,
+      zones: [
+        { el: zRad, box: [x - 115, y + 86, 230, 82], label: 'المنطقة (أ) أسفل الإناء فوق اللهب' },
+        { el: zConv, box: [x - 118, y - 48, 236, 128], label: 'المنطقة (ب) داخل الماء في الإناء' },
+        { el: zCond, box: [x + 126, y - 54, 188, 56], label: 'المنطقة (ج) المقبض المعدني الجانبي' },
+      ],
+      update(t) {
+        waves.forEach((wp, i) => {
+          const wx = (i - 1) * 65;
+          const shift = Math.sin(t * 7 + i) * 6;
+          wp.setAttribute('d', `M ${wx + shift} 118 Q ${wx - shift} 104 ${wx + shift} 90`);
+        });
+        fl1.setAttribute('transform', `scale(1, ${(0.95 + Math.sin(t * 10) * 0.05).toFixed(2)})`);
+        cdots.forEach(d => {
+          const u = (t * 0.35 + d.ph) % 1;
+          const ang = u * Math.PI * 2;
+          d.el.setAttribute('cx', (Math.cos(ang) * 72).toFixed(1));
+          d.el.setAttribute('cy', (18 + Math.sin(ang) * 34).toFixed(1));
+          d.el.setAttribute('fill', Math.sin(ang) < 0 ? '#ff6b6b' : '#4db6e5');
+        });
+      },
+    };
+  }
+
+  return { C, badge, sciArrow, beaker, iceDish, pouringLiquid, balloon, syringe, plasticBottle, particleBox, brownianBox, plasmaChamber, chloroplast, mitochondria, tectonicScene, crystalLattice, graphBox, testTube, moleculeScene, scaleBalance, thermometer, heatModes, particleLab, heatingLab, evapCompare, specificHeatLab, heatTransferLab, potAllModes };
 })();
