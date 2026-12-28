@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>التفاعلات الكيميائية</title>
+<title>الدرس الأول: التفاعلات الكيميائية</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141e26'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23f2a65a'/%3E%3Cellipse cx='32' cy='32' rx='22' ry='9' fill='none' stroke='%234db6e5' stroke-width='3' transform='rotate(-30 32 32)'/%3E%3Cellipse cx='32' cy='32' rx='22' ry='9' fill='none' stroke='%2352d197' stroke-width='3' transform='rotate(30 32 32)'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../lib/engine.css">
 <link rel="expect" href="#bar" blocking="render">
@@ -12,159 +12,299 @@
 <script src="../lib/voice-picker.js"></script>
 <script src="../lib/engine.js"></script>
 <script src="../lib/science.js"></script>
+<script src="../lib/study-kit.js"></script>
 <script src="audio/ar/timings.js"></script>
 <script>window.TIMINGS_AR = window.TIMINGS;</script>
 <script src="audio/ar-m/timings.js"></script>
 <script>window.TIMINGS_ARM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'ar-m') ? window.TIMINGS_ARM : window.TIMINGS_AR;</script>
 <script>
 'use strict';
-const CHAPTER = { number: 5, title: 'التفاعلات الكيميائية', minutes: 5, language: 'ar', next: '../ch06/' };
+const CHAPTER = { number: 5, title: 'التفاعلات الكيميائية', minutes: 9, language: 'ar', next: '../ch06/' };
 const ch_tx = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'middle', weight = 600, dur = 0.5 } = {}) => {
   const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
   if (t0 !== null) show(e, t0, dur);
   return e;
 };
 const ch_s = v => { const x = Math.max(0, Math.min(1, v)); return x * x * (3 - 2 * x); };
+const ch_examCard = (p, x, y, w, h, tag, q, a, col, t0) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx: 22, fill: '#16232e', stroke: col, 'stroke-width': 2.8 }, g);
+  mk('rect', { x: w / 2 - 156, y: -h / 2 + 16, width: 136, height: 32, rx: 16, fill: col, 'fill-opacity': 0.2, stroke: col, 'stroke-width': 1.6 }, g);
+  T(g, tag, { x: w / 2 - 88, y: -h / 2 + 39, size: 18, fill: col, weight: 800, anchor: 'middle' });
+  T(g, q, { x: w / 2 - 26, y: -h / 2 + 86, size: 22, fill: COL.chalk, weight: 700, anchor: 'end' });
+  T(g, a, { x: w / 2 - 26, y: -h / 2 + 132, size: 19.5, fill: COL.dim, weight: 600, anchor: 'end' });
+  show(g, t0, 0.55);
+  return g;
+};
+
+SCI_STUDY.register({
+  title: 'ملخص وقوانين الدرس الأول: التفاعلات الكيميائية',
+  subtitle: 'الوحدة الثانية: المادة والتفاعلات الكيميائية — التغيرات والدلائل الأربعة',
+  terms: [
+    ['التغير الفيزيائي', 'Physical Change', 'تغير في حالة أو شكل المادة دون تغيير تركيبها الكيميائي (مثل انصهار الثلج).'],
+    ['التغير الكيميائي', 'Chemical Change', 'تغير ينتج مواد جديدة تختلف خواصها عن المواد الأصلية (مثل احتراق الخشب).'],
+    ['التفاعل الكيميائي', 'Chemical Reaction', 'كسر الروابط بين ذرات المتفاعلات وتكوين روابط جديدة في النواتج.'],
+    ['المتفاعلات', 'Reactants', 'المواد الداخلة في التفاعل الكيميائي قبل السهم.'],
+    ['النواتج', 'Products', 'المواد الجديدة المتكونة بعد التفاعل الكيميائي بعد السهم.'],
+  ],
+  laws: [
+    ['خطوات حدوث التفاعل الكيميائي', '1) كسر الروابط القديمة في المتفاعلات ← 2) إعادة ترتيب الذرات وتكوين روابط جديدة في النواتج', 'دائماً ينتج مواد جديدة بصفات مختلفة عن الأصلية.'],
+    ['نشاط 2 (الترسيب)', 'NaCl + AgNO₃ → AgCl↓ (راسب أبيض) + NaNO₃', 'يتحول راسب كلوريد الفضة الأبيض إلى بنفسجي في ضوء الشمس.'],
+    ['نشاط 3 (تغيّر اللون)', 'Zn + CuSO₄ (أزرق) → ZnSO₄ (عديم اللون) + Cu (بني محمر)', 'يزول اللون الأزرق ويترسّب النحاس على لوح الخارصين.'],
+    ['نشاط 4 و 5 (الغاز والضوء)', 'Mg + 2HCl → MgCl₂ + H₂↑  |  2Mg + O₂ —Δ→ 2MgO', 'تصاعد غاز الهيدروجين / ضوء أبيض مبهر ومسحوق أبيض.'],
+    ['نشاط 6 (تحضير الصابون)', '100 mL زيت + 30 mL هيدروكسيد صوديوم مركز @ 40–50°C', 'التقليب في اتجاه واحد يعطي مادة جديدة هي الصابون.'],
+  ],
+  comparisons: [
+    {
+      title: 'مقارنة التغير الفيزيائي مقابل الكيميائي',
+      headers: ['وجه المقارنة', 'التغير الفيزيائي', 'التغير الكيميائي'],
+      rows: [
+        ['التركيب الكيميائي', 'لا يتغير', 'يتغير وتنتج مواد جديدة'],
+        ['سهولة العكس', 'سهل العكس غالباً', 'يصعب عكسه غالباً'],
+        ['أمثلة الكتاب', 'انصهار الثلج، تهشم زجاجة ماء بالفريزر، ذوبان السكر', 'احتراق الخشب، صدأ الحديد، قلي البيض، اسمرار التفاحة'],
+      ],
+    },
+    {
+      title: 'دلائل حدوث التفاعل الكيميائي الأربعة',
+      headers: ['الدليل', 'التجربة', 'المشاهدة المميزة'],
+      rows: [
+        ['تكوّن راسب', 'NaCl + AgNO₃', 'راسب أبيض يتحول لبنفسجي بالشمس'],
+        ['تغيّر اللون', 'Zn + CuSO₄', 'زوال الأزرق وظهور نحاس بني محمر'],
+        ['تصاعد غاز', 'Mg + HCl / صودا + خل', 'فقاعات H₂ / انتفاخ البالون بـ CO₂'],
+        ['ضوء وحرارة', 'Mg + O₂ (لهب)', 'ضوء أبيض مبهر + مسحوق MgO أبيض'],
+      ],
+    },
+  ],
+  whyList: [
+    ['علّل: يُعد تحول لون التفاحة المقطوعة إلى البني تغيراً كيميائياً.', 'لتفاعل موادها مع أكسجين الهواء الجوي وتكوّن مواد جديدة تختلف في اللون والخواص.'],
+    ['علّل: يُعد تهشم زجاجة ماء مملوءة في الفريزر تغيراً فيزيائياً.', 'لأن تمدد الماء عند التجمد كسر الزجاج دون تغيير التركيب الكيميائي لجزيئات الماء (H₂O).'],
+    ['علّل: يتعكر ماء الجير الرائق عند إمرار غاز CO₂، بينما ينتفخ البالون مع الخل وصودا الخبز.', 'بسبب حدوث تفاعلات كيميائية تنتج راسباً أبيض أو تصاعد غاز CO₂.'],
+    ['علّل: يجب استخدام قناع واقٍ وماسك حراري عند إشعال شريط الماغنسيوم.', 'لحماية العين من الضوء الأبيض المبهر وتجنب الحروق من الحرارة الشديدة والرماد الساخن.'],
+    ['انتبه (سؤال امتحان): ماذا يميز احتراق سكر المائدة؟', 'ذوبان السكر يتحول لكراميل بني برائحة مميزة، وتصاعد دخان وتكون مادة سوداء (كربون).'],
+    ['ماذا يحدث لو: أضفت NaOH إلى CuSO₄ مقارنة بـ FeSO₄؟', 'يتكوّن راسب في الحالتين لكن يختلف لون الراسب/المحلول تبعاً لنوع الفلز.'],
+  ],
+});
 
 const BEATS = [
   ['intro', 'التفاعلات الكيميائية', (m, D) => {
     const p = panel(0);
+    const orbit = G(p, { x: 800, y: 400, o: 0 });
+    mk('ellipse', { cx: 0, cy: 0, rx: 520, ry: 210, fill: 'none', stroke: SCI.C.solid, 'stroke-width': 2, 'stroke-opacity': 0.22, 'stroke-dasharray': '12 10' }, orbit);
+    mk('ellipse', { cx: 0, cy: 0, rx: 455, ry: 170, fill: 'none', stroke: SCI.C.gas, 'stroke-width': 2, 'stroke-opacity': 0.2, transform: 'rotate(-7)' }, orbit);
+    const orbs = [
+      { el: mk('circle', { r: 10, fill: SCI.C.solid }, orbit), rx: 520, ry: 210, sp: 0.45, ph: 0.2 },
+      { el: mk('circle', { r: 10, fill: SCI.C.energy }, orbit), rx: 520, ry: 210, sp: 0.45, ph: 3.3 },
+      { el: mk('circle', { r: 9, fill: SCI.C.gas }, orbit), rx: 455, ry: 170, sp: -0.5, ph: 1.5 },
+    ];
+    show(orbit, 0.1, 0.8);
+    clockRun(t => {
+      orbs.forEach(o => {
+        o.el.setAttribute('cx', (Math.cos(t * o.sp + o.ph) * o.rx).toFixed(1));
+        o.el.setAttribute('cy', (Math.sin(t * o.sp + o.ph) * o.ry).toFixed(1));
+      });
+    }, D, { tail: true });
     const g = G(p, { y: 20, o: 0 });
     T(g, 'الوحدة الثانية · الدرس الأول', { x: 800, y: 315, size: 30, fill: SCI.C.solid, weight: 600, anchor: 'middle' });
-    T(g, 'التفاعلات الكيميائية', { x: 800, y: 432, size: 88, fill: COL.chalk, weight: 700, anchor: 'middle' });
+    T(g, 'التفاعلات الكيميائية', { x: 800, y: 432, size: 92, fill: COL.chalk, weight: 700, anchor: 'middle' });
     tw(g, { o: 1, y: 0 }, 0.15, 0.85, out);
-    const sub = ch_tx(p, 'كيف تُكسر الروابط لتتكوّن مواد جديدة تماماً؟', 800, 560, m('sub'), { size: 34, fill: COL.dim, weight: 500 });
-    tw(g, { o: 0, y: -18 }, Math.max(2, D - 0.8), 0.7); hide(sub, Math.max(2, D - 0.8), 0.7);
+    const sub = ch_tx(p, 'التغيرات · كسر وتكوين الروابط · الدلائل الأربعة · مختبر حي', 800, 560, m('sub'), { size: 32, fill: COL.dim, weight: 500 });
+    tw(g, { o: 0, y: -18 }, Math.max(2, D - 0.8), 0.7); hide(sub, Math.max(2, D - 0.8), 0.7); hide(orbit, Math.max(2, D - 0.8), 0.7);
   }],
 
-  ['changes', 'التغير الفيزيائي والكيميائي', (m, D) => {
+  ['changes', 'التغير الفيزيائي والكيميائي', (m) => {
     const p = panel(0);
-    ch_tx(p, 'الفرق بين التغير الفيزيائي والتغير الكيميائي', 800, 86, 0.15, { size: 40 });
-    const cP = G(p, { x: 1120, y: 405, o: 0 });
-    mk('rect', { x: -275, y: -195, width: 550, height: 390, rx: 26, fill: '#162836', stroke: SCI.C.liquid, 'stroke-width': 3 }, cP);
-    SCI.iceDish(cP, 0, -48);
-    SCI.badge(cP, 'تغير فيزيائي', 0, 96, SCI.C.liquid, { w: 280, sub: 'Physical Change' });
-    T(cP, 'تغير الشكل أو الحالة دون تركيب جديد', { x: 0, y: 168, size: 22, fill: COL.chalk, anchor: 'middle' });
-    show(cP, m('phys', -0.25), 0.55);
+    ch_tx(p, 'الفرق بين التغير الفيزيائي والكيميائي', 800, 86, 0.12, { size: 42 });
+    const b1 = SCI.badge(p, 'التغير الفيزيائي (Physical)', 1140, 260, SCI.C.liquid, { w: 480, h: 118, size: 28, sub: 'يغيّر الشكل/الحالة فقط · بلا مواد جديدة', o: 0 });
+    const b2 = SCI.badge(p, 'التغير الكيميائي (Chemical)', 460, 260, SCI.C.solid, { w: 480, h: 118, size: 28, sub: 'ينتج مواد جديدة تختلف خواصها عن الأصلية', o: 0 });
+    show(b1, m('phys', -0.25), 0.55); show(b2, m('chem', -0.25), 0.55);
 
-    const cC = G(p, { x: 480, y: 405, o: 0 });
-    mk('rect', { x: -275, y: -195, width: 550, height: 390, rx: 26, fill: '#2a1e1a', stroke: SCI.C.solid, 'stroke-width': 3 }, cC);
-    const bal = SCI.balloon(cC, 0, -56, SCI.C.gas);
-    SCI.badge(cC, 'تغير كيميائي', 0, 96, SCI.C.solid, { w: 280, sub: 'صودا الخبز + الخل ← CO₂' });
-    T(cC, 'تنتج مواد جديدة تختلف في خواصها', { x: 0, y: 168, size: 22, fill: COL.chalk, anchor: 'middle' });
-    show(cC, m('chem', -0.25), 0.55);
-    clockRun(t => bal.update(t), D, { tail: true });
+    const ex1 = G(p, { x: 1140, y: 500, o: 0 });
+    mk('rect', { x: -245, y: -110, width: 490, height: 220, rx: 22, fill: '#152430', stroke: SCI.C.liquid, 'stroke-width': 2.5 }, ex1);
+    T(ex1, '• انصهار الثلج وذوبان السكر', { x: 215, y: -42, size: 24, fill: COL.chalk, anchor: 'end', weight: 600 });
+    T(ex1, '• تهشم زجاجة ماء مملوءة بالفريزر', { x: 215, y: 12, size: 24, fill: COL.chalk, anchor: 'end', weight: 600 });
+    T(ex1, '• انصهار الشمع (دون احتراق الفتيل)', { x: 215, y: 66, size: 24, fill: SCI.C.liquid, anchor: 'end', weight: 600 });
+    show(ex1, m('phys', 0.2), 0.55);
+
+    const ex2 = G(p, { x: 460, y: 500, o: 0 });
+    mk('rect', { x: -245, y: -110, width: 490, height: 220, rx: 22, fill: '#281e19', stroke: SCI.C.solid, 'stroke-width': 2.5 }, ex2);
+    T(ex2, '• احتراق الخشب وقلي البيض وطهي اللحم', { x: 215, y: -42, size: 24, fill: COL.chalk, anchor: 'end', weight: 600 });
+    T(ex2, '• تحول التفاحة للبني وصدأ الحديد الرطب', { x: 215, y: 12, size: 24, fill: COL.chalk, anchor: 'end', weight: 600 });
+    T(ex2, '• الألعاب النارية وتعفن البرتقال', { x: 215, y: 66, size: 24, fill: SCI.C.solid, anchor: 'end', weight: 600 });
+    show(ex2, m('chem', 0.2), 0.55);
   }],
 
-  ['mechanism', 'كسر وتكوين الروابط', (m, D) => {
+  ['mechanism', 'ميكانيكية التفاعل الكيميائي (نشاط 1)', (m, D) => {
     const p = panel(0);
-    ch_tx(p, 'آلية التفاعل الكيميائي (نموذج جزيئي)', 800, 86, 0.15, { size: 40 });
-    const ms = SCI.moleculeScene(p, 800, 355, 'methane');
-    const b1 = SCI.badge(p, '1) كسر الروابط بين ذرات المتفاعلات', 1100, 625, SCI.C.energy, { w: 500, h: 72, size: 24, o: 0 });
-    const b2 = SCI.badge(p, '2) تكوين روابط جديدة في النواتج', 500, 625, SCI.C.gas, { w: 500, h: 72, size: 24, o: 0 });
-    show(b1, m('break', -0.2), 0.5);
-    show(b2, m('form', -0.2), 0.5);
-    const t0 = m('break', -0.25), t1 = m('form', 2.8);
-    clockRun(t => ms.update(ch_s((t - t0) / Math.max(2, t1 - t0))), D, { tail: true });
+    ch_tx(p, 'التفاعل الكيميائي: كسر روابط وتكوين روابط جديدة', 800, 82, 0.12, { size: 39 });
+    const ms = SCI.moleculeScene(p, 800, 345, 'methane');
+    const st1 = SCI.badge(p, '1) كسر الروابط بين ذرات المتفاعلات', 1120, 565, SCI.C.energy, { w: 480, h: 66, size: 23, o: 0 });
+    const st2 = SCI.badge(p, '2) إعادة ترتيب الذرات وتكوين روابط النواتج', 480, 565, SCI.C.gas, { w: 500, h: 66, size: 23, o: 0 });
+    const b1 = SCI.badge(p, 'نشاط (1): صودا الخبز + الخل ← فوران وتصاعد غاز \u2066CO₂\u2069 ينفخ البالون', 800, 675, SCI.C.liquid, { w: 940, h: 64, size: 24, o: 0 });
+    show(st1, m('break', -0.2), 0.5); show(st2, m('form', -0.2), 0.5); show(b1, m('form', 0.8), 0.55);
+    const tB = m('break', -0.2);
+    clockRun(t => ms.update(ch_s((t - tB) / 5.5)), D, { tail: true });
   }],
 
   ['q1', 'اختبار سريع (1)', () => {
     const p = panel(0);
-    ch_tx(p, 'ميّز بين التغير الفيزيائي والكيميائي', 800, 120, 0.1, { size: 38 });
-    SCI.badge(p, 'فيزيائي: لا ينتج مادة جديدة', 1080, 290, SCI.C.liquid, { w: 420, h: 80, size: 26 });
-    SCI.badge(p, 'كيميائي: ينتج مادة جديدة', 520, 290, SCI.C.solid, { w: 420, h: 80, size: 26 });
+    ch_tx(p, 'ميّز التغير الكيميائي من الفيزيائي', 800, 120, 0.1, { size: 40 });
+    SCI.badge(p, 'فيزيائي = نفس المادة', 1050, 290, SCI.C.liquid, { w: 360, h: 78, size: 26 });
+    SCI.badge(p, 'كيميائي = مادة جديدة', 550, 290, SCI.C.solid, { w: 360, h: 78, size: 26 });
   }, {
     ask: done => quiz(BAND, [{
-      id: 'c-change',
-      prompt: ['أي مما يلي يُعد تغيراً كيميائياً؟'],
-      build: choice([['تحول اللبن إلى زبادي'], ['ذوبان السكر في الماء'], ['انصهار الشمع'], ['تهشم زجاجة ماء بالفريزر']], 0, 'أحسنت! تحول اللبن لزبادي ينتج مادة جديدة تختلف خواصها.', [null, 'ذوبان السكر فيزيائي.', 'انصهار الشمع تغيير في الحالة فقط.', 'تجمد الماء وتمدده تغير فيزيائي.']),
-    }], done, 'اختبار سريع'),
+      id: 'c-chemchg',
+      prompt: ['أي التغيرات التالية يُعد تغيراً كيميائياً؟'],
+      build: choice([['تحول الفحم إلى رماد عند احتراقه'], ['انصهار مكعب ثلج'], ['تهشم زجاجة ماء بالفريزر'], ['ذوبان السكر في الماء']], 0, 'أحسنت! الاحتراق ينتج مواد جديدة (رماد وغازات) تختلف تماماً عن الفحم.', [null, 'يبقى H₂O نفسه.', 'يتغير الشكل فقط لا التركيب.', 'يبقى السكر ذائباً بنفس تركيبه.']),
+    }], done, 'التغير الكيميائي'),
   }],
 
-  ['evidence1', 'الأدلة المعملية الأربعة', (m, D) => {
+  ['evidence1', 'دلائل التفاعل (1): الراسب وتغيّر اللون', (m) => {
     const p = panel(0);
-    ch_tx(p, 'الأدلة الأربعة على حدوث التفاعل الكيميائي', 800, 86, 0.15, { size: 40 });
-    const t1 = SCI.testTube(p, 1300, 395, { liquidColor: '#8ecae6', precipColor: '#f3f1ea', label: 'راسب أبيض AgCl', labelColor: SCI.C.chalk, o: 0 });
-    const t2 = SCI.testTube(p, 965, 395, { liquidColor: '#4db6e5', precipColor: '#c46a45', label: 'تغير اللون Zn+CuSO₄', labelColor: SCI.C.solid, o: 0 });
-    const t3 = SCI.testTube(p, 635, 395, { liquidColor: '#b7f0d4', bubbles: true, label: 'تصاعد غاز H₂', labelColor: SCI.C.gas, o: 0 });
-    const fl = G(p, { x: 300, y: 395, o: 0 });
-    mk('circle', { cx: 0, cy: -20, r: 58, fill: '#fff8d6', 'fill-opacity': 0.9, stroke: '#ffe066', 'stroke-width': 6 }, fl);
-    mk('circle', { cx: 0, cy: -20, r: 82, fill: 'none', stroke: '#ffffff', 'stroke-width': 3, 'stroke-opacity': 0.45 }, fl);
-    T(fl, 'ضوء وحرارة (MgO)', { x: 0, y: 128, size: 22, fill: '#ffe066', weight: 700, anchor: 'middle' });
+    ch_tx(p, 'دلائل حدوث التفاعل الكيميائي (1 و 2)', 800, 82, 0.12, { size: 40 });
+    const g1 = G(p, { x: 1120, y: 395, o: 0 });
+    SCI.testTube(g1, 0, -42, { w: 88, h: 210, liquidColor: '#7ec8eb', precipColor: '#f3f1ea' });
+    SCI.badge(g1, '1) تكوّن راسب (نشاط 2)', 0, 122, SCI.C.chalk, { w: 390, h: 66, size: 24, sub: '\u2066NaCl + AgNO₃ → AgCl↓\u2069 أبيض ← بنفسجي بالشمس' });
+    show(g1, m('precip', -0.25), 0.55);
 
-    show(t1.el, m('precip', -0.2), 0.45);
-    show(t2.el, m('color', -0.2), 0.45);
-    show(t3.el, m('gas', -0.2), 0.45);
-    show(fl, m('light', -0.2), 0.45);
+    const g2 = G(p, { x: 480, y: 395, o: 0 });
+    SCI.testTube(g2, 0, -42, { w: 88, h: 210, liquidColor: '#2196f3', precipColor: '#b85c38' });
+    SCI.badge(g2, '2) تغيّر اللون (نشاط 3)', 0, 122, SCI.C.liquid, { w: 410, h: 66, size: 24, sub: '\u2066Zn + CuSO₄\u2069 أزرق ← عديم اللون + نحاس بني محمر' });
+    show(g2, m('color', -0.25), 0.55);
+  }],
 
-    const tCol = m('color', 0.4);
+  ['evidence2', 'دلائل التفاعل (2): الغاز والضوء وتطبيقات', (m, D) => {
+    const p = panel(0);
+    ch_tx(p, 'دلائل التفاعل (3 و 4) + حرق السكر والصابون', 800, 80, 0.12, { size: 39 });
+    const tb = SCI.testTube(p, 1180, 315, { w: 88, h: 195, liquidColor: '#a8e6cf', bubbles: true });
+    SCI.badge(p, '3) تصاعد غاز (نشاط 4)', 1180, 482, SCI.C.gas, { w: 390, h: 66, size: 23, sub: '\u2066Mg + 2HCl → H₂↑\u2069 فقاعات' });
+
+    const glow = mk('circle', { cx: 420, cy: 290, r: 58, fill: '#fff8c4', 'fill-opacity': 0.85 }, p);
+    SCI.badge(p, '4) ضوء وحرارة (نشاط 5)', 420, 482, SCI.C.solid, { w: 410, h: 66, size: 23, sub: '\u20662Mg + O₂ → 2MgO\u2069 ضوء أبيض مبهر' });
+
+    const sCard = SCI.badge(p, 'حرق السكر: كراميل بني ← دخان وكربون أسود', 1120, 645, SCI.C.energy, { w: 540, h: 64, size: 22, o: 0 });
+    const soapCard = SCI.badge(p, 'الصابون: \u2066100 mL\u2069 زيت + \u206630 mL NaOH\u2069 @ \u206640–50°C\u2069', 480, 645, SCI.C.plasma, { w: 580, h: 64, size: 21, o: 0 });
+    show(sCard, m('sugar', -0.2), 0.55); show(soapCard, m('soap', -0.2), 0.55);
     clockRun(t => {
-      t3.update(t);
-      if (t > tCol) t2.setLiquid('#d6e8f2', 0.4);
+      tb.update(t);
+      glow.setAttribute('r', (50 + Math.sin(t * 10) * 10).toFixed(1));
     }, D, { tail: true });
   }],
 
-  ['evidence2', 'أمثلة حياتية وتجارب', (m) => {
+  ['why_apply', 'علّل وقواعد الأمان', (m) => {
     const p = panel(0);
-    ch_tx(p, 'التفاعلات الكيميائية في حياتنا اليومية', 800, 86, 0.15, { size: 40 });
-    [
-      ['حرق السكر', 'بني ← رائحة كراميل ← كربون أسود', 1200, 310, SCI.C.solid, 'sugar'],
-      ['صناعة الصابون', '100 mL زيت + 30 mL صودا كاوية (40–50°C)', 400, 310, SCI.C.liquid, 'soap'],
-      ['قلي البيض واسمرار التفاح', 'تغير اللون والقوام مع الأكسجين والحرارة', 1200, 560, SCI.C.gas, 'daily'],
-      ['صدأ الحديد والألعاب النارية', 'أكسدة بالهواء الرطب / ضوء وحرارة', 400, 560, SCI.C.energy, 'daily'],
-    ].forEach(([title, sub, x, y, col, mkName]) => {
-      const g = SCI.badge(p, title, x, y, col, { w: 560, h: 124, size: 30, sub, o: 0 });
-      show(g, m(mkName, -0.25), 0.55);
-    });
+    ch_tx(p, 'أهم أسئلة «علّل» واحتياطات الأمان في الدرس الأول', 800, 88, 0.12, { size: 39, fill: SCI.C.solid });
+    ch_examCard(p, 1175, 290, 690, 185, 'علّل (1)', 'لماذا تُعد تفاحة مقطوعة مسمرّة تغيراً كيميائياً؟', 'لتفاعلها مع أكسجين الهواء وتكوّن مواد جديدة بنية اللون.', SCI.C.solid, m('c1', -0.2));
+    ch_examCard(p, 425, 290, 690, 185, 'علّل (2)', 'لماذا تهشم زجاجة ماء بالفريزر تغير فيزيائي؟', 'يتمدد الماء ويكسر الزجاج لكن تركيب \u2066H₂O\u2069 لا يتغير.', SCI.C.liquid, m('c2', -0.2));
+    ch_examCard(p, 1175, 530, 690, 185, 'مشاهدة مهمة', 'ماذا يحدث لراسب كلوريد الفضة الأبيض في الشمس؟', 'يتحول لونه تدريجياً إلى اللون البنفسجي.', SCI.C.plasma, m('c3', -0.2));
+    ch_examCard(p, 425, 530, 690, 185, 'أمان معملي', 'لماذا نرتدي قناعاً واقياً عند حرق شريط الماغنسيوم؟', 'لحماية العين من الضوء الأبيض المبهر والحرارة الشديدة.', SCI.C.energy, m('c4', -0.2));
   }],
 
   ['q2', 'اختبار سريع (2)', () => {
     const p = panel(0);
-    ch_tx(p, 'طابق كل تفاعل مع دليله المعملي', 800, 120, 0.1, { size: 38 });
-    SCI.badge(p, 'راسب أبيض', 1120, 250, SCI.C.chalk, { w: 230 });
-    SCI.badge(p, 'تصاعد غاز', 800, 250, SCI.C.gas, { w: 230 });
-    SCI.badge(p, 'ضوء وحرارة', 480, 250, SCI.C.solid, { w: 230 });
+    ch_tx(p, 'صنّف الدليل الملاحظ لكل تفاعل', 800, 120, 0.1, { size: 38 });
+    SCI.badge(p, 'راسب', 1150, 250, SCI.C.chalk, { w: 190 });
+    SCI.badge(p, 'تغيّر لون', 800, 250, SCI.C.liquid, { w: 190 });
+    SCI.badge(p, 'غاز', 450, 250, SCI.C.gas, { w: 190 });
   }, {
     ask: done => quiz(BAND, [{
       id: 'c-evid',
-      prompt: ['طابق التجربة بالدليل المرئي الصحيح:'],
+      prompt: ['طابق التجربة بالدليل الكيميائي الناتج:'],
       build: grid([
-        { parts: ['كلوريد الصوديوم + نترات الفضة'], ans: ['p'], why: 'يتكون راسب أبيض من كلوريد الفضة.' },
-        { parts: ['شريط ماغنسيوم + حمض HCl مخفف'], ans: ['g'], why: 'تتصاعد فقاعات غاز الهيدروجين.' },
-        { parts: ['احتراق شريط الماغنسيوم في الهواء'], ans: ['l'], why: 'يتوهج بضوء أبيض مبهر وحرارة.' },
-      ], [['p', 'راسب', SCI.C.chalk, '1'], ['g', 'غاز', SCI.C.gas, '2'], ['l', 'ضوء', SCI.C.solid, '3']], { multi: false, text: true }),
-    }], done, 'أدلة التفاعل'),
+        { parts: ['\u2066NaCl + AgNO₃\u2069'], ans: ['p'], why: 'يكوّن راسباً أبيض من AgCl يتحول بنفسجياً بالشمس.' },
+        { parts: ['\u2066Zn + CuSO₄\u2069 الأزرق'], ans: ['c'], why: 'يزول اللون الأزرق ويظهر نحاس بني محمر.' },
+        { parts: ['\u2066Mg + HCl\u2069 المخفف'], ans: ['g'], why: 'تتصاعد فقاعات غاز الهيدروجين H₂.' },
+      ], [['p', 'راسب', SCI.C.chalk, '1'], ['c', 'لون', SCI.C.liquid, '2'], ['g', 'غاز', SCI.C.gas, '3']], { multi: false, text: true }),
+    }], done, 'دلائل التفاعل'),
+  }],
+
+  ['lab', 'مختبر تفاعلي: دلائل التفاعل', (m, D) => {
+    const p = panel(0);
+    ch_tx(p, 'مختبر دلائل التفاعل الكيميائي (الأنشطة 2–5)', 800, 74, 0.1, { size: 36, fill: SCI.C.gas });
+    const sim = SCI.reactionLab(p, 800, 355, 1140, 445);
+    S.rxnLab = sim;
+    clockRun(t => sim.update(t), D, { tail: true });
+  }, {
+    ask: SCI_STUDY.labAsk({
+      title: 'دلائل التفاعل الكيميائي',
+      prompt: 'جرّب الأربعة تفاعلات وحرّك تقدم التفاعل، وفعّل ضوء الشمس مع راسب كلوريد الفضة!',
+      initial: { rxn: 'precip', prog: 75, sun: false },
+      readout: s => {
+        const names = { precip: 'تكوّن راسب AgCl', color: 'تغيّر لون Zn+CuSO₄', gas: 'تصاعد غاز H₂', light: 'ضوء وحرارة MgO' };
+        return `${names[s.rxn]} · التقدم \u2066${s.prog}%\u2069${s.rxn === 'precip' && s.sun ? ' · ☀ بنفسجي بالشمس' : ''}`;
+      },
+      controls: [
+        { type: 'pills', key: 'rxn', label: 'التفاعل:', options: [
+          ['precip', 'راسب AgCl', SCI.C.chalk],
+          ['color', 'لون CuSO₄', SCI.C.liquid],
+          ['gas', 'غاز H₂', SCI.C.gas],
+          ['light', 'ضوء MgO', SCI.C.solid],
+        ] },
+        { type: 'range', key: 'prog', label: 'التقدم:', min: 0, max: 100, step: 5, unit: '%' },
+        { type: 'toggle', key: 'sun', label: 'الشمس:', onText: '☀ ضوء الشمس مفعّل', offText: 'ظل / معمل' },
+      ],
+      onChange: s => { if (S.rxnLab) S.rxnLab.setState(s); },
+    }),
+  }],
+
+  ['q3', 'تحدٍ بصري: حدّد أنبوبة الترسيب', () => {
+    const p = panel(0);
+    ch_tx(p, 'ثلاث تجارب معملية — اضغط على الأنبوبة التي تكوّن راسباً أبيض', 800, 96, 0.1, { size: 35 });
+    const t0 = SCI.testTube(p, 1180, 355, { w: 96, h: 225, liquidColor: '#a8e6cf', bubbles: true, label: '\u2066Mg + HCl\u2069' });
+    const t1 = SCI.testTube(p, 800, 355, { w: 96, h: 225, liquidColor: '#7ec8eb', precipColor: '#f3f1ea', label: '\u2066NaCl + AgNO₃\u2069' });
+    const t2 = SCI.testTube(p, 420, 355, { w: 96, h: 225, liquidColor: '#2196f3', label: '\u2066Zn + CuSO₄\u2069' });
+    S.q3Tubes = [
+      { el: t0.el, box: [1100, 225, 160, 290], label: 'أنبوبة Mg + HCl' },
+      { el: t1.el, box: [720, 225, 160, 290], label: 'أنبوبة NaCl + AgNO₃' },
+      { el: t2.el, box: [340, 225, 160, 290], label: 'أنبوبة Zn + CuSO₄' },
+    ];
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'c-precip-pick',
+      prompt: ['اضغط مباشرة على أنبوبة تفاعل تكوّن الراسب الأبيض (AgCl):'],
+      build: pickEls(
+        S.q3Tubes,
+        1,
+        'إجابة صحيحة! تفاعل NaCl مع AgNO₃ يعطي راسباً أبيض من كلوريد الفضة يتحول للبنفسجي في الشمس.',
+        i => i === 0 ? 'هذا التفاعل ينتج فقاعات غاز الهيدروجين H₂ لا راسباً.' : 'هذا التفاعل يُظهر تغيّر اللون الأزرق وترسّب النحاس البني المحمر.'
+      ),
+    }], done, 'تحدٍ بصري'),
   }],
 
   ['wrap', 'ملخص الدرس', (m) => {
     const p = panel(0);
-    ch_tx(p, 'ملخص التفاعلات الكيميائية', 800, 118, 0.15, { size: 44 });
+    ch_tx(p, 'ملخص التفاعلات الكيميائية', 800, 112, 0.15, { size: 44 });
     [
-      ['التغير الفيزيائي يغير الشكل والحالة فقط، والكيميائي ينتج مواد جديدة.', 'w1', SCI.C.liquid],
+      ['التغير الفيزيائي يغير الشكل فقط، والكيميائي ينتج مواد جديدة.', 'w1', SCI.C.liquid],
       ['التفاعل الكيميائي: كسر روابط المتفاعلات وتكوين روابط النواتج.', 'w2', SCI.C.energy],
-      ['أدلة التفاعل: راسب، تغير لون، تصاعد غاز، ضوء وحرارة.', 'w3', SCI.C.gas],
-      ['أمثلة حولنا: حرق السكر، الصابون، قلي البيض، الصدأ، والألعاب النارية.', 'w4', SCI.C.solid],
+      ['الدلائل الأربعة: راسب، تغيّر لون، تصاعد غاز، ضوء وحرارة.', 'w3', SCI.C.gas],
+      ['تطبيقات: حرق السكر، صناعة الصابون، صدأ الحديد، والألعاب النارية.', 'w4', SCI.C.solid],
     ].forEach(([str, mark, col], i) => {
-      const g = G(p, { x: 24, y: 265 + i * 136, o: 0 });
-      mk('rect', { x: 160, y: -44, width: 1280, height: 88, rx: 22, fill: '#182530', stroke: col, 'stroke-width': 2.5 }, g);
+      const g = G(p, { x: 24, y: 250 + i * 126, o: 0 });
+      mk('rect', { x: 160, y: -42, width: 1280, height: 84, rx: 22, fill: '#182530', stroke: col, 'stroke-width': 2.5 }, g);
       mk('circle', { cx: 1382, cy: 0, r: 28, fill: col }, g);
       T(g, String(i + 1), { x: 1382, y: 10, size: 30, fill: '#0e161d', weight: 800, anchor: 'middle' });
       T(g, str, { x: 1324, y: 10, size: 28, fill: COL.chalk, weight: 600, anchor: 'end' });
       tw(g, { o: 1, x: 0 }, m(mark, -0.15), 0.55, out);
     });
+    const tip = SCI.badge(p, '📘 تذكير: افتح زر «ملخص وقوانين» لمراجعة الجدول الكامل والمعادلات', 800, 760, SCI.C.solid, { w: 860, h: 60, size: 23, o: 0 });
+    show(tip, m('w4', 0.4), 0.55);
   }],
 
   ['final1', 'تقييم التفاعلات الكيميائية', () => { panel(0); }, {
     ask: done => quiz(SCREEN, [
-      { id: 'p-precip', prompt: ['ما لون الراسب المتكون عند خلط كلوريد الصوديوم مع نترات الفضة؟'],
-        build: choice([['راسب أبيض يتحول للبنفسجي في الضوء'], ['راسب أسود'], ['لا يتكون راسب'], ['راسب أخضر']], 0, 'صحيح! راسب أبيض من كلوريد الفضة.', [null, 'لونه أبيض ثم بنفسجي بالضوء.', 'يتكون راسب غير ذائب.', 'غير صحيح.']) },
-      { id: 'p-soap', prompt: ['ما المادتان الأساسيتان في نشاط صناعة الصابون بالكتاب؟'],
-        build: choice([['زيت + محلول هيدروكسيد الصوديوم'], ['ملح + ماء فقط'], ['سكر + خل'], ['حديد + ماء']], 0, 'ممتاز! مع التسخين عند 40–50°C والتقليب.', [null, 'لا يصنع صابوناً.', 'لا يصنع صابوناً.', 'ينتج صدأ لا صابوناً.']) },
-      { id: 'p-cu', prompt: ['ماذا يحدث للون محلول كبريتات النحاس الأزرق عند وضع لوح خارصين فيه؟'],
-        build: choice([['يزول اللون الأزرق ويترسب نحاس بني محمر'], ['يصبح بنفسجياً غامقاً'], ['يبقى أزرق دون تغيير'], ['يتجمد المحلول']], 0, 'رائع! يحل الخارصين محل النحاس فتتشكل كبريتات الخارصين عديمة اللون.', [null, 'غير صحيح.', 'يحدث تفاعل وتغير لون.', 'لا يتجمد.']) },
-      { id: 'p-soda', prompt: ['لماذا ينتفخ البالون عند خلط صودا الخبز مع الخل داخل زجاجة؟'],
-        build: choice([['بسبب تصاعد غاز ثاني أكسيد الكربون'], ['بسبب ذوبان البالون'], ['بسبب تكوّن ثلج'], ['بسبب تبخر الزجاجة']], 0, 'أحسنت! الفوران ينتج غاز CO₂ فينتفخ البالون.', [null, 'غير صحيح.', 'التفاعل يطلق غازاً لا ثلجاً.', 'غير صحيح.']) },
-    ], done, 'تقييم الدرس الأول'),
+      { id: 'p-agcl', prompt: ['ماذا يحدث للون راسب كلوريد الفضة الأبيض (AgCl) عند تعرضه لضوء الشمس؟'],
+        build: choice([['يتحول إلى البنفسجي'], ['يذوب ويختفي'], ['يتحول إلى الأخضر'], ['يشتعل بلهب أزرق']], 0, 'صحيح! يتحول كلوريد الفضة الأبيض إلى اللون البنفسجي بالشمس.', [null, 'AgCl غير ذائب في الماء.', 'لا يتلون بالأخضر.', 'لا يشتعل.']) },
+      { id: 'p-soap', prompt: ['ما المادتان المستخدمتان في صناعة الصابون بالنشاط العملي في الكتاب؟'],
+        build: choice([['الزيت + محلول هيدروكسيد الصوديوم المركز (الصودا الكاوية)'], ['السكر + الماء'], ['الخل + الرمل'], ['الملح + الزيت فقط']], 0, 'ممتاز! 100 mL زيت + 30 mL هيدروكسيد صوديوم عند 40–50°C.', [null, 'لا ينتج صابوناً.', 'لا ينتج صابوناً.', 'ينقصه الصودا الكاوية.']) },
+      { id: 'p-mg', prompt: ['ما الغاز المتصاعد عند وضع شريط ماغنسيوم في حمض هيدروكلوريك مخفف؟'],
+        build: choice([['غاز الهيدروجين (H₂)'], ['الأكسجين'], ['النيتروجين'], ['ثاني أكسيد الكربون']], 0, 'رائع! تفاعل Mg + 2HCl ينتج فقاعات غاز H₂.', [null, 'لا يتصاعد أكسجين هنا.', 'غير صحيح.', 'ينتج CO₂ من الخل وصودا الخبز.']) },
+      { id: 'p-bond', prompt: ['ما الشرط الأساسي لحدوث أي تفاعل كيميائي؟'],
+        build: choice([['كسر روابط المتفاعلات وتكوين روابط جديدة في النواتج'], ['انطلاق ضوء وحرارة دائماً'], ['تغير حالة المادة فقط'], ['ثبات نفس الجزيئات دون تغيير']], 0, 'أحسنت! ليس شرطاً انبعاث حرارة دائماً، لكن الشرط هو كسر وتكوين روابط ومواد جديدة.', [null, 'بعض التفاعلات لا تصدر ضوءاً.', 'هذا تغير فيزيائي.', 'لا يحدث تفاعل إذن.']) },
+      { id: 'p-sugar', prompt: ['أي العبارات التالية تصف احتراق سكر المائدة بدقة؟'],
+        build: choice([['يتغير لونه للبني ثم تتصاعد رائحة الكراميل ودخان ويتكوّن كربون أسود'], ['يبقى أبيض اللون ولا يتغير'], ['يتجمد ويصبح مكعبات ثلج'], ['يتبخر دون أي تغير كيميائي']], 0, 'ممتاز! احتراق السكر تغير كيميائي ينتج كربوناً أسود ودخاناً ورائحة كراميل.', [null, 'يتغير لونه وخواصه.', 'الحرق لا يجمد.', 'يحدث تفكك كيميائي واحتراق.']) },
+      { id: 'p-zn', prompt: ['عند وضع لوح خارصين (Zn) في محلول كبريتات النحاس الأزرق (CuSO₄)، ما المشاهدة الصحيحة؟'],
+        build: choice([['يزول اللون الأزرق ويترسّب النحاس بلون بني محمر على اللوح'], ['يزداد اللون الأزرق قتامةً ولا يحدث ترسب'], ['يتحوّل المحلول للون البنفسجي فوراً'], ['تتوقف الذرات عن الحركة']], 0, 'رائع! يتكوّن ZnSO₄ عديم اللون ويترسّب Cu البني المحمر.', [null, 'يزول اللون الأزرق تدريجياً.', 'البنفسجي لراسب AgCl بالشمس أو البيوريت.', 'يحدث تفاعل إحلال واضح.']) },
+    ], done, 'تقييم الدرس الخامس'),
   }],
 
   ['finish', 'نهاية الدرس', () => { panel(0); }, { ask: finishCard }],

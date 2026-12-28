@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>المعادلة الكيميائية</title>
+<title>الدرس الثاني: المعادلة الكيميائية</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141e26'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23f2a65a'/%3E%3Cellipse cx='32' cy='32' rx='22' ry='9' fill='none' stroke='%234db6e5' stroke-width='3' transform='rotate(-30 32 32)'/%3E%3Cellipse cx='32' cy='32' rx='22' ry='9' fill='none' stroke='%2352d197' stroke-width='3' transform='rotate(30 32 32)'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../lib/engine.css">
 <link rel="expect" href="#bar" blocking="render">
@@ -12,144 +12,266 @@
 <script src="../lib/voice-picker.js"></script>
 <script src="../lib/engine.js"></script>
 <script src="../lib/science.js"></script>
+<script src="../lib/study-kit.js"></script>
 <script src="audio/ar/timings.js"></script>
 <script>window.TIMINGS_AR = window.TIMINGS;</script>
 <script src="audio/ar-m/timings.js"></script>
 <script>window.TIMINGS_ARM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'ar-m') ? window.TIMINGS_ARM : window.TIMINGS_AR;</script>
 <script>
 'use strict';
-const CHAPTER = { number: 6, title: 'المعادلة الكيميائية', minutes: 5, language: 'ar', next: '../ch07/' };
+const CHAPTER = { number: 6, title: 'المعادلة الكيميائية', minutes: 9, language: 'ar', next: '../ch07/' };
 const ch_tx = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'middle', weight = 600, dur = 0.5 } = {}) => {
   const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
   if (t0 !== null) show(e, t0, dur);
   return e;
 };
 const ch_s = v => { const x = Math.max(0, Math.min(1, v)); return x * x * (3 - 2 * x); };
+const ch_examCard = (p, x, y, w, h, tag, q, a, col, t0) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx: 22, fill: '#16232e', stroke: col, 'stroke-width': 2.8 }, g);
+  mk('rect', { x: w / 2 - 156, y: -h / 2 + 16, width: 136, height: 32, rx: 16, fill: col, 'fill-opacity': 0.2, stroke: col, 'stroke-width': 1.6 }, g);
+  T(g, tag, { x: w / 2 - 88, y: -h / 2 + 39, size: 18, fill: col, weight: 800, anchor: 'middle' });
+  T(g, q, { x: w / 2 - 26, y: -h / 2 + 86, size: 22, fill: COL.chalk, weight: 700, anchor: 'end' });
+  T(g, a, { x: w / 2 - 26, y: -h / 2 + 132, size: 19.5, fill: COL.dim, weight: 600, anchor: 'end' });
+  show(g, t0, 0.55);
+  return g;
+};
+
+SCI_STUDY.register({
+  title: 'ملخص وقوانين الدرس الثاني: المعادلة الكيميائية',
+  subtitle: 'الوحدة الثانية: المادة والتفاعلات الكيميائية — قانون بقاء الكتلة ووزن المعادلات',
+  terms: [
+    ['المعادلة الكيميائية', 'Chemical Equation', 'تمثيل رمزي للتفاعل يبيّن المتفاعلات (يسار) والنواتج (يمين) والشروط.'],
+    ['المعادلة الموزونة', 'Balanced Equation', 'معادلة يتساوى فيها عدد ذرات كل عنصر في الطرفين.'],
+    ['قانون بقاء الكتلة', 'Conservation of Mass', 'مجموع كتل المتفاعلات يساوي مجموع كتل النواتج (أنطوان لافوازييه).'],
+    ['المعاملات', 'Coefficients', 'الأرقام التي تُكتب أمام الصيغ الكيميائية لتعديل عدد الجزيئات عند الوزن.'],
+    ['الأعداد التحتية', 'Subscripts', 'الأرقام الصغيرة أسفل يمين الرمز؛ تمثل تركيب الجزيء ولا تُغيّر أبداً عند الوزن.'],
+    ['العامل الحفاز', 'Catalyst (cat)', 'مادة تزيد سرعة التفاعل الكيميائي دون أن تُستهلك أو تتغير.'],
+  ],
+  laws: [
+    ['قانون بقاء الكتلة (لافوازييه)', 'Σ كتل المتفاعلات = Σ كتل النواتج', 'مثال الكتاب: 4.8 g Mg + 3.2 g O₂ = 8 g MgO  |  دورق مغلق: 131 g = 131 g.'],
+    ['معادلة تكوين النشادر الموزونة', 'N₂(g) + 3H₂(g) → 2NH₃(g)', 'N: 2 = 2  ·  H: 6 = 6  (أبسط نسبة 1 : 3 : 2).'],
+    ['معادلة احتراق الميثان الموزونة', 'CH₄(g) + 2O₂(g) —Δ→ CO₂(g) + 2H₂O(g)', 'C: 1 = 1  ·  H: 4 = 4  ·  O: 4 = 4.'],
+    ['حساب الذرات في صيغة بمعامل', '2Fe₂O₃ ⇒ 4 ذرات Fe + 6 ذرات O', 'نضرب المعامل (2) في كل عدد تحتي داخل الصيغة.'],
+  ],
+  comparisons: [
+    {
+      title: 'رموز الحالة الفيزيائية (جدول 1) وشروط التفاعل (جدول 2)',
+      headers: ['الرمز', 'المعنى', 'النوع'],
+      rows: [
+        ['(s)', 'صلب أو راسب لا يذوب', 'حالة فيزيائية'],
+        ['(l)', 'سائل', 'حالة فيزيائية'],
+        ['(g) / (v)', 'غاز / بخار', 'حالة فيزيائية'],
+        ['(aq)', 'محلول مائي', 'حالة فيزيائية'],
+        ['Δ', 'تسخين / حرارة', 'شرط على السهم'],
+        ['cat', 'عامل حفاز', 'شرط على السهم'],
+        ['dil / conc', 'حمض مخفف / مركز', 'شرط على السهم'],
+      ],
+    },
+  ],
+  whyList: [
+    ['علّل: يجب أن تكون المعادلة الكيميائية موزونة دائماً.', 'لتحقيق قانون بقاء الكتلة والمادة، لأن الذرات لا تفنى ولا تُستحدث بل يُعاد ترتيبها فقط.'],
+    ['علّل: يُمنع تغيير الأعداد التحتية داخل الصيغة عند وزن المعادلة.', 'لأن تغيير العدد التحتي يغير تركيب الجزيء نفسه ويحوله إلى مادة كيميائية مختلفة تماماً.'],
+    ['علّل: ثبات قراءة الميزان (131 g) في نشاط كلوريد الكالسيوم وكبريتات الصوديوم.', 'لأن الدورق مغلق بسدادة فلا تهرب أي مادة، وكتلة المتفاعلات تساوي كتلة النواتج والراسب.'],
+    ['علّل: لُقّب العالم أنطوان لافوازييه بـ«أبو الكيمياء».', 'لأنه صاغ قانون بقاء الكتلة وأثبت دور الأكسجين في الاحتراق وطوّر التسمية الكيميائية الحديثة.'],
+    ['مسألة محلولة: احسب مجموع المعاملات في PCl₅ + 4H₂O → H₃PO₄ + 5HCl.', 'المعاملات هي: 1 + 4 + 1 + 5 = 11 (تذكّر عدّ المعامل 1 غير المكتوب!).'],
+    ['ماذا يحدث لو: أضفت عاملاً حفازاً لتفاعل؟', 'تزداد سرعة التفاعل دون أن تتغير كتلة العامل الحفاز أو خواصه الكيميائية.'],
+  ],
+});
 
 const BEATS = [
   ['intro', 'المعادلة الكيميائية', (m, D) => {
     const p = panel(0);
+    const orbit = G(p, { x: 800, y: 400, o: 0 });
+    mk('ellipse', { cx: 0, cy: 0, rx: 520, ry: 210, fill: 'none', stroke: SCI.C.liquid, 'stroke-width': 2, 'stroke-opacity': 0.22, 'stroke-dasharray': '12 10' }, orbit);
+    mk('ellipse', { cx: 0, cy: 0, rx: 455, ry: 170, fill: 'none', stroke: SCI.C.gas, 'stroke-width': 2, 'stroke-opacity': 0.2, transform: 'rotate(7)' }, orbit);
+    const orbs = [
+      { el: mk('circle', { r: 10, fill: SCI.C.liquid }, orbit), rx: 520, ry: 210, sp: 0.45, ph: 0.3 },
+      { el: mk('circle', { r: 10, fill: SCI.C.gas }, orbit), rx: 520, ry: 210, sp: 0.45, ph: 3.4 },
+    ];
+    show(orbit, 0.1, 0.8);
+    clockRun(t => {
+      orbs.forEach(o => {
+        o.el.setAttribute('cx', (Math.cos(t * o.sp + o.ph) * o.rx).toFixed(1));
+        o.el.setAttribute('cy', (Math.sin(t * o.sp + o.ph) * o.ry).toFixed(1));
+      });
+    }, D, { tail: true });
     const g = G(p, { y: 20, o: 0 });
     T(g, 'الوحدة الثانية · الدرس الثاني', { x: 800, y: 315, size: 30, fill: SCI.C.liquid, weight: 600, anchor: 'middle' });
-    T(g, 'المعادلة الكيميائية', { x: 800, y: 432, size: 88, fill: COL.chalk, weight: 700, anchor: 'middle' });
+    T(g, 'المعادلة الكيميائية', { x: 800, y: 432, size: 92, fill: COL.chalk, weight: 700, anchor: 'middle' });
     tw(g, { o: 1, y: 0 }, 0.15, 0.85, out);
-    const sub = ch_tx(p, 'لغة الرموز والوزن وقانون بقاء الكتلة', 800, 560, m('sub'), { size: 34, fill: COL.dim, weight: 500 });
-    tw(g, { o: 0, y: -18 }, Math.max(2, D - 0.8), 0.7); hide(sub, Math.max(2, D - 0.8), 0.7);
+    const sub = ch_tx(p, 'الرموز الفيزيائية · قانون بقاء الكتلة · مختبر وزن المعادلات', 800, 560, m('sub'), { size: 32, fill: COL.dim, weight: 500 });
+    tw(g, { o: 0, y: -18 }, Math.max(2, D - 0.8), 0.7); hide(sub, Math.max(2, D - 0.8), 0.7); hide(orbit, Math.max(2, D - 0.8), 0.7);
   }],
 
   ['symbols', 'الرموز والحالات الفيزيائية', (m) => {
     const p = panel(0);
-    ch_tx(p, 'مكونات المعادلة الكيميائية الرمزية', 800, 86, 0.15, { size: 40 });
-    const eq = SCI.badge(p, 'C(s) + O₂(g)  —Δ→  CO₂(g)', 800, 225, SCI.C.solid, { w: 720, h: 86, size: 36, sub: 'متفاعلات (يسار) · شروط التفاعل · نواتج (يمين)', o: 0 });
+    ch_tx(p, 'رموز المعادلة الكيميائية (جدول 1 و 2)', 800, 82, 0.12, { size: 40 });
+    const eq = SCI.badge(p, 'C(s) + O₂(g)  — Δ →  CO₂(g)', 800, 175, SCI.C.solid, { w: 720, h: 74, size: 32, o: 0 });
     show(eq, m('eq', -0.25), 0.55);
 
-    const st = SCI.badge(p, '(s) صلب · (l) سائل · (g) غاز · (v) بخار · (aq) محلول مائي', 800, 405, SCI.C.liquid, { w: 1020, h: 82, size: 28, o: 0 });
-    show(st, m('states', -0.25), 0.55);
-
-    const cd = SCI.badge(p, 'شروط السهم:  Δ حرارة · cat عامل حفاز · dil مخفف · conc مركز', 800, 555, SCI.C.gas, { w: 1020, h: 82, size: 27, o: 0 });
-    show(cd, m('cond', -0.25), 0.55);
-
-    ch_tx(p, 'العامل الحفاز يسرّع التفاعل دون أن يُستهلك أو يتغير', 800, 680, m('cond', 0.8), { size: 26, fill: COL.dim });
+    ch_tx(p, 'الحالات الفيزيائية:', 1180, 285, m('states', -0.2), { size: 26, fill: SCI.C.liquid });
+    [['(s) صلب / راسب', 1320], ['(l) سائل', 1040], ['(g) غاز', 1320], ['(v) بخار', 1040], ['(aq) محلول مائي', 1180]].forEach(([t, x], i) => {
+      const y = i < 2 ? 360 : i < 4 ? 450 : 540;
+      const b = SCI.badge(p, t, x, y, SCI.C.liquid, { w: i === 4 ? 320 : 250, h: 66, size: 23, o: 0 });
+      show(b, m('states', -0.2), 0.5);
+    });
+    ch_tx(p, 'شروط التفاعل على السهم:', 440, 285, m('cond', -0.2), { size: 26, fill: SCI.C.gas });
+    [['Δ  حرارة (تسخين)', 440, 360], ['cat  عامل حفاز', 440, 450], ['dil / conc  مخفف / مركز', 440, 540]].forEach(([t, x, y]) => {
+      const b = SCI.badge(p, t, x, y, SCI.C.gas, { w: 380, h: 66, size: 23, o: 0 });
+      show(b, m('cond', -0.2), 0.5);
+    });
   }],
 
-  ['lavoisier', 'قانون بقاء الكتلة', (m, D) => {
+  ['lavoisier', 'قانون بقاء الكتلة (نشاط 1)', (m, D) => {
     const p = panel(0);
-    ch_tx(p, 'قانون بقاء الكتلة (أنطوان لافوازييه)', 800, 86, 0.15, { size: 40, fill: SCI.C.gas });
-    const sc1 = SCI.scaleBalance(p, 1100, 405, '131 g');
-    const sc2 = SCI.scaleBalance(p, 500, 405, '131 g');
-    SCI.sciArrow(p, 910, 405, 690, 405, SCI.C.solid, 'قلب الدورق', { ly: -28, size: 24 });
-    T(p, 'قبل التفاعل: CaCl₂ + Na₂SO₄', { x: 1100, y: 580, size: 24, fill: COL.chalk, weight: 600, anchor: 'middle' });
-    T(p, 'بعد التفاعل: راسب أبيض CaSO₄', { x: 500, y: 580, size: 24, fill: SCI.C.gas, weight: 600, anchor: 'middle' });
-    const note = SCI.badge(p, 'مجموع كتل المتفاعلات = مجموع كتل النواتج (131 g = 131 g)', 800, 705, SCI.C.gas, { w: 880, h: 68, size: 26, o: 0 });
-    show(note, m('mass', -0.25), 0.55);
-    const tM = m('mass', -0.6);
-    clockRun(t => { sc1.update(0); sc2.update(ch_s((t - tM) / 1.0)); }, D, { tail: true });
+    ch_tx(p, 'قانون بقاء الكتلة — أنطوان لافوازييه (أبو الكيمياء)', 800, 82, 0.12, { size: 39, fill: SCI.C.gas });
+    const sc1 = SCI.scaleBalance(p, 1110, 365, '131 g');
+    const sc2 = SCI.scaleBalance(p, 490, 365, '131 g');
+    SCI.badge(p, 'قبل الخلط (\u2066CaCl₂ + Na₂SO₄\u2069)', 1110, 555, SCI.C.liquid, { w: 460, h: 64, size: 22 });
+    SCI.badge(p, 'بعد الخلط (راسب \u2066CaSO₄\u2069 أبيض)', 490, 555, SCI.C.gas, { w: 460, h: 64, size: 22 });
+    const law = SCI.badge(p, 'مجموع كتل المتفاعلات = مجموع كتل النواتج', 800, 680, SCI.C.solid, { w: 800, h: 68, size: 26, o: 0 });
+    show(law, m('lav', -0.2), 0.55);
+    const tM = m('mass', -0.2);
+    clockRun(t => { sc1.update(0); sc2.update(ch_s((t - tM) / 2.2)); }, D, { tail: true });
   }],
 
-  ['q1', 'اختبار سريع (1)', () => {
+  ['q1', 'اختبار حسابي: بقاء الكتلة والوزن', () => {
     const p = panel(0);
-    ch_tx(p, 'احسب كتلة الناتج باستخدام قانون بقاء الكتلة', 800, 120, 0.1, { size: 38 });
-    SCI.badge(p, '4.8 g ماغنسيوم  +  3.2 g أكسجين  ←  ؟ g أكسيد ماغنسيوم', 800, 290, SCI.C.gas, { w: 920, h: 86, size: 28 });
+    ch_tx(p, 'طبّق قانون بقاء الكتلة ووزن المعادلة', 800, 112, 0.1, { size: 38 });
+    SCI.badge(p, 'Σ كتل المتفاعلات = Σ كتل النواتج', 1050, 265, SCI.C.gas, { w: 440, h: 72, size: 24 });
+    SCI.badge(p, '\u2066N₂ + ? H₂ → 2NH₃\u2069', 550, 265, SCI.C.liquid, { w: 400, h: 72, size: 26 });
   }, {
     ask: done => quiz(BAND, [{
-      id: 'c-mass',
-      prompt: ['ما كتلة أكسيد الماغنسيوم الناتجة من تفاعل 4.8 g و 3.2 g تماماً؟'],
-      build: choice([['8 g'], ['4.8 g'], ['1.6 g'], ['12 g']], 0, 'أحسنت! 4.8 + 3.2 = 8 جرام طبقاً لقانون بقاء الكتلة.', [null, 'نسيت كتلة الأكسجين.', 'الكتل تُجمع لا تُطرح.', 'خطأ في الجمع.']),
+      id: 'c-mass-calc',
+      prompt: ['أكمل القيمتين الرقميتين التاليتين:'],
+      build: blanks([
+        {
+          parts: ['تفاعل 4.8 g Mg مع 3.2 g O₂ يعطي MgO كتلته ', { box: '8' }, ' g'],
+          why: 'ممتاز! 4.8 + 3.2 = 8 g طبقاً لقانون بقاء الكتلة.',
+          hint: 'اجمع كتلتَي المتفاعلات: 4.8 + 3.2.',
+        },
+        {
+          parts: ['المعامل الصحيح أمام H₂ في معادلة \u2066N₂ + ? H₂ → 2NH₃\u2069 هو ', { box: '3' }],
+          why: 'رائع! توجد 6 ذرات هيدروجين يميناً (2×3) فنضع 3 أمام H₂.',
+          hint: '2 × 3 = 6 ذرات H، فكم جزيء H₂ نحتاج؟',
+        },
+      ]),
     }], done, 'بقاء الكتلة'),
   }],
 
-  ['balancing', 'المعاملات والأعداد التحتية', (m) => {
+  ['balancing', 'قواعد وزن المعادلة الكيميائية', (m) => {
     const p = panel(0);
-    ch_tx(p, 'قواعد وزن المعادلة الكيميائية', 800, 86, 0.15, { size: 42 });
-    const big = G(p, { x: 800, y: 295, o: 0 });
-    mk('rect', { x: -290, y: -100, width: 580, height: 200, rx: 28, fill: '#182530', stroke: SCI.C.solid, 'stroke-width': 3 }, big);
-    T(big, '2 Fe₂O₃', { x: 0, y: 28, size: 84, fill: COL.chalk, weight: 800, anchor: 'middle' });
-    show(big, m('coeff', -0.5), 0.55);
-
-    const b1 = SCI.badge(p, 'المعامل (2): يتغيّر عند الوزن', 1100, 505, SCI.C.gas, { w: 460, h: 80, size: 26, sub: 'عدد الجزيئات (يضرب الصيغة كاملة)', o: 0 });
-    const b2 = SCI.badge(p, 'الأعداد التحتية (2، 3): لا تتغير أبداً', 500, 505, SCI.C.energy, { w: 460, h: 80, size: 25, sub: 'تحدد هوية المركب الكيميائي', o: 0 });
-    show(b1, m('coeff', -0.2), 0.5); show(b2, m('coeff', 0.4), 0.5);
-    ch_tx(p, 'المعادلة الموزونة تتساوى فيها أعداد ذرات كل عنصر في الطرفين', 800, 665, m('bal', -0.2), { size: 26, fill: SCI.C.liquid });
+    ch_tx(p, 'القاعدة الذهبية: غيّر المعاملات فقط لا الأعداد التحتية!', 800, 86, 0.12, { size: 38 });
+    const a1 = SCI.badge(p, 'الذرات قبل السهم = الذرات بعد السهم', 800, 225, SCI.C.gas, { w: 720, h: 76, size: 28, o: 0 });
+    const a2 = SCI.badge(p, 'المعاملات أمام الصيغة:  2 Fe₂O₃  ← 4 ذرات Fe و 6 ذرات O', 800, 365, SCI.C.liquid, { w: 880, h: 86, size: 27, o: 0 });
+    const a3 = SCI.badge(p, '✕ ممنوع تغيير الأعداد التحتية لأنها تغيّر نوع المادة!', 800, 520, SCI.C.energy, { w: 820, h: 78, size: 27, o: 0 });
+    show(a1, m('atoms', -0.2), 0.55); show(a2, m('coef', -0.2), 0.55); show(a3, m('sub', -0.2), 0.55);
   }],
 
-  ['worked', 'مثال محلول: النشادر والميثان', (m, D) => {
+  ['worked', 'مثال محلول خطوة بخطوة', (m, D) => {
     const p = panel(0);
-    ch_tx(p, 'وزن معادلة تكوين النشادر (NH₃)', 800, 86, 0.15, { size: 40 });
-    const ms = SCI.moleculeScene(p, 800, 325, 'ammonia');
-    const b1 = SCI.badge(p, 'N₂(g) + 3H₂(g)  →  2NH₃(g)', 800, 560, SCI.C.gas, { w: 620, h: 76, size: 32, o: 0 });
-    const b2 = SCI.badge(p, 'CH₄(g) + 2O₂(g)  —Δ→  CO₂(g) + 2H₂O(g)', 800, 675, SCI.C.solid, { w: 780, h: 76, size: 29, o: 0 });
-    show(b1, m('nh3', 0.4), 0.55); show(b2, m('ch4', -0.25), 0.55);
-    const t0 = m('nh3', -0.2), t1 = m('ch4', -0.4);
-    clockRun(t => ms.update(ch_s((t - t0) / Math.max(2, t1 - t0))), D, { tail: true });
+    ch_tx(p, 'مثال محلول: وزن تكوين النشادر واحتراق الميثان', 800, 80, 0.12, { size: 38 });
+    const ms = SCI.moleculeScene(p, 800, 305, 'ammonia');
+    const s1 = SCI.badge(p, '1) N₂ + H₂ → 2NH₃  (وزن N)', 1110, 535, SCI.C.solid, { w: 460, h: 66, size: 24, o: 0 });
+    const s2 = SCI.badge(p, '2) N₂ + 3H₂ → 2NH₃  (وزن H ✓)', 490, 535, SCI.C.gas, { w: 480, h: 66, size: 24, o: 0 });
+    const s3 = SCI.badge(p, 'احتراق الميثان:  CH₄ + 2O₂ —Δ→ CO₂ + 2H₂O', 800, 655, SCI.C.liquid, { w: 780, h: 66, size: 25, o: 0 });
+    show(s1, m('step1', -0.2), 0.55); show(s2, m('step2', -0.2), 0.55); show(s3, m('methane', -0.2), 0.55);
+    const t0 = m('step1', -0.2);
+    clockRun(t => ms.update(ch_s((t - t0) / 7)), D, { tail: true });
   }],
 
-  ['q2', 'اختبار سريع (2)', () => {
+  ['why_apply', 'علّل والأخطاء الشائعة', (m) => {
     const p = panel(0);
-    ch_tx(p, 'طابق كل رمز في المعادلة بمعناه', 800, 120, 0.1, { size: 38 });
-    SCI.badge(p, '(aq)', 1120, 250, SCI.C.liquid, { w: 180 });
-    SCI.badge(p, 'Δ', 800, 250, SCI.C.energy, { w: 180 });
-    SCI.badge(p, 'cat', 480, 250, SCI.C.gas, { w: 180 });
+    ch_tx(p, 'أهم أسئلة «علّل» في المعادلة الكيميائية', 800, 88, 0.12, { size: 40, fill: SCI.C.solid });
+    ch_examCard(p, 1175, 290, 690, 185, 'علّل (1)', 'لماذا يجب وزن المعادلة الكيميائية دائماً؟', 'لتحقيق قانون بقاء الكتلة وتساوي عدد الذرات في الطرفين.', SCI.C.gas, m('c1', -0.2));
+    ch_examCard(p, 425, 290, 690, 185, 'علّل (2)', 'لماذا نمنع تغيير الأعداد التحتية عند الوزن؟', 'لأنها تغيّر تركيب الجزيء نفسه وتحوله لمادة مختلفة.', SCI.C.energy, m('c2', -0.2));
+    ch_examCard(p, 1175, 530, 690, 185, 'العامل الحفاز', 'ما دور الرمز (cat) فوق سهم المعادلة؟', 'يسرّع التفاعل دون أن يُستهلك أو تتغير كتلته.', SCI.C.liquid, m('c3', -0.2));
+    ch_examCard(p, 425, 530, 690, 185, 'دورق مغلق', 'لماذا لا تتغير قراءة الميزان أثناء التفاعل؟', 'لأن السدادة تمنع هروب أي غاز أو مادة للخارج.', SCI.C.plasma, m('c4', -0.2));
+  }],
+
+  ['lab', 'مختبر تفاعلي: وزن المعادلات', (m, D) => {
+    const p = panel(0);
+    ch_tx(p, 'مختبر وزن المعادلة الكيميائية: ساوي الذرات في الطرفين', 800, 74, 0.1, { size: 36, fill: SCI.C.gas });
+    const sim = SCI.balanceLab(p, 800, 355, 1140, 445);
+    S.balLab = sim;
+    clockRun(t => sim.update(t), D, { tail: true });
+  }, {
+    ask: SCI_STUDY.labAsk({
+      title: 'وزن المعادلة الكيميائية',
+      prompt: 'اختر المعادلة وعدّل المعاملات الثلاثة حتى تتساوى الذرات وتضيء علامة «المعادلة موزونة ✓».',
+      initial: { eq: 'ammonia', c1: 1, c2: 1, c3: 1 },
+      readout: s => {
+        const ok = S.balLab ? S.balLab.isBalanced(s) : false;
+        return ok ? '✓ المعادلة موزونة تماماً!' : `المعاملات الحالية: (${s.c1}، ${s.c2}، ${s.c3}) — غير موزونة`;
+      },
+      controls: [
+        { type: 'pills', key: 'eq', label: 'المعادلة:', options: [
+          ['ammonia', 'نشادر NH₃', SCI.C.liquid],
+          ['magnesium', 'ماغنسيوم MgO', SCI.C.solid],
+          ['water', 'ماء H₂O', SCI.C.gas],
+        ] },
+        { type: 'range', key: 'c1', label: 'معامل 1:', min: 1, max: 4, step: 1, unit: '' },
+        { type: 'range', key: 'c2', label: 'معامل 2:', min: 1, max: 4, step: 1, unit: '' },
+        { type: 'range', key: 'c3', label: 'معامل 3:', min: 1, max: 4, step: 1, unit: '' },
+      ],
+      onChange: s => { if (S.balLab) S.balLab.setState(s); },
+    }),
+  }],
+
+  ['q2', 'اختبار سريع (رموز المعادلة)', () => {
+    const p = panel(0);
+    ch_tx(p, 'طابق كل رمز بمعناه في المعادلة الكيميائية', 800, 120, 0.1, { size: 38 });
+    SCI.badge(p, 'Δ', 1120, 260, SCI.C.energy, { w: 160 });
+    SCI.badge(p, '(aq)', 800, 260, SCI.C.liquid, { w: 160 });
+    SCI.badge(p, 'cat', 480, 260, SCI.C.gas, { w: 160 });
   }, {
     ask: done => quiz(BAND, [{
       id: 'c-syms',
-      prompt: ['طابق كل رمز كيميائي بدلالته:'],
+      prompt: ['طابق كل رمز بمعناه الصحيح:'],
       build: grid([
-        { parts: ['محلول مائي'], ans: ['a'], why: 'aq اختصار Aqueous أي محلول مائي.' },
-        { parts: ['تسخين أو حرارة'], ans: ['d'], why: 'المثلث Δ يوضع فوق السهم ليدل على الحرارة.' },
-        { parts: ['عامل حفاز'], ans: ['c'], why: 'cat يدل على عامل حفاز يزيد سرعة التفاعل.' },
-      ], [['a', '(aq)', SCI.C.liquid, '1'], ['d', 'Δ', SCI.C.energy, '2'], ['c', 'cat', SCI.C.gas, '3']], { multi: false, text: true }),
+        { parts: ['محلول مائي لمادة مذابة في الماء'], ans: ['a'], why: '(aq) اختصار Aqueous Solution.' },
+        { parts: ['شرط التسخين والحرارة فوق السهم'], ans: ['d'], why: 'المثلث Δ يرمز للحرارة.' },
+        { parts: ['عامل حفاز يسرّع التفاعل دون استهلاك'], ans: ['c'], why: 'cat اختصار Catalyst.' },
+      ], [['d', 'Δ', SCI.C.energy, '1'], ['a', '(aq)', SCI.C.liquid, '2'], ['c', 'cat', SCI.C.gas, '3']], { multi: false, text: true }),
     }], done, 'رموز المعادلة'),
   }],
 
   ['wrap', 'ملخص الدرس', (m) => {
     const p = panel(0);
-    ch_tx(p, 'ملخص المعادلة الكيميائية', 800, 118, 0.15, { size: 44 });
+    ch_tx(p, 'ملخص المعادلة الكيميائية', 800, 112, 0.15, { size: 44 });
     [
-      ['المعادلة الرمزية توضح المتفاعلات والنواتج والحالة الفيزيائية والشروط.', 'w1', SCI.C.liquid],
-      ['قانون بقاء الكتلة (لافوازييه): كتل المتفاعلات = كتل النواتج.', 'w2', SCI.C.gas],
-      ['نزن المعادلة بتغيير المعاملات فقط دون لمس الأعداد التحتية.', 'w3', SCI.C.solid],
-      ['المعادلة الموزونة تحقق تساوي الذرات وقانون بقاء المادة.', 'w4', SCI.C.plasma],
+      ['المعادلة توضّح المتفاعلات يساراً والنواتج يميناً مع الحالة الفيزيائية.', 'w1', SCI.C.liquid],
+      ['قانون بقاء الكتلة للافوازييه: كتل المتفاعلات = كتل النواتج.', 'w2', SCI.C.gas],
+      ['نزن المعادلة بتغيير المعاملات فقط دون تغيير الأعداد التحتية.', 'w3', SCI.C.energy],
+      ['مثال: N₂ + 3H₂ → 2NH₃  و  CH₄ + 2O₂ → CO₂ + 2H₂O.', 'w4', SCI.C.solid],
     ].forEach(([str, mark, col], i) => {
-      const g = G(p, { x: 24, y: 265 + i * 136, o: 0 });
-      mk('rect', { x: 160, y: -44, width: 1280, height: 88, rx: 22, fill: '#182530', stroke: col, 'stroke-width': 2.5 }, g);
+      const g = G(p, { x: 24, y: 250 + i * 126, o: 0 });
+      mk('rect', { x: 160, y: -42, width: 1280, height: 84, rx: 22, fill: '#182530', stroke: col, 'stroke-width': 2.5 }, g);
       mk('circle', { cx: 1382, cy: 0, r: 28, fill: col }, g);
       T(g, String(i + 1), { x: 1382, y: 10, size: 30, fill: '#0e161d', weight: 800, anchor: 'middle' });
       T(g, str, { x: 1324, y: 10, size: 28, fill: COL.chalk, weight: 600, anchor: 'end' });
       tw(g, { o: 1, x: 0 }, m(mark, -0.15), 0.55, out);
     });
+    const tip = SCI.badge(p, '📘 تذكير: افتح زر «ملخص وقوانين» لمراجعة جدول الرموز والأمثلة', 800, 760, SCI.C.solid, { w: 860, h: 60, size: 23, o: 0 });
+    show(tip, m('w4', 0.4), 0.55);
   }],
 
   ['final1', 'تقييم المعادلة الكيميائية', () => { panel(0); }, {
     ask: done => quiz(SCREEN, [
-      { id: 'p-cat', prompt: ['ما دور العامل الحفاز (cat) في التفاعل الكيميائي؟'],
-        build: choice([['يزيد سرعة التفاعل دون أن يُستهلك أو يتغير'], ['يقلل كتلة النواتج'], ['يغير نوع العناصر'], ['يمنع التفاعل']], 0, 'صحيح! لا يتغير تركيبه أو كتلته بعد التفاعل.', [null, 'يحفظ الكتلة.', 'لا يغير العناصر.', 'بل يسرّعه.']) },
-      { id: 'p-bal', prompt: ['ماذا نغيّر عند وزن المعادلة الكيميائية؟'],
-        build: choice([['المعاملات التي تسبق الصيغ فقط'], ['الأعداد التحتية داخل الصيغ'], ['الرموز الكيميائية'], ['درجة الحرارة']], 0, 'ممتاز! تغيير الأعداد التحتية يغيّر المادة نفسها.', [null, 'ممنوع تغيير الأعداد التحتية.', 'غير صحيح.', 'لا يوازن الذرات.']) },
-      { id: 'p-lav', prompt: ['من هو العالم الفرنسي الذي صاغ قانون بقاء الكتلة ولُقّب بأبي الكيمياء؟'],
-        build: choice([['أنطوان لافوازييه'], ['ألفريد فيجنر'], ['فان هيلمونت'], ['روبرت براون']], 0, 'رائع! وأطلق اسم الأكسجين أيضاً.', [null, 'صاحب الانجراف القاري.', 'صاحب تجربة الصفصاف.', 'مكتشف الحركة البراونية.']) },
-      { id: 'p-nh3', prompt: ['ما المعامل الصحيح أمام H₂ في معادلة تكوين النشادر: N₂ + __ H₂ → 2NH₃؟'],
-        build: choice([['3'], ['2'], ['4'], ['1']], 0, 'أحسنت! 3 × 2 = 6 ذرات هيدروجين في الطرفين.', [null, '2×2 = 4 ≠ 6.', '4×2 = 8 ≠ 6.', '1×2 = 2 ≠ 6.']) },
-    ], done, 'تقييم الدرس الثاني'),
+      { id: 'p-cat', prompt: ['ما المقصود بالعامل الحفاز (cat) المكتوب فوق سهم المعادلة؟'],
+        build: choice([['مادة تزيد سرعة التفاعل دون أن تُستهلك'], ['مادة تقلل الكتلة'], ['راسب أبيض'], ['غاز متصاعد']], 0, 'صحيح! العامل الحفاز يسرّع التفاعل ولا يتغير.', [null, 'يحافظ على الكتلة.', 'غير صحيح.', 'غير صحيح.']) },
+      { id: 'p-sub', prompt: ['ما الذي يُمنع تغييره إطلاقاً عند وزن المعادلة الكيميائية؟'],
+        build: choice([['الأعداد التحتية داخل الصيغة'], ['المعاملات أمام الصيغة'], ['سهم التفاعل'], ['حالة الغاز']], 0, 'ممتاز! تغيير العدد التحتي يغيّر نوع المركب نفسه.', [null, 'المعاملات هي ما نعدّله للوزن.', 'غير صحيح.', 'غير صحيح.']) },
+      { id: 'p-fe', prompt: ['كم ذرة أكسجين في الصيغة 2Fe₂O₃؟'],
+        build: choice([['6 ذرات'], ['3 ذرات'], ['2 ذرة'], ['5 ذرات']], 0, 'رائع! نضرب المعامل 2 × العدد التحتي 3 = 6 ذرات O.', [null, 'نضرب في المعامل 2.', 'هذا عدد المعامل فقط.', 'لا نجمع بل نضرب.']) },
+      { id: 'p-coeff', prompt: ['ما مجموع المعاملات في المعادلة الموزونة: PCl₅ + 4H₂O → H₃PO₄ + 5HCl؟'],
+        build: choice([['11'], ['9'], ['10'], ['4']], 0, 'ممتاز! المعاملات هي: 1 + 4 + 1 + 5 = 11 (باحتساب المعامل 1 غير المكتوب).', [null, 'تذكّر عدّ المعامل 1 أمام PCl₅ و H₃PO₄.', 'نسيت أحد المعاملين (1).', 'لم تجمع كل المواد.']) },
+      { id: 'p-cons', prompt: ['إذا تفاعل 4.8 g ماغنسيوم مع 3.2 g أكسجين تماماً، فما كتلة أكسيد الماغنسيوم الناتج؟'],
+        build: choice([['8 g'], ['1.6 g'], ['4.8 g'], ['16 g']], 0, 'صحيح! طبقاً لقانون بقاء الكتلة: 4.8 + 3.2 = 8 g.', [null, 'نجمع الكتل لا نطرحها.', 'نسيت كتلة الأكسجين.', 'الكتلة لا تتضاعف.']) },
+      { id: 'p-bal', prompt: ['أي المعادلات التالية موزونة بشكل صحيح وبأبسط نسبة معاملات؟'],
+        build: choice([['2Mg + O₂ → 2MgO'], ['Mg + O₂ → MgO'], ['4Mg + 2O₂ → 4MgO'], ['N₂ + H₂ → NH₃']], 0, 'رائع! Mg: 2=2 و O: 2=2 وبأبسط نسبة ممكنة.', [null, 'الأكسجين غير موزون.', 'موزونة لكن ليست بأبسط نسبة (اقسم على 2).', 'النيتروجين والهيدروجين غير موزونيْن.']) },
+    ], done, 'تقييم الدرس السادس'),
   }],
 
   ['finish', 'نهاية الدرس', () => { panel(0); }, { ask: finishCard }],

@@ -1670,5 +1670,594 @@ window.SCI = (() => {
     };
   }
 
-  return { C, badge, sciArrow, beaker, iceDish, pouringLiquid, balloon, syringe, plasticBottle, particleBox, brownianBox, plasmaChamber, chloroplast, mitochondria, tectonicScene, crystalLattice, graphBox, testTube, moleculeScene, scaleBalance, thermometer, heatModes, particleLab, heatingLab, evapCompare, specificHeatLab, heatTransferLab, potAllModes };
+  // مختبر دلائل التفاعل الكيميائي (ch05 - lab)
+  function reactionLab(parent, x, y, w = 1120, h = 445) {
+    const g = G(parent, { x, y });
+    mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx: 24, fill: '#101a22', stroke: C.edge, 'stroke-width': 3 }, g);
+
+    const RXNS = {
+      precip: {
+        title: 'تكوّن راسب (نشاط 2)',
+        eq: 'NaCl(aq) + AgNO₃(aq) → AgCl(s)↓ + NaNO₃(aq)',
+        evidence: 'راسب أبيض من AgCl يتحول بنفسجياً في ضوء الشمس',
+        col: C.chalk,
+      },
+      color: {
+        title: 'تغيّر اللون (نشاط 3)',
+        eq: 'Zn(s) + CuSO₄(aq) → ZnSO₄(aq) + Cu(s)',
+        evidence: 'يزول اللون الأزرق ويترسّب النحاس بلون بني محمر',
+        col: C.liquid,
+      },
+      gas: {
+        title: 'تصاعد غاز (نشاط 4)',
+        eq: 'Mg(s) + 2HCl(dil) → MgCl₂(aq) + H₂(g)↑',
+        evidence: 'فقاعات سريعة من غاز الهيدروجين H₂',
+        col: C.gas,
+      },
+      light: {
+        title: 'انبعاث ضوء وحرارة (نشاط 5)',
+        eq: '2Mg(s) + O₂(g) —Δ→ 2MgO(s)',
+        evidence: 'ضوء أبيض مبهر ومسحوق أبيض من أكسيد الماغنسيوم',
+        col: C.solid,
+      },
+    };
+
+    // أنبوبة / وعاء التفاعل على اليمين
+    const tx = 270, ty = 16;
+    const tube = testTube(g, tx, ty, { w: 120, h: 280, liquidFrac: 0.62, liquidColor: C.liquid, liquidOpacity: 0.55, bubbles: true });
+    const strip = mk('rect', { x: tx - 16, y: ty - 50, width: 32, height: 155, rx: 6, fill: '#a8b7c4', stroke: '#fff', 'stroke-width': 1.5, opacity: 0 }, g);
+    const glow = mk('circle', { cx: tx, cy: ty - 10, r: 95, fill: '#ffffff', 'fill-opacity': 0 }, g);
+    const glowCore = mk('circle', { cx: tx, cy: ty - 10, r: 42, fill: '#fff8c4', 'fill-opacity': 0 }, g);
+    const sunBadge = badge(g, '☀ ضوء الشمس مفعّل', tx, ty - 178, '#ffe066', { w: 230, h: 42, size: 18, o: 0 });
+    const bubbles = Array.from({ length: 10 }, (_, i) => ({
+      el: mk('circle', { r: 4 + (i % 3) * 1.8, fill: '#e8fff5', 'fill-opacity': 0 }, g),
+      bx: tx - 36 + (i % 5) * 18, ph: i * 0.21,
+    }));
+
+    // لوحة البيانات على اليسار
+    const lx = -195;
+    mk('rect', { x: lx - 315, y: -170, width: 630, height: 340, rx: 22, fill: '#15222d', stroke: C.edge, 'stroke-width': 2.5 }, g);
+    const rTitle = T(g, '', { x: lx, y: -116, size: 30, fill: C.solid, weight: 800, anchor: 'middle' });
+    const eqBox = mk('rect', { x: lx - 280, y: -80, width: 560, height: 64, rx: 14, fill: '#0c151c', stroke: C.liquid, 'stroke-width': 2 }, g);
+    const rEq = T(g, '', { x: lx, y: -40, size: 22, fill: C.chalk, weight: 700, anchor: 'middle' });
+    rEq.setAttribute('direction', 'ltr');
+    const rEv = T(g, '', { x: lx, y: 34, size: 21, fill: C.gas, weight: 700, anchor: 'middle' });
+    const rStage = T(g, '', { x: lx, y: 92, size: 22, fill: C.solid, weight: 700, anchor: 'middle' });
+    mk('rect', { x: lx - 240, y: 118, width: 480, height: 22, rx: 11, fill: '#0c151c' }, g);
+    const progBar = mk('rect', { x: lx + 240, y: 118, width: 0, height: 22, rx: 11, fill: C.gas }, g);
+    void eqBox;
+
+    let st = { rxn: 'precip', prog: 70, sun: false };
+
+    function apply() {
+      const info = RXNS[st.rxn] || RXNS.precip;
+      const f = Math.max(0, Math.min(1, st.prog / 100));
+      rTitle.textContent = info.title;
+      rTitle.setAttribute('fill', info.col);
+      rEq.textContent = info.eq;
+      rEv.textContent = info.evidence;
+      rStage.textContent = f < 0.2 ? 'بداية خلط المتفاعلات' : f < 0.75 ? 'كسر الروابط وتكوين روابط جديدة...' : 'اكتمل التفاعل وظهرت النواتج ✓';
+      const bw = 480 * f;
+      progBar.setAttribute('x', (lx + 240 - bw).toFixed(1));
+      progBar.setAttribute('width', bw.toFixed(1));
+      progBar.setAttribute('fill', info.col);
+
+      sunBadge.setAttribute('opacity', st.rxn === 'precip' && st.sun ? '1' : '0');
+      strip.setAttribute('opacity', st.rxn === 'color' || st.rxn === 'gas' ? '1' : '0');
+      tube.el.setAttribute('opacity', st.rxn === 'light' ? '0.2' : '1');
+      glow.setAttribute('fill-opacity', '0');
+      glowCore.setAttribute('fill-opacity', '0');
+
+      if (st.rxn === 'precip') {
+        tube.setLiquid('#7fc7e8', 0.35);
+        const pCol = st.sun && f > 0.3 ? '#b57cff' : '#f3f1ea';
+        tube.setPrecip(pCol, f * 0.96);
+      } else if (st.rxn === 'color') {
+        tube.setLiquid(f < 0.35 ? '#2095f2' : f < 0.7 ? '#75b9de' : '#d2e6f0', f < 0.7 ? 0.68 : 0.25);
+        tube.setPrecip('#b85c38', f * 0.92);
+        strip.setAttribute('fill', f > 0.45 ? '#b85c38' : '#a8b7c4');
+      } else if (st.rxn === 'gas') {
+        tube.setLiquid('#a8e6cf', 0.36);
+        tube.setPrecip('#ffffff', 0);
+        strip.setAttribute('fill', '#d0dbe3');
+      } else {
+        tube.setLiquid('#ffffff', 0);
+        tube.setPrecip('#f3f1ea', f > 0.75 ? 0.95 : 0);
+      }
+    }
+
+    function setState(next) {
+      st = Object.assign({}, st, next || {});
+      apply();
+    }
+
+    function update(t) {
+      const f = Math.max(0, Math.min(1, st.prog / 100));
+      bubbles.forEach(b => {
+        if (st.rxn === 'gas' && f > 0.1) {
+          const u = (t * (0.6 + f * 0.7) + b.ph) % 1;
+          b.el.setAttribute('cx', (b.bx + Math.sin(t * 6 + b.ph * 8) * 6).toFixed(1));
+          b.el.setAttribute('cy', (ty + 115 - u * 210).toFixed(1));
+          b.el.setAttribute('fill-opacity', (f * 0.88 * (1 - u * 0.65)).toFixed(2));
+        } else {
+          b.el.setAttribute('fill-opacity', '0');
+        }
+      });
+      if (st.rxn === 'light' && f > 0.15) {
+        const pulse = 0.85 + 0.15 * Math.sin(t * 14);
+        glow.setAttribute('fill-opacity', (f * 0.42 * pulse).toFixed(2));
+        glow.setAttribute('r', (70 + f * 58 * pulse).toFixed(1));
+        glowCore.setAttribute('fill-opacity', (f * 0.95 * pulse).toFixed(2));
+        glowCore.setAttribute('r', (24 + f * 26 * pulse).toFixed(1));
+      } else {
+        glow.setAttribute('fill-opacity', '0');
+        glowCore.setAttribute('fill-opacity', '0');
+      }
+    }
+
+    apply();
+    update(0);
+    return { el: g, setState, update, RXNS };
+  }
+
+  // مختبر وزن المعادلة الكيميائية (ch06 - lab)
+  function balanceLab(parent, x, y, w = 1140, h = 445) {
+    const g = G(parent, { x, y });
+    mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx: 24, fill: '#101a22', stroke: C.edge, 'stroke-width': 3 }, g);
+
+    const EQS = {
+      ammonia: {
+        title: 'تكوين غاز النشادر (الأمونيا)',
+        syms: ['N₂(g)', 'H₂(g)', 'NH₃(g)'],
+        elems: [
+          { sym: 'N', col: C.liquid, L: (a) => 2 * a, R: (a, b, c) => c },
+          { sym: 'H', col: C.chalk, L: (a, b) => 2 * b, R: (a, b, c) => 3 * c },
+        ],
+        target: [1, 3, 2],
+      },
+      magnesium: {
+        title: 'احتراق شريط الماغنسيوم',
+        syms: ['Mg(s)', 'O₂(g)', 'MgO(s)'],
+        elems: [
+          { sym: 'Mg', col: C.solid, L: (a) => a, R: (a, b, c) => c },
+          { sym: 'O', col: C.energy, L: (a, b) => 2 * b, R: (a, b, c) => c },
+        ],
+        target: [2, 1, 2],
+      },
+      water: {
+        title: 'تفاعل تكوين الماء',
+        syms: ['H₂(g)', 'O₂(g)', 'H₂O(l)'],
+        elems: [
+          { sym: 'H', col: C.chalk, L: (a) => 2 * a, R: (a, b, c) => 2 * c },
+          { sym: 'O', col: C.energy, L: (a, b) => 2 * b, R: (a, b, c) => c },
+        ],
+        target: [2, 1, 2],
+      },
+    };
+
+    const titleTx = T(g, '', { x: 0, y: -172, size: 28, fill: C.solid, weight: 800, anchor: 'middle' });
+    mk('rect', { x: -460, y: -140, width: 920, height: 100, rx: 18, fill: '#0b141c', stroke: C.liquid, 'stroke-width': 2.5 }, g);
+    const eqTx = T(g, '', { x: 0, y: -76, size: 42, fill: C.chalk, weight: 800, anchor: 'middle' });
+    eqTx.setAttribute('direction', 'ltr');
+
+    const rows = [0, 1].map(i => {
+      const y0 = 10 + i * 74;
+      mk('rect', { x: -440, y: y0 - 26, width: 880, height: 54, rx: 14, fill: '#16232e', stroke: C.edge, 'stroke-width': 2 }, g);
+      const lbl = T(g, '', { x: 0, y: y0 + 8, size: 24, fill: C.chalk, weight: 800, anchor: 'middle' });
+      const lTx = T(g, '', { x: -245, y: y0 + 8, size: 22, fill: C.liquid, weight: 700, anchor: 'middle' });
+      const rTx = T(g, '', { x: 245, y: y0 + 8, size: 22, fill: C.solid, weight: 700, anchor: 'middle' });
+      const stDot = T(g, '', { x: 395, y: y0 + 9, size: 26, fill: C.gas, weight: 800, anchor: 'middle' });
+      return { lbl, lTx, rTx, stDot };
+    });
+
+    const statusBadge = badge(g, '', 0, 162, C.gas, { w: 720, h: 58, size: 24 });
+    const statusTx = statusBadge.querySelector('text');
+    const statusRect = statusBadge.querySelector('rect');
+
+    let st = { eq: 'ammonia', c1: 1, c2: 1, c3: 1 };
+
+    function isBalanced(s) {
+      const e = EQS[s.eq] || EQS.ammonia;
+      return e.elems.every(el => el.L(s.c1, s.c2, s.c3) === el.R(s.c1, s.c2, s.c3));
+    }
+
+    function apply() {
+      const e = EQS[st.eq] || EQS.ammonia;
+      const fmtC = n => n === 1 ? '' : String(n);
+      titleTx.textContent = e.title;
+      eqTx.textContent = `${fmtC(st.c1)}${e.syms[0]}  +  ${fmtC(st.c2)}${e.syms[1]}   →   ${fmtC(st.c3)}${e.syms[2]}`;
+      let allOk = true;
+      e.elems.forEach((el, i) => {
+        const lv = el.L(st.c1, st.c2, st.c3);
+        const rv = el.R(st.c1, st.c2, st.c3);
+        const ok = lv === rv;
+        if (!ok) allOk = false;
+        rows[i].lbl.textContent = `ذرات العنصر (${el.sym})`;
+        rows[i].lbl.setAttribute('fill', el.col);
+        rows[i].lTx.textContent = `المتفاعلات (يسار): ${lv}`;
+        rows[i].rTx.textContent = `النواتج (يمين): ${rv}`;
+        rows[i].stDot.textContent = ok ? '✓' : '≠';
+        rows[i].stDot.setAttribute('fill', ok ? C.gas : C.energy);
+      });
+      if (statusTx) statusTx.textContent = allOk ? '✓ المعادلة موزونة (تحقّق قانون بقاء الكتلة!)' : '✕ غير موزونة — عدّل المعاملات حتى تتساوى الذرات';
+      if (statusRect) statusRect.setAttribute('stroke', allOk ? C.gas : C.energy);
+    }
+
+    function setState(next) {
+      st = Object.assign({}, st, next || {});
+      apply();
+    }
+
+    apply();
+    return { el: g, setState, update() {}, isBalanced, EQS };
+  }
+
+  // مختبر الكشف عن المغذيات (ch07 - lab)
+  function nutritionLab(parent, x, y, w = 1120, h = 445) {
+    const g = G(parent, { x, y });
+    mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx: 24, fill: '#101a22', stroke: C.edge, 'stroke-width': 3 }, g);
+
+    const FOODS = {
+      glucose: { name: 'محلول الجلوكوز (سكر أحادي)', match: 'benedict', posColor: '#e55934', posLabel: 'أحمر برتقالي (تركيز مرتفع ✓)', note: 'بندكت الأزرق يتحول أخضر → برتقالي → أحمر مع التسخين' },
+      starch: { name: 'نصف ثمرة بطاطس (نشا)', match: 'iodine', posColor: '#1b2b6b', posLabel: 'أزرق قاتم ✓', note: 'محلول اليود البني المصفر يتحول أزرق قاتم مع النشا' },
+      fat: { name: 'صفار البيض (دهون)', match: 'sudan', posColor: '#d62828', posLabel: 'طبقة حمراء على السطح ✓', note: 'سودان 4 يكون طبقة حمراء مع الدهون والزيوت' },
+      protein: { name: 'زلال البيض (بروتين)', match: 'biuret', posColor: '#8338ec', posLabel: 'بنفسجي ✓', note: 'بيوريت الأزرق يتحول إلى بنفسجي مع البروتينات' },
+    };
+    const REAGS = {
+      benedict: { name: 'بندكت الأزرق + حمام مائي', baseCol: '#2196f3' },
+      iodine: { name: 'محلول اليود البني المصفر', baseCol: '#d49a2a' },
+      sudan: { name: 'محلول سودان 4', baseCol: '#a63a3a' },
+      biuret: { name: 'محلول بيوريت الأزرق', baseCol: '#3d7be8' },
+    };
+
+    const tube = testTube(g, 285, 22, { w: 120, h: 270, liquidFrac: 0.62, liquidColor: '#2196f3', liquidOpacity: 0.78 });
+    const ringTop = mk('rect', { x: 230, y: -42, width: 110, height: 22, rx: 6, fill: '#d62828', opacity: 0 }, g);
+    T(g, 'أنبوبة الاختبار', { x: 285, y: 184, size: 22, fill: C.dim, weight: 700, anchor: 'middle' });
+
+    const lx = -190;
+    mk('rect', { x: lx - 315, y: -165, width: 630, height: 330, rx: 22, fill: '#15222d', stroke: C.edge, 'stroke-width': 2.5 }, g);
+    const fLbl = T(g, '', { x: lx, y: -108, size: 27, fill: C.solid, weight: 800, anchor: 'middle' });
+    const rLbl = T(g, '', { x: lx, y: -56, size: 23, fill: C.liquid, weight: 700, anchor: 'middle' });
+    const resBadge = badge(g, '', lx, 32, C.gas, { w: 550, h: 74, size: 24 });
+    const resTx = resBadge.querySelector('text');
+    const resRect = resBadge.querySelector('rect');
+    const noteTx = T(g, '', { x: lx, y: 118, size: 20, fill: C.dim, weight: 600, anchor: 'middle' });
+
+    let st = { food: 'glucose', reagent: 'benedict' };
+
+    function result(s) {
+      const f = FOODS[s.food] || FOODS.glucose;
+      const r = REAGS[s.reagent] || REAGS.benedict;
+      const hit = f.match === s.reagent;
+      return { f, r, hit, label: hit ? `نتيجة إيجابية: ${f.posLabel}` : 'نتيجة سلبية: لا يتغير لون الكاشف!' };
+    }
+
+    function apply() {
+      const { f, r, hit, label } = result(st);
+      fLbl.textContent = `العينة: ${f.name}`;
+      rLbl.textContent = `الكاشف: ${r.name}`;
+      if (resTx) resTx.textContent = label;
+      if (resRect) resRect.setAttribute('stroke', hit ? C.gas : C.energy);
+      noteTx.textContent = hit ? f.note : 'جرّب الكاشف المناسب لهذه المادة الغذائية!';
+      if (hit && st.food === 'fat') {
+        tube.setLiquid('#e9ecef', 0.35);
+        ringTop.setAttribute('opacity', '0.95');
+      } else {
+        ringTop.setAttribute('opacity', '0');
+        tube.setLiquid(hit ? f.posColor : r.baseCol, hit ? 0.88 : 0.65);
+      }
+    }
+
+    function setState(next) {
+      st = Object.assign({}, st, next || {});
+      apply();
+    }
+
+    apply();
+    return { el: g, setState, update() {}, result };
+  }
+
+  // مختبر العوامل المؤثرة في معدل البناء الضوئي (ch08 - lab)
+  function photoLab(parent, x, y, w = 1140, h = 445) {
+    const g = G(parent, { x, y });
+    mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx: 24, fill: '#101a22', stroke: C.edge, 'stroke-width': 3 }, g);
+
+    const cp = chloroplast(g, 240, -10, 440, 240);
+    const beam = mk('polygon', { points: '90,-195 390,-195 330,-80 150,-80', fill: '#ffe066', 'fill-opacity': 0.14 }, g);
+    const cpLbl = T(g, 'البلاستيدة الخضراء (الجرانا + الستروما)', { x: 240, y: 158, size: 22, fill: C.gas, weight: 700, anchor: 'middle' });
+    void cpLbl;
+
+    const lx = -245;
+    mk('rect', { x: lx - 265, y: -165, width: 530, height: 330, rx: 22, fill: '#15222d', stroke: C.edge, 'stroke-width': 2.5 }, g);
+    T(g, 'معدل عملية البناء الضوئي', { x: lx, y: -116, size: 26, fill: C.chalk, weight: 800, anchor: 'middle' });
+    const rateVal = T(g, '75%', { x: lx, y: -48, size: 54, fill: C.gas, weight: 800, anchor: 'middle' });
+    mk('rect', { x: lx - 220, y: -12, width: 440, height: 32, rx: 16, fill: '#0b141c' }, g);
+    const rateBar = mk('rect', { x: lx + 220, y: -12, width: 330, height: 32, rx: 16, fill: C.gas }, g);
+    const note1 = T(g, '', { x: lx, y: 66, size: 20, fill: C.solid, weight: 700, anchor: 'middle' });
+    const note2 = T(g, '', { x: lx, y: 108, size: 19, fill: C.dim, weight: 600, anchor: 'middle' });
+
+    let st = { temp: 20, co2: 10, light: 80, color: 'white' };
+
+    function calcRate(s) {
+      const tScore = s.temp <= 20
+        ? Math.max(0.1, s.temp / 20)
+        : s.temp <= 30 ? 1 - (s.temp - 20) * 0.025
+        : Math.max(0.05, 0.75 - (s.temp - 30) * 0.05);
+      const cScore = Math.min(1, s.co2 / 10);
+      const lScore = Math.min(1, s.light / 75);
+      const colFactor = s.color === 'green' ? 0.12 : s.color === 'red' ? 0.92 : s.color === 'blue' ? 0.95 : 1.0;
+      return Math.round(Math.max(0, Math.min(100, tScore * cScore * lScore * colFactor * 100)));
+    }
+
+    function apply() {
+      const rate = calcRate(st);
+      const beamCols = { white: '#fff8d6', red: '#ff5c5c', blue: '#4db6e5', green: '#52d197' };
+      beam.setAttribute('fill', beamCols[st.color] || '#fff8d6');
+      beam.setAttribute('fill-opacity', (0.04 + (st.light / 100) * 0.2).toFixed(2));
+      rateVal.textContent = `${rate}%`;
+      const col = rate >= 70 ? C.gas : rate >= 35 ? C.solid : C.energy;
+      rateVal.setAttribute('fill', col);
+      const bw = 440 * (rate / 100);
+      rateBar.setAttribute('x', (lx + 220 - bw).toFixed(1));
+      rateBar.setAttribute('width', bw.toFixed(1));
+      rateBar.setAttribute('fill', col);
+
+      note1.textContent = st.color === 'green'
+        ? 'الكلوروفيل يعكس الأخضر ولا يمتصه ← يتوقف البناء الضوئي!'
+        : st.temp > 35 ? 'حرارة مرتفعة جداً تقلل كفاءة الإنزيمات!'
+        : st.co2 >= 10 ? 'تركيز CO₂ وصل للتشبع الأمثل (0.10%)'
+        : `الدرجة المثلى: 20°C · CO₂ الأمثل: 0.10%`;
+      note2.textContent = '6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂';
+    }
+
+    function setState(next) {
+      st = Object.assign({}, st, next || {});
+      apply();
+    }
+
+    function update(t) {
+      cp.update(t, calcRate(st) / 100);
+    }
+
+    apply();
+    update(0);
+    return { el: g, setState, update, calcRate };
+  }
+
+  // مختبر التبادل الغازي والتنفس الخلوي (ch09 - lab)
+  function respLab(parent, x, y, w = 1120, h = 445) {
+    const g = G(parent, { x, y });
+    mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx: 24, fill: '#101a22', stroke: C.edge, 'stroke-width': 3 }, g);
+
+    // ناقوس زجاجي مع نبات + كاشف على اليمين
+    const bx = 285;
+    const sky = mk('rect', { x: bx - 210, y: -175, width: 420, height: 350, rx: 20, fill: '#1b3042', stroke: C.edge, 'stroke-width': 2 }, g);
+    const orb = mk('circle', { cx: bx + 148, cy: -118, r: 28, fill: '#ffe066' }, g);
+    mk('path', { d: `M ${bx - 155} 125 A 155 220 0 0 1 ${bx + 155} 125 Z`, fill: 'rgba(180,224,248,0.1)', stroke: C.glassStroke, 'stroke-width': 4 }, g);
+    // نبات بسيط داخل الناقوس
+    mk('rect', { x: bx - 95, y: 78, width: 70, height: 46, rx: 8, fill: '#a6653e' }, g);
+    mk('line', { x1: bx - 60, y1: 78, x2: bx - 60, y2: -10, stroke: '#52d197', 'stroke-width': 6, 'stroke-linecap': 'round' }, g);
+    mk('ellipse', { cx: bx - 88, cy: 26, rx: 28, ry: 14, fill: '#3ca370', transform: `rotate(-25 ${bx - 88} 26)` }, g);
+    mk('ellipse', { cx: bx - 32, cy: 12, rx: 28, ry: 14, fill: '#52d197', transform: `rotate(25 ${bx - 32} 12)` }, g);
+    mk('ellipse', { cx: bx - 60, cy: -22, rx: 18, ry: 26, fill: '#52d197' }, g);
+
+    // كأس الكاشف بجانب النبات
+    const bk = beaker(g, bx + 65, 76, 86, 94, { liquidFrac: 0.65, liquidColor: '#d0efff', liquidOpacity: 0.55 });
+    const gasTxt = T(g, 'O₂ ↑  |  CO₂ ↓', { x: bx - 44, y: -135, size: 21, fill: C.gas, weight: 800, anchor: 'middle' });
+
+    const lx = -255;
+    mk('rect', { x: lx - 265, y: -165, width: 530, height: 330, rx: 22, fill: '#15222d', stroke: C.edge, 'stroke-width': 2.5 }, g);
+    const rTime = T(g, '', { x: lx, y: -105, size: 26, fill: C.solid, weight: 800, anchor: 'middle' });
+    const rReag = T(g, '', { x: lx, y: -55, size: 22, fill: C.liquid, weight: 700, anchor: 'middle' });
+    const resB = badge(g, '', lx, 34, C.gas, { w: 475, h: 78, size: 21 });
+    const resTx = resB.querySelector('text');
+    const resRect = resB.querySelector('rect');
+    const noteTx = T(g, '', { x: lx, y: 120, size: 19, fill: C.dim, weight: 600, anchor: 'middle' });
+
+    let st = { time: 'night', reagent: 'lime' };
+
+    function describe(s) {
+      if (s.reagent === 'soda') {
+        return {
+          title: 'الجير الصودي يمتص كل CO₂!',
+          note: s.time === 'day' ? 'يتوقف البناء الضوئي رغم وجود الضوء لغياب CO₂' : 'يتنفس النبات ليلاً وينطلق CO₂ لكنه يُمتص فوراً',
+          col: '#f2e8cf', bg: C.solid,
+        };
+      }
+      if (s.reagent === 'lime') {
+        return s.time === 'night'
+          ? { title: 'يتعكر ماء الجير الرائق (لون أبيض)!', note: 'التنفس الخلوي مستمر ليلاً ← ينطلق CO₂', col: '#e8eaed', bg: C.chalk }
+          : { title: 'يبقى ماء الجير رائقاً وشفافاً', note: 'النبات يستهلك CO₂ في البناء الضوئي نهاراً', col: '#7ec8eb', bg: C.gas };
+      }
+      return s.time === 'night'
+        ? { title: 'يزول لون أزرق الميثيلين (عديم اللون)', note: 'لأن النبات يستهلك O₂ في التنفس ولا ينتجه ليلاً', col: '#dbe4ea', bg: C.energy }
+        : { title: 'يبقى أزرق الميثيلين بلونه الأزرق!', note: 'لأن البناء الضوئي ينتج O₂ نهاراً', col: '#1e88e5', bg: C.liquid };
+    }
+
+    function apply() {
+      const d = describe(st);
+      sky.setAttribute('fill', st.time === 'day' ? '#244b66' : '#0b1420');
+      orb.setAttribute('fill', st.time === 'day' ? '#ffe066' : '#dce6f2');
+      gasTxt.textContent = st.time === 'day' ? 'نهاراً: يأخذ CO₂ ويُطلق O₂' : 'ليلاً: يأخذ O₂ ويُطلق CO₂';
+      gasTxt.setAttribute('fill', st.time === 'day' ? C.gas : C.solid);
+      bk.setColor(d.col, st.reagent === 'lime' && st.time === 'night' ? 0.92 : 0.72);
+      rTime.textContent = st.time === 'day' ? 'الحالة: نهاراً (ضوء الشمس موجود)' : 'الحالة: ليلاً (ظلام تام)';
+      rReag.textContent = `الكاشف: ${{ lime: 'ماء الجير الرائق', mb: 'أزرق الميثيلين', soda: 'الجير الصودي' }[st.reagent]}`;
+      if (resTx) resTx.textContent = d.title;
+      if (resRect) resRect.setAttribute('stroke', d.bg);
+      noteTx.textContent = d.note;
+    }
+
+    function setState(next) {
+      st = Object.assign({}, st, next || {});
+      apply();
+    }
+
+    apply();
+    return { el: g, setState, update() {}, describe };
+  }
+
+  // مختبر حركة الصفائح التكتونية (ch10 - lab)
+  function plateLab(parent, x, y, w = 1120, h = 445) {
+    const g = G(parent, { x, y });
+    mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx: 24, fill: '#101a22', stroke: C.edge, 'stroke-width': 3 }, g);
+    // طبقة الوشاح/الأسينوسفير
+    mk('rect', { x: -w / 2 + 24, y: 26, width: w - 48, height: 170, rx: 16, fill: '#5c221b' }, g);
+    mk('rect', { x: -w / 2 + 24, y: 80, width: w - 48, height: 116, rx: 12, fill: '#8c2d1d', 'fill-opacity': 0.7 }, g);
+    T(g, 'الأسينوسفير (صهارة منصهرة وتيارات حمل)', { x: 0, y: 170, size: 22, fill: '#ffb380', weight: 700, anchor: 'middle' });
+
+    const pL = G(g, {});
+    const pR = G(g, {});
+    const extra = G(g, {});
+    const title = T(g, '', { x: 0, y: -172, size: 30, fill: C.solid, weight: 800, anchor: 'middle' });
+    const desc = T(g, '', { x: 0, y: -132, size: 22, fill: C.chalk, weight: 600, anchor: 'middle' });
+
+    const rectL = mk('rect', { x: -460, y: -32, width: 420, height: 64, rx: 10, fill: '#6c7d6e', stroke: '#b8c9ba', 'stroke-width': 3 }, pL);
+    const rectR = mk('rect', { x: 40, y: -32, width: 420, height: 64, rx: 10, fill: '#7f6e5b', stroke: '#d6c2ab', 'stroke-width': 3 }, pR);
+    const sea = mk('rect', { x: -40, y: -18, width: 80, height: 50, rx: 6, fill: C.liquid, 'fill-opacity': 0.75 }, extra);
+    const magma = mk('polygon', { points: '-26,160 26,160 44,24 -44,24', fill: '#ff6b4a', 'fill-opacity': 0.85 }, extra);
+    const mountain = mk('polygon', { points: '-140,-32 -40,-108 35,-64 110,-118 190,-32', fill: '#8c7e6d', stroke: '#e8dccb', 'stroke-width': 2.5, opacity: 0 }, extra);
+    const faultLine = mk('line', { x1: 0, y1: -90, x2: 0, y2: 110, stroke: C.energy, 'stroke-width': 6, 'stroke-dasharray': '12 8', opacity: 0 }, extra);
+
+    let st = { kind: 'div', timeMyr: 45 };
+
+    function apply() {
+      const f = Math.max(0, Math.min(1, st.timeMyr / 100));
+      pL.setAttribute('transform', 'translate(0,0)');
+      pR.setAttribute('transform', 'translate(0,0)');
+      sea.setAttribute('opacity', '0');
+      magma.setAttribute('opacity', '0');
+      mountain.setAttribute('opacity', '0');
+      faultLine.setAttribute('opacity', '0');
+
+      if (st.kind === 'div') {
+        title.textContent = 'حركة تباعدية (مثل نشأة البحر الأحمر)';
+        title.setAttribute('fill', C.gas);
+        desc.textContent = 'تبتعد الصفيحتان بتيارات حمل صاعدة ← تتكون قشرة محيطية جديدة';
+        const d = f * 105;
+        pL.setAttribute('transform', `translate(${(-d).toFixed(1)}, 0)`);
+        pR.setAttribute('transform', `translate(${d.toFixed(1)}, 0)`);
+        sea.setAttribute('opacity', '1');
+        sea.setAttribute('x', (-40 - d).toFixed(1));
+        sea.setAttribute('width', (80 + d * 2).toFixed(1));
+        magma.setAttribute('opacity', '0.9');
+        rectL.setAttribute('fill', '#6c7d6e');
+        rectR.setAttribute('fill', '#6c7d6e');
+      } else if (st.kind === 'conv_cc') {
+        title.textContent = 'حركة تقاربية قارية-قارية (جبال الهيمالايا)';
+        title.setAttribute('fill', C.solid);
+        desc.textContent = 'تصطدم صفيحتان قاريتان فترتفع الصخور لتكوّن أعلى سلاسل جبلية';
+        const d = f * 55;
+        pL.setAttribute('transform', `translate(${d.toFixed(1)}, 0)`);
+        pR.setAttribute('transform', `translate(${(-d).toFixed(1)}, 0)`);
+        mountain.setAttribute('opacity', String(Math.min(1, 0.25 + f * 0.85)));
+        mountain.setAttribute('transform', `translate(0, ${((1 - f) * 48).toFixed(1)}) scale(1, ${(0.45 + f * 0.7).toFixed(2)})`);
+        rectL.setAttribute('fill', '#7f6e5b');
+        rectR.setAttribute('fill', '#7f6e5b');
+      } else if (st.kind === 'conv_oc') {
+        title.textContent = 'تقارب محيطي-قاري (جبال الأنديز + براكين)';
+        title.setAttribute('fill', C.energy);
+        desc.textContent = 'تغوص الصفيحة المحيطية الأعلى كثافة أسفل القارية فتنصهر وتنشأ براكين';
+        const d = f * 65;
+        pL.setAttribute('transform', `translate(${d.toFixed(1)}, ${(d * 0.9).toFixed(1)}) rotate(${(f * 14).toFixed(1)} 0 0)`);
+        rectL.setAttribute('fill', '#355c78');
+        rectR.setAttribute('fill', '#7f6e5b');
+        mountain.setAttribute('opacity', String(Math.min(1, 0.3 + f * 0.75)));
+        magma.setAttribute('opacity', String(0.35 + f * 0.6));
+      } else {
+        title.textContent = 'حركة تطاحنية / انزلاقية (صدع سان أندرياس)';
+        title.setAttribute('fill', C.plasma);
+        desc.textContent = 'تتحرك الصفيحتان جنباً إلى جنب مسببةً صدوعاً طويلة وزلازل عنيفة';
+        const d = (f - 0.5) * 90;
+        pL.setAttribute('transform', `translate(0, ${(-d * 0.45).toFixed(1)})`);
+        pR.setAttribute('transform', `translate(0, ${(d * 0.45).toFixed(1)})`);
+        faultLine.setAttribute('opacity', '1');
+        rectL.setAttribute('fill', '#6c7d6e');
+        rectR.setAttribute('fill', '#7f6e5b');
+      }
+    }
+
+    function setState(next) {
+      st = Object.assign({}, st, next || {});
+      apply();
+    }
+
+    apply();
+    return { el: g, setState, update() {} };
+  }
+
+  // مختبر خواص المعادن وأنواع التربة (ch11 - lab)
+  function mineralLab(parent, x, y, w = 1120, h = 445) {
+    const g = G(parent, { x, y });
+    mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx: 24, fill: '#101a22', stroke: C.edge, 'stroke-width': 3 }, g);
+
+    const MINS = {
+      quartz: { name: 'الكوارتز (Quartz)', trans: 1, col: '#c77dff', cls: 'معدن ✓ (متبلر)', kind: 'سيليكات · شفاف · ألوانه حسب الشوائب' },
+      mica: { name: 'الميكا (Mica)', trans: 0.45, col: '#d4b895', cls: 'معدن ✓ (متبلر)', kind: 'سيليكات · نصف شفاف · صفائحي' },
+      talc: { name: 'التلك (Talc)', trans: 0.06, col: '#d8e2dc', cls: 'معدن ✓ (متبلر)', kind: 'غير شفاف (معتم) · ملمس صابوني' },
+      halite: { name: 'الهاليت (ملح الطعام)', trans: 0.8, col: '#e8f7ff', cls: 'معدن ✓ (شبكة مكعبة)', kind: 'يتكوّن من Na⁺ و Cl⁻ بنظام بلوري' },
+      opal: { name: 'الأوبال (Opal)', trans: 0.35, col: '#7ec8eb', cls: 'شبه معدن ✕ (غير متبلر!)', kind: 'له تركيب محدد لكنه يفتقد النظام البلوري' },
+      galena: { name: 'الجالينا (Galena)', trans: 0.05, col: '#9aa8b8', cls: 'معدن ✓ (بريق فلزي)', kind: 'استخدمه المصريون القدماء في كحل العين' },
+    };
+
+    const mG = G(g, {});
+    const beamIn = mk('rect', { x: 40, y: -22, width: 170, height: 44, rx: 8, fill: '#ffe066', 'fill-opacity': 0.45 }, mG);
+    const beamOut = mk('rect', { x: 310, y: -22, width: 170, height: 44, rx: 8, fill: '#ffe066', 'fill-opacity': 0.45 }, mG);
+    T(mG, 'مصدر ضوء', { x: 80, y: -42, size: 19, fill: '#ffe066', weight: 700, anchor: 'middle' });
+    const stone = mk('polygon', { points: '260,-78 320,-42 320,56 260,82 200,56 200,-42', fill: '#c77dff', 'fill-opacity': 0.6, stroke: '#fff', 'stroke-width': 3 }, mG);
+    const trLbl = T(mG, 'الشفافية: شفاف', { x: 260, y: 128, size: 22, fill: C.chalk, weight: 700, anchor: 'middle' });
+    void beamIn;
+
+    const lx = -240;
+    mk('rect', { x: lx - 260, y: -155, width: 520, height: 310, rx: 22, fill: '#15222d', stroke: C.edge, 'stroke-width': 2.5 }, mG);
+    const mName = T(mG, '', { x: lx, y: -92, size: 30, fill: C.solid, weight: 800, anchor: 'middle' });
+    const mBadge = badge(mG, '', lx, -10, C.gas, { w: 430, h: 66, size: 24 });
+    const mBTx = mBadge.querySelector('text');
+    const mBRect = mBadge.querySelector('rect');
+    const mNote = T(mG, '', { x: lx, y: 88, size: 21, fill: C.dim, weight: 600, anchor: 'middle' });
+
+    const sG = G(g, { o: 0 });
+    const topSoil = mk('rect', { x: -420, y: -120, width: 840, height: 110, rx: 14, fill: '#6f4e37', stroke: '#c7a485', 'stroke-width': 3 }, sG);
+    const bedRock = mk('rect', { x: -420, y: 10, width: 840, height: 115, rx: 14, fill: '#4a5568', stroke: '#9aa8b8', 'stroke-width': 3 }, sG);
+    const sTopTx = T(sG, '', { x: 0, y: -56, size: 28, fill: C.chalk, weight: 800, anchor: 'middle' });
+    const sBedTx = T(sG, '', { x: 0, y: 76, size: 26, fill: C.chalk, weight: 700, anchor: 'middle' });
+    const sCmp = T(sG, '', { x: 0, y: 162, size: 26, fill: C.gas, weight: 800, anchor: 'middle' });
+
+    let st = { mode: 'mineral', mineral: 'quartz', soil: 'delta' };
+
+    function apply() {
+      mG.setAttribute('opacity', st.mode === 'mineral' ? '1' : '0');
+      sG.setAttribute('opacity', st.mode === 'soil' ? '1' : '0');
+      if (st.mode === 'mineral') {
+        const info = MINS[st.mineral] || MINS.quartz;
+        mName.textContent = info.name;
+        mName.setAttribute('fill', info.col);
+        if (mBTx) mBTx.textContent = info.cls;
+        if (mBRect) mBRect.setAttribute('stroke', info.cls.includes('شبه') ? C.energy : C.gas);
+        mNote.textContent = info.kind;
+        stone.setAttribute('fill', info.col);
+        stone.setAttribute('fill-opacity', info.trans > 0.7 ? '0.45' : info.trans > 0.2 ? '0.72' : '0.96');
+        beamOut.setAttribute('fill-opacity', (info.trans * 0.5).toFixed(2));
+        trLbl.textContent = info.trans >= 0.7 ? 'يمر معظم الضوء (شفاف)' : info.trans >= 0.25 ? 'يمر جزء من الضوء (نصف شفاف)' : 'لا يمر الضوء (معتم)';
+      } else {
+        const isDelta = st.soil === 'delta';
+        topSoil.setAttribute('fill', isDelta ? '#5c4033' : '#b89f78');
+        bedRock.setAttribute('fill', isDelta ? '#4a5568' : '#a88d65');
+        sTopTx.textContent = isDelta ? 'تربة دلتا النيل (منقولة من هضبة الحبشة)' : 'تربة مريوط والواحات (محلية / متبقية)';
+        sBedTx.textContent = isDelta ? 'الصخر الأصلي أسفلها (مختلف كيميائياً)' : 'الصخر الرملي / الجيري الأصلي (نفس التركيب)';
+        sCmp.textContent = isDelta ? 'تختلف كيميائياً عن الصخر الذي تعلوه ≠' : 'تشبه كيميائياً الصخر الأصلي أسفلها =';
+        sCmp.setAttribute('fill', isDelta ? C.solid : C.gas);
+      }
+    }
+
+    function setState(next) {
+      st = Object.assign({}, st, next || {});
+      apply();
+    }
+
+    apply();
+    return { el: g, setState, update() {}, MINS };
+  }
+
+  return { C, badge, sciArrow, beaker, iceDish, pouringLiquid, balloon, syringe, plasticBottle, particleBox, brownianBox, plasmaChamber, chloroplast, mitochondria, tectonicScene, crystalLattice, graphBox, testTube, moleculeScene, scaleBalance, thermometer, heatModes, particleLab, heatingLab, evapCompare, specificHeatLab, heatTransferLab, potAllModes, reactionLab, balanceLab, nutritionLab, photoLab, respLab, plateLab, mineralLab };
 })();

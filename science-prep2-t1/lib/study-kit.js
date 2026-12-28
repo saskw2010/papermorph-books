@@ -222,8 +222,11 @@ window.SCI_STUDY = (() => {
     if (!activeSheet) return;
     const bar = document.getElementById('bar');
     if (!bar || bar.querySelector('.study-btn')) return;
-    const btn = el('button', 'study-btn bar-study', '📘 ملخص وقوانين');
+    const btn = el('button', 'study-btn bar-study');
     btn.type = 'button';
+    btn.dir = 'rtl';
+    btn.append(document.createTextNode('📘 ملخص'));
+    btn.append(el('span', 'm-hide', ' وقوانين'));
     btn.title = 'فتح ملخص الدرس والقوانين والمقارنات (M)';
     btn.setAttribute('aria-label', 'فتح ملخص وقوانين الدرس');
     btn.addEventListener('click', ev => {
@@ -240,6 +243,36 @@ window.SCI_STUDY = (() => {
       if (anchor && anchor.parentNode === bar) bar.insertBefore(btn, anchor);
       else bar.append(btn);
     }
+  }
+
+  function mountMobileHint() {
+    if (document.querySelector('.mobile-rotate-hint')) return;
+    try {
+      if (sessionStorage.getItem('science-prep2-t1:hide-rot') === '1') return;
+    } catch {}
+    const hint = el('div', 'mobile-rotate-hint');
+    hint.setAttribute('dir', 'rtl');
+    const goBtn = el('button', 'mobile-rotate-go', '📱 وضع أفقي كامل');
+    goBtn.type = 'button';
+    goBtn.addEventListener('click', ev => {
+      ev.preventDefault();
+      ev.stopPropagation();
+      if (typeof toggleFull === 'function') toggleFull();
+      else if (document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      }
+    });
+    const closeBtn = el('button', 'mobile-rotate-x', '✕');
+    closeBtn.type = 'button';
+    closeBtn.setAttribute('aria-label', 'إخفاء');
+    closeBtn.addEventListener('click', ev => {
+      ev.preventDefault();
+      ev.stopPropagation();
+      hint.remove();
+      try { sessionStorage.setItem('science-prep2-t1:hide-rot', '1'); } catch {}
+    });
+    hint.append(goBtn, closeBtn);
+    document.body.append(hint);
   }
 
   function bindKeys() {
@@ -272,21 +305,30 @@ window.SCI_STUDY = (() => {
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', () => {
         mountButton();
+        mountMobileHint();
         setTimeout(mountButton, 250);
         setTimeout(mountButton, 700);
       });
     } else {
+      mountMobileHint();
       setTimeout(mountButton, 250);
       setTimeout(mountButton, 700);
     }
   }
 
-  // بناء شريط المختبر التفاعلي داخل منطقة BAND دون تغطية الرسم العلوي
+  function isMobilePortrait() {
+    return window.innerWidth <= 760 && window.innerHeight > window.innerWidth;
+  }
+
+  // بناء شريط المختبر التفاعلي: داخل BAND على سطح المكتب والأفقي، وDock سفلي أصلي بحجم لمس مريح على الموبايل الطولي
   function labAsk(cfg) {
     return done => {
-      const c = card(BAND, 'lab-card');
       const state = Object.assign({}, cfg.initial || {});
       const updaters = [];
+      let hostCard = null;
+      let isDocked = false;
+
+      const c = el('div', 'card lab-card');
 
       const top = el('div', 'lab-top');
       const titleWrap = el('div', 'lab-title-wrap');
@@ -411,6 +453,37 @@ window.SCI_STUDY = (() => {
         }
       }
 
+      function mountLabDock() {
+        const wantMobile = isMobilePortrait();
+        if (hostCard && wantMobile === isDocked) return;
+        if (hostCard) {
+          hostCard.remove();
+          hostCard = null;
+        }
+        document.body.classList.remove('mobile-lab-open');
+        isDocked = wantMobile;
+        if (wantMobile) {
+          c.classList.remove('band');
+          c.classList.add('lab-card-mobile');
+          c.removeAttribute('style');
+          c.setAttribute('dir', 'rtl');
+          document.body.append(c);
+          document.body.classList.add('mobile-lab-open');
+          hostCard = c;
+        } else {
+          c.classList.remove('lab-card-mobile');
+          const bandBox = card(BAND, 'lab-host');
+          bandBox.style.padding = '0';
+          bandBox.style.border = '0';
+          bandBox.style.background = 'transparent';
+          bandBox.style.boxShadow = 'none';
+          c.style.position = 'static';
+          c.style.width = '100%';
+          bandBox.append(c);
+          hostCard = bandBox;
+        }
+      }
+
       resetBtn.addEventListener('click', ev => {
         ev.preventDefault();
         ev.stopPropagation();
@@ -425,11 +498,17 @@ window.SCI_STUDY = (() => {
         done();
       });
 
+      mountLabDock();
+      window.addEventListener('resize', mountLabDock);
       sync();
       emit();
 
       if (typeof P === 'object' && P && Array.isArray(P.cleanup)) {
         P.cleanup.push(() => {
+          window.removeEventListener('resize', mountLabDock);
+          document.body.classList.remove('mobile-lab-open');
+          if (c.parentNode === document.body) c.remove();
+          if (hostCard && hostCard.parentNode) hostCard.remove();
           if (typeof cfg.onLock === 'function') cfg.onLock();
         });
       }

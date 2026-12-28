@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>تكوين المعادن والتربة</title>
+<title>الدرس الثاني: تكوين المعادن والتربة</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141e26'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23f2a65a'/%3E%3Cellipse cx='32' cy='32' rx='22' ry='9' fill='none' stroke='%234db6e5' stroke-width='3' transform='rotate(-30 32 32)'/%3E%3Cellipse cx='32' cy='32' rx='22' ry='9' fill='none' stroke='%2352d197' stroke-width='3' transform='rotate(30 32 32)'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../lib/engine.css">
 <link rel="expect" href="#bar" blocking="render">
@@ -12,193 +12,288 @@
 <script src="../lib/voice-picker.js"></script>
 <script src="../lib/engine.js"></script>
 <script src="../lib/science.js"></script>
+<script src="../lib/study-kit.js"></script>
 <script src="audio/ar/timings.js"></script>
 <script>window.TIMINGS_AR = window.TIMINGS;</script>
 <script src="audio/ar-m/timings.js"></script>
 <script>window.TIMINGS_ARM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'ar-m') ? window.TIMINGS_ARM : window.TIMINGS_AR;</script>
 <script>
 'use strict';
-const CHAPTER = { number: 11, title: 'تكوين المعادن والتربة', minutes: 5, language: 'ar' };
-
+const CHAPTER = { number: 11, title: 'تكوين المعادن والتربة', minutes: 9, language: 'ar' };
 const ch_tx = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'middle', weight = 600, dur = 0.5 } = {}) => {
   const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
   if (t0 !== null) show(e, t0, dur);
   return e;
 };
 const ch_s = v => { const x = Math.max(0, Math.min(1, v)); return x * x * (3 - 2 * x); };
+const ch_examCard = (p, x, y, w, h, tag, q, a, col, t0) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx: 22, fill: '#16232e', stroke: col, 'stroke-width': 2.8 }, g);
+  mk('rect', { x: w / 2 - 156, y: -h / 2 + 16, width: 136, height: 32, rx: 16, fill: col, 'fill-opacity': 0.2, stroke: col, 'stroke-width': 1.6 }, g);
+  T(g, tag, { x: w / 2 - 88, y: -h / 2 + 39, size: 18, fill: col, weight: 800, anchor: 'middle' });
+  T(g, q, { x: w / 2 - 26, y: -h / 2 + 86, size: 22, fill: COL.chalk, weight: 700, anchor: 'end' });
+  T(g, a, { x: w / 2 - 26, y: -h / 2 + 132, size: 19.5, fill: COL.dim, weight: 600, anchor: 'end' });
+  show(g, t0, 0.55);
+  return g;
+};
+
+SCI_STUDY.register({
+  title: 'ملخص وقوانين الدرس الثاني: تكوين المعادن والتربة',
+  subtitle: 'الوحدة الرابعة: العمليات الجيولوجية — المعادن والتربة والاستدامة',
+  terms: [
+    ['المعدن', 'Mineral', 'مادة صلبة طبيعية غير عضوية ذات نظام بلوري وتركيب كيميائي محدد.'],
+    ['شبه المعدن (الأوبال)', 'Mineraloid', 'مادة لها تركيب محدد وبريق لكنها تفتقد النظام البلوري (غير متبلرة).'],
+    ['السيليكات', 'Silicates', 'أكثر مجموعات المعادن انتشاراً في القشرة الأرضية (كالميكا والكوارتز).'],
+    ['الفوهات المائية الحارة', 'Hydrothermal Vents', 'ينابيع قاع المحيط تسخّن الماء (2°C ← 400°C) فتذيب المعادن ثم تبلّرها.'],
+    ['الدُبال', 'Humus', 'مواد عضوية متحللة داخل التربة الناضجة تزيد خصوبتها.'],
+    ['التربة المنقولة / المحلية', 'Transported / Sedentary', 'منقولة بالأنهار كدلتا النيل، أو متكونة بمكانها كمريوط والواحات.'],
+  ],
+  laws: [
+    ['شروط المعدن الحقيقي', '1) صلب  2) طبيعي  3) غير عضوي  4) متبلر  5) تركيب كيميائي محدد', 'لذلك الهاليت معدن، أما الأوبال فشبه معدن، والنفط ليس معدناً!'],
+    ['نشأة المعادن من الصهارة', 'غنية بالسيليكا + K + Na ⇒ الميكا والكوارتز  |  غنية بـ Mg + Fe ⇒ الأوليفين والبيروكسين', 'الفوهات المائية الحارة تبلّر الأباتيت والكالسيت.'],
+    ['سبل استدامة الموارد غير المتجددة (4)', '1) طاقة متجددة  2) إعادة تدوير  3) تقنيات موفرة  4) بدائل صناعية', 'مثل السيارات الكهربائية والبطاريات القابلة لإعادة الشحن.'],
+  ],
+  comparisons: [
+    {
+      title: 'مقارنة تربة دلتا النيل مقابل تربة مريوط والواحات',
+      headers: ['وجه المقارنة', 'تربة دلتا النيل', 'تربة مريوط والواحات'],
+      rows: [
+        ['النوع', 'تربة منقولة (نهرية)', 'تربة محلية (متبقية)'],
+        ['طريقة التكوين', 'نُقلت من هضبة الحبشة بالأنهار', 'تجوية بطيئة للصخور في مكانها'],
+        ['العلاقة بالصخر أسفلها', 'تختلف كيميائياً عن الصخر أسفلها ≠', 'تشبه كيميائياً الصخر الأصلي ='],
+      ],
+    },
+    {
+      title: 'درجة الشفافية في المعادن',
+      headers: ['المستوى', 'نفاذ الضوء', 'مثال الكتاب'],
+      rows: [
+        ['شفاف', 'ينفذ معظم الضوء', 'الكوارتز'],
+        ['نصف شفاف', 'ينفذ جزء من الضوء', 'الميكا'],
+        ['غير شفاف (معتم)', 'لا ينفذ الضوء', 'التلك'],
+      ],
+    },
+  ],
+  whyList: [
+    ['علّل: يُعد الهاليت معدناً بينما الأوبال شبه معدن.', 'لأن الهاليت (NaCl) له نظام بلوري مكعب محدد، بينما الأوبال غير متبلر.'],
+    ['علّل: لا يُعد النفط من المعادن.', 'لأنه سائل وعضوي الأصل وليس له نظام بلوري أو تركيب كيميائي محدد.'],
+    ['علّل: تختلف تربة دلتا النيل كيميائياً عن الصخر الذي تعلوه.', 'لأنها تربة منقولة نهرية جُرفت من هضبة الحبشة وتراكمت فوق صخور مختلفة.'],
+    ['علّل: تغيّر لون الكوارتز من شفاف إلى بنفسجي أو وردي.', 'بسبب وجود كميات ضئيلة من الشوائب داخل بنيته البلورية.'],
+    ['أهمية الجالينا ورمال سيناء:', 'استخدم قدماء المصريين الجالينا (بريق فلزي) في كحل العين، وتُستخدم رمال سيناء في أجود أنواع الزجاج.'],
+    ['نشاط التبلر العملي:', 'تحضير محلول فوق مشبع من أسيتات الصوديوم وصبه ببطء على ملح بارد يكوّن عموداً بلورياً.'],
+  ],
+});
 
 const BEATS = [
   ['intro', 'تكوين المعادن والتربة', (m, D) => {
     const p = panel(0);
-    const cr = SCI.crystalLattice(p, 800, 625, 'quartz', SCI.C.plasma);
-    put(cr.el, { s: 0.72, o: 0 }); show(cr.el, 0.25, 0.7);
+    const orbit = G(p, { x: 800, y: 400, o: 0 });
+    mk('ellipse', { cx: 0, cy: 0, rx: 520, ry: 210, fill: 'none', stroke: SCI.C.plasma, 'stroke-width': 2, 'stroke-opacity': 0.22, 'stroke-dasharray': '12 10' }, orbit);
+    mk('ellipse', { cx: 0, cy: 0, rx: 455, ry: 170, fill: 'none', stroke: SCI.C.gas, 'stroke-width': 2, 'stroke-opacity': 0.2, transform: 'rotate(-7)' }, orbit);
+    const orbs = [
+      { el: mk('circle', { r: 10, fill: SCI.C.plasma }, orbit), rx: 520, ry: 210, sp: 0.45, ph: 0.3 },
+      { el: mk('circle', { r: 10, fill: SCI.C.solid }, orbit), rx: 520, ry: 210, sp: 0.45, ph: 3.4 },
+    ];
+    show(orbit, 0.1, 0.8);
+    clockRun(t => {
+      orbs.forEach(o => {
+        o.el.setAttribute('cx', (Math.cos(t * o.sp + o.ph) * o.rx).toFixed(1));
+        o.el.setAttribute('cy', (Math.sin(t * o.sp + o.ph) * o.ry).toFixed(1));
+      });
+    }, D, { tail: true });
     const g = G(p, { y: 20, o: 0 });
-    T(g, 'الوحدة الرابعة · الدرس الثاني', { x: 800, y: 270, size: 30, fill: SCI.C.solid, weight: 600, anchor: 'middle' });
-    T(g, 'تكوين المعادن والتربة', { x: 800, y: 385, size: 88, fill: COL.chalk, weight: 700, anchor: 'middle' });
-    tw(g, { o: 1, y: 0 }, 0.15, 0.8, out);
-    const sub = ch_tx(p, 'من تصلد الصهارة والفوهات الحارة إلى خصوبة الأرض واستدامة الموارد', 800, 480, m('sub'), { size: 30, fill: COL.dim, weight: 500 });
-    tw(g, { o: 0, y: -16 }, Math.max(2, D - 0.8), 0.7); hide(sub, Math.max(2, D - 0.8), 0.7); hide(cr.el, Math.max(2, D - 0.8), 0.7);
+    T(g, 'الوحدة الرابعة · الدرس الثاني', { x: 800, y: 315, size: 30, fill: SCI.C.plasma, weight: 600, anchor: 'middle' });
+    T(g, 'تكوين المعادن والتربة', { x: 800, y: 432, size: 88, fill: COL.chalk, weight: 700, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, 0.15, 0.85, out);
+    const sub = ch_tx(p, 'خواص المعادن · الفوهات الحارة · أنواع التربة · الاستدامة', 800, 560, m('sub'), { size: 32, fill: COL.dim, weight: 500 });
+    tw(g, { o: 0, y: -18 }, Math.max(2, D - 0.8), 0.7); hide(sub, Math.max(2, D - 0.8), 0.7); hide(orbit, Math.max(2, D - 0.8), 0.7);
   }],
 
-  ['minerals', 'تعريف وخواص المعادن', (m, D) => {
+  ['minerals', 'خواص المعادن والهاليت والأوبال', (m) => {
     const p = panel(0);
-    ch_tx(p, 'المعادن: صلبة · طبيعية · غير عضوية · متبلرة', 800, 86, 0.15, { size: 38, fill: SCI.C.solid });
-
-    const hal = G(p, { x: 1220, y: 365, o: 0 });
-    mk('rect', { x: -185, y: -150, width: 370, height: 300, rx: 22, fill: '#182530', stroke: SCI.C.gas, 'stroke-width': 2.5 }, hal);
-    SCI.crystalLattice(hal, 0, -28, 'halite');
-    T(hal, 'الهاليت (معدن متبلر)', { x: 0, y: 84, size: 24, fill: SCI.C.gas, weight: 700, anchor: 'middle' });
-    T(hal, 'الأوبال: شبه معدن غير متبلر', { x: 0, y: 122, size: 19, fill: COL.dim, anchor: 'middle' });
-    show(hal, m('crystal', -0.25), 0.55);
-
-    const qz = G(p, { x: 800, y: 365, o: 0 });
-    mk('rect', { x: -185, y: -150, width: 370, height: 300, rx: 22, fill: '#182530', stroke: SCI.C.plasma, 'stroke-width': 2.5 }, qz);
-    SCI.crystalLattice(qz, -55, -24, 'quartz', '#c77dff');
-    SCI.crystalLattice(qz, 55, -24, 'quartz', '#ff9ecd');
-    T(qz, 'اللون (الشوائب)', { x: 0, y: 84, size: 24, fill: SCI.C.plasma, weight: 700, anchor: 'middle' });
-    T(qz, 'كوارتز بنفسجي ووردي', { x: 0, y: 122, size: 19, fill: COL.dim, anchor: 'middle' });
-    show(qz, m('color', -0.25), 0.55);
-
-    const props = G(p, { x: 380, y: 365, o: 0 });
-    mk('rect', { x: -185, y: -150, width: 370, height: 300, rx: 22, fill: '#182530', stroke: SCI.C.liquid, 'stroke-width': 2.5 }, props);
-    SCI.badge(props, 'البريق: الجالينا (كحل المصريين)', 0, -68, SCI.C.solid, { w: 320, h: 66, size: 20 });
-    SCI.badge(props, 'الشفافية: تلك · ميكا · كوارتز', 0, 26, SCI.C.liquid, { w: 320, h: 66, size: 20 });
-    T(props, 'معتم ← نصف شفاف ← شفاف', { x: 0, y: 108, size: 19, fill: COL.dim, anchor: 'middle' });
-    show(props, m('luster', -0.25), 0.55);
-
-    SCI.badge(p, 'صور المعادن: عناصر (الكبريت) أو مركبات (الهيماتيت الأحمر بالصحراء الشرقية)', 800, 650, SCI.C.edge, { w: 1020, h: 66, size: 24 });
+    ch_tx(p, 'تعريف المعدن وخواصه الفيزيائية', 800, 82, 0.12, { size: 40, fill: SCI.C.plasma });
+    SCI.crystalLattice(p, 1180, 325, 'halite');
+    SCI.crystalLattice(p, 420, 325, 'quartz', '#c77dff');
+    const b1 = SCI.badge(p, 'عناصر: الكبريت الأصفر · مركبات: الهيماتيت الأحمر', 800, 175, SCI.C.solid, { w: 780, h: 62, size: 23, o: 0 });
+    const b2 = SCI.badge(p, 'الكوارتز: لونه يتغير بالشوائب (بنفسجي/وردي) · شفاف', 420, 495, SCI.C.plasma, { w: 500, h: 66, size: 21, o: 0 });
+    const b3 = SCI.badge(p, 'الجالينا: بريق فلزي (كحل قدماء المصريين)', 800, 585, SCI.C.liquid, { w: 620, h: 62, size: 22, o: 0 });
+    const b4 = SCI.badge(p, 'الهاليت: معدن متبلر (Na⁺/Cl⁻)  |  الأوبال: شبه معدن (غير متبلر!)', 1130, 495, SCI.C.gas, { w: 610, h: 66, size: 20, o: 0 });
+    show(b1, m('sul', -0.2), 0.5); show(b2, m('qtz', -0.2), 0.5); show(b3, m('gal', -0.2), 0.5); show(b4, m('opal', -0.2), 0.55);
   }],
 
-  ['origin', 'نشأة المعادن', (m, D) => {
+  ['origin', 'نشأة المعادن والفوهات المائية الحارة', (m, D) => {
     const p = panel(0);
-    ch_tx(p, 'مصدران رئيسيان لنشأة المعادن', 800, 86, 0.15, { size: 42 });
-
-    const mag = G(p, { x: 1120, y: 400, o: 0 });
-    mk('rect', { x: -270, y: -185, width: 540, height: 370, rx: 26, fill: '#2a1c19', stroke: SCI.C.energy, 'stroke-width': 3 }, mag);
-    T(mag, '1) تصلد الصهارة (الماجما)', { x: 0, y: -128, size: 28, fill: SCI.C.energy, weight: 700, anchor: 'middle' });
-    SCI.badge(mag, 'غنية بالسيليكا ← كوارتز وميكا', 0, -28, SCI.C.plasma, { w: 450, h: 72, size: 24 });
-    SCI.badge(mag, 'غنية بالحديد والماغنسيوم ← أوليفين وبيروكسين', 0, 74, SCI.C.gas, { w: 470, h: 72, size: 22 });
-    show(mag, m('magma', -0.25), 0.55);
-
-    const ventCard = G(p, { x: 480, y: 400, o: 0 });
-    mk('rect', { x: -270, y: -185, width: 540, height: 370, rx: 26, fill: '#12222d', stroke: SCI.C.liquid, 'stroke-width': 3 }, ventCard);
-    T(ventCard, '2) الفوهات المائية الحارة', { x: 0, y: -136, size: 28, fill: SCI.C.liquid, weight: 700, anchor: 'middle' });
-    const vt = SCI.crystalLattice(ventCard, 0, 12, 'vent');
-    T(ventCard, 'تتبلر معادن مثل الأباتيت والكالسيت', { x: 0, y: 158, size: 22, fill: COL.chalk, anchor: 'middle', weight: 600 });
-    show(ventCard, m('vent', -0.25), 0.55);
-
+    ch_tx(p, 'مصدران لنشأة المعادن (السيليكات الأكثر انتشاراً)', 800, 82, 0.12, { size: 39 });
+    const b1 = SCI.badge(p, '1) تصلد الصهارة (الماجما)', 1140, 290, SCI.C.solid, { w: 480, h: 122, size: 26, sub: 'سيليكا + K + Na → ميكا/كوارتز  |  Mg + Fe → أوليفين/بيروكسين', o: 0 });
+    const vt = SCI.crystalLattice(p, 460, 345, 'vent');
+    const b2 = SCI.badge(p, '2) الفوهات المائية الحارة (2°C → 400°C → تبلر)', 460, 540, SCI.C.liquid, { w: 540, h: 68, size: 21, sub: 'تبلر الأباتيت والكالسيت', o: 0 });
+    show(b1, m('magma', -0.2), 0.55); show(b2, m('vent', -0.2), 0.55);
     clockRun(t => vt.update(t), D, { tail: true });
   }],
 
-  ['q1', 'اختبار سريع (1)', (m, D) => {
+  ['q1', 'اختبار سريع (1)', () => {
     const p = panel(0);
-    ch_tx(p, 'شروط تصنيف المادة كمعدن حقيقي', 800, 120, 0.1, { size: 38 });
-    SCI.badge(p, 'صلبة + طبيعية + غير عضوية + تركيب كيميائي محدد + نظام بلوري', 800, 290, SCI.C.solid, { w: 920, h: 86, size: 26 });
+    ch_tx(p, 'شروط تصنيف المادة كمعدن', 800, 118, 0.1, { size: 40 });
+    SCI.badge(p, 'صلب · طبيعي · غير عضوي · متبلر · تركيب محدد', 800, 285, SCI.C.plasma, { w: 780, h: 82, size: 26 });
   }, {
     ask: done => quiz(BAND, [{
       id: 'c-oil',
-      prompt: ['لماذا لا يُعد النفط من المعادن؟'],
-      build: choice([['لأنه سائل وعضوي الأصل وغير متبلر'], ['لأنه شفاف'], ['لأنه موجود في مصر'], ['لأنه صلب ولامع']], 0, 'أحسنت! النفط سائل وعضوي الأصل ويفتقر إلى النظام البلوري والتركيب الثابت.', [null, 'الشفافية ليست سبباً لمنع التصنيف.', 'التصنيف علمي لا جغرافي.', 'النفط سائل وليس صلباً.']),
-    }], done, 'اختبار سريع'),
+      prompt: ['لماذا لا يُعد النفط من المعادن رغم أنه طبيعي من باطن الأرض؟'],
+      build: choice([['لأنه سائل وعضوي الأصل وبلا نظام بلوري'], ['لأنه غاز'], ['لأنه شفاف'], ['لأنه نادر']], 0, 'أحسنت! المعدن يجب أن يكون صلباً وغير عضوي وله نظام بلوري محدد.', [null, 'النفط سائل.', 'ليست هذه العلة.', 'الندرة لا تمنع التصنيف.']),
+    }], done, 'شروط المعدن'),
   }],
 
-  ['soil', 'التربة وأنواعها', (m, D) => {
+  ['soil', 'تكوين التربة وأنواعها', (m) => {
     const p = panel(0);
-    ch_tx(p, 'تكوين التربة وأنواعها حسب نشأتها', 800, 86, 0.15, { size: 42, fill: SCI.C.gas });
-
-    const top = SCI.badge(p, 'التجوية تفتّت الصخور · التعرية تنقل الفتات  ←  تربة (ماء + هواء + دُبال + طين وطمي ورمل وحصى)', 800, 178, SCI.C.solid, { w: 1220, h: 66, size: 23, o: 0 });
-    show(top, m('weather', -0.25), 0.55);
-
-    const tr = G(p, { x: 1120, y: 455, o: 0 });
-    mk('rect', { x: -275, y: -155, width: 550, height: 310, rx: 26, fill: '#182b27', stroke: SCI.C.liquid, 'stroke-width': 3 }, tr);
-    T(tr, 'التربة المنقولة (النهرية)', { x: 0, y: -96, size: 28, fill: SCI.C.liquid, weight: 700, anchor: 'middle' });
-    T(tr, 'مثال: تربة دلتا النيل', { x: 0, y: -36, size: 25, fill: '#ffe066', weight: 600, anchor: 'middle' });
-    T(tr, 'نقلها النهر من هضبة الحبشة', { x: 0, y: 24, size: 23, fill: COL.chalk, anchor: 'middle' });
-    T(tr, 'تختلف كيميائياً عن الصخر أسفلها', { x: 0, y: 84, size: 22, fill: COL.dim, anchor: 'middle' });
-    show(tr, m('trans_soil', -0.25), 0.55);
-
-    const loc = G(p, { x: 480, y: 455, o: 0 });
-    mk('rect', { x: -275, y: -155, width: 550, height: 310, rx: 26, fill: '#28231a', stroke: SCI.C.solid, 'stroke-width': 3 }, loc);
-    T(loc, 'التربة المحلية (المتبقية)', { x: 0, y: -96, size: 28, fill: SCI.C.solid, weight: 700, anchor: 'middle' });
-    T(loc, 'مثال: تربة مريوط والواحات', { x: 0, y: -36, size: 25, fill: '#ffe066', weight: 600, anchor: 'middle' });
-    T(loc, 'تفتتت في نفس مكانها', { x: 0, y: 24, size: 23, fill: COL.chalk, anchor: 'middle' });
-    T(loc, 'تشبه الصخر الأصلي كيميائياً', { x: 0, y: 84, size: 22, fill: COL.dim, anchor: 'middle' });
-    show(loc, m('local_soil', -0.25), 0.55);
+    ch_tx(p, 'مكونات التربة وأنواعها حسب نشأتها', 800, 82, 0.12, { size: 40, fill: SCI.C.solid });
+    const h0 = SCI.badge(p, 'المكونات: ماء + هواء + دُبال (مواد عضوية متحللة) + طين + طمي + حصى + رمال', 800, 195, SCI.C.gas, { w: 1080, h: 70, size: 23, o: 0 });
+    const d1 = SCI.badge(p, 'التربة المنقولة (نهرية)', 1130, 410, SCI.C.solid, { w: 480, h: 126, size: 27, sub: 'مثل دلتا النيل · تختلف كيميائياً عن الصخر أسفلها ≠', o: 0 });
+    const d2 = SCI.badge(p, 'التربة المحلية (متبقية)', 470, 410, SCI.C.liquid, { w: 480, h: 126, size: 27, sub: 'مثل مريوط والواحات · تشبه الصخر الأصلي =', o: 0 });
+    show(h0, m('humus', -0.2), 0.55); show(d1, m('delta', -0.2), 0.55); show(d2, m('local', -0.2), 0.55);
   }],
 
-  ['sustain', 'الموارد غير المتجددة والاستدامة', (m, D) => {
+  ['sustain', 'الموارد غير المتجددة واستدامتها', (m, D) => {
     const p = panel(0);
-    ch_tx(p, 'محدودية الموارد غير المتجددة واستدامتها', 800, 86, 0.15, { size: 40 });
-    const gr = SCI.graphBox(p, 1120, 410, 500, 320, {
-      title: 'إنتاج النفط العالمي (1930–2050)', xLabel: 'ارتفاع ثم تناقص تدريجي', color: SCI.C.energy,
-      points: [[0, 0.08], [0.3, 0.4], [0.55, 0.92], [0.75, 0.72], [1, 0.28]], initFrac: 0,
-    });
-    const list = [
-      ['1) التحول للطاقة المتجددة (الشمس والرياح)', 270],
-      ['2) إعادة تدوير المعادن', 370],
-      ['3) تقنيات موفرة (السيارات الكهربائية)', 470],
-      ['4) بدائل صناعية (بطاريات قابلة للشحن)', 570],
-    ];
-    list.forEach(([txt, y]) => {
-      const b = SCI.badge(p, txt, 460, y, SCI.C.gas, { w: 580, h: 72, size: 23, o: 0 });
-      show(b, m('recycle', -0.3), 0.55);
-    });
-    const tG = m('graph', -0.3);
-    clockRun(t => gr.update(ch_s((t - tG) / 1.8)), D, { tail: true });
+    ch_tx(p, 'إنتاج النفط والاستدامة (4 سبل)', 800, 82, 0.12, { size: 40, fill: SCI.C.gas });
+    const gr = SCI.graphBox(p, 1110, 360, 500, 290, { title: 'إنتاج النفط (1930–2050)', xLabel: 'السنوات', color: SCI.C.energy, points: [[0, 0.08], [0.4, 0.55], [0.7, 0.96], [1, 0.3]], initFrac: 0 });
+    const b1 = SCI.badge(p, 'المعادن والوقود الحفري موارد غير متجددة', 480, 245, SCI.C.energy, { w: 540, h: 74, size: 23, o: 0 });
+    const b2 = SCI.badge(p, '1) الطاقة المتجددة · 2) إعادة التدوير', 480, 365, SCI.C.gas, { w: 540, h: 68, size: 23, o: 0 });
+    const b3 = SCI.badge(p, '3) تقنيات موفرة (سيارات كهربائية) · 4) بدائل صناعية', 480, 475, SCI.C.liquid, { w: 560, h: 68, size: 21, o: 0 });
+    show(b1, m('nonr', -0.2), 0.55); show(b2, m('sust', -0.2), 0.5); show(b3, m('sust', 0.6), 0.5);
+    const tO = m('oil', -0.2);
+    clockRun(t => gr.update(ch_s((t - tO) / 2.8)), D, { tail: true });
   }],
 
-  ['q2', 'اختبار سريع (2)', (m, D) => {
+  ['why_apply', 'علّل وتطبيقات الامتحان', (m) => {
     const p = panel(0);
-    ch_tx(p, 'صنّف كل مثال إلى نوع التربة أو المعدن', 800, 120, 0.1, { size: 38 });
-    SCI.badge(p, 'منقولة', 1120, 250, SCI.C.liquid, { w: 220 });
-    SCI.badge(p, 'محلية', 800, 250, SCI.C.solid, { w: 220 });
-    SCI.badge(p, 'معدن', 480, 250, SCI.C.gas, { w: 220 });
+    ch_tx(p, 'أهم أسئلة «علّل» في المعادن والتربة', 800, 88, 0.12, { size: 40, fill: SCI.C.solid });
+    ch_examCard(p, 1175, 290, 690, 185, 'مقارنة معادن', 'لماذا الهاليت معدن والأوبال شبه معدن؟', 'الهاليت متبلر بنظام مكعب، بينما الأوبال غير متبلر.', SCI.C.gas, m('c1', -0.2));
+    ch_examCard(p, 425, 290, 690, 185, 'علّل (النفط)', 'لماذا لا يُعد النفط من المعادن؟', 'لأنه سائل وعضوي الأصل وبلا نظام بلوري محدد.', SCI.C.energy, m('c2', -0.2));
+    ch_examCard(p, 1175, 530, 690, 185, 'علّل (التربة)', 'لماذا تختلف دلتا النيل عن الصخر أسفلها؟', 'لأنها تربة منقولة نهرية من هضبة الحبشة.', SCI.C.solid, m('c3', -0.2));
+    ch_examCard(p, 425, 530, 690, 185, 'علّل (الألوان)', 'لماذا يتغير لون الكوارتز للبنفسجي والوردي؟', 'بسبب وجود كميات ضئيلة من الشوائب في بلورته.', SCI.C.plasma, m('c4', -0.2));
+  }],
+
+  ['lab', 'مختبر تفاعلي: المعادن والتربة', (m, D) => {
+    const p = panel(0);
+    ch_tx(p, 'مختبر خواص المعادن والشفافية وأنواع التربة', 800, 74, 0.1, { size: 35, fill: SCI.C.plasma });
+    const sim = SCI.mineralLab(p, 800, 355, 1140, 445);
+    S.mnLab = sim;
+    clockRun(t => sim.update(t), D, { tail: true });
+  }, {
+    ask: SCI_STUDY.labAsk({
+      title: 'المعادن والتربة',
+      prompt: 'في وضع المعادن اختبر شفافية الكوارتز والميكا والتلك وقارن الهاليت بالأوبال، ثم انتقل لوضع التربة!',
+      initial: { mode: 'mineral', mineral: 'quartz', soil: 'delta' },
+      readout: s => {
+        if (s.mode === 'soil') return s.soil === 'delta' ? 'تربة دلتا النيل (منقولة ≠ الصخر)' : 'تربة مريوط والواحات (محلية = الصخر)';
+        const n = { quartz: 'الكوارتز (شفاف)', mica: 'الميكا (نصف شفاف)', talc: 'التلك (معتم)', halite: 'الهاليت (معدن)', opal: 'الأوبال (شبه معدن)', galena: 'الجالينا (فلزي)' };
+        return `العينة: ${n[s.mineral]}`;
+      },
+      controls: [
+        { type: 'pills', key: 'mode', label: 'الوضع:', options: [
+          ['mineral', 'المعادن', SCI.C.plasma],
+          ['soil', 'التربة', SCI.C.solid],
+        ] },
+        { type: 'pills', key: 'mineral', label: 'العينة:', options: [
+          ['quartz', 'كوارتز', '#c77dff'],
+          ['mica', 'ميكا', '#d4b895'],
+          ['talc', 'تلك', '#d8e2dc'],
+          ['opal', 'أوبال', '#7ec8eb'],
+        ] },
+        { type: 'pills', key: 'soil', label: 'التربة:', options: [
+          ['delta', 'دلتا النيل', SCI.C.solid],
+          ['mariout', 'مريوط', SCI.C.gas],
+        ] },
+      ],
+      onChange: s => { if (S.mnLab) S.mnLab.setState(s); },
+    }),
+  }],
+
+  ['q2', 'اختبار سريع (مطابقة الخواص)', () => {
+    const p = panel(0);
+    ch_tx(p, 'صنّف كل معدن أو تربة إلى نوعه الصحيح', 800, 120, 0.1, { size: 38 });
+    SCI.badge(p, 'معدن', 1120, 260, SCI.C.gas, { w: 180 });
+    SCI.badge(p, 'شبه معدن', 800, 260, SCI.C.energy, { w: 200 });
+    SCI.badge(p, 'تربة محلية', 480, 260, SCI.C.liquid, { w: 200 });
   }, {
     ask: done => quiz(BAND, [{
-      id: 'c-soil',
-      prompt: ['طابق كل مثال بتصنيفه الصحيح:'],
+      id: 'c-min-soil',
+      prompt: ['طابق كل عينة بالتصنيف الدقيق:'],
       build: grid([
-        { parts: ['تربة دلتا النيل'], ans: ['t'], why: 'نقلها النهر من هضبة الحبشة فتختلف عن الصخر أسفلها.' },
-        { parts: ['تربة مريوط والواحات'], ans: ['l'], why: 'تكونت بتجوية الصخور في مكانها نفسه.' },
-        { parts: ['بلورة الهاليت'], ans: ['m'], why: 'معدن طبيعي صلب متبلر.' },
-      ], [['t', 'منقولة', SCI.C.liquid, '1'], ['l', 'محلية', SCI.C.solid, '2'], ['m', 'معدن', SCI.C.gas, '3']], { multi: false, text: true }),
-    }], done, 'التربة والمعادن'),
+        { parts: ['بلورة الهاليت المكعبة'], ans: ['m'], why: 'متبلرة وتستوفي شروط المعدن.' },
+        { parts: ['الأوبال (غير متبلر)'], ans: ['o'], why: 'يُصنّف شبه معدن.' },
+        { parts: ['تربة الواحات ومريوط'], ans: ['s'], why: 'تشبه الصخر الأصلي بمكانها.' },
+      ], [['m', 'معدن', SCI.C.gas, '1'], ['o', 'شبه معدن', SCI.C.energy, '2'], ['s', 'محلية', SCI.C.liquid, '3']], { multi: false, text: true }),
+    }], done, 'المعادن والتربة'),
+  }],
+
+  ['q3', 'تحدٍ بصري: اختبار الشفافية', () => {
+    const p = panel(0);
+    ch_tx(p, 'ثلاث عينات معادن أمام مصدر ضوء — اضغط على المعدن نصف الشفاف', 800, 96, 0.1, { size: 35 });
+    const items = [
+      ['الكوارتز', 'يمر معظم الضوء (شفاف)', '#c77dff', 0.45],
+      ['الميكا', 'يمر جزء من الضوء (نصف شفاف)', '#d4b895', 0.72],
+      ['التلك', 'لا يمر الضوء (معتم)', '#d8e2dc', 0.96],
+    ];
+    S.q3Min = items.map(([name, sub, col, op], i) => {
+      const x = 1180 - i * 380;
+      const g = G(p, { x, y: 355 });
+      mk('rect', { x: -135, y: -95, width: 270, height: 190, rx: 22, fill: '#16232e', stroke: col, 'stroke-width': 3.5 }, g);
+      mk('polygon', { points: '0,-55 40,-20 40,25 0,45 -40,25 -40,-20', fill: col, 'fill-opacity': op, stroke: '#fff', 'stroke-width': 2 }, g);
+      T(g, name, { x: 0, y: 76, size: 24, fill: COL.chalk, weight: 800, anchor: 'middle' });
+      return { el: g, box: [x - 135, 260, 270, 190], label: name };
+    });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'c-mica-pick',
+      prompt: ['اضغط مباشرة على عينة المعدن نصف الشفاف:'],
+      build: pickEls(
+        S.q3Min,
+        1,
+        'ممتاز! معدن الميكا نصف شفاف، بينما الكوارتز شفاف والتلك معتم.',
+        i => i === 0 ? 'الكوارتز معدن شفاف ينفذ معظم الضوء.' : 'التلك معدن معتم (غير شفاف) لا ينفذ الضوء.'
+      ),
+    }], done, 'تحدٍ بصري'),
   }],
 
   ['wrap', 'ملخص الدرس', (m) => {
     const p = panel(0);
-    ch_tx(p, 'ملخص تكوين المعادن والتربة', 800, 118, 0.15, { size: 44 });
+    ch_tx(p, 'ملخص تكوين المعادن والتربة', 800, 112, 0.15, { size: 44 });
     [
-      ['المعدن صلب طبيعي غير عضوي متبلر وله خواص اللون والبريق والشفافية.', 'w1', SCI.C.solid],
-      ['تنشأ المعادن من تصلد الصهارة أو تبلر محاليل الفوهات المائية الحارة.', 'w2', SCI.C.liquid],
-      ['التربة إما منقولة كدلتا النيل أو محلية كالواحات ومريوط.', 'w3', SCI.C.gas],
-      ['الاستدامة تقوم على الطاقة المتجددة وإعادة التدوير وكفاءة الاستخدام.', 'w4', SCI.C.plasma],
+      ['المعدن صلب طبيعي غير عضوي متبلر (الهاليت معدن · الأوبال شبه معدن).', 'w1', SCI.C.plasma],
+      ['النشأة: تصلد الصهارة والفوهات الحارة، والسيليكات أكثرها انتشاراً.', 'w2', SCI.C.liquid],
+      ['التربة: منقولة (دلتا النيل) أو محلية متبقية (مريوط والواحات).', 'w3', SCI.C.solid],
+      ['الاستدامة: متجددة، إعادة تدوير، كفاءة طاقة، بدائل صناعية.', 'w4', SCI.C.gas],
     ].forEach(([str, mark, col], i) => {
-      const g = G(p, { x: 24, y: 265 + i * 136, o: 0 });
-      mk('rect', { x: 160, y: -44, width: 1280, height: 88, rx: 22, fill: '#182530', stroke: col, 'stroke-width': 2.5 }, g);
+      const g = G(p, { x: 24, y: 250 + i * 126, o: 0 });
+      mk('rect', { x: 160, y: -42, width: 1280, height: 84, rx: 22, fill: '#182530', stroke: col, 'stroke-width': 2.5 }, g);
       mk('circle', { cx: 1382, cy: 0, r: 28, fill: col }, g);
       T(g, String(i + 1), { x: 1382, y: 10, size: 30, fill: '#0e161d', weight: 800, anchor: 'middle' });
-      T(g, str, { x: 1324, y: 10, size: 28, fill: COL.chalk, weight: 600, anchor: 'end' });
+      T(g, str, { x: 1324, y: 10, size: 27, fill: COL.chalk, weight: 600, anchor: 'end' });
       tw(g, { o: 1, x: 0 }, m(mark, -0.15), 0.55, out);
     });
+    const tip = SCI.badge(p, '🏆 مبروك إتمام جميع دروس الكتاب الـ 11 بالإصدار v2.0!', 800, 760, SCI.C.gas, { w: 800, h: 60, size: 24, o: 0 });
+    show(tip, m('w4', 0.4), 0.55);
   }],
 
   ['final1', 'تقييم المعادن والتربة', () => { panel(0); }, {
     ask: done => quiz(SCREEN, [
-      { id: 'p-silicate', prompt: ['أي مجموعة معادن هي الأكثر انتشاراً في القشرة الأرضية؟'],
-        build: choice([['السيليكات'], ['الكبريتيدات'], ['الهاليدات'], ['الوقود الحفري']], 0, 'صحيح! معظم معادن القشرة الأرضية من مجموعة السيليكات.', [null, 'أقل انتشاراً من السيليكات.', 'أقل انتشاراً.', 'الوقود الحفري ليس معدناً.']) },
-      { id: 'p-pyroxene', prompt: ['عندما تكون الصهارة غنية بالحديد والماغنسيوم تتكون معادن مثل:'],
-        build: choice([['الأوليفين والبيروكسين'], ['الكوارتز والميكا'], ['الهاليت والجبس'], ['الأوبال والكبريت']], 0, 'ممتاز! السيليكا تكوّن الكوارتز والميكا، والحديد/الماغنسيوم الأوليفين والبيروكسين.', [null, 'تلك من الصهارة الغنية بالسيليكا.', 'تتكون بالتبخر والترسيب.', 'الأوبال شبه معدن غير متبلر.']) },
-      { id: 'p-soil-diff', prompt: ['ما الفرق الأساسي بين تربة دلتا النيل وتربة مريوط؟'],
-        build: choice([['دلتا النيل منقولة تختلف عن الصخر أسفلها، ومريوط محلية تشبهه'], ['كلتاهما منقولتان'], ['مريوط منقولة ودلتا النيل محلية'], ['لا فرق بينهما']], 0, 'رائع! التربة المنقولة تختلف كيميائياً عن صخر القاع.', [null, 'مريوط تربة محلية متبقية.', 'العكس هو الصحيح.', 'تختلفان في النشأة والتركيب.']) },
-      { id: 'p-opal', prompt: ['لماذا يُعد الهاليت معدناً بينما يُعد الأوبال شبه معدن؟'],
-        build: choice([['الهاليت له نظام بلوري منتظم أما الأوبال فغير متبلر'], ['الأوبال سائل'], ['الهاليت عضوي'], ['الأوبال أكثر صلابة']], 0, 'أحسنت! غياب النظام البلوري يجعل الأوبال شبه معدن.', [null, 'الأوبال صلب لكن غير متبلر.', 'الهاليت غير عضوي.', 'الفرق في التبلر لا الصلابة.']) },
-    ], done, 'تقييم الدرس الثاني'),
+      { id: 'p-sil', prompt: ['ما أكثر مجموعات المعادن انتشاراً في القشرة الأرضية؟'],
+        build: choice([['السيليكات'], ['الكبريتات'], ['الأكاسيد فقط'], ['الأملاح']], 0, 'صحيح! السيليكات مثل الكوارتز والميكا هي الأكثر انتشاراً.', [null, 'أقل انتشاراً.', 'أقل انتشاراً.', 'أقل انتشاراً.']) },
+      { id: 'p-pyr', prompt: ['ما العنصران المرتفع نسبتهما في الصهارة المكوّنة للأوليفين والبيروكسين؟'],
+        build: choice([['الماغنسيوم والحديد'], ['الصوديوم والبوتاسيوم'], ['الكربون والنيتروجين'], ['الذهب والفضة']], 0, 'ممتاز! السيليكا والبوتاسيوم والصوديوم للميكا والكوارتز.', [null, 'تلك للميكا والكوارتز.', 'غير صحيح.', 'غير صحيح.']) },
+      { id: 'p-talc', prompt: ['أي خاصية تميز وصف التلك بأنه معتم (غير شفاف)؟'],
+        build: choice([['الشفافية'], ['البريق'], ['اللون فقط'], ['الكتلة']], 0, 'رائع! الشفافية تقسم المعادن لشفاف ونصف شفاف ومعتم.', [null, 'البريق يصف لمعان السطح.', 'غير صحيح.', 'غير صحيح.']) },
+      { id: 'p-oasis', prompt: ['ما نوع تربة الواحات وتربة مريوط في مصر؟'],
+        build: choice([['تربة محلية متبقية'], ['تربة منقولة نهرية'], ['تربة بركانية'], ['صخر منصهر']], 0, 'أحسنت! تشبه الصخر الأصلي الذي تفتتت منه بمكانها.', [null, 'هذه دلتا النيل.', 'غير صحيح.', 'غير صحيح.']) },
+      { id: 'p-opal', prompt: ['لماذا يُصنّف الأوبال شبه معدن بعكس الهاليت؟'],
+        build: choice([['لأن الأوبال غير متبلر يفتقد النظام البلوري'], ['لأن الأوبال سائل'], ['لأن الهاليت عضوي الأصل'], ['لأنه غاز']], 0, 'ممتاز! النظام البلوري شرط أساسي للمعدن الحقيقي.', [null, 'الأوبال صلب.', 'الهاليت غير عضوي.', 'غير صحيح.']) },
+      { id: 'p-oil2', prompt: ['أي العبارات تصف النفط بدقة بالنسبة لتعريف المعادن؟'],
+        build: choice([['ليس معدناً لأنه سائل وعضوي الأصل وبلا نظام بلوري'], ['معدن سيليكاتي'], ['شبه معدن شفاف'], ['معدن متبلر']], 0, 'رائع! النفط وقود حفري غير متجدد لكنه ليس معدناً.', [null, 'غير صحيح.', 'غير صحيح.', 'غير صحيح.']) },
+    ], done, 'تقييم الدرس الحادي عشر'),
   }],
 
-  ['finish', 'نهاية الدرس', () => { panel(0); }, { ask: finishCard }],
+  ['finish', 'نهاية الكتاب', () => { panel(0); }, { ask: finishCard }],
 ].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
-
 if (window.VOICE_PICK) window.VOICE_PICK.apply(CHAPTER);
 boot();
 </script>

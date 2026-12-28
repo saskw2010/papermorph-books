@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>تغير سطح الأرض</title>
+<title>الدرس الأول: تغير سطح الأرض</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141e26'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23f2a65a'/%3E%3Cellipse cx='32' cy='32' rx='22' ry='9' fill='none' stroke='%234db6e5' stroke-width='3' transform='rotate(-30 32 32)'/%3E%3Cellipse cx='32' cy='32' rx='22' ry='9' fill='none' stroke='%2352d197' stroke-width='3' transform='rotate(30 32 32)'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../lib/engine.css">
 <link rel="expect" href="#bar" blocking="render">
@@ -12,208 +12,279 @@
 <script src="../lib/voice-picker.js"></script>
 <script src="../lib/engine.js"></script>
 <script src="../lib/science.js"></script>
+<script src="../lib/study-kit.js"></script>
 <script src="audio/ar/timings.js"></script>
 <script>window.TIMINGS_AR = window.TIMINGS;</script>
 <script src="audio/ar-m/timings.js"></script>
 <script>window.TIMINGS_ARM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'ar-m') ? window.TIMINGS_ARM : window.TIMINGS_AR;</script>
 <script>
 'use strict';
-const CHAPTER = { number: 10, title: 'تغير سطح الأرض', minutes: 5, language: 'ar', next: '../ch11/' };
-
+const CHAPTER = { number: 10, title: 'تغير سطح الأرض', minutes: 9, language: 'ar', next: '../ch11/' };
 const ch_tx = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'middle', weight = 600, dur = 0.5 } = {}) => {
   const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
   if (t0 !== null) show(e, t0, dur);
   return e;
 };
+const ch_examCard = (p, x, y, w, h, tag, q, a, col, t0) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx: 22, fill: '#16232e', stroke: col, 'stroke-width': 2.8 }, g);
+  mk('rect', { x: w / 2 - 156, y: -h / 2 + 16, width: 136, height: 32, rx: 16, fill: col, 'fill-opacity': 0.2, stroke: col, 'stroke-width': 1.6 }, g);
+  T(g, tag, { x: w / 2 - 88, y: -h / 2 + 39, size: 18, fill: col, weight: 800, anchor: 'middle' });
+  T(g, q, { x: w / 2 - 26, y: -h / 2 + 86, size: 22, fill: COL.chalk, weight: 700, anchor: 'end' });
+  T(g, a, { x: w / 2 - 26, y: -h / 2 + 132, size: 19.5, fill: COL.dim, weight: 600, anchor: 'end' });
+  show(g, t0, 0.55);
+  return g;
+};
+
+SCI_STUDY.register({
+  title: 'ملخص وقوانين الدرس الأول: تغير سطح الأرض',
+  subtitle: 'الوحدة الرابعة: العمليات الجيولوجية — الصفائح التكتونية، الزلازل، البراكين، النيازك',
+  terms: [
+    ['الانجراف القاري', 'Continental Drift', 'فرضية ألفريد فيجنر (1912) بأن القارات كانت كتلة واحدة (بانجيا) قبل 200 مليون سنة.'],
+    ['الصفائح التكتونية', 'Tectonic Plates', 'قطع صلبة يتقسم إليها الغلاف الصخري (الليثوسفير) وتتحرك فوق الأسينوسفير.'],
+    ['الأسينوسفير', 'Asthenosphere', 'طبقة صخور منصهرة (صهارة/ماجما) تنشأ فيها تيارات الحمل المحركة للصفائح.'],
+    ['الزلزال', 'Earthquake', 'هزات أرضية سريعة متتالية ناتجة عن تحرر طاقة مختزنة في الصخور.'],
+    ['البركان', 'Volcano', 'فتحة في القشرة الأرضية تسمح بخروج الصهارة والغازات المحبوسة للسطح.'],
+    ['النيزك', 'Meteor', 'كتلة صخرية تخترق الغلاف الجوي وتصطدم بالأرض مسببة حفراً دائرية هائلة.'],
+  ],
+  laws: [
+    ['تاريخ الانجراف القاري (فيجنر 1912)', 'قبل 200 مليون سنة: قارة بانجيا  ←  قبل 135 مليون سنة: انفصال أفريقيا وأمريكا الجنوبية', 'لم يستطع فيجنر تفسير آلية الحركة فطُورت لنظرية الصفائح التكتونية.'],
+    ['مقارنة الهيمالايا والأنديز', 'الهيمالايا (تقارب قاري-قاري): الأكثر ارتفاعاً  |  الأنديز (محيطي-قاري): الأكثر طولاً', 'الصفيحة المحيطية أعلى كثافة لذا تغوص أسفل القارية.'],
+  ],
+  comparisons: [
+    {
+      title: 'أنواع حركة الصفائح التكتونية الثلاثة',
+      headers: ['نوع الحركة', 'تيارات الحمل', 'أهم المظاهر والأمثلة'],
+      rows: [
+        ['تباعدية', 'صاعدة', 'قشرة محيطية جديدة — نشأة البحر الأحمر والأخدود الأفريقي'],
+        ['تقاربية (محيطيتان)', 'هابطة', 'سلاسل جزر بركانية — جزر اليابان'],
+        ['تقاربية (قاريتان)', 'هابطة', 'جبال شاهقة — سلاسل جبال الهيمالايا'],
+        ['تقاربية (محيطية+قارية)', 'هابطة', 'غوص المحيطية وبراكين — جبال الأنديز'],
+        ['تطاحنية (انزلاقية)', 'متحاذية جانباً', 'صدوع طويلة — صدع سان أندرياس'],
+      ],
+    },
+  ],
+  whyList: [
+    ['علّل: تغوص الصفيحة المحيطية أسفل الصفيحة القارية عند التقارب.', 'لأن القشرة المحيطية رقيقة لكنها أكبر كثافة من القشرة القارية السميكة الأقل كثافة.'],
+    ['علّل: لا تحدث الزلازل والبراكين عشوائياً على سطح الأرض.', 'لأنها تتوزع في أنماط منتظمة على امتداد حدود الصفائح التكتونية النشطة.'],
+    ['علّل: تشابه الحفريات بين غرب أفريقيا وشرق أمريكا الجنوبية.', 'دليل قوي على أنهما كانتا كتلة قارية واحدة (بانجيا) قبل انفصالهما.'],
+    ['علّل: تسمية البحر الأحمر بهذا الاسم.', 'لوفرة الطحالب الحمراء وانعكاس لون الجبال والصخور الحمراء على سواحله خاصة بسيناء.'],
+    ['أمثلة النيازك وحماية الأرض:', 'حفرة أريزونا (أمريكا)، حفرة جبل الكامل (الوادي الجديد بمصر)، ونظام DART من ناسا لتغيير مدار النيازك.'],
+    ['أمثلة البراكين وآثارها:', 'جبال حرة رهط (السعودية)، جزر هاواي، تغيير مجاري الأنهار، وتكوين الأمطار الحمضية.'],
+  ],
+});
 
 const BEATS = [
   ['intro', 'تغير سطح الأرض', (m, D) => {
     const p = panel(0);
-    const globe = G(p, { x: 800, y: 400, o: 0 });
-    mk('circle', { r: 220, fill: '#1a2f40', stroke: SCI.C.liquid, 'stroke-width': 3, 'stroke-opacity': 0.35 }, globe);
-    mk('ellipse', { rx: 220, ry: 75, fill: 'none', stroke: SCI.C.gas, 'stroke-width': 2, 'stroke-opacity': 0.25 }, globe);
-    mk('ellipse', { rx: 95, ry: 220, fill: 'none', stroke: SCI.C.solid, 'stroke-width': 2, 'stroke-opacity': 0.25 }, globe);
-    show(globe, 0.1, 0.8);
-
+    const orbit = G(p, { x: 800, y: 400, o: 0 });
+    mk('ellipse', { cx: 0, cy: 0, rx: 520, ry: 210, fill: 'none', stroke: SCI.C.plasma, 'stroke-width': 2, 'stroke-opacity': 0.22, 'stroke-dasharray': '12 10' }, orbit);
+    mk('ellipse', { cx: 0, cy: 0, rx: 455, ry: 170, fill: 'none', stroke: SCI.C.solid, 'stroke-width': 2, 'stroke-opacity': 0.2, transform: 'rotate(7)' }, orbit);
+    const orbs = [
+      { el: mk('circle', { r: 10, fill: SCI.C.plasma }, orbit), rx: 520, ry: 210, sp: 0.45, ph: 0.2 },
+      { el: mk('circle', { r: 10, fill: SCI.C.solid }, orbit), rx: 520, ry: 210, sp: 0.45, ph: 3.3 },
+    ];
+    show(orbit, 0.1, 0.8);
+    clockRun(t => {
+      orbs.forEach(o => {
+        o.el.setAttribute('cx', (Math.cos(t * o.sp + o.ph) * o.rx).toFixed(1));
+        o.el.setAttribute('cy', (Math.sin(t * o.sp + o.ph) * o.ry).toFixed(1));
+      });
+    }, D, { tail: true });
     const g = G(p, { y: 20, o: 0 });
     T(g, 'الوحدة الرابعة · الدرس الأول', { x: 800, y: 315, size: 30, fill: SCI.C.plasma, weight: 600, anchor: 'middle' });
     T(g, 'تغير سطح الأرض', { x: 800, y: 432, size: 92, fill: COL.chalk, weight: 700, anchor: 'middle' });
-    tw(g, { o: 1, y: 0 }, 0.15, 0.8, out);
-    const sub = ch_tx(p, 'الصفائح التكتونية، الزلازل، البراكين، والنيازك', 800, 560, m('sub'), { size: 34, fill: COL.dim, weight: 500 });
-    tw(g, { o: 0, y: -18 }, Math.max(2, D - 0.8), 0.7); hide(sub, Math.max(2, D - 0.8), 0.7); hide(globe, Math.max(2, D - 0.8), 0.7);
+    tw(g, { o: 1, y: 0 }, 0.15, 0.85, out);
+    const sub = ch_tx(p, 'الانجراف القاري · الصفائح التكتونية · الزلازل والبراكين · مختبر حي', 800, 560, m('sub'), { size: 31, fill: COL.dim, weight: 500 });
+    tw(g, { o: 0, y: -18 }, Math.max(2, D - 0.8), 0.7); hide(sub, Math.max(2, D - 0.8), 0.7); hide(orbit, Math.max(2, D - 0.8), 0.7);
   }],
 
-  ['drift', 'الانجراف القاري والصفائح', (m, D) => {
+  ['drift', 'الانجراف القاري والغلاف الصخري', (m) => {
     const p = panel(0);
-    ch_tx(p, 'من بانجيا إلى نظرية الصفائح التكتونية', 800, 86, 0.15, { size: 40 });
-
-    [
-      { x: 1200, title: 'قبل 200 مليون سنة', desc: 'قارة واحدة (بانجيا)', mark: 'pang', w: 150, gap: 0 },
-      { x: 800, title: 'قبل 135 مليون سنة', desc: 'بداية انفصال القارات', mark: 'pang', w: 80, gap: 18 },
-      { x: 400, title: 'اليوم', desc: 'صفائح متباعدة ومحيطات', mark: 'plates', w: 68, gap: 46 },
-    ].forEach(c => {
-      const g = G(p, { x: c.x, y: 320, o: 0 });
-      mk('rect', { x: -180, y: -135, width: 360, height: 260, rx: 22, fill: '#122636', stroke: SCI.C.liquid, 'stroke-width': 2.5 }, g);
-      mk('circle', { cx: 0, cy: -10, r: 82, fill: '#1c4460', stroke: '#7ec8eb', 'stroke-width': 2 }, g);
-      if (c.gap === 0) mk('ellipse', { cx: 0, cy: -10, rx: 52, ry: 44, fill: '#5d9c6e' }, g);
-      else {
-        mk('ellipse', { cx: -c.gap, cy: -12, rx: 26, ry: 38, fill: '#5d9c6e' }, g);
-        mk('ellipse', { cx: c.gap, cy: -4, rx: 26, ry: 36, fill: '#6c9c5d' }, g);
-      }
-      T(g, c.title, { x: 0, y: 102, size: 22, fill: SCI.C.solid, weight: 700, anchor: 'middle' });
-      T(g, c.desc, { x: 0, y: 156, size: 22, fill: COL.chalk, anchor: 'middle' });
-      show(g, m(c.mark, -0.35), 0.55);
-    });
-
-    const b1 = SCI.badge(p, 'صفيحة محيطية: رقيقة وعالية الكثافة', 1100, 610, SCI.C.liquid, { w: 460, h: 66, size: 24, o: 0 });
-    const b2 = SCI.badge(p, 'صفيحة قارية: سميكة وأقل كثافة', 500, 610, SCI.C.solid, { w: 460, h: 66, size: 24, o: 0 });
-    const b3 = SCI.badge(p, 'تتحرك فوق الصهارة (الأسينوسفير) بفعل تيارات الحمل', 800, 710, SCI.C.energy, { w: 780, h: 64, size: 24, o: 0 });
-    show(b1, m('plates', 0.2), 0.5); show(b2, m('plates', 0.6), 0.5); show(b3, m('conv', -0.3), 0.55);
+    ch_tx(p, 'من بانجيا (فيجنر 1912) إلى الصفائح التكتونية', 800, 82, 0.12, { size: 39, fill: SCI.C.plasma });
+    const b1 = SCI.badge(p, 'قبل 200 مليون سنة: قارة بانجيا الواحدة', 1120, 260, SCI.C.solid, { w: 500, h: 98, size: 25, sub: 'ألفريد فيجنر (1912) — تشابه الحفريات', o: 0 });
+    const b2 = SCI.badge(p, 'قبل 135 مليون سنة: انفصال القارات', 480, 260, SCI.C.liquid, { w: 480, h: 98, size: 25, sub: 'أفريقيا ↔ أمريكا الجنوبية (المحيط الأطلنطي)', o: 0 });
+    const b3 = SCI.badge(p, 'الغلاف الصخري (الليثوسفير) = صفائح قارية (سميكة، أقل كثافة) + محيطية (رقيقة، أعلى كثافة)', 800, 465, SCI.C.gas, { w: 1120, h: 74, size: 22, o: 0 });
+    const b4 = SCI.badge(p, 'تتحرك فوق الأسينوسفير (صهارة/ماجما) بفعل تيارات الحمل', 800, 580, SCI.C.energy, { w: 820, h: 68, size: 24, o: 0 });
+    show(b1, m('veg', -0.2), 0.5); show(b2, m('pang', -0.2), 0.5); show(b3, m('lith', -0.2), 0.55); show(b4, m('ast', -0.2), 0.55);
   }],
 
-  ['boundaries', 'أنواع حركة الصفائح', (m, D) => {
+  ['boundaries', 'أنواع حركة الصفائح التكتونية', (m, D) => {
     const p = panel(0);
-    ch_tx(p, 'الحركات الثلاث للصفائح التكتونية', 800, 86, 0.15, { size: 40 });
-
-    const sDiv = SCI.tectonicScene(p, 1230, 385, 430, 260, 'divergent');
-    const sCon = SCI.tectonicScene(p, 800, 385, 430, 260, 'convergent');
-    const sTr = SCI.tectonicScene(p, 370, 385, 430, 260, 'transform');
-
-    SCI.badge(p, 'تباعدية', 1230, 565, SCI.C.gas, { w: 280, sub: 'مثل البحر الأحمر', o: 1 });
-    SCI.badge(p, 'تقاربية', 800, 565, SCI.C.energy, { w: 320, sub: 'الهيمالايا · اليابان · الأنديز', o: 1 });
-    SCI.badge(p, 'تطاحنية (إنزلاقية)', 370, 565, SCI.C.solid, { w: 300, sub: 'صدع سان أندرياس', o: 1 });
-
-    clockRun(t => { sDiv.update(t); sCon.update(t); sTr.update(t); }, D, { tail: true });
+    ch_tx(p, 'الحدود التباعدية والتقاربية والتطاحنية', 800, 82, 0.12, { size: 40 });
+    const s1 = SCI.tectonicScene(p, 1210, 345, 420, 250, 'divergent');
+    const s2 = SCI.tectonicScene(p, 800, 345, 420, 250, 'convergent');
+    const s3 = SCI.tectonicScene(p, 390, 345, 420, 250, 'transform');
+    const b1 = SCI.badge(p, 'تباعدية (صاعدة)', 1210, 540, SCI.C.gas, { w: 360, h: 74, size: 24, sub: 'نشأة البحر الأحمر', o: 0 });
+    const b2 = SCI.badge(p, 'تقاربية (هابطة)', 800, 540, SCI.C.energy, { w: 380, h: 74, size: 24, sub: 'اليابان · الهيمالايا · الأنديز', o: 0 });
+    const b3 = SCI.badge(p, 'تطاحنية (انزلاقية)', 390, 540, SCI.C.solid, { w: 360, h: 74, size: 24, sub: 'صدع سان أندرياس', o: 0 });
+    show(b1, m('div', -0.2), 0.5); show(b2, m('conv', -0.2), 0.5); show(b3, m('trans', -0.2), 0.5);
+    clockRun(t => { s1.update(t); s2.update(t); s3.update(t); }, D, { tail: true });
   }],
 
-  ['q1', 'اختبار سريع (1)', (m, D) => {
+  ['q1', 'اختبار سريع (1)', () => {
     const p = panel(0);
-    ch_tx(p, 'تأمل تقارب صفيحة محيطية مع قارية', 800, 96, 0.1, { size: 36 });
-    const sc = SCI.tectonicScene(p, 800, 330, 520, 250, 'convergent');
-    clockRun(t => sc.update(t), D, { tail: true });
+    ch_tx(p, 'صدع سان أندرياس الطويل', 800, 118, 0.1, { size: 40 });
+    SCI.tectonicScene(p, 800, 330, 460, 240, 'transform');
   }, {
     ask: done => quiz(BAND, [{
-      id: 'c-subduct',
-      prompt: ['لماذا تغوص الصفيحة المحيطية أسفل الصفيحة القارية عند التقارب؟'],
-      build: choice([['لأن كثافتها أعلى'], ['لأنها أقل كثافة'], ['لأنها أكثر سمكاً'], ['بسبب الرياح']], 0, 'أحسنت! الصفيحة المحيطية رقيقة لكنها أعلى كثافة فتغوص أسفل القارية.', [null, 'القارية هي الأقل كثافة.', 'المحيطية هي الأرق سمكاً.', 'الحركة بسبب تيارات الحمل في الوشاح لا الرياح.']),
-    }], done, 'اختبار سريع'),
+      id: 'c-fault',
+      prompt: ['ما نوع حركة الصفائح التي سببت تكوّن صدع سان أندرياس؟'],
+      build: choice([['الحركة التطاحنية (الإنزلاقية)'], ['الحركة التباعدية'], ['التقارب القاري القاري'], ['تسونامي']], 0, 'أحسنت! انزلاق الصفائح جنباً إلى جنب يكوّن الصدوع الطويلة.', [null, 'تكوّن قشرة محيطية كالبحر الأحمر.', 'تكوّن الهيمالايا.', 'تسونامي ناتج عن زلزال بحري.']),
+    }], done, 'صدع سان أندرياس'),
   }],
 
-  ['quakes', 'الزلازل التكتونية', (m, D) => {
+  ['quakes', 'دور الزلازل في تغيير سطح الأرض', (m) => {
     const p = panel(0);
-    ch_tx(p, 'الزلازل وأثرها على سطح الأرض', 800, 86, 0.15, { size: 42, fill: SCI.C.energy });
-
-    const box = G(p, { x: 800, y: 315, o: 0 });
-    mk('rect', { x: -420, y: -120, width: 840, height: 240, rx: 24, fill: '#221c1c', stroke: SCI.C.energy, 'stroke-width': 3 }, box);
-    mk('path', { d: 'M -400 20 L -90 20 L -20 -45 L 40 35 L 110 -15 L 400 20', fill: 'none', stroke: SCI.C.energy, 'stroke-width': 5, 'stroke-linejoin': 'round' }, box);
-    T(box, 'تحرر مفاجئ للطاقة المختزنة عند انكسار الصخور', { x: 0, y: 78, size: 25, fill: COL.chalk, weight: 600, anchor: 'middle' });
-    show(box, m('quake', -0.3), 0.55);
-
-    [
-      ['تشققات وانهيارات أرضية', 1170, 'cracks', SCI.C.solid],
-      ['ظهور أو غمر جزر وسواحل', 800, 'cracks', SCI.C.liquid],
-      ['أمواج تسونامي عملاقة', 430, 'tsunami', SCI.C.plasma],
-    ].forEach(([lbl, x, mkName, col]) => {
-      const b = SCI.badge(p, lbl, x, 580, col, { w: 340, h: 86, size: 23, o: 0 });
-      show(b, m(mkName, -0.2), 0.5);
-    });
+    ch_tx(p, 'الزلازل التكتونية وآثارها الجيولوجية', 800, 82, 0.12, { size: 40, fill: SCI.C.energy });
+    const b1 = SCI.badge(p, 'تحرر طاقة مختزنة بالصخور عند حدود الصفائح ← هزات متتالية', 800, 260, SCI.C.energy, { w: 940, h: 86, size: 25, o: 0 });
+    const b2 = SCI.badge(p, 'الآثار: ظهور/غمر الجزر · انهيارات وتشققات أرضية · أمواج تسونامي', 800, 430, SCI.C.liquid, { w: 980, h: 86, size: 24, o: 0 });
+    show(b1, m('tec', -0.2), 0.55); show(b2, m('tsun', -0.2), 0.55);
   }],
 
-  ['volcanoes', 'البراكين', (m, D) => {
+  ['volcanoes', 'دور البراكين في تغيير سطح الأرض', (m) => {
     const p = panel(0);
-    ch_tx(p, 'البراكين وإعادة تشكيل سطح الأرض', 800, 86, 0.15, { size: 42, fill: SCI.C.solid });
-
-    const vol = G(p, { x: 1080, y: 400, o: 0 });
-    mk('polygon', { points: '-190,140 -42,-80 42,-80 190,140', fill: '#4e3c36', stroke: '#8c6d62', 'stroke-width': 3 }, vol);
-    mk('polygon', { points: '-32,-80 32,-80 18,140 -18,140', fill: '#ff5e3a', 'fill-opacity': 0.85 }, vol);
-    const cloud = mk('ellipse', { cx: 0, cy: -135, rx: 95, ry: 44, fill: '#6c7a86', 'fill-opacity': 0.75 }, vol);
-    show(vol, m('volc', -0.25), 0.55);
-    clockRun(t => cloud.setAttribute('rx', (85 + Math.sin(t * 2.5) * 14).toFixed(1)), D, { tail: true });
-
-    const items = [
-      ['جبال بركانية: حرة رهط بالسعودية', 250, 'harrat', SCI.C.solid],
-      ['جزر بركانية: جزر هاواي وهضاب', 360, 'harrat', SCI.C.gas],
-      ['تغيير مسار الأنهار وردم الوديان', 470, 'harrat', SCI.C.liquid],
-      ['رماد وغازات سامة وأمطار حمضية', 580, 'volc', SCI.C.energy],
-    ];
-    items.forEach(([txt, y, mkName, col]) => {
-      const b = SCI.badge(p, txt, 450, y, col, { w: 560, h: 74, size: 24, o: 0 });
-      show(b, m(mkName, -0.2), 0.5);
-    });
+    ch_tx(p, 'البراكين: التشكيل الجيولوجي والآثار البيئية', 800, 82, 0.12, { size: 40, fill: SCI.C.solid });
+    const b1 = SCI.badge(p, 'تُنشئ: جبال حرة رهط (السعودية) · جزر هاواي · هضاب وسهول · تغيّر مجرى الأنهار', 800, 260, SCI.C.solid, { w: 1080, h: 86, size: 23, o: 0 });
+    const b2 = SCI.badge(p, 'أضرارها: غازات سامة · رماد بركاني يلوث الهواء والماء · أمطار حمضية', 800, 430, SCI.C.energy, { w: 980, h: 86, size: 24, o: 0 });
+    show(b1, m('form', -0.2), 0.55); show(b2, m('acid', -0.2), 0.55);
   }],
 
-  ['meteors', 'النيازك ونظام DART', (m, D) => {
+  ['meteors', 'النيازك ونظام DART', (m) => {
     const p = panel(0);
-    ch_tx(p, 'النيازك وحماية كوكب الأرض', 800, 86, 0.15, { size: 42, fill: SCI.C.plasma });
-
-    // مشهد اصطدام نیزك
-    const sc = G(p, { x: 1090, y: 390, o: 0 });
-    mk('rect', { x: -290, y: -170, width: 580, height: 340, rx: 24, fill: '#121824', stroke: SCI.C.plasma, 'stroke-width': 2.5 }, sc);
-    mk('ellipse', { cx: 0, cy: 112, rx: 220, ry: 28, fill: '#5d4a3a' }, sc);
-    mk('ellipse', { cx: 0, cy: 112, rx: 105, ry: 18, fill: '#2b2019', stroke: '#a88468', 'stroke-width': 2 }, sc);
-    mk('line', { x1: -140, y1: -120, x2: -10, y2: 75, stroke: '#ff924c', 'stroke-width': 10, 'stroke-linecap': 'round', 'stroke-opacity': 0.55 }, sc);
-    mk('circle', { cx: -6, cy: 82, r: 22, fill: '#ff7b54', stroke: '#ffe066', 'stroke-width': 3 }, sc);
-    T(sc, 'حفرة أريزونا · حفرة جبل الكامل (مصر)', { x: 0, y: 158, size: 20, fill: COL.chalk, anchor: 'middle', weight: 600 });
-    show(sc, m('meteor', -0.25), 0.55);
-
-    const kamil = SCI.badge(p, 'جبل الكامل: الصحراء الغربية (الوادي الجديد)', 430, 310, SCI.C.solid, { w: 560, h: 80, size: 24, o: 0 });
-    const dart = SCI.badge(p, 'تطبيق تكنولوجي: نظام DART لتغيير مدار النيازك', 430, 445, SCI.C.liquid, { w: 560, h: 84, size: 23, o: 0 });
-    show(kamil, m('kamil', -0.25), 0.55);
-    show(dart, m('dart', -0.25), 0.55);
+    ch_tx(p, 'النيازك وحماية كوكب الأرض', 800, 82, 0.12, { size: 40, fill: SCI.C.plasma });
+    const b1 = SCI.badge(p, 'أشهر الحفر: حفرة أريزونا (أمريكا) · حفرة جبل الكامل (الوادي الجديد، مصر)', 800, 260, SCI.C.plasma, { w: 1040, h: 86, size: 23, o: 0 });
+    const b2 = SCI.badge(p, 'نظام DART (ناسا): تغيير مدار النيازك لحماية الأرض من الاصطدام', 800, 430, SCI.C.gas, { w: 960, h: 86, size: 24, o: 0 });
+    show(b1, m('kamel', -0.2), 0.55); show(b2, m('dart', -0.2), 0.55);
   }],
 
-  ['q2', 'اختبار سريع (2)', (m, D) => {
+  ['why_apply', 'علّل والأنماط الجيولوجية', (m) => {
     const p = panel(0);
-    ch_tx(p, 'طابق كل معلم جيولوجي بنوع حركة الصفائح', 800, 120, 0.1, { size: 38 });
-    SCI.badge(p, 'تباعدية', 1120, 250, SCI.C.gas, { w: 220 });
-    SCI.badge(p, 'تقاربية', 800, 250, SCI.C.energy, { w: 220 });
-    SCI.badge(p, 'تطاحنية', 480, 250, SCI.C.solid, { w: 220 });
+    ch_tx(p, 'أهم أسئلة «علّل» في تغير سطح الأرض', 800, 88, 0.12, { size: 40, fill: SCI.C.solid });
+    ch_examCard(p, 1175, 290, 690, 185, 'علّل (1)', 'لماذا تغوص الصفيحة المحيطية أسفل القارية؟', 'لأن الصفيحة المحيطية أعلى كثافة من الصفيحة القارية.', SCI.C.liquid, m('c1', -0.2));
+    ch_examCard(p, 425, 290, 690, 185, 'أنماط الأرض', 'هل تحدث الزلازل والبراكين عشوائياً؟', 'لا، بل تتوزع على امتداد حدود الصفائح التكتونية النشطة.', SCI.C.energy, m('c2', -0.2));
+    ch_examCard(p, 1175, 530, 690, 185, 'دليل فيجنر', 'ماذا يعني تشابه حفريات أفريقيا وأمريكا الجنوبية؟', 'أنهما كانتا كتلة قارية واحدة (بانجيا) ثم انفصلتا.', SCI.C.gas, m('c3', -0.2));
+    ch_examCard(p, 425, 530, 690, 185, 'مقارنة جبال', 'ما الفرق بين الهيمالايا وجبال الأنديز؟', 'الهيمالايا أكثر ارتفاعاً، والأنديز أكثر طولاً جغرافياً.', SCI.C.plasma, m('c4', -0.2));
+  }],
+
+  ['lab', 'مختبر تفاعلي: الصفائح التكتونية', (m, D) => {
+    const p = panel(0);
+    ch_tx(p, 'مختبر حركة الصفائح التكتونية عبر الزمن الجيولوجي', 800, 74, 0.1, { size: 35, fill: SCI.C.plasma });
+    const sim = SCI.plateLab(p, 800, 355, 1140, 445);
+    S.plLab = sim;
+    clockRun(t => sim.update(t), D, { tail: true });
+  }, {
+    ask: SCI_STUDY.labAsk({
+      title: 'حركة الصفائح التكتونية',
+      prompt: 'بدّل بين أنواع الحدود الأربعة وحرّك مؤشر الزمن الجيولوجي لتشاهد تشكل البحار والجبال والصدوع.',
+      initial: { kind: 'div', timeMyr: 45 },
+      readout: s => {
+        const names = { div: 'تباعدية (البحر الأحمر)', conv_cc: 'قاري-قاري (الهيمالايا)', conv_oc: 'محيطي-قاري (الأنديز)', trans: 'تطاحنية (سان أندرياس)' };
+        return `${names[s.kind]} · الزمن \u2066${s.timeMyr}\u2069 مليون سنة`;
+      },
+      controls: [
+        { type: 'pills', key: 'kind', label: 'النوع:', options: [
+          ['div', 'تباعدية', SCI.C.gas],
+          ['conv_cc', 'الهيمالايا', SCI.C.solid],
+          ['conv_oc', 'الأنديز', SCI.C.energy],
+          ['trans', 'تطاحنية', SCI.C.plasma],
+        ] },
+        { type: 'range', key: 'timeMyr', label: 'الزمن:', min: 0, max: 100, step: 5, unit: 'Myr' },
+      ],
+      onChange: s => { if (S.plLab) S.plLab.setState(s); },
+    }),
+  }],
+
+  ['q2', 'اختبار سريع (مطابقة الظواهر)', () => {
+    const p = panel(0);
+    ch_tx(p, 'طابق كل مظهر جغرافي بنوع حركة الصفائح', 800, 120, 0.1, { size: 38 });
+    SCI.badge(p, 'تباعدية', 1120, 260, SCI.C.gas, { w: 190 });
+    SCI.badge(p, 'تقاربية', 800, 260, SCI.C.energy, { w: 190 });
+    SCI.badge(p, 'تطاحنية', 480, 260, SCI.C.solid, { w: 190 });
   }, {
     ask: done => quiz(BAND, [{
-      id: 'c-bounds',
-      prompt: ['صنّف المعالم الجيولوجية حسب نوع الحركة:'],
+      id: 'c-plates',
+      prompt: ['طابق الظاهرة بنوع الحدود:'],
       build: grid([
-        { parts: ['البحر الأحمر'], ans: ['d'], why: 'نتج عن تباعد صفيحتين قاريتين وتكوّن قشرة محيطية جديدة.' },
-        { parts: ['جبال الهيمالايا'], ans: ['c'], why: 'نشأت من تقارب واصطدام صفيحتين قاريتين.' },
-        { parts: ['صدع سان أندرياس'], ans: ['t'], why: 'تكوّن نتيجة الحركة التطاحنية الانزلاقية.' },
+        { parts: ['نشأة البحر الأحمر والأخدود الأفريقي'], ans: ['d'], why: 'تباعد صفيحتين قاريتين.' },
+        { parts: ['سلاسل جبال الهيمالايا وجزر اليابان'], ans: ['c'], why: 'حدود تقاربية هابطة.' },
+        { parts: ['صدع سان أندرياس'], ans: ['t'], why: 'حركة انزلاقية/تطاحنية.' },
       ], [['d', 'تباعدية', SCI.C.gas, '1'], ['c', 'تقاربية', SCI.C.energy, '2'], ['t', 'تطاحنية', SCI.C.solid, '3']], { multi: false, text: true }),
-    }], done, 'حركة الصفائح'),
+    }], done, 'الصفائح التكتونية'),
+  }],
+
+  ['q3', 'تحدٍ بصري (شكل 9 في الكتاب)', () => {
+    const p = panel(0);
+    ch_tx(p, 'اضغط مباشرة على المنطقة التي تمثل حدوداً تقاربية (Y)', 800, 96, 0.1, { size: 35 });
+    const x0 = G(p, { x: 1180, y: 355 });
+    mk('rect', { x: -135, y: -90, width: 270, height: 180, rx: 22, fill: '#3a221c', stroke: SCI.C.solid, 'stroke-width': 4 }, x0);
+    T(x0, '(X) بركان فوق الغوص', { x: 0, y: 8, size: 22, fill: SCI.C.solid, weight: 800, anchor: 'middle' });
+
+    const y0 = G(p, { x: 800, y: 355 });
+    mk('rect', { x: -135, y: -90, width: 270, height: 180, rx: 22, fill: '#2c1e2e', stroke: SCI.C.energy, 'stroke-width': 4 }, y0);
+    T(y0, '(Y) غوص محيطي أسفل قاري', { x: 0, y: 8, size: 20, fill: SCI.C.energy, weight: 800, anchor: 'middle' });
+
+    const z0 = G(p, { x: 420, y: 355 });
+    mk('rect', { x: -135, y: -90, width: 270, height: 180, rx: 22, fill: '#152e2b', stroke: SCI.C.gas, 'stroke-width': 4 }, z0);
+    T(z0, '(Z) ظهر محيط (تباعد)', { x: 0, y: 8, size: 22, fill: SCI.C.gas, weight: 800, anchor: 'middle' });
+
+    S.q3Geo = [
+      { el: x0, box: [1045, 265, 270, 180], label: 'X بركان' },
+      { el: y0, box: [665, 265, 270, 180], label: 'Y حدود تقاربية' },
+      { el: z0, box: [285, 265, 270, 180], label: 'Z حدود تباعدية' },
+    ];
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'c-fig9-pick',
+      prompt: ['اضغط على المنطقة التي تمثل الحدود التقاربية (غوص الصفيحة المحيطية):'],
+      build: pickEls(
+        S.q3Geo,
+        1,
+        'ممتاز! المنطقة (Y) هي منطقة التقارب حيث تغوص الصفيحة المحيطية الأعلى كثافة أسفل القارية.',
+        i => i === 0 ? 'المنطقة (X) هي البركان الناتج عن انصهار الصخور.' : 'المنطقة (Z) هي ظهر المحيط وتمثل حدوداً تباعدية.'
+      ),
+    }], done, 'تحدٍ بصري'),
   }],
 
   ['wrap', 'ملخص الدرس', (m) => {
     const p = panel(0);
-    ch_tx(p, 'ملخص تغير سطح الأرض', 800, 118, 0.15, { size: 44 });
+    ch_tx(p, 'ملخص تغير سطح الأرض', 800, 112, 0.15, { size: 44 });
     [
-      ['الصفائح التكتونية تتحرك ببطء فوق الأسينوسفير بفعل تيارات الحمل.', 'w1', SCI.C.liquid],
-      ['الحركات التباعدية والتقاربية والتطاحنية تشكل البحار والجبال والصدوع.', 'w2', SCI.C.gas],
-      ['الزلازل والبراكين تتوزع عند حدود الصفائح وتعيد تشكيل القشرة.', 'w3', SCI.C.energy],
-      ['النيازك تصنع حفراً كحفرة جبل الكامل، ونظام DART يحرف مسارها.', 'w4', SCI.C.plasma],
+      ['فرضية بانجيا لفيجنر تطورت لنظرية الصفائح التكتونية فوق الأسينوسفير.', 'w1', SCI.C.plasma],
+      ['الحركات: تباعدية (البحر الأحمر)، تقاربية (الهيمالايا/الأنديز)، تطاحنية (سان أندرياس).', 'w2', SCI.C.gas],
+      ['الزلازل والبراكين تتوزع على حدود الصفائح وتعيد تشكيل القشرة.', 'w3', SCI.C.energy],
+      ['النيازك (حفرة جبل الكامل بمصر) ونظام DART من ناسا لحماية الأرض.', 'w4', SCI.C.solid],
     ].forEach(([str, mark, col], i) => {
-      const g = G(p, { x: 24, y: 265 + i * 136, o: 0 });
-      mk('rect', { x: 160, y: -44, width: 1280, height: 88, rx: 22, fill: '#182530', stroke: col, 'stroke-width': 2.5 }, g);
+      const g = G(p, { x: 24, y: 250 + i * 126, o: 0 });
+      mk('rect', { x: 160, y: -42, width: 1280, height: 84, rx: 22, fill: '#182530', stroke: col, 'stroke-width': 2.5 }, g);
       mk('circle', { cx: 1382, cy: 0, r: 28, fill: col }, g);
       T(g, String(i + 1), { x: 1382, y: 10, size: 30, fill: '#0e161d', weight: 800, anchor: 'middle' });
-      T(g, str, { x: 1324, y: 10, size: 28, fill: COL.chalk, weight: 600, anchor: 'end' });
+      T(g, str, { x: 1324, y: 10, size: 26, fill: COL.chalk, weight: 600, anchor: 'end' });
       tw(g, { o: 1, x: 0 }, m(mark, -0.15), 0.55, out);
     });
+    const tip = SCI.badge(p, '📘 تذكير: افتح زر «ملخص وقوانين» لمراجعة الجدول الكامل والمقارنات', 800, 760, SCI.C.solid, { w: 860, h: 60, size: 23, o: 0 });
+    show(tip, m('w4', 0.4), 0.55);
   }],
 
   ['final1', 'تقييم تغير سطح الأرض', () => { panel(0); }, {
     ask: done => quiz(SCREEN, [
-      { id: 'p-fossil', prompt: ['على ماذا يدل تشابه الحفريات بين غرب أفريقيا وشرق أمريكا الجنوبية؟'],
-        build: choice([['كانت القارتان كتلة واحدة قديماً (بانجيا)'], ['لا توجد أي علاقة'], ['الحفريات تطير عبر المحيط'], ['تغير المناخ فقط']], 0, 'صحيح! يدعم ذلك فرضية الانجراف القاري لفيجنر.', [null, 'التشابه دليل قوي جداً.', 'لا يمكن للحفريات عبور محيط شاسع.', 'يدل على الاتصال الجغرافي قديماً.']) },
-      { id: 'p-redsea', prompt: ['كيف نشأ البحر الأحمر؟'],
-        build: choice([['الحركة التباعدية لصفيحتين قاريتين'], ['الحركة التقاربية لمحيطيتين'], ['سقوط نيزك ضخم'], ['الحركة التطاحنية']], 0, 'ممتاز! تيارات الحمل الصاعدة باعدت الصفيحتين وكونت قشرة محيطية جديدة.', [null, 'التقارب المحيطي يكوّن جزراً بركانية كاليابان.', 'لا، هو ناتج عن الصفائح.', 'التطاحنية تصنع صدوعاً كسان أندرياس.']) },
-      { id: 'p-andes', prompt: ['أي سلسلة جبلية تكونت نتيجة غوص صفيحة محيطية أسفل قارية؟'],
-        build: choice([['جبال الأنديز'], ['جبال الهيمالايا'], ['صدع سان أندرياس'], ['حفرة جبل الكامل']], 0, 'رائع! أما الهيمالايا فناتجة عن تقارب صفيحتين قاريتين.', [null, 'الهيمالايا: قارية مع قارية.', 'صدع سان أندرياس: حركة تطاحنية.', 'جبل الكامل: حفرة نيزكية.']) },
-      { id: 'p-not', prompt: ['أي مما يلي لا يُعد من ظواهر تغير سطح الأرض في هذا الدرس؟'],
-        build: choice([['الشفق القطبي'], ['الزلازل'], ['البراكين'], ['النيازك']], 0, 'أحسنت! الشفق القطبي ظاهرة بلازما في الغلاف الجوي ولا يغير سطح الأرض.', [null, 'الزلازل تغير سطح الأرض.', 'البراكين تشكل جبالاً وجزراً.', 'النيازك تحفر فوهات ضخمة.']) },
-    ], done, 'تقييم الدرس الأول'),
+      { id: 'p-red', prompt: ['أي عبارة مما يلي غير صحيحة عن نشأة البحر الأحمر؟'],
+        build: choice([['ينشأ عن تقارب صفيحتين محيطيتين'], ['ينشأ عن تباعد صفيحتين قاريتين'], ['تتكوّن به قشرة محيطية جديدة'], ['يتحرك بفعل تيارات حمل صاعدة']], 0, 'صحيح! البحر الأحمر مثال كلاسيكي للحركة التباعدية لا التقاربية.', [null, 'صحيحة.', 'صحيحة.', 'صحيحة.']) },
+      { id: 'p-aurora', prompt: ['أي الظواهر التالية لا تُعد من أسباب تغير سطح الأرض الجيولوجية؟'],
+        build: choice([['الشفق القطبي (الأورورا)'], ['الزلازل التكتونية'], ['البراكين'], ['اصطدام النيازك']], 0, 'ممتاز! الشفق القطبي ظاهرة بلازما في الغلاف الجوي.', [null, 'تغير السطح.', 'تغير السطح.', 'تغير السطح.']) },
+      { id: 'p-foss', prompt: ['علامَ يدل تشابه الحفريات بين غرب أفريقيا وشرق أمريكا الجنوبية؟'],
+        build: choice([['أنهما كانتا كتلة قارية واحدة (بانجيا)'], ['أنهما لم تتصلا أبداً'], ['أنهما جزر بركانية حديثة'], ['توقف تيارات الحمل']], 0, 'رائع! هذا من أدلة فيجنر على الانجراف القاري.', [null, 'العكس.', 'غير صحيح.', 'تيارات الحمل مستمرة.']) },
+      { id: 'p-kamel', prompt: ['أين تقع حفرة النيزك الشهيرة في مصر؟'],
+        build: choice([['جبل الكامل بالصحراء الغربية (الوادي الجديد)'], ['شرم الشيخ بسيناء'], ['دلتا النيل'], ['الإسكندرية']], 0, 'أحسنت! وحفرة أريزونا في الولايات المتحدة.', [null, 'غير صحيح.', 'غير صحيح.', 'غير صحيح.']) },
+      { id: 'p-him', prompt: ['ما نوع حركة الصفائح التي كوّنت سلاسل جبال الهيمالايا الشاهقة بآسيا؟'],
+        build: choice([['تقارب صفيحتين قاريتين'], ['تباعد صفيحتين محيطيتين'], ['حركة تطاحنية'], ['اصطدام نيزك']], 0, 'ممتاز! تقارب الصفيحتين القاريتين يرفع أعلى سلاسل جبلية على الأرض.', [null, 'تباعد ينشئ بحاراً ومحيطات.', 'تطاحنية تكوّن صدوعاً.', 'غير صحيح.']) },
+      { id: 'p-dart', prompt: ['ما الهدف الرئيسي من نظام DART الذي طورته وكالة ناسا؟'],
+        build: choice([['تغيير مدار النيازك لحماية الأرض من الاصطدام'], ['إشعال البراكين'], ['إيقاف الزلازل'], ['توسيع البحر الأحمر']], 0, 'رائع! DART تقنية دفاع كوكبي لحرف مسار الكويكبات والنيازك.', [null, 'غير صحيح.', 'غير صحيح.', 'غير صحيح.']) },
+    ], done, 'تقييم الدرس العاشر'),
   }],
 
   ['finish', 'نهاية الدرس', () => { panel(0); }, { ask: finishCard }],
 ].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
-
 if (window.VOICE_PICK) window.VOICE_PICK.apply(CHAPTER);
 boot();
 </script>

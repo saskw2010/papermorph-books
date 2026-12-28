@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>عملية البناء الضوئي</title>
+<title>الدرس الأول: عملية البناء الضوئي</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141e26'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23f2a65a'/%3E%3Cellipse cx='32' cy='32' rx='22' ry='9' fill='none' stroke='%234db6e5' stroke-width='3' transform='rotate(-30 32 32)'/%3E%3Cellipse cx='32' cy='32' rx='22' ry='9' fill='none' stroke='%2352d197' stroke-width='3' transform='rotate(30 32 32)'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../lib/engine.css">
 <link rel="expect" href="#bar" blocking="render">
@@ -12,230 +12,299 @@
 <script src="../lib/voice-picker.js"></script>
 <script src="../lib/engine.js"></script>
 <script src="../lib/science.js"></script>
+<script src="../lib/study-kit.js"></script>
 <script src="audio/ar/timings.js"></script>
 <script>window.TIMINGS_AR = window.TIMINGS;</script>
 <script src="audio/ar-m/timings.js"></script>
 <script>window.TIMINGS_ARM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'ar-m') ? window.TIMINGS_ARM : window.TIMINGS_AR;</script>
 <script>
 'use strict';
-const CHAPTER = { number: 8, title: 'عملية البناء الضوئي', minutes: 6, language: 'ar', next: '../ch09/' };
-
+const CHAPTER = { number: 8, title: 'عملية البناء الضوئي', minutes: 9, language: 'ar', next: '../ch09/' };
 const ch_tx = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'middle', weight = 600, dur = 0.5 } = {}) => {
   const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
   if (t0 !== null) show(e, t0, dur);
   return e;
 };
 const ch_s = v => { const x = Math.max(0, Math.min(1, v)); return x * x * (3 - 2 * x); };
+const ch_examCard = (p, x, y, w, h, tag, q, a, col, t0) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx: 22, fill: '#16232e', stroke: col, 'stroke-width': 2.8 }, g);
+  mk('rect', { x: w / 2 - 156, y: -h / 2 + 16, width: 136, height: 32, rx: 16, fill: col, 'fill-opacity': 0.2, stroke: col, 'stroke-width': 1.6 }, g);
+  T(g, tag, { x: w / 2 - 88, y: -h / 2 + 39, size: 18, fill: col, weight: 800, anchor: 'middle' });
+  T(g, q, { x: w / 2 - 26, y: -h / 2 + 86, size: 22, fill: COL.chalk, weight: 700, anchor: 'end' });
+  T(g, a, { x: w / 2 - 26, y: -h / 2 + 132, size: 19.5, fill: COL.dim, weight: 600, anchor: 'end' });
+  show(g, t0, 0.55);
+  return g;
+};
+
+SCI_STUDY.register({
+  title: 'ملخص وقوانين الدرس الأول: عملية البناء الضوئي',
+  subtitle: 'الوحدة الثالثة: تدفق الطاقة — البلاستيدة الخضراء والتفاعلات الضوئية واللاضوئية',
+  terms: [
+    ['البناء الضوئي', 'Photosynthesis', 'عملية حيوية تصنع فيها النباتات الغذاء (الجلوكوز) وتطلق الأكسجين بوجود الضوء والكلوروفيل.'],
+    ['البلاستيدة الخضراء', 'Chloroplast', 'عضية خلوية تشبه حبة العدس تتم فيها عملية البناء الضوئي.'],
+    ['الجرانا / الأقراص', 'Grana / Thylakoids', 'أقراص متراصة (15 قرصاً أو أكثر) تحوي الكلوروفيل وتتم فيها التفاعلات الضوئية.'],
+    ['الستروما (الحشوة)', 'Stroma', 'أرضية البلاستيدة تحوي الإنزيمات اللازمة للتفاعلات اللاضوئية.'],
+    ['الكلوروفيل', 'Chlorophyll', 'صبغة خضراء تمتص الضوء الأحمر والأزرق وتعكس/تُنفذ الأخضر.'],
+    ['الزراعة العمودية', 'Vertical Farming', 'زراعة في مبانٍ متعددة الطوابق بإضاءة صناعية ومغذيات مائية للأمن الغذائي.'],
+  ],
+  laws: [
+    ['المعادلة الكيميائية الموزونة للبناء الضوئي', '6CO₂ + 6H₂O —(ضوء / كلوروفيل)→ C₆H₁₂O₆ + 6O₂', 'الأكسجين (O₂) ينطلق كناتج ثانوي من تحليل الماء.'],
+    ['أرقام تجربة فان هيلمونت (5 سنوات)', 'شتلة: 2.2 kg ← 75 kg  |  تربة: 90 kg (نقصت 55 g فقط!)', 'أثبتت أن النمو لا يعتمد أساساً على التربة وأن الماء عنصر أساسي.'],
+    ['الذروة المثلى للعوامل (نشاط 3)', 'درجة الحرارة: 20°C  |  تركيز CO₂: 0.10% ثم ثبات', 'يقل المعدل عند ارتفاع الحرارة المفرط وتزداد ثم تثبت بالاستضاءة.'],
+  ],
+  comparisons: [
+    {
+      title: 'مقارنة مرحلتي البناء الضوئي',
+      headers: ['المرحلة', 'مكان الحدوث', 'الاعتماد على الضوء', 'ما يحدث فيها'],
+      rows: [
+        ['التفاعلات الضوئية', 'أغشية الأقراص (الجرانا)', 'تعتمد على الضوء', 'يمتص الكلوروفيل الأحمر والأزرق ← تحليل الماء إلى H و O₂↑'],
+        ['التفاعلات اللاضوئية', 'الستروما (الحشوة)', 'لا تعتمد على الضوء', 'يتحد H مع CO₂ بمساعدة الإنزيمات لتكوين الجلوكوز'],
+      ],
+    },
+    {
+      title: 'أنواع البلاستيدات وأنسجة النقل',
+      headers: ['العنصر', 'الوصف / المثال'],
+      rows: [
+        ['بلاستيدات خضراء', 'الأوراق والطحالب الخضراء (تحتوي الكلوروفيل)'],
+        ['بلاستيدات ملونة', 'ثمار البرقوق وبتلات الأزهار'],
+        ['بلاستيدات عديمة اللون', 'البطاطس والبطاطا (تخزين النشا)'],
+        ['الخشب / اللحاء', 'الخشب ينقل الماء والأملاح · اللحاء ينقل الغذاء'],
+      ],
+    },
+  ],
+  whyList: [
+    ['علّل: تبدو أوراق النبات خضراء اللون.', 'لأن الكلوروفيل يمتص الضوء الأحمر والأزرق ويُنفذ/يعكس الضوء الأخضر.'],
+    ['علّل: نغلي الورقة في الإيثانول قبل اختبارها بمحلول اليود.', 'لنزع صبغة الكلوروفيل الخضراء حتى يظهر اللون الأزرق القاتم لليود بوضوح تام.'],
+    ['علّل: يُخزَّن الجلوكوز الناتج على هيئة حبيبات نشا.', 'لأن النشا شحيح الذوبان في الماء البارد، مما يجعل التخزين في البطاطس والبطاطا عالي الكفاءة.'],
+    ['علّل: تتصل أقراص الجرانا المجاورة عبر أغشية رقيقة.', 'لزيادة مساحة السطح المعرض للضوء لامتصاص أكبر قدر من الطاقة الضوئية.'],
+    ['ماذا يحدث لو: قلّ الضوء على النبات؟', 'تتوقف التفاعلات الضوئية وبالتالي يتوقف إمداد الهيدروجين والطاقة للاضوئية ويضعف النمو.'],
+    ['انتبه (سؤال امتحان): أي غاز لا يؤثر كعامل محفّز لبدء البناء الضوئي في الجدول؟', 'الأكسجين (O₂) ناتج ثانوي، بينما العوامل المؤثرة هي الاستضاءة والحرارة وCO₂.'],
+  ],
+});
 
 const BEATS = [
   ['intro', 'عملية البناء الضوئي', (m, D) => {
     const p = panel(0);
-    const rays = G(p, { x: 800, y: 400, o: 0 });
-    mk('circle', { cx: 0, cy: 0, r: 230, fill: 'none', stroke: SCI.C.gas, 'stroke-width': 2.5, 'stroke-opacity': 0.2, 'stroke-dasharray': '12 10' }, rays);
-    const dots = Array.from({ length: 6 }, (_, i) => ({ el: mk('circle', { r: i % 2 ? 7 : 9, fill: i % 2 ? SCI.C.solid : SCI.C.gas }, rays), ph: i * 1.05 }));
-    show(rays, 0.1, 0.8);
-    clockRun(t => dots.forEach(d => {
-      d.el.setAttribute('cx', (Math.cos(t * 0.5 + d.ph) * 430).toFixed(1));
-      d.el.setAttribute('cy', (Math.sin(t * 0.5 + d.ph) * 180).toFixed(1));
-    }), D, { tail: true });
-
-    const g = G(p, { y: 22, o: 0 });
+    const orbit = G(p, { x: 800, y: 400, o: 0 });
+    mk('ellipse', { cx: 0, cy: 0, rx: 520, ry: 210, fill: 'none', stroke: SCI.C.gas, 'stroke-width': 2, 'stroke-opacity': 0.22, 'stroke-dasharray': '12 10' }, orbit);
+    mk('ellipse', { cx: 0, cy: 0, rx: 455, ry: 170, fill: 'none', stroke: SCI.C.solid, 'stroke-width': 2, 'stroke-opacity': 0.2, transform: 'rotate(7)' }, orbit);
+    const orbs = [
+      { el: mk('circle', { r: 10, fill: SCI.C.gas }, orbit), rx: 520, ry: 210, sp: 0.45, ph: 0.3 },
+      { el: mk('circle', { r: 10, fill: SCI.C.liquid }, orbit), rx: 520, ry: 210, sp: 0.45, ph: 3.4 },
+    ];
+    show(orbit, 0.1, 0.8);
+    clockRun(t => {
+      orbs.forEach(o => {
+        o.el.setAttribute('cx', (Math.cos(t * o.sp + o.ph) * o.rx).toFixed(1));
+        o.el.setAttribute('cy', (Math.sin(t * o.sp + o.ph) * o.ry).toFixed(1));
+      });
+    }, D, { tail: true });
+    const g = G(p, { y: 20, o: 0 });
     T(g, 'الوحدة الثالثة · الدرس الأول', { x: 800, y: 315, size: 30, fill: SCI.C.gas, weight: 600, anchor: 'middle' });
-    T(g, 'عملية البناء الضوئي', { x: 800, y: 432, size: 88, fill: COL.chalk, weight: 700, anchor: 'middle' });
+    T(g, 'عملية البناء الضوئي', { x: 800, y: 432, size: 90, fill: COL.chalk, weight: 700, anchor: 'middle' });
     tw(g, { o: 1, y: 0 }, 0.15, 0.85, out);
-    const sub = ch_tx(p, 'كيف يصنع النبات غذاءه ويطلق الأكسجين؟', 800, 560, m('sub'), { size: 34, fill: COL.dim, weight: 500 });
-    tw(g, { o: 0, y: -18 }, Math.max(2, D - 0.8), 0.7); hide(sub, Math.max(2, D - 0.8), 0.7); hide(rays, Math.max(2, D - 0.8), 0.7);
+    const sub = ch_tx(p, 'تجربة فان هيلمونت · البلاستيدة الخضراء · مختبر معدل البناء الضوئي', 800, 560, m('sub'), { size: 31, fill: COL.dim, weight: 500 });
+    tw(g, { o: 0, y: -18 }, Math.max(2, D - 0.8), 0.7); hide(sub, Math.max(2, D - 0.8), 0.7); hide(orbit, Math.max(2, D - 0.8), 0.7);
   }],
 
-  ['helmont', 'تجربة فان هيلمونت', (m, D) => {
+  ['helmont', 'تجربة فان هيلمونت (5 سنوات)', (m) => {
     const p = panel(0);
-    ch_tx(p, 'تجربة فان هيلمونت (5 سنوات بالماء فقط)', 800, 88, 0.15, { size: 40 });
-
-    // قبل 5 سنوات (يمين)
-    const c1 = G(p, { x: 1140, y: 400, o: 0 });
-    mk('rect', { x: -240, y: -200, width: 480, height: 390, rx: 26, fill: '#182530', stroke: SCI.C.solid, 'stroke-width': 2.5 }, c1);
-    mk('rect', { x: -75, y: 40, width: 150, height: 95, rx: 10, fill: '#6b472b', stroke: '#a8784e', 'stroke-width': 2 }, c1);
-    mk('rect', { x: -65, y: 48, width: 130, height: 36, rx: 4, fill: '#4a321e' }, c1);
-    mk('line', { x1: 0, y1: 48, x2: 0, y2: -32, stroke: '#6c8c58', 'stroke-width': 6 }, c1);
-    mk('ellipse', { cx: -22, cy: -38, rx: 22, ry: 12, fill: SCI.C.gas, transform: 'rotate(-22 -22 -38)' }, c1);
-    mk('ellipse', { cx: 22, cy: -42, rx: 22, ry: 12, fill: SCI.C.gas, transform: 'rotate(22 22 -42)' }, c1);
-    T(c1, 'البداية (شتلة صفصاف)', { x: 0, y: -152, size: 28, fill: SCI.C.solid, weight: 700, anchor: 'middle' });
-    T(c1, 'كتلة الشتلة: 2.2 kg', { x: 0, y: -102, size: 24, fill: COL.chalk, anchor: 'middle' });
-    T(c1, 'التربة الجافة: 90 kg', { x: 0, y: 168, size: 24, fill: COL.dim, anchor: 'middle' });
-    show(c1, m('van', -0.2), 0.55);
-
-    // سهم التحول والزمن
-    const arr = SCI.sciArrow(p, 875, 400, 725, 400, SCI.C.liquid, 'ماء فقط · 5 سنوات', { o: 0, ly: -28, size: 23 });
-    show(arr, m('soil', 0.4), 0.5);
-
-    // بعد 5 سنوات (يسار)
-    const c2 = G(p, { x: 460, y: 400, o: 0 });
-    mk('rect', { x: -240, y: -200, width: 480, height: 390, rx: 26, fill: '#182530', stroke: SCI.C.gas, 'stroke-width': 2.5 }, c2);
-    mk('rect', { x: -75, y: 40, width: 150, height: 95, rx: 10, fill: '#6b472b', stroke: '#a8784e', 'stroke-width': 2 }, c2);
-    mk('rect', { x: -65, y: 50, width: 130, height: 34, rx: 4, fill: '#4a321e' }, c2);
-    mk('rect', { x: -12, y: -24, width: 24, height: 76, rx: 5, fill: '#7c5332' }, c2);
-    mk('circle', { cx: 0, cy: -56, r: 58, fill: '#2fa866', 'fill-opacity': 0.9 }, c2);
-    mk('circle', { cx: -38, cy: -34, r: 38, fill: '#3bc278', 'fill-opacity': 0.85 }, c2);
-    mk('circle', { cx: 40, cy: -36, r: 36, fill: '#279156', 'fill-opacity': 0.9 }, c2);
-    T(c2, 'بعد 5 سنوات', { x: 0, y: -152, size: 28, fill: SCI.C.gas, weight: 700, anchor: 'middle' });
-    T(c2, 'الشجرة: 75 kg !', { x: 0, y: -102, size: 26, fill: '#8ef5c0', weight: 700, anchor: 'middle' });
-    T(c2, 'نقص التربة: 55 g فقط', { x: 0, y: 168, size: 24, fill: SCI.C.solid, anchor: 'middle' });
-    show(c2, m('tree', -0.25), 0.6);
-
-    const note = SCI.badge(p, 'الماء عنصر أساسي لنمو النبات (مع ثاني أكسيد الكربون وضوء الشمس)', 800, 700, SCI.C.liquid, { w: 940, h: 68, size: 25, o: 0 });
-    show(note, m('water', -0.2), 0.55);
+    ch_tx(p, 'تجربة فان هيلمونت (شتلة الصفصاف لمدة 5 سنوات)', 800, 82, 0.12, { size: 40, fill: SCI.C.gas });
+    const c1 = SCI.badge(p, 'البداية: شتلة 2.2 kg', 1140, 290, SCI.C.solid, { w: 420, h: 108, size: 28, sub: 'تربة جافة: 90 kg + ماء فقط', o: 0 });
+    const c2 = SCI.badge(p, 'بعد 5 سنوات: شجرة 75 kg', 460, 290, SCI.C.gas, { w: 440, h: 108, size: 28, sub: 'نقصت التربة 55 g فقط!', o: 0 });
+    SCI.sciArrow(p, 910, 290, 690, 290, SCI.C.liquid, '5 سنوات ري', { ly: -20, size: 22 });
+    const c3 = SCI.badge(p, 'الاستنتاج: الماء أساسي للنمو (+ CO₂ وضوء الشمس لاحقاً)', 800, 495, SCI.C.liquid, { w: 860, h: 74, size: 25, o: 0 });
+    const c4 = SCI.badge(p, 'تراكم معرفي: الخشب ينقل الماء والأملاح · اللحاء ينقل الغذاء', 800, 610, SCI.C.plasma, { w: 860, h: 68, size: 24, o: 0 });
+    show(c1, m('start', -0.2), 0.55); show(c2, m('res', -0.2), 0.55); show(c3, m('res', 0.8), 0.55); show(c4, m('res', 1.6), 0.55);
   }],
 
   ['chloroplast', 'تركيب البلاستيدة الخضراء', (m, D) => {
     const p = panel(0);
-    ch_tx(p, 'تركيب البلاستيدة الخضراء (Chloroplast)', 800, 86, 0.15, { size: 42, fill: SCI.C.gas });
-    const cp = SCI.chloroplast(p, 800, 395, 620, 330);
-
-    const b1 = SCI.badge(p, 'غشاء مزدوج', 1320, 260, SCI.C.gas, { w: 280, sub: 'تنظيم دخول وخروج المواد', o: 0 });
-    const b2 = SCI.badge(p, 'الستروما (الحشوة)', 1320, 440, SCI.C.solid, { w: 315, sub: 'التفاعلات اللاضوئية والإنزيمات', o: 0 });
-    const b3 = SCI.badge(p, 'الجرانا والأقراص', 280, 355, '#42cc7d', { w: 290, sub: 'الكلوروفيل والتفاعلات الضوئية', o: 0 });
-    show(b1, m('mem', -0.2), 0.5);
-    show(b2, m('stroma', -0.2), 0.5);
-    show(b3, m('grana', -0.2), 0.5);
-
-    const types = SCI.badge(p, 'أنواع البلاستيدات: خضراء (أوراق) · ملونة (ثمار/أزهار) · عديمة اللون (بطاطا/بطاطس)', 800, 695, SCI.C.edge, { w: 1180, h: 66, size: 23, o: 0 });
-    show(types, m('plastid', 1.2), 0.6);
-
-    const tAct = m('grana', -0.2);
-    clockRun(t => cp.update(t, ch_s((t - tAct) / 1.0)), D, { tail: true });
+    ch_tx(p, 'تركيب البلاستيدة الخضراء (تشبه حبة العدس)', 800, 82, 0.12, { size: 40, fill: SCI.C.gas });
+    const cp = SCI.chloroplast(p, 800, 345, 580, 310);
+    const l1 = SCI.badge(p, 'غشاء مزدوج (تنظيم النقل)', 1310, 260, SCI.C.liquid, { w: 340, h: 68, size: 21, o: 0 });
+    const l2 = SCI.badge(p, 'الستروما (إنزيمات اللاضوئية)', 1310, 410, SCI.C.solid, { w: 360, h: 68, size: 21, o: 0 });
+    const l3 = SCI.badge(p, 'الجرانا والأقراص (ضوئية + كلوروفيل)', 290, 335, SCI.C.gas, { w: 400, h: 74, size: 21, o: 0 });
+    const note = SCI.badge(p, 'أنواع البلاستيدات: خضراء (أوراق) · ملونة (أزهار/برقوق) · عديمة اللون (بطاطس)', 800, 615, SCI.C.plasma, { w: 1080, h: 64, size: 22, o: 0 });
+    show(l1, m('mem', -0.2), 0.5); show(l2, m('stroma', -0.2), 0.5); show(l3, m('grana', -0.2), 0.5); show(note, m('plast', 0.5), 0.55);
+    clockRun(t => cp.update(t, 0.8), D, { tail: true });
   }],
 
-  ['q1', 'اختبار سريع (1)', (m, D) => {
+  ['q1', 'اختبار حسابي: معادلة البناء الضوئي', () => {
     const p = panel(0);
-    ch_tx(p, 'الضوء الأبيض ومحلول الكلوروفيل', 800, 100, 0.1, { size: 36 });
-    const colors = ['#ff595e', '#ff924c', '#ffca3a', '#52d197', '#4db6e5', '#6a67ce', '#b366ff'];
-    colors.forEach((c, i) => {
-      mk('rect', { x: 460 + i * 98, y: 195, width: 82, height: 185, rx: 14, fill: c, 'fill-opacity': i === 3 ? 0.95 : 0.35, stroke: c, 'stroke-width': i === 3 ? 4 : 1.5 }, p);
-    });
-    ch_tx(p, 'الكلوروفيل يمتص الأحمر والأزرق ويُنفذ الأخضر', 800, 445, 0.2, { size: 28, fill: SCI.C.gas });
+    ch_tx(p, 'أكمل المعاملات الموزونة لمعادلة البناء الضوئي', 800, 118, 0.1, { size: 38 });
+    SCI.badge(p, 'CO₂ + H₂O —(ضوء / كلوروفيل)→ C₆H₁₂O₆ + O₂', 800, 275, SCI.C.gas, { w: 780, h: 78, size: 28 });
   }, {
     ask: done => quiz(BAND, [{
-      id: 'c-leaf',
-      prompt: ['لماذا نرى معظم أوراق النباتات باللون الأخضر؟'],
-      build: choice(
-        [['تمتص الأحمر والأزرق وتعكس الأخضر'], ['تمتص اللون الأخضر فقط'], ['لا تمتص أي ضوء'], ['تطلق غازاً أخضر']],
-        0, 'أحسنت! الكلوروفيل يمتص الأحمر والأزرق ويُنفذ/يعكس الضوء الأخضر فتبدو الأوراق خضراء.',
-        [null, 'لو امتصت الأخضر لاختفى اللون الأخضر عن أعيننا.', 'تمتص الأوراق طاقة الضوء الأحمر والأزرق للبناء الضوئي.', 'الناتج الغازي هو الأكسجين وهو غاز عديم اللون.']
-      ),
-    }], done, 'اختبار سريع'),
+      id: 'c-photo-eq',
+      prompt: ['أكمل المعاملات الموزونة في المعادلة التالية:'],
+      build: blanks([
+        {
+          parts: [{ box: '6' }, ' CO₂ + ', { box: '6' }, ' H₂O → C₆H₁₂O₆ + ', { box: '6' }, ' O₂'],
+          why: 'ممتاز! 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ معادلة موزونة تماماً.',
+          hint: 'يحتاج جزيء الجلوكوز (C₆H₁₂O₆) إلى 6 ذرات كربون و12 هيدروجين.',
+        },
+      ]),
+    }], done, 'معادلة البناء الضوئي'),
   }],
 
-  ['light_mech', 'آلية البناء الضوئي والمعادلة', (m, D) => {
+  ['light_mech', 'الضوء والكلوروفيل والمرحلتان', (m) => {
     const p = panel(0);
-    ch_tx(p, 'المرحلتان الضوئية واللاضوئية', 800, 86, 0.15, { size: 40 });
-
-    // شريط ألوان الطيف (المنشور)
-    const spec = G(p, { x: 800, y: 190, o: 0 });
-    ['#ff595e', '#ff924c', '#ffca3a', '#52d197', '#4db6e5', '#6a67ce', '#b366ff'].forEach((col, i) => {
-      mk('rect', { x: -245 + i * 70, y: -22, width: 62, height: 44, rx: 8, fill: col, 'fill-opacity': (i === 0 || i === 4 || i === 3) ? 0.95 : 0.45 }, spec);
-    });
-    T(spec, 'يمتص الأحمر والأزرق · يعكس الأخضر', { x: 0, y: 50, size: 22, fill: SCI.C.gas, anchor: 'middle', weight: 600 });
-    show(spec, m('prism', -0.25), 0.55);
-
-    // بطاقتا المرحلتين (يمين: الضوئية في الجرانا، يسار: اللاضوئية في الستروما)
-    const s1 = G(p, { x: 1120, y: 425, o: 0 });
-    mk('rect', { x: -275, y: -118, width: 550, height: 236, rx: 24, fill: '#173828', stroke: SCI.C.gas, 'stroke-width': 3 }, s1);
-    T(s1, '1) التفاعلات الضوئية (الجرانا)', { x: 0, y: -66, size: 28, fill: SCI.C.gas, weight: 700, anchor: 'middle' });
-    T(s1, 'يمتص الكلوروفيل كمّاً من الطاقة → كلوروفيل نشط', { x: 0, y: -16, size: 22, fill: COL.chalk, anchor: 'middle' });
-    T(s1, 'يُحلَّل الماء ← هيدروجين + أكسجين (ينطلق)', { x: 0, y: 36, size: 23, fill: '#b8f2ff', weight: 600, anchor: 'middle' });
-    T(s1, 'تعتمد على الضوء', { x: 0, y: 84, size: 20, fill: COL.dim, anchor: 'middle' });
-    show(s1, m('split', -0.5), 0.55);
-
-    const s2 = G(p, { x: 480, y: 425, o: 0 });
-    mk('rect', { x: -275, y: -118, width: 550, height: 236, rx: 24, fill: '#2a2417', stroke: SCI.C.solid, 'stroke-width': 3 }, s2);
-    T(s2, '2) التفاعلات اللاضوئية (الستروما)', { x: 0, y: -66, size: 28, fill: SCI.C.solid, weight: 700, anchor: 'middle' });
-    T(s2, 'هيدروجين + ثاني أكسيد الكربون', { x: 0, y: -16, size: 23, fill: COL.chalk, anchor: 'middle' });
-    T(s2, 'بمساعدة الطاقة والإنزيمات ← سكر جلوكوز', { x: 0, y: 36, size: 23, fill: '#ffe5a8', weight: 600, anchor: 'middle' });
-    T(s2, 'لا تعتمد مباشرةً على الضوء', { x: 0, y: 84, size: 20, fill: COL.dim, anchor: 'middle' });
-    show(s2, m('glucose', -0.5), 0.55);
-
-    const eq = SCI.badge(p, '6CO₂ + 6H₂O  —(ضوء / كلوروفيل)→  C₆H₁₂O₆ + 6O₂', 800, 668, SCI.C.liquid, { w: 1020, h: 78, size: 30, o: 0 });
-    show(eq, m('glucose', 0.5), 0.6);
+    ch_tx(p, 'الكلوروفيل ومراحل البناء الضوئي', 800, 82, 0.12, { size: 40 });
+    const pr = SCI.badge(p, 'المنشور الثلاثي: يحلّل الضوء الأبيض إلى 7 ألوان', 800, 175, SCI.C.solid, { w: 760, h: 66, size: 25, o: 0 });
+    const ab = SCI.badge(p, 'يمتص الأحمر والأزرق ← ويُنفذ الأخضر (لذلك الأوراق خضراء!)', 800, 275, SCI.C.gas, { w: 880, h: 68, size: 24, o: 0 });
+    const s1 = SCI.badge(p, '1) التفاعلات الضوئية (الجرانا)', 1130, 465, SCI.C.energy, { w: 500, h: 118, size: 25, sub: 'تحليل الماء → H + O₂↑ (ناتج ثانوي)', o: 0 });
+    const s2 = SCI.badge(p, '2) التفاعلات اللاضوئية (الستروما)', 470, 465, SCI.C.liquid, { w: 500, h: 118, size: 25, sub: 'اتحاد H مع CO₂ + إنزيمات → جلوكوز', o: 0 });
+    show(pr, m('prism', -0.2), 0.5); show(ab, m('absorb', -0.2), 0.5);
+    show(s1, m('light', -0.2), 0.55); show(s2, m('dark', -0.2), 0.55);
   }],
 
-  ['starch_factors', 'النشا والعوامل المؤثرة', (m, D) => {
+  ['starch_factors', 'الكشف عن النشا والعوامل والزراعة العمودية', (m, D) => {
     const p = panel(0);
-    ch_tx(p, 'الكشف عن النشا والعوامل المؤثرة', 800, 86, 0.15, { size: 40 });
-
-    // بطاقة تجربة اليود
-    const leaf = G(p, { x: 1180, y: 310, o: 0 });
-    mk('rect', { x: -290, y: -145, width: 580, height: 290, rx: 24, fill: '#182530', stroke: SCI.C.gas, 'stroke-width': 2.5 }, leaf);
-    mk('path', { d: 'M -150 40 C -110 -80, 90 -90, 150 10 C 80 100, -100 95, -150 40 Z', fill: '#2a5c44', stroke: '#8ef0c0', 'stroke-width': 2.5 }, leaf);
-    mk('rect', { x: -20, y: -54, width: 46, height: 110, fill: '#d6c38d', 'fill-opacity': 0.85 }, leaf);
-    T(leaf, 'اختبار اليود لتكوين النشا', { x: 0, y: -102, size: 26, fill: SCI.C.gas, weight: 700, anchor: 'middle' });
-    T(leaf, 'أزرق داكن فقط في الجزء الأخضر المعرض للضوء', { x: 0, y: 112, size: 21, fill: '#b5d6ff', anchor: 'middle', weight: 600 });
-    show(leaf, m('iodine', -0.4), 0.55);
-
-    const gTemp = SCI.graphBox(p, 580, 310, 360, 240, { title: 'درجة الحرارة', xLabel: 'الذروة ≈ 20°C', color: SCI.C.solid, points: [[0, 0.1], [0.25, 0.5], [0.5, 0.96], [0.75, 0.45], [1, 0.08]], initFrac: 0 });
-    const gCO2 = SCI.graphBox(p, 195, 310, 340, 240, { title: 'CO₂ / الاستضاءة', xLabel: 'يزداد ثم يثبت', color: SCI.C.liquid, points: [[0, 0.05], [0.3, 0.65], [0.55, 0.92], [1, 0.92]], initFrac: 0 });
-
-    const farm = SCI.badge(p, 'تطبيق تكنولوجي: الزراعة العمودية (إضاءة صناعية ومغذيات مائية)', 800, 650, SCI.C.gas, { w: 940, h: 72, size: 26, o: 0 });
-    show(farm, m('farm', -0.25), 0.55);
-
-    const tT = m('temp', -0.2);
-    clockRun(t => {
-      const f = ch_s((t - tT) / 1.5);
-      gTemp.update(f);
-      gCO2.update(f);
-    }, D, { tail: true });
+    ch_tx(p, 'العوامل المؤثرة في البناء الضوئي (نشاط 3)', 800, 80, 0.12, { size: 39 });
+    const g1 = SCI.graphBox(p, 1185, 320, 390, 250, { title: 'درجة الحرارة (ذروة 20°C)', xLabel: 'الحرارة', color: SCI.C.energy, points: [[0, 0.1], [0.45, 0.96], [1, 0.18]], initFrac: 0 });
+    const g2 = SCI.graphBox(p, 800, 320, 390, 250, { title: 'CO₂ (تشبع عند 0.10%)', xLabel: 'تركيز CO₂', color: SCI.C.gas, points: [[0, 0.05], [0.55, 0.92], [1, 0.92]], initFrac: 0 });
+    const g3 = SCI.graphBox(p, 415, 320, 390, 250, { title: 'شدة الاستضاءة', xLabel: 'شدة الضوء', color: SCI.C.solid, points: [[0, 0.06], [0.6, 0.92], [1, 0.92]], initFrac: 0 });
+    const eth = SCI.badge(p, 'نزع الكلوروفيل بالإيثانول ثم اليود ← الجزء الأخضر المكشوف أزرق قاتم', 800, 540, SCI.C.liquid, { w: 960, h: 64, size: 22, o: 0 });
+    const vert = SCI.badge(p, 'تطبيق تكنولوجي: الزراعة العمودية (إضاءة صناعية ومغذيات مائية)', 800, 635, SCI.C.gas, { w: 900, h: 64, size: 23, o: 0 });
+    show(eth, m('eth', -0.2), 0.55); show(vert, m('vert', -0.2), 0.55);
+    const tF = m('factors', -0.2);
+    clockRun(t => { const f = ch_s((t - tF) / 2.2); g1.update(f); g2.update(f); g3.update(f); }, D, { tail: true });
   }],
 
-  ['q2', 'اختبار سريع (2)', (m, D) => {
+  ['why_apply', 'علّل وتطبيقات الامتحان', (m) => {
     const p = panel(0);
-    ch_tx(p, 'اربط كل وظيفة بالجزء الصحيح من البلاستيدة', 800, 86, 0.1, { size: 36 });
-    const cp = SCI.chloroplast(p, 800, 290, 480, 250);
-    clockRun(t => cp.update(t, 1), D, { tail: true });
+    ch_tx(p, 'أهم أسئلة «علّل» في البناء الضوئي', 800, 88, 0.12, { size: 40, fill: SCI.C.solid });
+    ch_examCard(p, 1175, 290, 690, 185, 'علّل (1)', 'لماذا تبدو أوراق النبات خضراء اللون؟', 'لأن الكلوروفيل يمتص الأحمر والأزرق ويعكس الأخضر.', SCI.C.gas, m('c1', -0.2));
+    ch_examCard(p, 425, 290, 690, 185, 'علّل (2)', 'لماذا نسخن الورقة في الإيثانول قبل اليود؟', 'لنزع الكلوروفيل فيظهر اللون الأزرق القاتم بوضوح.', SCI.C.liquid, m('c2', -0.2));
+    ch_examCard(p, 1175, 530, 690, 185, 'علّل (3)', 'لماذا يُخزَّن الجلوكوز على هيئة حبيبات نشا؟', 'لأن النشا شحيح الذوبان في الماء البارد.', SCI.C.solid, m('c3', -0.2));
+    ch_examCard(p, 425, 530, 690, 185, 'ماذا يحدث لو؟', 'قلّت شدة الضوء الساقط على النبات؟', 'تتوقف الضوئية فتتعطل اللاضوئية ويضعف النمو.', SCI.C.energy, m('c4', -0.2));
+  }],
+
+  ['lab', 'مختبر تفاعلي: معدل البناء الضوئي', (m, D) => {
+    const p = panel(0);
+    ch_tx(p, 'مختبر البناء الضوئي: غيّر الحرارة والضوء ولونه وCO₂', 800, 74, 0.1, { size: 35, fill: SCI.C.gas });
+    const sim = SCI.photoLab(p, 800, 355, 1140, 445);
+    S.phLab = sim;
+    clockRun(t => sim.update(t), D, { tail: true });
+  }, {
+    ask: SCI_STUDY.labAsk({
+      title: 'معدل البناء الضوئي',
+      prompt: 'جرّب تغيير لون الضوء إلى «أخضر» ولاحظ كيف ينهار المعدل لأن الكلوروفيل لا يمتصه!',
+      initial: { temp: 20, co2: 10, light: 80, color: 'white' },
+      readout: s => {
+        const rate = S.phLab ? S.phLab.calcRate(s) : 0;
+        const cNames = { white: 'أبيض', red: 'أحمر', blue: 'أزرق', green: 'أخضر' };
+        return `المعدل: \u2066${rate}%\u2069 · حرارة \u2066${s.temp}°C\u2069 · ضوء ${cNames[s.color]}`;
+      },
+      controls: [
+        { type: 'pills', key: 'color', label: 'لون الضوء:', options: [
+          ['white', 'أبيض', '#f3f1ea'],
+          ['red', 'أحمر', '#ff6b6b'],
+          ['blue', 'أزرق', '#4db6e5'],
+          ['green', 'أخضر', '#52d197'],
+        ] },
+        { type: 'range', key: 'temp', label: 'الحرارة:', min: 5, max: 45, step: 5, unit: '°C' },
+        { type: 'range', key: 'light', label: 'الاستضاءة:', min: 0, max: 100, step: 10, unit: '%' },
+      ],
+      onChange: s => { if (S.phLab) S.phLab.setState(s); },
+    }),
+  }],
+
+  ['q2', 'اختبار سريع (أجزاء البلاستيدة)', () => {
+    const p = panel(0);
+    ch_tx(p, 'طابق كل جزء من البلاستيدة بدوره الأساسي', 800, 120, 0.1, { size: 38 });
+    SCI.badge(p, 'الجرانا', 1120, 260, SCI.C.gas, { w: 180 });
+    SCI.badge(p, 'الستروما', 800, 260, SCI.C.solid, { w: 180 });
+    SCI.badge(p, 'الغشاء المزدوج', 480, 260, SCI.C.liquid, { w: 230 });
   }, {
     ask: done => quiz(BAND, [{
       id: 'c-chloro',
-      prompt: ['طابق كل عبارة بالجزء المسؤول داخل البلاستيدة:'],
+      prompt: ['طابق الجزء بوظيفته:'],
       build: grid([
-        { parts: ['تتم فيها التفاعلات الضوئية'], ans: ['g'], why: 'أقراص الجرانا تستقبل الضوء وتحتوي الكلوروفيل.' },
-        { parts: ['أرضية تحتوي إنزيمات التفاعلات اللاضوئية'], ans: ['s'], why: 'الستروما (الحشوة) تضم إنزيمات تكوين الجلوكوز.' },
-        { parts: ['صبغ يمتص الأحمر والأزرق'], ans: ['c'], why: 'الكلوروفيل هو الصبغ الأخضر الماص للطاقة الضوئية.' },
-      ], [['g', 'الجرانا', SCI.C.gas, '1'], ['s', 'الستروما', SCI.C.solid, '2'], ['c', 'الكلوروفيل', SCI.C.liquid, '3']], { multi: false, text: true }),
+        { parts: ['تنظيم انتقال المواد من وإلى البلاستيدة'], ans: ['m'], why: 'وظيفة الغشاء المزدوج.' },
+        { parts: ['التفاعلات الضوئية ووجود الكلوروفيل'], ans: ['g'], why: 'تتم على أقراص الجرانا.' },
+        { parts: ['التفاعلات اللاضوئية وإنزيمات بناء الجلوكوز'], ans: ['s'], why: 'تتم في الستروما (الحشوة).' },
+      ], [['g', 'الجرانا', SCI.C.gas, '1'], ['s', 'الستروما', SCI.C.solid, '2'], ['m', 'الغشاء', SCI.C.liquid, '3']], { multi: false, text: true }),
     }], done, 'تركيب البلاستيدة'),
+  }],
+
+  ['q3', 'تحدٍ بصري: اختبار الورقة المبرقشة باليود', () => {
+    const p = panel(0);
+    ch_tx(p, 'ورقة نبات مبرقشة عُرّضت للضوء ثم اختُبرت باليود — اضغط على الجزء الذي يصبح أزرق قاتماً', 800, 92, 0.1, { size: 31 });
+    const z0 = G(p, { x: 1160, y: 365 });
+    mk('rect', { x: -135, y: -95, width: 270, height: 190, rx: 22, fill: '#2fa866', stroke: '#a8f7cc', 'stroke-width': 4 }, z0);
+    T(z0, 'جزء أخضر مكشوف', { x: 0, y: -8, size: 25, fill: '#fff', weight: 800, anchor: 'middle' });
+    T(z0, 'ضوء + كلوروفيل ✓', { x: 0, y: 32, size: 20, fill: '#e8fff2', weight: 600, anchor: 'middle' });
+
+    const z1 = G(p, { x: 800, y: 365 });
+    mk('rect', { x: -135, y: -95, width: 270, height: 190, rx: 22, fill: '#1c242b', stroke: '#7f8c96', 'stroke-width': 4 }, z1);
+    T(z1, 'جزء أخضر مغطى', { x: 0, y: -8, size: 25, fill: '#fff', weight: 800, anchor: 'middle' });
+    T(z1, 'شريط أسود معتم ✕', { x: 0, y: 32, size: 20, fill: '#a8b7c4', weight: 600, anchor: 'middle' });
+
+    const z2 = G(p, { x: 440, y: 365 });
+    mk('rect', { x: -135, y: -95, width: 270, height: 190, rx: 22, fill: '#d6d2c4', stroke: '#f3f1ea', 'stroke-width': 4 }, z2);
+    T(z2, 'جزء أبيض / أحمر', { x: 0, y: -8, size: 25, fill: '#141e26', weight: 800, anchor: 'middle' });
+    T(z2, 'بلا كلوروفيل ✕', { x: 0, y: 32, size: 20, fill: '#354959', weight: 600, anchor: 'middle' });
+
+    S.q3Leaf = [
+      { el: z0, box: [1025, 270, 270, 190], label: 'جزء أخضر مكشوف للضوء' },
+      { el: z1, box: [665, 270, 270, 190], label: 'جزء أخضر مغطى بشريط أسود' },
+      { el: z2, box: [305, 270, 270, 190], label: 'جزء أبيض بلا كلوروفيل' },
+    ];
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'c-leaf-pick',
+      prompt: ['اضغط على الجزء الذي يكوّن النشا ويتلون بالأزرق القاتم مع اليود:'],
+      build: pickEls(
+        S.q3Leaf,
+        0,
+        'ممتاز! الجزء الأخضر المكشوف يجمع شرطي الضوء والكلوروفيل معاً فيصنع النشا.',
+        i => i === 1 ? 'الشريط الأسود منع الضوء فتوقف البناء الضوئي ولم يتكون نشا.' : 'لا يحتوي كلوروفيل لامتصاص الضوء اللازم للبناء الضوئي.'
+      ),
+    }], done, 'تحدٍ بصري'),
   }],
 
   ['wrap', 'ملخص الدرس', (m) => {
     const p = panel(0);
-    ch_tx(p, 'ملخص عملية البناء الضوئي', 800, 118, 0.15, { size: 44 });
+    ch_tx(p, 'ملخص عملية البناء الضوئي', 800, 112, 0.15, { size: 44 });
     [
-      ['تجربة فان هيلمونت أثبتت دور الماء الأساسي في نمو النبات.', 'w1', SCI.C.liquid],
-      ['الجرانا للتفاعلات الضوئية والستروما للتفاعلات اللاضوئية والإنزيمات.', 'w2', SCI.C.gas],
-      ['الكلوروفيل يمتص الأحمر والأزرق وينفذ الأخضر وينتج جلوكوز وأكسجين.', 'w3', SCI.C.solid],
-      ['يُخزن الجلوكوز كنشا وتتحكم الحرارة وCO₂ والاستضاءة في معدل العملية.', 'w4', SCI.C.plasma],
+      ['تجربة فان هيلمونت: الماء أساسي للنمو والتربة نقصت 55 g فقط.', 'w1', SCI.C.liquid],
+      ['الجرانا (التفاعلات الضوئية) · الستروما (إنزيمات التفاعلات اللاضوئية).', 'w2', SCI.C.gas],
+      ['الكلوروفيل يمتص الأحمر والأزرق ويعكس/يُنفذ الأخضر.', 'w3', SCI.C.solid],
+      ['6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ (يُخزَّن الجلوكوز كحبيبات نشا).', 'w4', SCI.C.plasma],
     ].forEach(([str, mark, col], i) => {
-      const g = G(p, { x: 24, y: 265 + i * 136, o: 0 });
-      mk('rect', { x: 160, y: -44, width: 1280, height: 88, rx: 22, fill: '#182530', stroke: col, 'stroke-width': 2.5 }, g);
+      const g = G(p, { x: 24, y: 250 + i * 126, o: 0 });
+      mk('rect', { x: 160, y: -42, width: 1280, height: 84, rx: 22, fill: '#182530', stroke: col, 'stroke-width': 2.5 }, g);
       mk('circle', { cx: 1382, cy: 0, r: 28, fill: col }, g);
       T(g, String(i + 1), { x: 1382, y: 10, size: 30, fill: '#0e161d', weight: 800, anchor: 'middle' });
       T(g, str, { x: 1324, y: 10, size: 28, fill: COL.chalk, weight: 600, anchor: 'end' });
       tw(g, { o: 1, x: 0 }, m(mark, -0.15), 0.55, out);
     });
+    const tip = SCI.badge(p, '📘 تذكير: افتح زر «ملخص وقوانين» لمراجعة الجدول الكامل والمقارنات', 800, 760, SCI.C.solid, { w: 860, h: 60, size: 23, o: 0 });
+    show(tip, m('w4', 0.4), 0.55);
   }],
 
   ['final1', 'تقييم البناء الضوئي', () => { panel(0); }, {
     ask: done => quiz(SCREEN, [
-      { id: 'p-helmont', prompt: ['في تجربة فان هيلمونت، زادت كتلة الشجرة من 2.2 kg إلى 75 kg ولم تنقص التربة سوى 55 g. ماذا استنتج؟'],
-        build: choice([['الماء هو العنصر الأساسي لنمو النبات وليس التربة'], ['النبات يأكل التربة كلها'], ['ضوء القمر هو السبب'], ['النبات لا يحتاج لأي ماء']], 0, 'صحيح! النقص الضئيل بالتربة أثبت أنها ليست المصدر الأساسي لكتلة النبات.', [null, 'نقصت التربة 55 جراماً فقط!', 'التجربة استنتجت دور الماء أساساً.', 'النبات روي بالماء فقط 5 سنوات.']) },
-      { id: 'p-eq', prompt: ['أي نواتج تنتج من المعادلة الكيميائية الموزونة لعملية البناء الضوئي؟'],
-        build: choice([['C₆H₁₂O₆ + 6O₂'], ['6CO₂ + 6H₂O'], ['جلوكوز + ماء فقط'], ['أكسجين + نيتروجين']], 0, 'ممتاز! يتحد ثاني أكسيد الكربون والماء لإنتاج الجلوكوز وإطلاق الأكسجين.', [null, 'هذه هي المتفاعلات لا النواتج.', 'الأكسجين ناتج ثانوي أساسي.', 'النيتروجين لا يدخل في معادلة البناء الضوئي.']) },
-      { id: 'p-iodine', prompt: ['لماذا نغلي الورقة في الإيثانول داخل حمام مائي قبل اختبارها بمحلول اليود؟'],
-        build: choice([['لإزالة الكلوروفيل الأخضر حتى يظهر لون اليود بوضوح'], ['لزيادة كمية النشا بالورقة'], ['لتحويل النشا إلى سكر'], ['لتبريد الورقة فقط']], 0, 'رائع! نزع الكلوروفيل يسمح برؤية اللون الأزرق الداكن لليود بوضوح.', [null, 'الإيثانول لا يصنع نشا.', 'الغلي يوقف التفاعلات ولا يحول النشا.', 'الهدف الرئيسي إزالة الصبغة الخضراء.']) },
-      { id: 'p-starch', prompt: ['لماذا يخزن النبات السكر الزائد على هيئة حبيبات نشا داخل الخلايا؟'],
-        build: choice([['لأن النشا شحيح الذوبان في الماء فيسهل تخزينه'], ['لأن النشا لونه أخضر'], ['لأنه غاز ينتشر بالهواء'], ['لأن الجلوكوز لا يذوب بالماء']], 0, 'أحسنت! الجلوكوز يذوب في الماء بينما النشا شحيح الذوبان، لذا يسهل تخزينه.', [null, 'النشا عديم اللون/أبيض.', 'النشا مادة صلبة لا غازية.', 'العكس صحيح: الجلوكوز يذوب في الماء.']) },
-    ], done, 'تقييم الدرس الأول'),
+      { id: 'p-green', prompt: ['أي ألوان الضوء يُنفذه الكلوروفيل الأخضر ولا يمتصه؟'],
+        build: choice([['الأخضر'], ['الأحمر'], ['الأزرق'], ['الأحمر والأزرق معاً']], 0, 'صحيح! لذلك تبدو أوراق النبات خضراء اللون.', [null, 'يمتصه.', 'يمتصه.', 'يمتصهما بفاعلية عالية.']) },
+      { id: 'p-eth', prompt: ['لماذا توضع ورقة النبات في إيثانول ساخن قبل اختبارها باليود؟'],
+        build: choice([['لنزع الكلوروفيل فيظهر لون اليود بوضوح'], ['لزيادة النشا'], ['لإضافة بروتين'], ['لتبريد الورقة فقط']], 0, 'ممتاز! إزالة اللون الأخضر تكشف اللون الأزرق القاتم بوضوح.', [null, 'لا يزيد النشا.', 'غير صحيح.', 'الهدف نزع الصبغة الخضراء.']) },
+      { id: 'p-factor', prompt: ['أي العوامل التالية لا يُعد عاملاً محفّزاً مؤثراً في سرعة البناء الضوئي؟'],
+        build: choice([['تركيز الأكسجين (O₂)'], ['شدة الاستضاءة'], ['درجة الحرارة'], ['تركيز CO₂']], 0, 'رائع! الأكسجين ناتج ثانوي لا متفاعل محفّز.', [null, 'مؤثر.', 'مؤثر.', 'مؤثر.']) },
+      { id: 'p-enz', prompt: ['أين تتم التفاعلات اللاضوئية وتوجد معظم الإنزيمات؟'],
+        build: choice([['في الستروما (الحشوة)'], ['في الجدار الخلوي'], ['خارج الخلية'], ['في الخشب فقط']], 0, 'أحسنت! الجرانا للضوئية والستروما للاضوئية.', [null, 'غير صحيح.', 'تتم داخل البلاستيدة.', 'الخشب ناقل ماء فقط.']) },
+      { id: 'p-helm', prompt: ['ماذا أثبتت تجربة فان هيلمونت بعد 5 سنوات من ري شتلة الصفصاف بالماء فقط؟'],
+        build: choice([['أن الماء عنصر أساسي للنمو وأن التربة لم تنقص إلا 55 g فقط'], ['أن التربة وحدها صنعت كل الشجرة'], ['أن النبات لا يحتاج الماء'], ['أن الخشب ينقل الغذاء الجاهز']], 0, 'ممتاز! 75 kg للشجرة بينما فقدت التربة 55 g فقط.', [null, 'عكس النتيجة.', 'الماء كان المصدر الأساسي.', 'اللحاء ينقل الغذاء.']) },
+      { id: 'p-starch', prompt: ['لماذا يُخزَّن الجلوكوز الناتج في النبات على هيئة حبيبات نشا؟'],
+        build: choice([['لأن النشا شحيح الذوبان في الماء البارد'], ['لأنه غاز سريع الانتشار'], ['لأنه يذوب كلياً في الماء البارد'], ['لتحويل النبات إلى حيوان']], 0, 'رائع! لذلك تتفوق البطاطس والبطاطا في تخزين النشا.', [null, 'النشا صلب.', 'العكس: شحيح الذوبان.', 'غير صحيح.']) },
+    ], done, 'تقييم الدرس الثامن'),
   }],
 
   ['finish', 'نهاية الدرس', () => { panel(0); }, { ask: finishCard }],
 ].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
-
 if (window.VOICE_PICK) window.VOICE_PICK.apply(CHAPTER);
 boot();
 </script>
