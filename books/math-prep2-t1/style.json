@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "tier": 1,
+  "book": {
+    "title": "الرياضيات — الصف الثاني الإعدادي (الترم الأول)",
+    "slug": "math-prep2-t1",
+    "language": "ar",
+    "readers": "طلاب الصف الثاني الإعدادي (13 سنة، منهج الرياضيات المصري، الترم الأول)",
+    "pilot": "ch01",
+    "use": "classroom"
+  },
+  "words": [
+    "كتاب الرياضيات باللغة العربية الصف الثاني الإعدادي الترم الأول.pdf",
+    "1 — تجهيز بنية كتاب math-prep2-t1 + الغلاف والفهرس + الدرس الأول التجريبي ch01 كاملاً بالصوتين والمختبر التفاعلي",
+    "الخلط العشوائي للاختيارات وتوزيع متوازن للإجابة الصحيحة من أول درس"
+  ],
+  "look": {
+    "palette": {
+      "board": "#101726",
+      "ink": "#f4f6fb",
+      "accent": ["#38bdf8", "#f59e0b", "#34d399", "#a78bfa", "#fb7185"]
+    },
+    "meaning": {
+      "nat": "#34d399",
+      "whole": "#34d399",
+      "int": "#38bdf8",
+      "rat": "#f59e0b",
+      "irr": "#a78bfa",
+      "real": "#f4f6fb"
+    },
+    "fonts": {
+      "text": "'Segoe UI', 'Tahoma', 'Cairo', system-ui, sans-serif",
+      "math": "serif (engine default)"
+    },
+    "notation": "أرقام إنجليزية واضحة داخل المعادلات مع عزل \u2066...\u2069 في الجمل العربية، letter-spacing: 0 للعربية، وتنويع right بين 0..3 مع خلط Fisher-Yates في choice()"
+  },
+  "voice": {
+    "engine": "edge",
+    "voice": "ar-EG-SalmaNeural",
+    "male_voice": "ar-SA-HamedNeural",
+    "switcher": "site/math-prep2-t1/lib/voice-picker.js (سلمى / حامد)",
+    "rate": "-4%"
+  },
+  "pacing": {
+    "minutes": [7, 10],
+    "checks": "اختباران سريعان داخل الدرس + مختبر تفاعلي + تقييم شامل (6 أسئلة) موزّعة ومخلوطة عشوائياً"
+  },
+  "engine": {
+    "source": "papermorph-books/science-prep2-t1/lib (v2.1 + shuffled choice)",
+    "ref": "engine-v2.17-shuffled"
+  },
+  "approved": []
+}

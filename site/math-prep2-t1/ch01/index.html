@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-book-slug="math-prep2-t1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدرس الأول: الأعداد الحقيقية</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101726'/%3E%3Cpath d='M12 36l8 12 12-30h20' fill='none' stroke='%2338bdf8' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ctext x='41' y='48' fill='%23f59e0b' font-size='22' font-family='serif' font-weight='bold'%3E%CF%80%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/voice-picker.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/math.js"></script>
+<script src="../lib/study-kit.js"></script>
+<script src="../lib/student-card.js"></script>
+<script src="../lib/noor-bridge.js"></script>
+<script src="audio/ar/timings.js"></script>
+<script>window.TIMINGS_AR = window.TIMINGS;</script>
+<script src="audio/ar-m/timings.js"></script>
+<script>window.TIMINGS_ARM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'ar-m') ? window.TIMINGS_ARM : window.TIMINGS_AR;</script>
+<script>
+'use strict';
+const CHAPTER = { number: 1, title: 'الأعداد الحقيقية', minutes: 9, language: 'ar' };
+
+/* ---------- ألوان دلالية لمجموعات الأعداد ---------- */
+const MC = {
+  nat: '#34d399',
+  int: '#38bdf8',
+  rat: '#f59e0b',
+  irr: '#a78bfa',
+  real: '#f4f6fb',
+  bad: '#fb7185',
+};
+
+/* ---------- مساعدات خاصة بهذا الدرس (بادئة ch_ لتجنب أي تعارض مع math.js) ---------- */
+const ch_tx = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'middle', weight = 700, dur = 0.5 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
+  if (t0 !== null) show(e, t0, dur);
+  return e;
+};
+const ch_card = (p, x, y, w, h, strokeCol, t0, { fill = '#141f33', rx = 20, sw = 2.6 } = {}) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx, fill, stroke: strokeCol, 'stroke-width': sw }, g);
+  if (t0 !== null) show(g, t0, 0.45);
+  return g;
+};
+const ch_pill = (p, label, x, y, w, col, t0, size = 20) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -19, width: w, height: 38, rx: 19, fill: col, 'fill-opacity': 0.18, stroke: col, 'stroke-width': 2 }, g);
+  T(g, label, { x: 0, y: 7, size, fill: col, weight: 800, anchor: 'middle' });
+  if (t0 !== null) show(g, t0, 0.4);
+  return g;
+};
+const ch_examCard = (p, x, y, w, h, tag, q, a, col, t0) => {
+  const g = ch_card(p, x, y, w, h, col, t0);
+  mk('rect', { x: w / 2 - 170, y: -h / 2 + 16, width: 150, height: 32, rx: 16, fill: col, 'fill-opacity': 0.2, stroke: col, 'stroke-width': 1.6 }, g);
+  T(g, tag, { x: w / 2 - 95, y: -h / 2 + 39, size: 18, fill: col, weight: 800, anchor: 'middle' });
+  T(g, q, { x: w / 2 - 24, y: -h / 2 + 90, size: 25, fill: COL.chalk, weight: 700, anchor: 'end' });
+  T(g, a, { x: w / 2 - 24, y: -h / 2 + 138, size: 22, fill: COL.dim, weight: 600, anchor: 'end' });
+  return g;
+};
+const ch_numLine = (p, lo, hi, cx, y, width, t0, { step = 1, col = COL.chalk } = {}) => {
+  const x0 = cx - width / 2;
+  const x1 = cx + width / 2;
+  const toX = v => x0 + ((v - lo) / (hi - lo)) * width;
+  draw(path(p, `M${x0 - 28} ${y}H${x1 + 28}`, { stroke: col, 'stroke-width': 3.5 }, { d: 0 }), t0, 0.55);
+  show(path(p, `M${x1 + 14} ${y - 10}L${x1 + 30} ${y}L${x1 + 14} ${y + 10}`, { stroke: col, 'stroke-width': 3.2 }, { o: 0 }), t0 + 0.45, 0.25);
+  show(path(p, `M${x0 - 14} ${y - 10}L${x0 - 30} ${y}L${x0 - 14} ${y + 10}`, { stroke: col, 'stroke-width': 3.2 }, { o: 0 }), t0 + 0.45, 0.25);
+  for (let v = lo; v <= hi + 1e-6; v += step) {
+    const xv = toX(v);
+    show(path(p, `M${xv} ${y - 12}V${y + 12}`, { stroke: COL.dim, 'stroke-width': 2.4 }, { o: 0 }), t0 + 0.2, 0.3);
+    const lbl = Math.abs(v - Math.round(v)) < 1e-6 ? String(Math.round(v)) : v.toFixed(1);
+    show(T(p, lbl, { x: xv, y: y + 40, size: 22, fill: COL.dim, font: MATH, anchor: 'middle', o: 0 }), t0 + 0.25, 0.35);
+  }
+  return toX;
+};
+const ch_isPerfSquare = n => { const r = Math.round(Math.sqrt(n)); return r * r === n; };
+const ch_isPerfCube = n => { const r = Math.round(Math.cbrt(n)); return r * r * r === n; };
+
+/* ---------- إعداد وتبويبات الملخص القابل للطباعة ---------- */
+BOOK_STUDY.configure({
+  slug: 'math-prep2-t1',
+  labTag: '🧪 مختبر خط الأعداد والجذور',
+  tabLabels: {
+    terms: 'المفاهيم',
+    laws: 'القواعد والقوانين',
+    comparisons: 'مقارنات',
+    why: 'أفكار الامتحان',
+  },
+});
+
+BOOK_STUDY.register({
+  title: 'ملخص وقواعد الدرس الأول: الأعداد الحقيقية',
+  subtitle: 'الوحدة الأولى: الأعداد والعمليات عليها — مرجع سريع للمراجعة والطباعة',
+  terms: [
+    ['العدد النسبي', 'Rational (Q)', 'كل عدد يمكن كتابته على صورة a/b حيث a, b أعداد صحيحة و b ≠ 0 (مثل الكسور المنتهية والدائرة والجذور الكاملة).'],
+    ['العدد غير النسبي', 'Irrational (Q\\)', 'عدد لا يمكن كتابته على صورة a/b؛ صورته العشرية غير منتهية وغير دائرة مثل √2 و ∛5 و π و φ.'],
+    ['الأعداد الحقيقية', 'Real (R)', 'اتحاد مجموعتي الأعداد النسبية وغير النسبية معاً: R = Q ∪ Q\\.'],
+    ['النسبة الذهبية', 'Golden Ratio (φ)', 'تساوي (1 + √5)/2 ≈ 1.618، وتظهر في الطبيعة والفن مثل المستطيل الذهبي ولوحة الموناليزا.'],
+    ['تقدير الجذر', 'Estimation', 'حصر العدد تحت الجذر بين مربعين كاملين متتاليين (أو مكعبين كاملين متتاليين) لتعيين قيمته التقريبية.'],
+    ['مجموعة التعويض', 'Replacement Set', 'المجموعة التي نختبر انتماء حل المعادلة إليها (مثلاً Q\\ أو R)؛ إذا لم ينتمِ الحل نكتب ∅.'],
+  ],
+  laws: [
+    ['العلاقة بين المجموعات', 'N ⊂ Z ⊂ Q ⊂ R   |   Q\\ ⊂ R   |   Q ∩ Q\\ = ∅   |   R = Q ∪ Q\\', 'لا يوجد عدد نسبي وغير نسبي في نفس الوقت.'],
+    ['تقدير الجذر التربيعي', 'a² < n < (a+1)²  ⇒  a < √n < a+1', 'مثال: 9 < 11 < 16 ⇒ 3 < √11 < 4 (أقرب إلى 3).'],
+    ['تقدير الجذر التكعيبي', 'a³ < n < (a+1)³  ⇒  a < ∛n < a+1', 'مثال: 8 < 20 < 27 ⇒ 2 < ∛20 < 3 (أقرب إلى 3).'],
+    ['قاعدة الجذر في R', 'لا يوجد جذر تربيعي لعدد سالب في R  |  الجذر التكعيبي للسالب موجود دائماً', 'مثال: √(−10) ∉ R بينما ∛(−27) = −3 ∈ Z ⊂ R.'],
+  ],
+  comparisons: [
+    {
+      title: 'مقارنة بين العدد النسبي (Q) والعدد غير النسبي (Q\\)',
+      headers: ['الوجه', 'الأعداد النسبية (Q)', 'الأعداد غير النسبية (Q\\)'],
+      rows: [
+        ['الكتابة ككسر a/b', 'نعم (b ≠ 0)', 'لا يمكن'],
+        ['الصورة العشرية', 'منتهية أو دائرية (مثل 0.125 و 3.6̄)', 'غير منتهية وغير دائرية'],
+        ['أمثلة الجذور', '√25 = 5 · ∛(−27) = −3', '√2 · √13 · ∛5 · −∛10'],
+        ['ثوابت وأمثلة أخرى', '−12 · 2⅖ · 25% · 0', 'π ≈ 3.14159… · φ ≈ 1.61803…'],
+      ],
+    },
+    {
+      title: 'انتماء أمثلة مشهورة إلى المجموعات',
+      headers: ['العدد', 'القيمة', 'المجموعات التي ينتمي إليها'],
+      rows: [
+        ['|−4|', '4', 'N ، Z ، Q ، R'],
+        ['∛(−27)', '−3', 'Z ، Q ، R'],
+        ['0.3̄', '1/3', 'Q ، R'],
+        ['√11', '≈ 3.316…', 'Q\\ ، R'],
+        ['√(−10)', 'غير حقيقي', 'لا ينتمي إلى R'],
+      ],
+    },
+  ],
+  whyList: [
+    ['فخ الكسر العشري الدائر: هل 3.6̄ عدد غير نسبي؟', 'لا! لأنه يساوي الكسر 11/3، لذا فهو عدد نسبي (∈ Q).'],
+    ['حل 4x³ = −32 في Q\\', 'x³ = −8 ⇒ x = −2. وبما أن −2 عدد نسبي (∉ Q\\) تكون مجموعة الحل = ∅.'],
+    ['حل ½x² + 1 = −4 في R', 'x² = −10، ولا يوجد جذر تربيعي لعدد سالب في R، فتكون مجموعة الحل = ∅.'],
+    ['أوجد عدداً غير نسبي بين 0.3 و 0.6', 'نربّع الطرفين: 0.09 و 0.36، فنختار أي عدد ليس مربعاً كاملاً بينهما تحت الجذر مثل √0.2 أو √0.15.'],
+  ],
+});
+
+/* ---------- حالة المختبر التفاعلي ---------- */
+const ch_lab = { mode: 'sqrt', n: 11, g: null };
+function ch_renderLab(state) {
+  const g = ch_lab.g;
+  if (!g) return;
+  g.replaceChildren();
+
+  const isSqrt = state.mode === 'sqrt';
+  const n = Number(state.n);
+  const val = isSqrt ? Math.sqrt(n) : Math.cbrt(n);
+  const exact = isSqrt ? ch_isPerfSquare(n) : ch_isPerfCube(n);
+  const k = Math.floor(val + 1e-9);
+  const kNext = exact ? k : k + 1;
+  const loBound = isSqrt ? k * k : k * k * k;
+  const hiBound = isSqrt ? kNext * kNext : kNext * kNext * kNext;
+  const sym = isSqrt ? '√' : '∛';
+  const col = exact ? MC.nat : MC.irr;
+
+  // عنوان وبطاقة الحالة
+  T(g, `${sym}${n} ≈ ${exact ? Math.round(val) : val.toFixed(3)}`, { x: 800, y: 170, size: 68, fill: col, font: MATH, weight: 800, anchor: 'middle' });
+
+  const statusG = G(g, { x: 800, y: 232 });
+  mk('rect', { x: -230, y: -24, width: 460, height: 48, rx: 24, fill: col, 'fill-opacity': 0.16, stroke: col, 'stroke-width': 2.2 }, statusG);
+  T(statusG, exact ? `عدد نسبي صحيح (\u2066∈ Q ⊂ R\u2069)` : `عدد غير نسبي (\u2066∈ Q\\ ⊂ R\u2069)`, { x: 0, y: 8, size: 24, fill: col, weight: 800, anchor: 'middle' });
+
+  // بطاقة الحصر
+  const bG = G(g, { x: 800, y: 312 });
+  mk('rect', { x: -450, y: -36, width: 900, height: 72, rx: 18, fill: '#152238', stroke: '#32486d', 'stroke-width': 2 }, bG);
+  if (exact) {
+    T(bG, `لأن \u2066${n} = ${k}${isSqrt ? '²' : '³'}\u2069 فهو ${isSqrt ? 'مربع كامل' : 'مكعب كامل'}، وقيمته مضبوطة = \u2066${k}\u2069`, { x: 0, y: 9, size: 26, fill: COL.chalk, weight: 700, anchor: 'middle' });
+  } else {
+    const closer = (n - loBound) <= (hiBound - n) ? k : kNext;
+    T(bG, `\u2066${loBound} < ${n} < ${hiBound}\u2069  ⇒  \u2066${k} < ${sym}${n} < ${kNext}\u2069  (أقرب إلى \u2066${closer}\u2069)`, { x: 0, y: 9, size: 26, fill: COL.chalk, weight: 700, anchor: 'middle' });
+  }
+
+  // خط الأعداد المكبّر حول [k-1 .. k+2]
+  const lo = Math.max(0, k - 1);
+  const hi = Math.max(lo + 3, kNext + 1);
+  const x0 = 260, x1 = 1340, y = 475;
+  const toX = v => x0 + ((v - lo) / (hi - lo)) * (x1 - x0);
+
+  mk('line', { x1: x0 - 30, y1: y, x2: x1 + 30, y2: y, stroke: COL.chalk, 'stroke-width': 3.5 }, g);
+  mk('path', { d: `M${x1 + 16} ${y - 10}L${x1 + 34} ${y}L${x1 + 16} ${y + 10}`, fill: 'none', stroke: COL.chalk, 'stroke-width': 3.2 }, g);
+  mk('path', { d: `M${x0 - 16} ${y - 10}L${x0 - 34} ${y}L${x0 - 16} ${y + 10}`, fill: 'none', stroke: COL.chalk, 'stroke-width': 3.2 }, g);
+
+  if (!exact) {
+    mk('rect', { x: toX(k), y: y - 9, width: toX(kNext) - toX(k), height: 18, rx: 9, fill: MC.irr, 'fill-opacity': 0.25 }, g);
+  }
+  for (let v = lo; v <= hi; v++) {
+    const xv = toX(v);
+    mk('line', { x1: xv, y1: y - 14, x2: xv, y2: y + 14, stroke: COL.dim, 'stroke-width': 2.5 }, g);
+    T(g, String(v), { x: xv, y: y + 48, size: 26, fill: COL.chalk, font: MATH, anchor: 'middle' });
+    const pow = isSqrt ? v * v : v * v * v;
+    T(g, `${sym}${pow}`, { x: xv, y: y + 80, size: 20, fill: COL.dim, font: MATH, anchor: 'middle' });
+  }
+  // نقطة العدد الحالي
+  const px = toX(val);
+  mk('line', { x1: px, y1: y - 62, x2: px, y2: y - 12, stroke: col, 'stroke-width': 3, 'stroke-dasharray': '5 5' }, g);
+  mk('circle', { cx: px, cy: y, r: 15, fill: col, stroke: COL.board, 'stroke-width': 3 }, g);
+  T(g, `${sym}${n}`, { x: px, y: y - 74, size: 28, fill: col, font: MATH, weight: 800, anchor: 'middle' });
+}
+
+/* ---------- مشاهد الدرس الأول (14 مقطعاً) ---------- */
+const BEATS = [
+  /* 1. المقدمة */
+  ['intro', 'الأعداد الحقيقية', (m, D) => {
+    const p = panel(0);
+    // المستطيل الذهبي في الخلفية كرمز بصري
+    const gr = G(p, { x: 800, y: 455, o: 0 });
+    mk('rect', { x: -420, y: -250, width: 840, height: 500, rx: 16, fill: '#141f33', stroke: '#2c4166', 'stroke-width': 2.5 }, gr);
+    mk('line', { x1: 80, y1: -250, x2: 80, y2: 250, stroke: MC.rat, 'stroke-width': 2, 'stroke-dasharray': '8 7', 'stroke-opacity': 0.55 }, gr);
+    mk('path', { d: 'M -420 250 A 500 500 0 0 1 80 -250', fill: 'none', stroke: MC.int, 'stroke-width': 2.5, 'stroke-opacity': 0.5 }, gr);
+    mk('path', { d: 'M 80 -250 A 340 340 0 0 1 420 90', fill: 'none', stroke: MC.irr, 'stroke-width': 2.5, 'stroke-opacity': 0.55 }, gr);
+    show(gr, 0.05, 0.65);
+
+    ch_pill(p, 'الوحدة الأولى · الدرس 1-1', 800, 260, 290, MC.int, 0.1, 21);
+    ch_tx(p, 'الأعداد الحقيقية', 800, 385, 0.2, { size: 78, fill: COL.chalk, weight: 800 });
+    ch_tx(p, 'Real Numbers  (R = Q ∪ Q\\)', 800, 452, 0.35, { size: 32, fill: MC.rat, weight: 700 });
+    ch_tx(p, 'من الأعداد النسبية إلى الجذور غير النسبية والنسبة الذهبية φ', 800, 560, m('sub'), { size: 28, fill: COL.dim, weight: 600 });
+  }],
+
+  /* 2. الأعداد النسبية */
+  ['rational', 'الأعداد النسبية (Q)', (m, D) => {
+    const p = panel(0);
+    ch_tx(p, 'الأعداد النسبية (Q): كل عدد يُكتب على صورة  a / b  (b ≠ 0)', 800, 96, 0.1, { size: 34, fill: MC.rat });
+
+    const items = [
+      { key: 'c1', x: 1180, y: 270, left: ['−12'], right: [F('−12', '1')], col: MC.int },
+      { key: 'c2', x: 800,  y: 270, left: [R('25')], right: ['5 = ', F('5', '1')], col: MC.nat },
+      { key: 'c3', x: 420,  y: 270, left: [R('−27', 3)], right: ['−3 = ', F('−3', '1')], col: MC.int },
+      { key: 'c4', x: 1180, y: 505, left: ['2', F('2', '5')], right: [F('12', '5')], col: MC.rat },
+      { key: 'c5', x: 800,  y: 505, left: ['0.125'], right: [F('1', '8')], col: MC.rat },
+      { key: 'c6', x: 420,  y: 505, left: ['3.6̄'], right: [F('11', '3')], col: MC.nat },
+    ];
+    items.forEach(it => {
+      const g = ch_card(p, it.x, it.y, 330, 175, it.col, m(it.key) - 0.15);
+      M(g, it.left, { x: 0, y: -32, size: 42, fill: COL.chalk, anchor: 'middle' });
+      T(g, '⇓', { x: 0, y: 12, size: 28, fill: it.col, anchor: 'middle' });
+      M(g, it.right, { x: 0, y: 60, size: 40, fill: it.col, anchor: 'middle' });
+    });
+    ch_pill(p, 'كلها تنتمي إلى مجموعة الأعداد النسبية Q', 800, 668, 490, MC.rat, m('c6') + 0.5, 22);
+  }],
+
+  /* 3. الأعداد غير النسبية */
+  ['irrational', 'الأعداد غير النسبية (Q\\)', (m, D) => {
+    const p = panel(0);
+    ch_tx(p, 'الأعداد غير النسبية (Q\\)', 800, 96, 0.1, { size: 40, fill: MC.irr });
+    ch_tx(p, 'عشرية غير منتهية وغير دائرة — لا تُكتب كسر a / b', 800, 148, m('s1'), { size: 26, fill: COL.dim, weight: 600 });
+
+    const g1 = ch_card(p, 1180, 345, 340, 260, MC.irr, m('s2'));
+    ch_pill(g1, 'جذر تربيعي غير كامل', 0, -90, 250, MC.irr, m('s2') + 0.05, 19);
+    M(g1, [R('2')], { x: 0, y: -8, size: 54, fill: COL.chalk, anchor: 'middle' });
+    T(g1, '≈ 1.41421356…', { x: 0, y: 42, size: 24, fill: MC.irr, font: MATH, anchor: 'middle' });
+    M(g1, [R('13'), '   ،   ', R('7')], { x: 0, y: 98, size: 34, fill: COL.dim, anchor: 'middle' });
+
+    const g2 = ch_card(p, 800, 345, 340, 260, MC.irr, m('s3'));
+    ch_pill(g2, 'جذر تكعيبي غير كامل', 0, -90, 250, MC.irr, m('s3') + 0.05, 19);
+    M(g2, [R('5', 3)], { x: 0, y: -8, size: 54, fill: COL.chalk, anchor: 'middle' });
+    T(g2, '≈ 1.70997595…', { x: 0, y: 42, size: 24, fill: MC.irr, font: MATH, anchor: 'middle' });
+    M(g2, ['−', R('10', 3)], { x: 0, y: 98, size: 34, fill: COL.dim, anchor: 'middle' });
+
+    const g3 = ch_card(p, 420, 345, 340, 260, MC.rat, m('s4'));
+    ch_pill(g3, 'ثوابت غير جذرية', 0, -90, 220, MC.rat, m('s4') + 0.05, 19);
+    T(g3, 'π ≈ 3.14159…', { x: 0, y: -12, size: 30, fill: COL.chalk, font: MATH, anchor: 'middle' });
+    T(g3, 'محيط الدائرة ÷ قطرها', { x: 0, y: 24, size: 19, fill: COL.dim, anchor: 'middle' });
+    T(g3, 'φ ≈ 1.61803…', { x: 0, y: 72, size: 30, fill: MC.rat, font: MATH, anchor: 'middle' });
+    T(g3, 'النسبة الذهبية (الموناليزا)', { x: 0, y: 106, size: 19, fill: COL.dim, anchor: 'middle' });
+
+    ch_pill(p, 'ليست كل الأعداد غير النسبية جذوراً!', 800, 560, 440, MC.bad, m('s4') + 0.55, 22);
+  }],
+
+  /* 4. اختبار سريع 1 (الإجابة الصحيحة عند index = 2) */
+  ['q1', 'تحقق سريع: نسبي أم غير نسبي؟', () => {
+    const p = panel(0);
+    ch_tx(p, 'اختبار سريع — أي الأعداد غير نسبي؟', 800, 120, 0.1, { size: 38, fill: MC.int });
+    const g = ch_card(p, 800, 310, 720, 200, '#2c4166', 0.2);
+    T(g, 'تذكّر: العدد النسبي يقبل الكتابة على صورة كسر a / b', { x: 0, y: -22, size: 28, fill: COL.chalk, anchor: 'middle' });
+    T(g, 'والجذور الكاملة والكسور الدائرة أعداد نسبية!', { x: 0, y: 36, size: 25, fill: MC.rat, anchor: 'middle' });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'q1-irr',
+      prompt: ['أي من الأعداد التالية يُعد عدداً غير نسبي (\u2066∈ Q\\\u2069)؟'],
+      build: choice(
+        [
+          ['\u20663.6̄\u2069 (كسر عشري دائر)'],
+          ['\u2066∛(−125)\u2069'],
+          ['\u2066√5\u2069'],
+          ['\u2066√25\u2069'],
+        ],
+        2,
+        'ممتاز! العدد 5 ليس مربعاً كاملاً، لذا فإن \u2066√5\u2069 غير منتهٍ وغير دائر وهو عدد غير نسبي.',
+        [
+          'انتبه: الكسر العشري الدائر \u20663.6̄\u2069 يساوي الكسر \u206611/3\u2069 فهو عدد نسبي.',
+          '\u2066∛(−125) = −5\u2069 وهو عدد صحيح نسبي.',
+          null,
+          '\u2066√25 = 5\u2069 وهو عدد طبيعي نسبي.',
+        ]
+      ),
+    }], done, 'اختبار سريع'),
+  }],
+
+  /* 5. تقدير الجذر التربيعي على خط الأعداد */
+  ['est_sqrt', 'تقدير √11 على خط الأعداد', (m, D) => {
+    const p = panel(0);
+    ch_tx(p, 'مثال: تقدير قيمة  √11  وتحديد موقعها على خط الأعداد', 800, 96, 0.1, { size: 35, fill: MC.int });
+
+    const c1 = ch_card(p, 1140, 235, 500, 120, MC.rat, m('b1'));
+    M(c1, ['9  <  11  <  16'], { x: 0, y: 12, size: 44, fill: MC.rat, anchor: 'middle' });
+    T(c1, '1) نحصره بين مربعين كاملين', { x: 0, y: -32, size: 22, fill: COL.dim, anchor: 'middle' });
+
+    const c2 = ch_card(p, 460, 235, 500, 120, MC.irr, m('b2'));
+    M(c2, ['3  <  ', R('11'), '  <  4'], { x: 0, y: 14, size: 44, fill: MC.irr, anchor: 'middle' });
+    T(c2, '2) نأخذ الجذر التربيعي للأطراف', { x: 0, y: -32, size: 22, fill: COL.dim, anchor: 'middle' });
+
+    const toX = ch_numLine(p, 2, 5, 800, 505, 980, m('b3') - 0.15, { step: 0.5 });
+    const pt = G(p, { x: toX(3.317), y: 505, o: 0, s: 0.4 });
+    mk('circle', { r: 15, fill: MC.irr, stroke: COL.board, 'stroke-width': 3 }, pt);
+    M(pt, [R('11'), ' ≈ 3.3'], { x: 0, y: -36, size: 34, fill: MC.irr, anchor: 'middle' });
+    tw(pt, { o: 1, s: 1 }, m('b3') + 0.35, 0.5, back);
+
+    ch_pill(p, '11 أقرب إلى 9 من 16  ⇒  √11 أقرب إلى 3', 800, 645, 560, MC.nat, m('b3') + 0.7, 22);
+  }],
+
+  /* 6. تقدير الجذر التكعيبي والنسبة الذهبية */
+  ['est_cbrt', 'تقدير ∛20 والنسبة الذهبية φ', (m, D) => {
+    const p = panel(0);
+    ch_tx(p, 'تقدير الجذر التكعيبي والنسبة الذهبية', 800, 96, 0.1, { size: 36, fill: MC.int });
+
+    // ∛20
+    const left = ch_card(p, 1130, 355, 620, 350, MC.irr, m('c1') - 0.1);
+    T(left, 'تقدير  ∛20  بين مكعبين كاملين', { x: 0, y: -125, size: 26, fill: MC.irr, anchor: 'middle' });
+    M(left, ['8  <  20  <  27'], { x: 0, y: -56, size: 42, fill: COL.chalk, anchor: 'middle' });
+    M(left, ['2  <  ', R('20', 3), '  <  3'], { x: 0, y: 12, size: 44, fill: MC.irr, anchor: 'middle' });
+    ch_pill(left, '20 أقرب إلى 27  ⇒  ∛20 ≈ 2.7', 0, 102, 410, MC.irr, m('c1') + 0.6, 21);
+
+    // النسبة الذهبية
+    const right = ch_card(p, 470, 355, 620, 350, MC.rat, m('c2'));
+    T(right, 'تقدير النسبة الذهبية في المستطيل الذهبي', { x: 0, y: -125, size: 26, fill: MC.rat, anchor: 'middle' });
+    M(right, ['φ = ', F(['1 + ', R('5')], '2')], { x: 0, y: -42, size: 46, fill: COL.chalk, anchor: 'middle' });
+    T(right, '4 < 5 < 9  ⇒  √5 أقرب إلى 2', { x: 0, y: 34, size: 24, fill: COL.dim, anchor: 'middle' });
+    show(M(right, ['φ ≈ ', F('1 + 2', '2'), ' = 1.5'], { x: 0, y: 108, size: 42, fill: MC.rat, anchor: 'middle', o: 0 }), m('c3'), 0.55);
+  }],
+
+  /* 7. مخطط فن للأعداد الحقيقية */
+  ['venn_real', 'خريطة الأعداد الحقيقية (R)', (m, D) => {
+    const p = panel(0);
+    ch_tx(p, 'مجموعة الأعداد الحقيقية:  R = Q ∪ Q\\   |   Q ∩ Q\\ = ∅', 800, 74, 0.1, { size: 33, fill: COL.chalk });
+
+    // دوائر متداخلة مخصصة للدرس الأول (N ⊂ Z ⊂ Q ⊂ R و Q\ منفصلة)
+    const addRing = (cx, cy, rx, ry, col, label, lx, ly, t0, sw = 3.2) => {
+      const g = G(p, { o: 0 });
+      mk('ellipse', { cx, cy, rx, ry, fill: col, 'fill-opacity': 0.12, stroke: col, 'stroke-width': sw }, g);
+      T(g, label, { x: lx, y: ly, size: 26, fill: col, weight: 800, anchor: 'middle' });
+      show(g, t0, 0.5);
+      return g;
+    };
+
+    addRing(800, 415, 610, 265, MC.real, 'R  الأعداد الحقيقية', 800, 195, m('r1') - 0.1);
+    addRing(985, 440, 355, 195, MC.rat, 'Q  النسبية', 985, 290, m('r1') + 0.25);
+    addRing(985, 462, 245, 140, MC.int, 'Z  الصحيحة', 985, 362, m('r1') + 0.65);
+    addRing(985, 488, 130, 86, MC.nat, 'N  الطبيعية', 985, 456, m('r1') + 1.0);
+    T(p, '0, 1, 2, |−4|', { x: 985, y: 504, size: 22, fill: MC.nat, font: MATH, anchor: 'middle', o: 0 });
+    show(p.lastChild, m('r1') + 1.2, 0.4);
+
+    addRing(410, 445, 175, 170, MC.irr, 'Q\\ غير النسبية', 410, 332, m('r2'));
+    show(M(p, [R('2'), '   ', R('5', 3)], { x: 410, y: 440, size: 34, fill: MC.irr, anchor: 'middle', o: 0 }), m('r2') + 0.35, 0.45);
+    show(T(p, 'π   ،   φ', { x: 410, y: 508, size: 30, fill: MC.irr, font: MATH, anchor: 'middle', o: 0 }), m('r2') + 0.55, 0.45);
+
+    ch_pill(p, 'R = Q ∪ Q\\   |   Q ∩ Q\\ = ∅', 800, 725, 420, MC.int, m('r3'), 22);
+    ch_pill(p, 'تنبيه: √(−1) ∉ R (لا يوجد جذر تربيعي لسالب)', 800, 780, 560, MC.bad, m('r4'), 20);
+  }],
+
+  /* 8. اختبار سريع 2: تصنيف الأعداد (Grid مستوحى من نشاط الكتاب) */
+  ['q2', 'تحدي خريطة الأعداد', () => {
+    const p = panel(0);
+    ch_tx(p, 'نشاط: تحدي خريطة الأعداد', 800, 118, 0.1, { size: 38, fill: MC.rat });
+    ch_tx(p, 'صنّف كل عدد إلى مجموعته الدقيقة', 800, 170, 0.25, { size: 26, fill: COL.dim, weight: 600 });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'q2-map',
+      prompt: ['صنّف كل عدد إلى المجموعة المناسبة له:'],
+      build: grid(
+        [
+          { key: 'q', label: 'نسبي Q' },
+          { key: 'irr', label: 'غير نسبي Q\\' },
+          { key: 'nr', label: 'غير حقيقي ∉ R' },
+        ],
+        [
+          { parts: ['\u2066√7\u2069'], ans: ['irr'], why: '7 ليس مربعاً كاملاً، إذن √7 ∈ Q\\.' },
+          { parts: ['\u2066−√9\u2069'], ans: ['q'], why: '−√9 = −3 وهو عدد صحيح نسبي.' },
+          { parts: ['\u20660.3̄\u2069'], ans: ['q'], why: 'الكسر العشري الدائر 0.3̄ = 1/3 ∈ Q.' },
+          { parts: ['\u2066√(−4)\u2069'], ans: ['nr'], why: 'لا يوجد جذر تربيعي لعدد سالب في R.' },
+        ],
+        'أحسنت! أتقنت خريطة الأعداد الحقيقية.'
+      ),
+    }], done, 'تحدي خريطة الأعداد'),
+  }],
+
+  /* 9. حل المعادلات في Q\ و R */
+  ['equations', 'صائد الحلول: حل المعادلات', (m, D) => {
+    const p = panel(0);
+    ch_tx(p, 'صائد الحلول — انتبه دائماً لمجموعة التعويض!', 800, 88, 0.1, { size: 36, fill: MC.int });
+
+    ch_examCard(p, 1150, 275, 620, 185, 'في Q\\', 'x² − 3 = 2  ⇒  x² = 5  ⇒  x = ±√5', 'كلاهما غير نسبي ⇒ م.ح = { √5 , −√5 }', MC.nat, m('e1'));
+    ch_examCard(p, 450,  275, 620, 185, 'في Q\\', '4x³ = −32  ⇒  x³ = −8  ⇒  x = −2', '−2 عدد نسبي (∉ Q\\) ⇒ م.ح = ∅', MC.bad, m('e2'));
+    ch_examCard(p, 1150, 505, 620, 185, 'في R', '½x² + 1 = −4  ⇒  x² = −10', 'لا يوجد جذر تربيعي لسالب ⇒ م.ح = ∅', MC.bad, m('e3'));
+    ch_examCard(p, 450,  505, 620, 185, 'في R', '5x³ − 1 = 4x³ + 8  ⇒  x³ = 9', 'x = ∛9 ∈ R ⇒ م.ح = { ∛9 }', MC.irr, m('e4'));
+  }],
+
+  /* 10. أفكار وأفخاخ الامتحان */
+  ['why_apply', 'أفكار وأفخاخ الامتحان', (m, D) => {
+    const p = panel(0);
+    ch_tx(p, 'أشهر 4 أفخاخ في امتحانات الدرس الأول', 800, 88, 0.1, { size: 36, fill: MC.rat });
+
+    ch_examCard(p, 1150, 275, 620, 185, 'فخ 1', 'هل الكسر الدائر 3.6̄ غير نسبي؟', 'لا! لأنه = 11/3، فهو عدد نسبي (∈ Q).', MC.rat, m('t1'));
+    ch_examCard(p, 450,  275, 620, 185, 'فخ 2', 'الجذر التربيعي والتكعيبي للسالب', '√(−a) ∉ R دائماً، بينما ∛(−a) ∈ R موجود.', MC.bad, m('t2'));
+    ch_examCard(p, 1150, 505, 620, 185, 'فخ 3', 'راقب مجموعة التعويض في المعادلة', 'العدد −2 حلّ مقبول في R لكنه مرفوض في Q\\.', MC.int, m('t3'));
+    ch_examCard(p, 450,  505, 620, 185, 'سؤال ذكي', 'عدد غير نسبي بين 0.3 و 0.6؟', 'ربّع الطرفين (0.09 و 0.36) ثم اختر √0.2 مثلاً.', MC.nat, m('t4'));
+  }],
+
+  /* 11. المختبر التفاعلي: خط الأعداد ومُقارِب الجذور */
+  ['lab', 'مختبر خط الأعداد والجذور', () => {
+    const p = panel(0);
+    ch_tx(p, 'مختبر خط الأعداد ومُقارِب الجذور', 800, 86, 0.1, { size: 34, fill: MC.int });
+    ch_lab.g = G(p);
+    ch_renderLab(ch_lab);
+  }, {
+    ask: BOOK_STUDY.labAsk({
+      title: 'مختبر خط الأعداد ومُقارِب الجذور',
+      prompt: 'بدّل بين الجذر التربيعي والتكعيبي وحرّك قيمة العدد لملاحظة موقعه وهل هو نسبي أم غير نسبي.',
+      initial: { mode: 'sqrt', n: 11 },
+      controls: [
+        {
+          type: 'pills', key: 'mode', label: 'النوع:', options: [
+            ['sqrt', 'جذر تربيعي √n', MC.int],
+            ['cbrt', 'جذر تكعيبي ∛n', MC.irr],
+          ],
+        },
+        { type: 'range', key: 'n', label: 'العدد n:', min: 1, max: 64, step: 1, unit: '' },
+      ],
+      readout: s => {
+        const isSqrt = s.mode === 'sqrt';
+        const n = Number(s.n);
+        const val = isSqrt ? Math.sqrt(n) : Math.cbrt(n);
+        const exact = isSqrt ? ch_isPerfSquare(n) : ch_isPerfCube(n);
+        const sym = isSqrt ? '√' : '∛';
+        return `\u2066${sym}${n} ≈ ${exact ? Math.round(val) : val.toFixed(3)}\u2069 — ${exact ? 'نسبي (Q)' : 'غير نسبي (Q\\)'}`;
+      },
+      onChange: s => {
+        ch_lab.mode = s.mode;
+        ch_lab.n = s.n;
+        ch_renderLab(ch_lab);
+      },
+      onLock: () => { ch_lab.g = null; },
+    }),
+  }],
+
+  /* 12. الملخص */
+  ['wrap', 'ملخص الدرس', (m, D) => {
+    const p = panel(0);
+    ch_tx(p, 'أهم 4 قواعد تتذكّرها من الدرس الأول', 800, 92, 0.1, { size: 36, fill: MC.nat });
+    const rows = [
+      ['w1', '1', 'النسبي يُكتب كسر a / b (منتهٍ أو دائر) · غير النسبي غير منتهٍ وغير دائر', MC.rat, 215],
+      ['w2', '2', 'الأعداد الحقيقية: R = Q ∪ Q\\  بينما  Q ∩ Q\\ = ∅', MC.int, 345],
+      ['w3', '3', 'لتقدير الجذر: احصره بين مربعين أو مكعبين كاملين متتاليين', MC.irr, 475],
+      ['w4', '4', 'في حل المعادلات: تحقق من مجموعة التعويض، ولا جذر تربيعياً لسالب في R', MC.nat, 605],
+    ];
+    rows.forEach(([mkKey, num, txt, col, y]) => {
+      const g = ch_card(p, 800, y, 1220, 98, col, m(mkKey));
+      mk('circle', { cx: 540, cy: 0, r: 27, fill: col, 'fill-opacity': 0.22, stroke: col, 'stroke-width': 2.2 }, g);
+      T(g, num, { x: 540, y: 9, size: 26, fill: col, font: MATH, weight: 800, anchor: 'middle' });
+      T(g, txt, { x: 485, y: 9, size: 25, fill: COL.chalk, weight: 700, anchor: 'end' });
+    });
+  }],
+
+  /* 13. التقييم الختامي (6 أسئلة بتوزيع متوازن 1, 3, 0, 2, 1, 3 + خلط عشوائي وقت العرض) */
+  ['final1', 'تقييم الدرس الأول', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      {
+        id: 'f1-irr',
+        prompt: ['أي من الأعداد التالية عدد غير نسبي؟'],
+        build: choice(
+          [
+            ['\u20660.125\u2069'],
+            ['\u2066√13\u2069'],
+            ['\u2066−√121\u2069'],
+            ['\u2066∛(−27)\u2069'],
+          ],
+          1,
+          'صحيح! العدد 13 ليس مربعاً كاملاً، لذا فجذره التربيعي غير نسبي.',
+          [
+            '\u20660.125 = 1/8\u2069 فهو كسر عشري منتهٍ نسبي.',
+            null,
+            '\u2066−√121 = −11\u2069 وهو عدد صحيح نسبي.',
+            '\u2066∛(−27) = −3\u2069 وهو عدد صحيح نسبي.',
+          ]
+        ),
+      },
+      {
+        id: 'f2-bound',
+        prompt: ['يقع العدد غير النسبي \u2066√11\u2069 بين أي عددين صحيحين متتاليين؟'],
+        build: choice(
+          [
+            ['1 و 2'],
+            ['2 و 3'],
+            ['4 و 5'],
+            ['3 و 4'],
+          ],
+          3,
+          'ممتاز! لأن \u20669 < 11 < 16\u2069 بأخذ الجذر نجد \u20663 < √11 < 4\u2069.',
+          [
+            '\u20661²=1\u2069 و \u20662²=4\u2069 وكلاهما أصغر بكثير من 11.',
+            '\u20662²=4\u2069 و \u20663²=9\u2069 وكلاهما أصغر من 11.',
+            '\u20664²=16\u2069 و \u20665²=25\u2069 وكلاهما أكبر من 11.',
+            null,
+          ]
+        ),
+      },
+      {
+        id: 'f3-inter',
+        prompt: ['ما ناتج تقاطع مجموعة الأعداد النسبية وغير النسبية (\u2066Q ∩ Q\\\u2069)؟'],
+        build: choice(
+          [
+            ['\u2066∅\u2069 (المجموعة الخالية)'],
+            ['\u2066R\u2069'],
+            ['\u2066{0}\u2069'],
+            ['\u2066Z\u2069'],
+          ],
+          0,
+          'أحسنت! لا يمكن لأي عدد أن يكون نسبياً وغير نسبي في نفس الوقت، لذا تقاطعهما \u2066∅\u2069.',
+          [
+            null,
+            '\u2066R\u2069 هي الاتحاد (\u2066Q ∪ Q\\\u2069) وليس التقاطع.',
+            'الصفر عدد نسبي فقط (\u20660 ∈ Q\u2069 و \u20660 ∉ Q\\\u2069).',
+            'الأعداد الصحيحة كلها نسبية ولا تشترك مع \u2066Q\\\u2069.',
+          ]
+        ),
+      },
+      {
+        id: 'f4-eq-q',
+        prompt: ['ما مجموعة حل المعادلة \u20664x³ = −32\u2069 إذا كانت مجموعة التعويض هي \u2066Q\\\u2069؟'],
+        build: choice(
+          [
+            ['\u2066{−2}\u2069'],
+            ['\u2066{2}\u2069'],
+            ['\u2066∅\u2069'],
+            ['\u2066{−8}\u2069'],
+          ],
+          2,
+          'رائع! لأن \u2066x = −2\u2069 عدد نسبي لا ينتمي إلى \u2066Q\\\u2069، فتكون مجموعة الحل \u2066∅\u2069.',
+          [
+            'العدد −2 يحقق المعادلة لكنه عدد نسبي وليس في \u2066Q\\\u2069!',
+            'التعويض بـ 2 يعطي \u2066+32\u2069 وليس \u2066−32\u2069.',
+            null,
+            '\u2066−8\u2069 هي قيمة \u2066x³\u2069 قبل أخذ الجذر التكعيبي.',
+          ]
+        ),
+      },
+      {
+        id: 'f5-neg-sqrt',
+        prompt: ['ما مجموعة حل المعادلة \u2066½x² + 1 = −4\u2069 في \u2066R\u2069؟'],
+        build: choice(
+          [
+            ['\u2066{√10 , −√10}\u2069'],
+            ['\u2066∅\u2069'],
+            ['\u2066{−10}\u2069'],
+            ['\u2066{√5}\u2069'],
+          ],
+          1,
+          'ممتاز! نصل إلى \u2066x² = −10\u2069، ولا يوجد جذر تربيعي لعدد سالب في \u2066R\u2069.',
+          [
+            'مربع \u2066±√10\u2069 يساوي \u2066+10\u2069 وليس \u2066−10\u2069.',
+            null,
+            '\u2066(−10)² = +100\u2069 ولا يحقق المعادلة.',
+            'بالتعويض نجد الناتج موجباً وليس سالباً.',
+          ]
+        ),
+      },
+      {
+        id: 'f6-cbrt',
+        prompt: ['أوجد أقرب عدد صحيح للعدد غير النسبي \u2066∛20\u2069:'],
+        build: choice(
+          [
+            ['2'],
+            ['4'],
+            ['1'],
+            ['3'],
+          ],
+          3,
+          'ممتاز! لأن \u20668 < 20 < 27\u2069 و20 أقرب إلى 27 منها إلى 8، فإن \u2066∛20\u2069 أقرب إلى 3.',
+          [
+            '20 أقرب إلى 27 (الفرق 7) منه إلى 8 (الفرق 12).',
+            '\u20664³ = 64\u2069 وهو أكبر بكثير من 20.',
+            '\u20661³ = 1\u2069 وهو أصغر بكثير من 20.',
+            null,
+          ]
+        ),
+      },
+    ], done, 'تقييم الدرس الأول'),
+  }],
+
+  /* 14. بطاقة النهاية والنتيجة */
+  ['finish', 'نهاية الدرس', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+if (window.VOICE_PICK) window.VOICE_PICK.apply(CHAPTER);
+boot();
+</script>
+</body>
+</html>
