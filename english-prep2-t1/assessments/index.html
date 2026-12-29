@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-book-slug="english-prep2-t1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assessments, Exams &amp; Study Plan | Grade 8 English</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1412'/%3E%3Cpath d='M16 18h14c6 0 10 4 10 10v20H24c-4 0-8-3-8-8V18z' fill='none' stroke='%2334d399' stroke-width='4'/%3E%3Cpath d='M48 18H34c-4 0-6 3-6 7v23h12c4 0 8-3 8-8V18z' fill='none' stroke='%23fbbf24' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lib/student-card.css">
+<style>
+  :root {
+    --bg: #0a1412; --card: #0f1d1b; --panel: #162926; --edge: #27443f;
+    --ink: #f2fbf8; --dim: #9ec0b8; --cy: #34d399; --gold: #fbbf24;
+    --mint: #38bdf8; --vio: #a78bfa; --bad: #fb7185; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Segoe UI", "Inter", system-ui, sans-serif; line-height: 1.6; }
+  .top { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 12px 18px; background: rgba(9,15,26,.94); border-bottom: 1px solid var(--edge); backdrop-filter: blur(8px); }
+  .top h1 { margin: 0; font-size: 18px; font-weight: 800; }
+  .top-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill-link { display: inline-flex; align-items: center; gap: 5px; padding: 6px 13px; border-radius: 999px; background: var(--panel); border: 1.5px solid var(--edge); color: var(--ink); text-decoration: none; font-size: 13.5px; font-weight: 700; }
+  .pill-link:hover { border-color: var(--cy); }
+  .pill-link.gold { border-color: var(--gold); color: #fde68a; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 14px 56px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .tab-btn { padding: 9px 16px; border-radius: 999px; background: var(--card); border: 1.5px solid var(--edge); color: var(--dim); font: 700 14px/1.3 inherit; cursor: pointer; }
+  .tab-btn.active { background: var(--cy); color: #06131c; border-color: var(--cy); }
+  .box { background: var(--card); border: 1.5px solid var(--edge); border-radius: 18px; padding: 18px; margin-bottom: 16px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+  select, input[type="number"] { background: var(--panel); color: var(--ink); border: 1.5px solid var(--edge); border-radius: 10px; padding: 7px 12px; font: 600 14px/1.3 inherit; }
+  .btn { padding: 8px 16px; border-radius: 999px; border: 1.5px solid transparent; font: 700 14px/1.3 inherit; cursor: pointer; }
+  .btn.cy { background: var(--cy); color: #06131c; }
+  .btn.gold { background: var(--gold); color: #090f1a; }
+  .btn.mint { background: var(--mint); color: #061a12; }
+  .btn.ghost { background: transparent; border-color: var(--edge); color: var(--ink); }
+  .btn.ghost.active { border-color: var(--gold); color: #fde68a; background: rgba(251,191,36,.14); }
+  .q-card { background: var(--panel); border: 1.5px solid var(--edge); border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; }
+  .q-stem { font-size: 16px; font-weight: 700; margin: 0 0 10px; }
+  .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; }
+  .opt-btn { padding: 10px 12px; border-radius: 10px; text-align: left; background: var(--card); border: 1.5px solid var(--edge); color: var(--ink); font: 600 14.5px/1.3 inherit; cursor: pointer; }
+  .opt-btn:hover:not(:disabled) { border-color: var(--cy); }
+  .opt-btn.good { background: rgba(16,185,129,.22); border-color: var(--mint); color: #a7f3d0; }
+  .opt-btn.bad { background: rgba(251,113,133,.18); border-color: var(--bad); color: #fecdd3; }
+  .exp { margin-top: 10px; padding: 9px 12px; border-radius: 10px; background: rgba(34,211,238,.12); border: 1px solid rgba(34,211,238,.35); color: #cffafe; font-size: 14px; }
+  details.study-sol { margin-top: 8px; }
+  details.study-sol summary { cursor: pointer; color: #fde68a; font-weight: 700; font-size: 14px; }
+  .score-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 12px 16px; border-radius: 12px; background: rgba(16,185,129,.12); border: 1.5px solid rgba(16,185,129,.4); margin-bottom: 14px; font-weight: 800; }
+  .tf-arena { text-align: center; padding: 24px 16px; }
+  .tf-stmt { font-size: 21px; font-weight: 800; margin: 16px 0 22px; }
+  .tf-btns { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+  .tf-btns button { min-width: 150px; padding: 14px 26px; font-size: 18px; }
+  .plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+  .day-card { background: var(--panel); border: 1.5px solid var(--edge); border-radius: 14px; padding: 12px 14px; }
+  .day-card h4 { margin: 0 0 8px; color: var(--gold); font-size: 15px; }
+  .day-item { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; font-size: 14px; }
+  table.bp { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14.5px; }
+  table.bp th, table.bp td { border: 1px solid var(--edge); padding: 9px 12px; text-align: left; }
+  table.bp th { background: var(--panel); color: var(--cy); }
+  .print-only { display: none; }
+  @media print {
+    body { background: #fff !important; color: #000 !important; }
+    .no-print, .top, .tabs, .controls { display: none !important; }
+    .box, .q-card { border-color: #999 !important; background: #fff !important; color: #000 !important; break-inside: avoid; }
+    .opt-btn { background: #fff !important; color: #000 !important; border-color: #999 !important; }
+    .print-only { display: block !important; color: #000 !important; }
+  }
+</style>
+</head>
+<body>
+<header class="top no-print">
+  <h1>📋 English Assessments &amp; Exams Hub — Grade 8</h1>
+  <div class="top-links">
+    <a class="pill-link" href="../index.html#contents">← Book Contents</a>
+    <a class="pill-link gold" href="../stickers/">✨ Exam Stickers</a>
+    <a class="pill-link" href="../../">📚 Bookshelf</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="tabs no-print" role="tablist">
+    <button class="tab-btn active" data-tab="weekly">📋 Weekly Assessments (A / B / C)</button>
+    <button class="tab-btn" data-tab="tf">⚡ True / False Speed</button>
+    <button class="tab-btn" data-tab="monthly">🗓️ Monthly Exams</button>
+    <button class="tab-btn" data-tab="final">🏆 Final Exam &amp; Blueprint</button>
+    <button class="tab-btn" data-tab="plan">📅 Study Plan</button>
+  </div>
+  <div id="view"></div>
+</main>
+
+<script src="assessments-data.js"></script>
+<script src="../lib/student-card.js"></script>
+<script>
+'use strict';
+(() => {
+  const DATA = window.ENG_ASSESS;
+  const VIEW = document.getElementById('view');
+  const PLAN_KEY = 'english-prep2-t1:study-plan-done';
+  let activeTab = 'weekly';
+
+  function shuffleWithAns(q) {
+    const arr = q.opts.map((text, idx) => ({ text, isRight: idx === q.ans }));
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  function renderQuizSet(container, title, questions, { mode = 'quiz', allowPrint = true, timerMin = 0 } = {}) {
+    const ph = document.createElement('div');
+    ph.className = 'print-only';
+    ph.innerHTML = `<h2 style="margin:0 0 8px;">${title}</h2><p style="margin:0 0 14px;">Computer &amp; ICT — Grade 8 (Term 1) | Name: .......................</p>`;
+    container.append(ph);
+
+    let score = 0, answered = 0;
+    const scoreBar = document.createElement('div');
+    scoreBar.className = 'score-bar no-print';
+    const scoreTxt = document.createElement('span');
+    const timerTxt = document.createElement('span');
+    const updateScore = () => { scoreTxt.textContent = `Score: ${score} / ${questions.length}  (Answered: ${answered})`; };
+    updateScore();
+    scoreBar.append(scoreTxt, timerTxt);
+
+    if (timerMin > 0 && mode === 'quiz') {
+      let left = timerMin * 60;
+      const tick = () => {
+        const m = Math.floor(left / 60), s = left % 60;
+        timerTxt.textContent = `⏱️ Time Left: ${m}:${String(s).padStart(2, '0')}`;
+        if (left > 0) left--;
+      };
+      tick();
+      const iv = setInterval(() => { if (!document.body.contains(timerTxt)) { clearInterval(iv); return; } tick(); }, 1000);
+    }
+    if (mode === 'quiz') container.append(scoreBar);
+
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = `${qi + 1}) ${q.q}`;
+      card.append(stem);
+
+      const optsWrap = document.createElement('div');
+      optsWrap.className = 'opts';
+      const ordered = mode === 'quiz' ? shuffleWithAns(q) : q.opts.map((t, i) => ({ text: t, isRight: i === q.ans }));
+      let done = false;
+      const expBox = document.createElement('div');
+      expBox.className = 'exp';
+      expBox.style.display = 'none';
+      expBox.textContent = `Explanation: ${q.exp}`;
+
+      ordered.forEach((o, oi) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'opt-btn';
+        b.textContent = `${['A', 'B', 'C', 'D'][oi] || oi + 1}) ${o.text}`;
+        if (mode === 'quiz') {
+          b.onclick = () => {
+            if (done) return;
+            done = true; answered++;
+            if (o.isRight) { score++; b.classList.add('good'); }
+            else {
+              b.classList.add('bad');
+              Array.from(optsWrap.children).forEach((el, k) => { if (ordered[k].isRight) el.classList.add('good'); });
+            }
+            Array.from(optsWrap.children).forEach(el => { el.disabled = true; });
+            expBox.style.display = 'block';
+            updateScore();
+          };
+        } else { b.disabled = true; }
+        optsWrap.append(b);
+      });
+      card.append(optsWrap);
+
+      if (mode === 'study') {
+        const det = document.createElement('details');
+        det.className = 'study-sol';
+        const sum = document.createElement('summary');
+        sum.textContent = '👀 Show Solution · Try Solving First';
+        const ansLine = document.createElement('div');
+        ansLine.className = 'exp';
+        ansLine.textContent = `Answer: ${q.opts[q.ans]} — ${q.exp}`;
+        det.append(sum, ansLine);
+        card.append(det);
+      } else { card.append(expBox); }
+      container.append(card);
+    });
+
+    if (allowPrint) {
+      const pk = document.createElement('div');
+      pk.className = 'print-only';
+      pk.style.marginTop = '18px';
+      const hr = document.createElement('hr');
+      const h3 = document.createElement('h3');
+      h3.textContent = 'Answer Key';
+      const ol = document.createElement('ol');
+      questions.forEach(q => {
+        const li = document.createElement('li');
+        const b = document.createElement('b');
+        b.textContent = q.opts[q.ans];
+        li.append(b, document.createTextNode(' — ' + q.exp));
+        ol.append(li);
+      });
+      pk.append(hr, h3, ol);
+      container.append(pk);
+    }
+  }
+
+  let wIdx = 0, wForm = 'A', wMode = 'quiz';
+  function renderWeekly() {
+    VIEW.replaceChildren();
+    const box = document.createElement('div'); box.className = 'box';
+    const ctrl = document.createElement('div'); ctrl.className = 'controls no-print';
+
+    const sel = document.createElement('select');
+    DATA.weekly.forEach((w, i) => {
+      const opt = document.createElement('option'); opt.value = i; opt.textContent = `Week ${w.week}: ${w.topic}`;
+      if (i === wIdx) opt.selected = true;
+      sel.append(opt);
+    });
+    sel.onchange = () => { wIdx = Number(sel.value); renderWeekly(); };
+    ctrl.append(sel);
+
+    ['A', 'B', 'C'].forEach(f => {
+      const b = document.createElement('button');
+      b.className = 'btn ghost' + (wForm === f ? ' active' : '');
+      b.textContent = `Form ${f}`;
+      b.onclick = () => { wForm = f; renderWeekly(); };
+      ctrl.append(b);
+    });
+
+    const mQuiz = document.createElement('button');
+    mQuiz.className = 'btn ' + (wMode === 'quiz' ? 'cy' : 'ghost');
+    mQuiz.textContent = 'Quiz Mode';
+    mQuiz.onclick = () => { wMode = 'quiz'; renderWeekly(); };
+
+    const mStudy = document.createElement('button');
+    mStudy.className = 'btn ' + (wMode === 'study' ? 'gold' : 'ghost');
+    mStudy.textContent = 'Study Mode (Show Solution)';
+    mStudy.onclick = () => { wMode = 'study'; renderWeekly(); };
+
+    const pr = document.createElement('button');
+    pr.className = 'btn mint';
+    pr.textContent = '🖨️ Print / PDF + Answer Key';
+    pr.onclick = () => window.print();
+
+    ctrl.append(mQuiz, mStudy, pr);
+    box.append(ctrl);
+
+    const wk = DATA.weekly[wIdx];
+    renderQuizSet(box, `Week ${wk.week} — ${wk.topic} (Form ${wForm})`, wk.forms[wForm], { mode: wMode });
+    VIEW.append(box);
+  }
+
+  let tfUnit = 0, tfList = [], tfPos = 0, tfScore = 0, tfStreak = 0;
+  function startTF(unit) {
+    tfUnit = unit;
+    tfList = DATA.trueFalse.filter(x => unit === 0 || x.unit === unit).slice();
+    for (let i = tfList.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [tfList[i], tfList[j]] = [tfList[j], tfList[i]]; }
+    tfPos = 0; tfScore = 0; tfStreak = 0;
+    renderTF();
+  }
+  function renderTF() {
+    if (!tfList.length) { startTF(0); return; }
+    VIEW.replaceChildren();
+    const box = document.createElement('div'); box.className = 'box';
+    const ctrl = document.createElement('div'); ctrl.className = 'controls';
+    [{ u: 0, lbl: 'All Units (32)' }, { u: 1, lbl: 'Unit 1 (16)' }, { u: 2, lbl: 'Unit 2 (16)' }].forEach(it => {
+      const b = document.createElement('button');
+      b.className = 'btn ghost' + (tfUnit === it.u ? ' active' : '');
+      b.textContent = it.lbl;
+      b.onclick = () => startTF(it.u);
+      ctrl.append(b);
+    });
+    box.append(ctrl);
+
+    const arena = document.createElement('div'); arena.className = 'tf-arena';
+    if (tfPos >= tfList.length) {
+      arena.innerHTML = `<h2>🎉 Round Complete!</h2><p style="font-size:22px;font-weight:800;color:var(--mint);">Score: ${tfScore} / ${tfList.length}</p>`;
+      const r = document.createElement('button'); r.className = 'btn cy'; r.textContent = '🔄 Play Again';
+      r.onclick = () => startTF(tfUnit);
+      arena.append(r);
+    } else {
+      const cur = tfList[tfPos];
+      arena.innerHTML = `<div class="score-bar" style="justify-content:center;gap:24px;"><span>Card ${tfPos + 1} / ${tfList.length}</span><span>Score: ${tfScore}</span><span>🔥 Streak: ${tfStreak}</span></div><div class="tf-stmt">${cur.q}</div>`;
+      const btns = document.createElement('div'); btns.className = 'tf-btns';
+      const fb = document.createElement('div'); fb.style.marginTop = '18px';
+      const answer = val => {
+        Array.from(btns.children).forEach(x => x.disabled = true);
+        const ok = val === cur.ans;
+        if (ok) { tfScore++; tfStreak++; } else { tfStreak = 0; }
+        fb.innerHTML = `<div class="exp" style="border-color:${ok ? 'var(--mint)' : 'var(--bad)'};"><b>${ok ? '✅ Correct!' : '❌ Incorrect!'}</b> ${cur.exp}</div>`;
+        const nx = document.createElement('button'); nx.className = 'btn cy'; nx.style.marginTop = '12px'; nx.textContent = 'Next →';
+        nx.onclick = () => { tfPos++; renderTF(); };
+        fb.append(nx);
+      };
+      const bT = document.createElement('button'); bT.className = 'btn mint'; bT.textContent = '✔ True'; bT.onclick = () => answer(true);
+      const bF = document.createElement('button'); bF.className = 'btn ghost'; bF.style.borderColor = 'var(--bad)'; bF.textContent = '✖ False'; bF.onclick = () => answer(false);
+      btns.append(bT, bF);
+      arena.append(btns, fb);
+    }
+    box.append(arena);
+    VIEW.append(box);
+  }
+
+  let mIdx = 0;
+  function renderMonthly() {
+    VIEW.replaceChildren();
+    const box = document.createElement('div'); box.className = 'box';
+    const ctrl = document.createElement('div'); ctrl.className = 'controls no-print';
+    DATA.monthly.forEach((m, i) => {
+      const b = document.createElement('button');
+      b.className = 'btn ghost' + (mIdx === i ? ' active' : '');
+      b.textContent = m.title;
+      b.onclick = () => { mIdx = i; renderMonthly(); };
+      ctrl.append(b);
+    });
+    const pr = document.createElement('button'); pr.className = 'btn mint'; pr.textContent = '🖨️ Print Exam'; pr.onclick = () => window.print();
+    ctrl.append(pr);
+    box.append(ctrl);
+    const cur = DATA.monthly[mIdx];
+    renderQuizSet(box, cur.title, cur.questions, { timerMin: cur.minutes });
+    VIEW.append(box);
+  }
+
+  function renderFinal() {
+    VIEW.replaceChildren();
+    const bp = document.createElement('div'); bp.className = 'box';
+    bp.innerHTML = `<h3 style="margin:0 0 8px;color:var(--gold);">📐 Official Exam Blueprint</h3>
+      <table class="bp"><thead><tr><th>Unit</th><th>Lessons</th><th>MCQ</th><th>True/False</th><th>Short</th><th>Weight</th></tr></thead>
+      <tbody>${DATA.blueprint.map(r => `<tr><td>${r.unit}</td><td>${r.lessons}</td><td>${r.mcq}</td><td>${r.tf}</td><td>${r.short}</td><td><b>${r.pct}</b></td></tr>`).join('')}</tbody></table>`;
+    const ex = document.createElement('div'); ex.className = 'box';
+    const pr = document.createElement('button'); pr.className = 'btn mint no-print'; pr.style.marginBottom = '12px'; pr.textContent = '🖨️ Print Final Exam + Answer Key'; pr.onclick = () => window.print();
+    ex.append(pr);
+    renderQuizSet(ex, 'Final Term Exam — English (Grade 8, Term 1)', DATA.finalExam, { timerMin: 30 });
+    VIEW.append(bp, ex);
+  }
+
+  function renderPlan() {
+    VIEW.replaceChildren();
+    let days = 4;
+    let doneMap = {};
+    try { doneMap = JSON.parse(localStorage.getItem(PLAN_KEY) || '{}') || {}; } catch {}
+    const save = () => { try { localStorage.setItem(PLAN_KEY, JSON.stringify(doneMap)); } catch {} };
+
+    const box = document.createElement('div'); box.className = 'box';
+    const ctrl = document.createElement('div'); ctrl.className = 'controls no-print';
+    const lbl = document.createElement('label'); lbl.textContent = 'Days until exam: ';
+    const inp = document.createElement('input'); inp.type = 'number'; inp.min = '2'; inp.max = '8'; inp.value = String(days);
+    const gridWrap = document.createElement('div'); gridWrap.className = 'plan-grid';
+
+    const draw = () => {
+      const d = Math.max(2, Math.min(8, Number(inp.value) || 4));
+      gridWrap.replaceChildren();
+      const perDay = Math.ceil(DATA.lessons.length / d);
+      for (let i = 0; i < d; i++) {
+        const slice = DATA.lessons.slice(i * perDay, (i + 1) * perDay);
+        if (!slice.length) continue;
+        const dc = document.createElement('div'); dc.className = 'day-card';
+        const h4 = document.createElement('h4'); h4.textContent = `Day ${i + 1}`; dc.append(h4);
+        slice.forEach((txt, si) => {
+          const key = `L${i * perDay + si + 1}`;
+          const row = document.createElement('label'); row.className = 'day-item';
+          const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = !!doneMap[key];
+          cb.onchange = () => { doneMap[key] = cb.checked; save(); };
+          const sp = document.createElement('span'); sp.textContent = txt;
+          row.append(cb, sp); dc.append(row);
+        });
+        gridWrap.append(dc);
+      }
+    };
+    inp.oninput = draw;
+    ctrl.append(lbl, inp);
+    box.append(ctrl, gridWrap);
+    draw();
+    VIEW.append(box);
+  }
+
+  function render() {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === activeTab));
+    if (activeTab === 'weekly') renderWeekly();
+    else if (activeTab === 'tf') renderTF();
+    else if (activeTab === 'monthly') renderMonthly();
+    else if (activeTab === 'final') renderFinal();
+    else renderPlan();
+  }
+
+  document.querySelectorAll('.tab-btn').forEach(b => { b.onclick = () => { activeTab = b.dataset.tab; render(); }; });
+  render();
+})();
+</script>
+</body>
+</html>

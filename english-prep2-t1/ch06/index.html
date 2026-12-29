@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-book-slug="english-prep2-t1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 6: The Little Inventor (Ch. 3) & Challenge Paragraph</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1412'/%3E%3Cpath d='M16 18h14c6 0 10 4 10 10v20H24c-4 0-8-3-8-8V18z' fill='none' stroke='%2334d399' stroke-width='4'/%3E%3Cpath d='M48 18H34c-4 0-6 3-6 7v23h12c4 0 8-3 8-8V18z' fill='none' stroke='%23fbbf24' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/voice-picker.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/study-kit.js"></script>
+<script src="../lib/student-card.js"></script>
+<script src="../lib/noor-bridge.js"></script>
+<script src="audio/en/timings.js"></script>
+<script>window.TIMINGS_EN = window.TIMINGS;</script>
+<script src="audio/en-m/timings.js"></script>
+<script>window.TIMINGS_ENM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'en-m') ? window.TIMINGS_ENM : window.TIMINGS_EN;</script>
+<script>
+'use strict';
+const CHAPTER = { number: 6, title: "The Little Inventor (Ch. 3) & Challenge Paragraph", minutes: 9, language: 'en', next: '../ch07/' };
+const EC = { main: "#fbbf24", acc: '#fbbf24', sec: '#38bdf8', pink: '#f472b6', vio: '#a78bfa', bad: '#fb7185' };
+
+const et = (p, str, x, y, t0, { size = 28, fill = COL.chalk, anchor = 'middle', weight = 700, dur = 0.42 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
+  if (t0 !== null) show(e, t0, dur);
+  return e;
+};
+const en_card = (p, x, y, w, h, colr, t0, { fill = '#132622', rx = 20, sw = 2.6 } = {}) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx, fill, stroke: colr, 'stroke-width': sw }, g);
+  if (t0 !== null) show(g, t0, 0.42);
+  return g;
+};
+const epill = (p, label, x, y, w, colr, t0, size = 19) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -19, width: w, height: 38, rx: 19, fill: colr, 'fill-opacity': 0.18, stroke: colr, 'stroke-width': 2 }, g);
+  T(g, label, { x: 0, y: 7, size, fill: colr, weight: 800, anchor: 'middle' });
+  if (t0 !== null) show(g, t0, 0.38);
+  return g;
+};
+const ewrap = (s, n) => {
+  const w = String(s || '').split(' ');
+  const out = []; let cur = '';
+  for (const x of w) {
+    if ((cur + ' ' + x).trim().length <= n) cur = (cur + ' ' + x).trim();
+    else { if (cur) out.push(cur); cur = x; }
+  }
+  if (cur) out.push(cur);
+  return out;
+};
+const ebox = (p, x, y, w, h, tag, head, body, colr, t0) => {
+  const g = en_card(p, x, y, w, h, colr, t0);
+  const tw = Math.min(260, Math.max(130, tag.length * 11 + 36));
+  mk('rect', { x: -w / 2 + 20, y: -h / 2 + 16, width: tw, height: 30, rx: 15, fill: colr, 'fill-opacity': 0.2, stroke: colr, 'stroke-width': 1.6 }, g);
+  T(g, tag, { x: -w / 2 + 20 + tw / 2, y: -h / 2 + 37, size: 16, fill: colr, weight: 800, anchor: 'middle' });
+  T(g, head, { x: -w / 2 + 24, y: -h / 2 + 80, size: 24, fill: COL.chalk, weight: 800, anchor: 'start' });
+  const lines = ewrap(body, Math.floor((w - 52) / 10.5));
+  lines.slice(0, 2).forEach((ln, i) => T(g, ln, { x: -w / 2 + 24, y: -h / 2 + 114 + i * 26, size: 19, fill: COL.dim, weight: 600, anchor: 'start' }));
+  return g;
+};
+
+BOOK_STUDY.configure({
+  slug: 'english-prep2-t1',
+  labTag: "🧪 Challenge Paragraph Lab",
+  tabLabels: { terms: 'Vocabulary', laws: 'Grammar Rules', comparisons: 'Compare', why: 'Exam Tips' },
+});
+
+BOOK_STUDY.register({
+  title: "Lesson 6 Summary: The Little Inventor (Ch. 3) & Challenge Paragraph",
+  subtitle: "Unit 3 · Lesson 2 — Story Finale, Laila's Race & Writing",
+  terms: [["creativity", "إبداع", "Using imagination to produce original and useful ideas."], ["display", "يعرض", "To put something where people can easily see and admire it."], ["inspire", "يُلهم", "To fill others with motivation, hope, or great ideas."], ["honest", "صادق / أمين", "Telling the truth and acting fairly without cheating."], ["proud", "فخور", "Feeling happy and satisfied after honest hard work."]],
+  laws: [["Topic Sentence", "Name the challenge clearly", "Ex: Last term, I faced a big challenge before my science fair."], ["Supporting Details", "Past Simple + Past Continuous", "Explain what happened, how you felt, and what steps you took."], ["Lesson Learned", "Closing Reflection", "End with pride and what the challenge taught you about determination."]],
+  comparisons: [{"title": "Parts of a Strong Narrative Paragraph", "headers": ["Part", "Goal", "Starter Phrase"], "rows": [["Beginning", "Introduce challenge", "One day, I had to face..."], ["Middle", "Action & struggle", "While I was trying..., I felt..."], ["Ending", "Victory & lesson", "Finally, I learned that..."]]}],
+  whyList: [["Why did Amal feel proud at the fair?", "Because she expressed herself honestly, used tech responsibly, and helped others."], ["Why pay attention to tone in listening?", "Tone and emotion tell you how the speaker feels beyond the literal words."], ["How did the teacher praise Amal?", "By praising her determination, honesty, and hard work without giving up."], ["Why is Laila described as 'determined'?", "She trained hard and did not quit even after falling."]],
+});
+
+const LAB_ITEMS = [{"label": "1. Topic", "meta": "Introduce the Challenge", "out": "Last month, giving a presentation in English scared me.", "note": "Tip: Hook the reader in one clear sentence."}, {"label": "2. Struggle", "meta": "Show Emotion (Past Cont.)", "out": "While I was practicing at home, I felt very nervous.", "note": "Tip: Combine Past Continuous + feelings."}, {"label": "3. Action", "meta": "Show Determination", "out": "I wrote cue cards, practiced aloud, and asked my friend for help.", "note": "Tip: Use strong Past Simple action verbs."}, {"label": "4. Lesson", "meta": "Reflect & Inspire", "out": "Finally, I spoke proudly and learned courage grows with practice.", "note": "Tip: End with the lesson you gained."}];
+const labState = { idx: 0, g: null };
+function renderLab(s) {
+  const g = labState.g;
+  if (!g) return;
+  g.replaceChildren();
+  const it = LAB_ITEMS[s.idx] || LAB_ITEMS[0];
+  const box = en_card(g, 800, 350, 1200, 330, EC.main, null);
+  epill(box, it.label, 0, -110, 300, EC.main, null, 20);
+  T(box, it.meta, { x: 0, y: -42, size: 26, fill: EC.acc, anchor: 'middle', weight: 700 });
+  const lines = ewrap(it.out, 58);
+  lines.slice(0, 2).forEach((ln, i) => T(box, ln, { x: 0, y: 24 + i * 40, size: 32, fill: COL.chalk, anchor: 'middle', weight: 800 }));
+  T(box, it.note, { x: 0, y: 120, size: 21, fill: EC.sec, anchor: 'middle', weight: 600 });
+}
+
+const BEATS = [
+  ['intro', "The Little Inventor (Ch. 3) & Challenge Paragraph", (m) => {
+    const p = panel(0);
+    epill(p, "Unit 3 · Lesson 6", 800, 215, 290, EC.main, 0.1, 20);
+    const tl = ewrap("The Little Inventor (Ch. 3) & Challenge Paragraph", 32);
+    tl.forEach((ln, i) => et(p, ln, 800, 315 + i * 64, 0.2, { size: 50, fill: COL.chalk, weight: 800 }));
+    et(p, "Writing a Challenge Paragraph", 800, 465, 0.35, { size: 28, fill: EC.acc });
+    et(p, "Amal shines at the Creative Fair, Laila overcomes fear, and structuring a strong paragraph", 800, 535, m('sub'), { size: 24, fill: COL.dim, weight: 600 });
+  }],
+
+  ['hook', 'Big Idea', (m) => {
+    const p = panel(0);
+    et(p, "The Little Inventor — Chapter 3: Inspiring Success", 800, 120, 0.1, { size: 38, fill: EC.main, weight: 800 });
+    const g = en_card(p, 800, 360, 1180, 280, EC.main, 0.2);
+    T(g, "Creativity  +  Determination  +  Honesty", { x: 0, y: -38, size: 32, fill: COL.chalk, anchor: 'middle', weight: 800 });
+    show(T(g, "'Be yourself. Never give up!'", { x: 0, y: 54, size: 36, fill: EC.acc, anchor: 'middle', weight: 800, o: 0 }), m('hit'), 0.5);
+    epill(p, 'Read  ·  Understand  ·  Apply', 800, 595, 420, EC.sec, m('hit') + 0.25, 21);
+  }],
+
+  ['vocab', 'Key Vocabulary', (m) => {
+    const p = panel(0);
+    et(p, 'Key Vocabulary (EN / AR)', 800, 82, 0.1, { size: 36, fill: EC.sec, weight: 800 });
+    const items = [["creativity", "إبداع", "Using imagination to produce original and useful ideas."], ["display", "يعرض", "To put something where people can easily see and admire it."], ["inspire", "يُلهم", "To fill others with motivation, hope, or great ideas."], ["honest", "صادق / أمين", "Telling the truth and acting fairly without cheating."], ["proud", "فخور", "Feeling happy and satisfied after honest hard work."]];
+    items.forEach((v, i) => {
+      const col = i < 3 ? 430 : 1170;
+      const row = i < 3 ? (215 + i * 165) : (295 + (i - 3) * 165);
+      ebox(p, col, row, 680, 140, v[1], v[0], v[2], EC.main, m('v' + (i + 1)));
+    });
+  }],
+
+  ['grammar', 'Language in Use', (m) => {
+    const p = panel(0);
+    et(p, "Writing a Challenge Paragraph", 800, 92, 0.1, { size: 38, fill: EC.acc, weight: 800 });
+    const laws = [["Topic Sentence", "Name the challenge clearly", "Ex: Last term, I faced a big challenge before my science fair."], ["Supporting Details", "Past Simple + Past Continuous", "Explain what happened, how you felt, and what steps you took."], ["Lesson Learned", "Closing Reflection", "End with pride and what the challenge taught you about determination."]];
+    laws.forEach((lw, i) => {
+      ebox(p, 800, 230 + i * 172, 1180, 148, 'RULE ' + (i + 1), lw[0] + '  →  ' + lw[1], lw[2], i === 1 ? EC.sec : EC.acc, m('r' + (i + 1)));
+    });
+  }],
+
+  ['examples', 'Worked Examples', (m) => {
+    const p = panel(0);
+    et(p, 'Examples in Context', 800, 92, 0.1, { size: 38, fill: EC.main, weight: 800 });
+    const ex = [["ROBOT'S MESSAGE", "'Be yourself. Never give up!'", "Amal's robot inspired the whole hall at the fair."], ["LAILA'S RACE", "She won against her fear — not just the clock.", "True victory means overcoming self-doubt."], ["LISTENING TIP", "Listen to tone & emotion!", "How a speaker sounds reveals their real feelings."]];
+    ex.forEach((e, i) => {
+      ebox(p, 800, 232 + i * 172, 1180, 148, e[0], e[1], e[2], [EC.main, EC.sec, EC.acc][i % 3], m('e' + (i + 1)));
+    });
+  }],
+
+  ['check1', 'Quick Check', () => {
+    const p = panel(0);
+    et(p, 'Quick Check — Choose the Best Answer', 800, 170, 0.1, { size: 38, fill: EC.sec, weight: 800 });
+    const g = en_card(p, 800, 325, 960, 160, EC.sec, 0.2);
+    const pl = ewrap("After the race, Laila felt proud because she ............ .", 46);
+    pl.forEach((ln, i) => T(g, ln, { x: 0, y: (pl.length === 1 ? 10 : -14 + i * 42), size: 32, fill: COL.chalk, anchor: 'middle', weight: 800 }));
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'ch06-q1',
+      prompt: ["After the race, Laila felt proud because she ............ ."],
+      build: choice([["lost the race"], ["won against her fear"], ["forgot to train"], ["gave up early"]], 1, "Correct! Her real victory was conquering her fear.", ["Losing wasn't the reason.", null, "She actually trained hard.", "She never gave up."]),
+    }], done, 'Quick Check'),
+  }],
+
+  ['skills', 'Story & Skills', (m) => {
+    const p = panel(0);
+    et(p, "Listening & Character Arc", 800, 96, 0.1, { size: 36, fill: EC.pink, weight: 800 });
+    const sc = [["TRUE PRIDE", "More Than a Prize", "Amal felt proud for honest expression and empathy — not just winning."], ["CLASSMATES", "From Laughing to Admiring", "Everyone clapped once they saw her determination and creativity."], ["LAILA'S LESSON", "Determined Attitude", "Even when Laila fell during the race, she stayed determined."]];
+    sc.forEach((c, i) => {
+      const g = en_card(p, 320 + i * 480, 375, 430, 320, [EC.main, EC.sec, EC.acc][i % 3], m('s' + (i + 1)));
+      epill(g, c[0], 0, -108, 280, [EC.main, EC.sec, EC.acc][i % 3], null, 17);
+      T(g, c[1], { x: 0, y: -32, size: 26, fill: COL.chalk, anchor: 'middle', weight: 800 });
+      ewrap(c[2], 28).slice(0, 3).forEach((ln, li) => T(g, ln, { x: 0, y: 28 + li * 30, size: 20, fill: COL.dim, anchor: 'middle', weight: 600 }));
+    });
+  }],
+
+  ['lab', "Challenge Paragraph Builder", () => {
+    const p = panel(0);
+    et(p, "Challenge Paragraph Builder", 800, 86, 0.1, { size: 36, fill: EC.main, weight: 800 });
+    et(p, "Step through the 4 building blocks of an A+ challenge paragraph.", 800, 132, 0.2, { size: 22, fill: COL.dim });
+    labState.g = G(p, {});
+    labState.idx = 0;
+    renderLab(labState);
+  }, {
+    ask: BOOK_STUDY.labAsk({
+      title: "Challenge Paragraph Builder",
+      prompt: "Step through the 4 building blocks of an A+ challenge paragraph.",
+      initial: { idx: 0 },
+      controls: [
+        { type: 'pills', key: 'idx', label: 'Case:', options: LAB_ITEMS.map((it, i) => [i, it.label, EC.main]) },
+      ],
+      readout: s => (LAB_ITEMS[s.idx] || LAB_ITEMS[0]).out,
+      onChange: s => { labState.idx = s.idx; renderLab(s); },
+      onLock: () => { labState.g = null; },
+    }),
+  }],
+
+  ['why_apply', 'Exam Tips', (m) => {
+    const p = panel(0);
+    et(p, 'Key Exam Tips & Common Traps', 800, 86, 0.1, { size: 36, fill: EC.acc, weight: 800 });
+    const wh = [["Why did Amal feel proud at the fair?", "Because she expressed herself honestly, used tech responsibly, and helped others."], ["Why pay attention to tone in listening?", "Tone and emotion tell you how the speaker feels beyond the literal words."], ["How did the teacher praise Amal?", "By praising her determination, honesty, and hard work without giving up."], ["Why is Laila described as 'determined'?", "She trained hard and did not quit even after falling."]];
+    wh.forEach((w, i) => {
+      const col = i % 2 === 0 ? 430 : 1170;
+      const row = i < 2 ? 275 : 495;
+      ebox(p, col, row, 690, 185, 'TIP ' + (i + 1), w[0].slice(0, 44), w[1], i % 2 === 0 ? EC.sec : EC.acc, m('t' + (i + 1)));
+    });
+  }],
+
+  ['final1', 'Lesson Practice Quiz', () => {
+    const p = panel(0);
+    et(p, "Final Practice — Lesson 6", 800, 180, 0.1, { size: 42, fill: EC.main, weight: 800 });
+    et(p, '6 Balanced Questions · Shuffled Options', 800, 260, 0.2, { size: 28, fill: COL.dim });
+  }, {
+    ask: done => quiz(BAND, [
+
+      {
+        id: 'ch06-f1',
+        prompt: ["What did Amal's robot say at the Creative Fair?"],
+        build: choice([["Be yourself. Never give up!"], ["Go home right now!"], ["Follow everyone else!"], ["Stop building machines!"]], 0, "Its inspiring message made the whole room clap.", [null, "Review the lesson rule and try again!", "Review the lesson rule and try again!", "Review the lesson rule and try again!"]),
+      },
+      {
+        id: 'ch06-f2',
+        prompt: ["Which word best describes Laila's attitude in the race?"],
+        build: choice([["lazy"], ["careless"], ["determined"], ["negative"]], 2, "Determined means staying strong and refusing to quit.", ["Review the lesson rule and try again!", "Review the lesson rule and try again!", null, "Review the lesson rule and try again!"]),
+      },
+      {
+        id: 'ch06-f3',
+        prompt: ["Which word means 'to put work where others can see it'?"],
+        build: choice([["hide"], ["display"], ["break"], ["annoy"]], 1, "All children displayed their projects at the fair.", ["Review the lesson rule and try again!", null, "Review the lesson rule and try again!", "Review the lesson rule and try again!"]),
+      },
+      {
+        id: 'ch06-f4',
+        prompt: ["To feel a speaker's mood in listening, notice their ............ ."],
+        build: choice([["desk color"], ["shoe size"], ["page margin"], ["tone and emotion"]], 3, "Tone reveals excitement, worry, pride, or sadness.", ["Review the lesson rule and try again!", "Review the lesson rule and try again!", "Review the lesson rule and try again!", null]),
+      },
+      {
+        id: 'ch06-f5',
+        prompt: ["Which quality did the teacher praise in Amal?"],
+        build: choice([["Honesty & determination"], ["Rudeness"], ["Impatience"], ["Fear"]], 0, "The teacher highlighted Amal's determination and honesty.", [null, "Review the lesson rule and try again!", "Review the lesson rule and try again!", "Review the lesson rule and try again!"]),
+      },
+      {
+        id: 'ch06-f6',
+        prompt: ["How did Amal change her classmates' minds?"],
+        build: choice([["By shouting loudly"], ["By copying online"], ["Through creativity & hard work"], ["By quitting"]], 2, "They admired her effort and creative talking robot.", ["Review the lesson rule and try again!", "Review the lesson rule and try again!", null, "Review the lesson rule and try again!"]),
+      }
+    ], done, 'Practice Quiz'),
+  }],
+
+  ['finish', 'Lesson Complete', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+if (window.VOICE_PICK) window.VOICE_PICK.apply(CHAPTER);
+boot();
+</script>
+</body>
+</html>
