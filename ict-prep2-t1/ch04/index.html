@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-book-slug="ict-prep2-t1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 4: Big Data &amp; Artificial Intelligence</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090f1a'/%3E%3Ccircle cx='22' cy='22' r='6' fill='%2322d3ee'/%3E%3Ccircle cx='42' cy='22' r='6' fill='%23a78bfa'/%3E%3Ccircle cx='32' cy='44' r='6' fill='%2310b981'/%3E%3Cpath d='M22 22h20L32 44z' fill='none' stroke='%23fbbf24' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/voice-picker.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/study-kit.js"></script>
+<script src="../lib/student-card.js"></script>
+<script src="../lib/noor-bridge.js"></script>
+<script src="audio/en/timings.js"></script>
+<script>window.TIMINGS_EN = window.TIMINGS;</script>
+<script src="audio/en-m/timings.js"></script>
+<script>window.TIMINGS_ENM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'en-m') ? window.TIMINGS_ENM : window.TIMINGS_EN;</script>
+<script>
+'use strict';
+const CHAPTER = { number: 4, title: 'Big Data & Artificial Intelligence', minutes: 8, language: 'en', next: '../ch05/' };
+const CC = { cy: '#22d3ee', ai: '#a78bfa', warn: '#fbbf24', ok: '#10b981', bad: '#fb7185' };
+
+const ct = (p, str, x, y, t0, { size = 28, fill = COL.chalk, anchor = 'middle', weight = 700, dur = 0.45 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
+  if (t0 !== null) show(e, t0, dur);
+  return e;
+};
+const ic_card = (p, x, y, w, h, col, t0, { fill = '#132035', rx = 20, sw = 2.6 } = {}) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx, fill, stroke: col, 'stroke-width': sw }, g);
+  if (t0 !== null) show(g, t0, 0.45);
+  return g;
+};
+const pill = (p, label, x, y, w, col, t0, size = 19) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -19, width: w, height: 38, rx: 19, fill: col, 'fill-opacity': 0.18, stroke: col, 'stroke-width': 2 }, g);
+  T(g, label, { x: 0, y: 7, size, fill: col, weight: 800, anchor: 'middle' });
+  if (t0 !== null) show(g, t0, 0.4);
+  return g;
+};
+const tipCard = (p, x, y, w, h, tag, q, a, col, t0) => {
+  const g = ic_card(p, x, y, w, h, col, t0);
+  mk('rect', { x: -w / 2 + 18, y: -h / 2 + 16, width: 155, height: 30, rx: 15, fill: col, 'fill-opacity': 0.2, stroke: col, 'stroke-width': 1.6 }, g);
+  T(g, tag, { x: -w / 2 + 95, y: -h / 2 + 37, size: 16, fill: col, weight: 800, anchor: 'middle' });
+  T(g, q, { x: -w / 2 + 24, y: -h / 2 + 84, size: 24, fill: COL.chalk, weight: 700, anchor: 'start' });
+  T(g, a, { x: -w / 2 + 24, y: -h / 2 + 126, size: 19, fill: COL.dim, weight: 600, anchor: 'start' });
+  return g;
+};
+
+BOOK_STUDY.configure({
+  slug: 'ict-prep2-t1',
+  labTag: '⚙️ AI Data Pipeline Lab',
+  tabLabels: { terms: 'Key Terms', laws: '5 Stages', comparisons: 'Uses', why: 'Exam Tips' },
+});
+
+BOOK_STUDY.register({
+  title: 'Lesson 4 Summary: Big Data & Artificial Intelligence',
+  subtitle: 'Unit 1: AI & Protecting Our Digital Data — Quick Revision Sheet',
+  terms: [
+    ['Data Cleaning', 'تنظيف البيانات', 'Removing errors, duplicates, and wrong values before analysis.'],
+    ['Machine Learning (ML)', 'تعلّم الآلة', 'Training AI models on data so performance improves over time.'],
+    ['Deep Learning', 'التعلم العميق', 'Advanced neural networks that learn complex patterns like speech and vision.'],
+    ['Information Extraction', 'استخلاص المعلومات', 'Pulling valuable insights from analyzed data to guide decisions.'],
+  ],
+  laws: [
+    ['5-Stage Processing Pipeline', '1. Collection → 2. Storage → 3. Cleaning → 4. Analysis → 5. Extraction', 'Cleaning always comes BEFORE Analysis.'],
+    ['Data Quality Rule', 'Clean & Diverse Data ⇒ Accurate AI Predictions', 'Garbage in leads to garbage out.'],
+  ],
+  comparisons: [
+    {
+      title: 'Role of Big Data vs AI',
+      headers: ['Aspect', 'Big Data', 'Artificial Intelligence (AI)'],
+      rows: [
+        ['Main Role', 'Supplies massive training fuel', 'Analyzes patterns & makes decisions'],
+        ['Without the Other', 'Raw pile with no insight', 'Weak predictions with too little fuel'],
+      ],
+    },
+  ],
+  whyList: [
+    ['Why must cleaning precede analysis?', 'Duplicates and errors distort AI predictions if left uncleaned.'],
+    ['Where is Big Data stored?', 'Large servers or scalable cloud databases.'],
+    ['How does e-commerce use Big Data?', 'It analyzes browsing and purchase history to recommend products.'],
+    ['How does cybersecurity use Big Data?', 'Monitoring network traffic patterns detects attacks early.'],
+  ],
+});
+
+const pipeState = { stage: 3, clean: 1, g: null };
+function renderPipe(s) {
+  const g = pipeState.g;
+  if (!g) return;
+  g.replaceChildren();
+  const names = ['Collection', 'Storage', 'Cleaning', 'Analysis', 'Extraction'];
+  const descs = [
+    'Gather raw streams from IoT, web & banking',
+    'Store securely in servers or cloud systems',
+    'Remove duplicates, typos & missing values',
+    'Run ML / AI models to find hidden patterns',
+    'Extract insights for smart decisions',
+  ];
+  const st = Number(s.stage);
+  const acc = s.clean ? 94 : 52;
+  const box = ic_card(g, 800, 355, 1180, 350, s.clean ? CC.ok : CC.bad, null);
+  names.forEach((nm, i) => {
+    const x = -440 + i * 220;
+    const active = i + 1 === st;
+    const c = ic_card(box, x, -42, 195, 110, active ? CC.cy : '#334155', null, { fill: active ? '#13314c' : '#0f172a', rx: 14 });
+    T(c, `${i + 1}. ${nm}`, { x: 0, y: 8, size: 19, fill: active ? CC.cy : COL.dim, anchor: 'middle', weight: 800 });
+  });
+  T(box, descs[st - 1], { x: 0, y: 66, size: 26, fill: COL.chalk, anchor: 'middle', weight: 700 });
+  T(box, `AI Prediction Accuracy: ${acc}% (${s.clean ? 'Data Cleaned!' : 'WARNING: Dirty Data!'})`, {
+    x: 0, y: 128, size: 25, fill: s.clean ? CC.ok : CC.bad, anchor: 'middle', weight: 800,
+  });
+}
+
+const BEATS = [
+  ['intro', 'Big Data & AI', (m) => {
+    const p = panel(0);
+    pill(p, 'Unit 1 · Lesson 4', 800, 225, 250, CC.ai, 0.1, 20);
+    ct(p, 'Big Data & Artificial Intelligence', 800, 335, 0.2, { size: 54, fill: COL.chalk, weight: 800 });
+    ct(p, 'Collection → Storage → Cleaning → Analysis → Extraction', 800, 412, 0.35, { size: 25, fill: CC.cy });
+    ct(p, 'Two partners powering modern smart decisions', 800, 505, m('sub'), { size: 26, fill: COL.dim, weight: 600 });
+  }],
+
+  ['hook', 'Partnership', (m) => {
+    const p = panel(0);
+    ct(p, 'Why AI & Big Data Need Each Other', 800, 100, 0.1, { size: 36, fill: CC.ai });
+    const g = ic_card(p, 800, 360, 1140, 290, CC.ai, 0.2);
+    T(g, 'AI needs Big Data to learn and improve accuracy', { x: 0, y: -42, size: 32, fill: COL.chalk, anchor: 'middle', weight: 800 });
+    show(T(g, 'Big Data needs AI to extract hidden value!', { x: 0, y: 50, size: 36, fill: CC.ok, anchor: 'middle', weight: 800, o: 0 }), m('hit'), 0.55);
+  }],
+
+  ['pipeline', 'Five Stages', (m) => {
+    const p = panel(0);
+    ct(p, 'The 5 Stages of Big Data Processing', 800, 82, 0.1, { size: 36, fill: CC.cy });
+    [
+      ['p1', '1. Collection', 'Gather massive data from sources', CC.cy, 185],
+      ['p2', '2. Storage', 'Save in large servers or cloud', CC.warn, 295],
+      ['p3', '3. Cleaning', 'Remove errors & duplicate records', CC.bad, 405],
+      ['p4', '4. Analysis', 'Apply AI & Machine Learning tools', CC.ai, 515],
+      ['p5', '5. Extraction', 'Pull insights for smart decisions', CC.ok, 625],
+    ].forEach(([k, nm, ds, col, y]) => {
+      const g = ic_card(p, 800, y, 1140, 84, col, m(k));
+      T(g, nm, { x: -490, y: 10, size: 26, fill: col, anchor: 'start', weight: 800 });
+      T(g, ds, { x: -160, y: 10, size: 24, fill: COL.chalk, anchor: 'start', weight: 600 });
+    });
+  }],
+
+  ['uses', 'Real-World Uses', (m) => {
+    const p = panel(0);
+    ct(p, 'Uses of Big Data & AI', 800, 96, 0.1, { size: 38, fill: CC.ok });
+    tipCard(p, 800, 240, 1160, 140, 'ML / DL', 'Machine & Deep Learning', 'Predict weather, disease risks, and trends.', CC.ai, m('u1'));
+    tipCard(p, 800, 412, 1160, 140, 'SECURITY', 'Network Monitoring & Cybersecurity', 'Spots suspicious traffic patterns in real time.', CC.bad, m('u2'));
+    tipCard(p, 800, 584, 1160, 140, 'COMMERCE', 'E-Commerce Recommendations', 'Suggests items tailored to user interests.', CC.warn, m('u3'));
+  }],
+
+  ['q1', 'Quick Check 1', () => {
+    const p = panel(0);
+    ct(p, 'Quick Check — Processing Order', 800, 160, 0.1, { size: 38, fill: CC.bad });
+    const g = ic_card(p, 800, 330, 820, 160, CC.bad, 0.2);
+    T(g, 'Remove duplicates · Fix wrong entries', { x: 0, y: 12, size: 34, fill: COL.chalk, anchor: 'middle', weight: 800 });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'ict4-q1',
+      prompt: ['Which stage removes errors and duplicate records before analysis?'],
+      build: choice([['Data cleaning'], ['Data collection'], ['Information extraction'], ['Web hosting']], 0,
+        'Correct! Data cleaning prepares accurate datasets for AI.', [null, 'First step (gathering).', 'Final step (insights).', 'Unrelated.']),
+    }], done, 'Quick Check'),
+  }],
+
+  ['ai_loop', 'Quality Matters', (m) => {
+    const p = panel(0);
+    ct(p, 'Data Quality Drives AI Accuracy', 800, 110, 0.1, { size: 38, fill: CC.warn });
+    tipCard(p, 440, 365, 620, 230, 'BAD INPUT', 'Dirty / Biased Data', 'Produces inaccurate, misleading predictions.', CC.bad, m('a1'));
+    tipCard(p, 1160, 365, 620, 230, 'GOOD INPUT', 'Clean & Diverse Data', 'Trains reliable, high-accuracy AI models.', CC.ok, m('a2'));
+  }],
+
+  ['q2', 'Quick Check 2: Matching', () => {
+    const p = panel(0);
+    ct(p, 'Match Each Stage to Its Job', 800, 140, 0.1, { size: 38, fill: CC.cy });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'ict4-q2',
+      prompt: ['Match each Big Data stage to its description:'],
+      build: grid(
+        [{ key: 's', label: 'Storage' }, { key: 'c', label: 'Cleaning' }, { key: 'e', label: 'Extraction' }],
+        [
+          { parts: ['Saving data on cloud servers'], ans: ['s'], why: 'Storage holds massive collected datasets.' },
+          { parts: ['Deleting duplicate rows & errors'], ans: ['c'], why: 'Cleaning guarantees data quality.' },
+          { parts: ['Turning results into decisions'], ans: ['e'], why: 'Extraction delivers actionable value.' },
+        ],
+        'Pipeline mastered!'
+      ),
+    }], done, 'Quick Match'),
+  }],
+
+  ['why_apply', 'Exam Tips', (m) => {
+    const p = panel(0);
+    ct(p, '4 Key Exam Tips — Big Data & AI', 800, 90, 0.1, { size: 36, fill: CC.warn });
+    tipCard(p, 440, 285, 620, 180, 'ORDER', 'Exact 5-Step Sequence', 'Collect → Store → Clean → Analyze → Extract.', CC.cy, m('t1'));
+    tipCard(p, 1160, 285, 620, 180, 'TRAP', 'Clean BEFORE Analyze', 'Never analyze dirty, duplicated data.', CC.bad, m('t2'));
+    tipCard(p, 440, 515, 620, 180, 'CLOUD', 'Why Cloud Storage?', 'Scales easily for massive data volumes.', CC.warn, m('t3'));
+    tipCard(p, 1160, 515, 620, 180, 'ML', 'More Data = Better ML', 'Models improve as clean data grows.', CC.ok, m('t4'));
+  }],
+
+  ['lab', 'AI Pipeline Lab', () => {
+    const p = panel(0);
+    ct(p, 'Interactive AI Data Pipeline Lab', 800, 82, 0.1, { size: 34, fill: CC.cy });
+    pipeState.g = G(p);
+    renderPipe(pipeState);
+  }, {
+    ask: BOOK_STUDY.labAsk({
+      title: 'AI Data Pipeline Lab',
+      prompt: 'Step through the 5 stages and toggle Data Cleaning to inspect AI accuracy.',
+      initial: { stage: 3, clean: 1 },
+      controls: [
+        { type: 'range', key: 'stage', label: 'Stage (1–5):', min: 1, max: 5, step: 1, unit: '' },
+        { type: 'choice', key: 'clean', label: 'Cleaning:', options: [{ value: 1, label: 'ON (Clean)' }, { value: 0, label: 'OFF (Dirty)' }] },
+      ],
+      readout: s => `Stage ${s.stage} · Acc: ${s.clean ? '94%' : '52%'}`,
+      onChange: s => { Object.assign(pipeState, s); renderPipe(pipeState); },
+      onLock: () => { pipeState.g = null; },
+    }),
+  }],
+
+  ['wrap', 'Lesson Recap', (m) => {
+    const p = panel(0);
+    ct(p, 'Lesson 4 — Key Takeaways', 800, 92, 0.1, { size: 36, fill: CC.ok });
+    [
+      ['w1', '1', 'AI learns from Big Data; Big Data gains value through AI', CC.ai, 215],
+      ['w2', '2', 'Order: Collection → Storage → Cleaning → Analysis → Extraction', CC.cy, 345],
+      ['w3', '3', 'Always clean errors & duplicates BEFORE running analysis', CC.bad, 475],
+      ['w4', '4', 'Key uses: ML prediction, cybersecurity & e-commerce', CC.ok, 605],
+    ].forEach(([k, num, txt, col, y]) => {
+      const g = ic_card(p, 800, y, 1220, 96, col, m(k));
+      mk('circle', { cx: -545, cy: 0, r: 26, fill: col, 'fill-opacity': 0.22, stroke: col, 'stroke-width': 2.2 }, g);
+      T(g, num, { x: -545, y: 9, size: 25, fill: col, weight: 800, anchor: 'middle' });
+      T(g, txt, { x: -490, y: 9, size: 24, fill: COL.chalk, weight: 700, anchor: 'start' });
+    });
+  }],
+
+  /* Balanced right indices: 2, 0, 3, 1, 2, 0 */
+  ['final1', 'Lesson 4 Assessment', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      { id: 'ict4-f1', prompt: ['Which stage comes immediately AFTER Data Storage?'],
+        build: choice([['Information extraction'], ['Data collection'], ['Data cleaning'], ['Printing']], 2,
+          'Correct! Storage → Cleaning → Analysis.', ['Final stage.', 'First stage.', null, 'Unrelated.']) },
+      { id: 'ict4-f2', prompt: ['Why does Machine Learning need large volumes of clean data?'],
+        build: choice([['To make more accurate predictions'], ['To slow down computers'], ['To delete backups'], ['To shrink images']], 0,
+          'Great! Quality data trains stronger ML models.', [null, 'Not the goal.', 'Opposite of safety.', 'Unrelated.']) },
+      { id: 'ict4-f3', prompt: ['Which system uses Big Data to detect suspicious network traffic?'],
+        build: choice([['Photo editor'], ['Word processor'], ['Slide deck'], ['Cybersecurity monitoring']], 3,
+          'Exact! Traffic analysis catches threats early.', ['Unrelated.', 'Text editor.', 'Presentations.', null]) },
+      { id: 'ict4-f4', prompt: ['What is the FIRST stage of Big Data processing?'],
+        build: choice([['Analysis'], ['Collection'], ['Extraction'], ['Deletion']], 1,
+          'Yes! You must collect data before storing or analyzing it.', ['Fourth stage.', null, 'Fifth stage.', 'Not a stage.']) },
+      { id: 'ict4-f5', prompt: ['Online stores recommending products based on your history use:'],
+        build: choice([['Manual catalogs'], ['Paper receipts'], ['Big Data & AI'], ['DDoS attacks']], 2,
+          'Correct! E-commerce uses AI + Big Data for recommendations.', ['Static.', 'Offline.', null, 'Cyber attack.']) },
+      { id: 'ict4-f6', prompt: ['What is the FINAL stage that turns analyzed data into strategic decisions?'],
+        build: choice([['Information extraction'], ['Data duplication'], ['Phishing'], ['Data corruption']], 0,
+          'Awesome! Extraction delivers usable insights.', [null, 'Error.', 'Threat.', 'Damage.']) },
+    ], done, 'Lesson 4 Quiz'),
+  }],
+
+  ['finish', 'End of Unit 1', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+if (window.VOICE_PICK) window.VOICE_PICK.apply(CHAPTER);
+boot();
+</script>
+</body>
+</html>

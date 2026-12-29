@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-book-slug="ict-prep2-t1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 3: Big Data</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090f1a'/%3E%3Cellipse cx='32' cy='20' rx='16' ry='6' fill='none' stroke='%2322d3ee' stroke-width='3.5'/%3E%3Cpath d='M16 20v24c0 3.3 7.2 6 16 6s16-2.7 16-6V20' fill='none' stroke='%2322d3ee' stroke-width='3.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/voice-picker.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/study-kit.js"></script>
+<script src="../lib/student-card.js"></script>
+<script src="../lib/noor-bridge.js"></script>
+<script src="audio/en/timings.js"></script>
+<script>window.TIMINGS_EN = window.TIMINGS;</script>
+<script src="audio/en-m/timings.js"></script>
+<script>window.TIMINGS_ENM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'en-m') ? window.TIMINGS_ENM : window.TIMINGS_EN;</script>
+<script>
+'use strict';
+const CHAPTER = { number: 3, title: 'Big Data', minutes: 7, language: 'en', next: '../ch04/' };
+const CC = { v1: '#22d3ee', v2: '#fbbf24', v3: '#a78bfa', v4: '#fb7185', v5: '#10b981' };
+
+const ct = (p, str, x, y, t0, { size = 28, fill = COL.chalk, anchor = 'middle', weight = 700, dur = 0.45 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
+  if (t0 !== null) show(e, t0, dur);
+  return e;
+};
+const ic_card = (p, x, y, w, h, col, t0, { fill = '#132035', rx = 20, sw = 2.6 } = {}) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx, fill, stroke: col, 'stroke-width': sw }, g);
+  if (t0 !== null) show(g, t0, 0.45);
+  return g;
+};
+const pill = (p, label, x, y, w, col, t0, size = 19) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -19, width: w, height: 38, rx: 19, fill: col, 'fill-opacity': 0.18, stroke: col, 'stroke-width': 2 }, g);
+  T(g, label, { x: 0, y: 7, size, fill: col, weight: 800, anchor: 'middle' });
+  if (t0 !== null) show(g, t0, 0.4);
+  return g;
+};
+const tipCard = (p, x, y, w, h, tag, q, a, col, t0) => {
+  const g = ic_card(p, x, y, w, h, col, t0);
+  mk('rect', { x: -w / 2 + 18, y: -h / 2 + 16, width: 155, height: 30, rx: 15, fill: col, 'fill-opacity': 0.2, stroke: col, 'stroke-width': 1.6 }, g);
+  T(g, tag, { x: -w / 2 + 95, y: -h / 2 + 37, size: 16, fill: col, weight: 800, anchor: 'middle' });
+  T(g, q, { x: -w / 2 + 24, y: -h / 2 + 84, size: 24, fill: COL.chalk, weight: 700, anchor: 'start' });
+  T(g, a, { x: -w / 2 + 24, y: -h / 2 + 126, size: 19, fill: COL.dim, weight: 600, anchor: 'start' });
+  return g;
+};
+
+BOOK_STUDY.configure({
+  slug: 'ict-prep2-t1',
+  labTag: '📊 Big Data Classifier Lab',
+  tabLabels: { terms: 'Key Terms', laws: '5 Vs Rules', comparisons: 'Data Types', why: 'Exam Tips' },
+});
+
+BOOK_STUDY.register({
+  title: 'Lesson 3 Summary: Big Data',
+  subtitle: 'Unit 1: AI & Protecting Our Digital Data — Quick Revision Sheet',
+  terms: [
+    ['Big Data', 'البيانات الضخمة', 'Huge, complex datasets that traditional tools like Excel cannot efficiently process.'],
+    ['Volume', 'الحجم', 'Massive amount of generated data (terabytes / petabytes).'],
+    ['Velocity', 'السرعة', 'High speed at which data is created, transmitted, and analyzed.'],
+    ['Variety', 'التنوع', 'Different formats: numbers, text, images, audio, and video.'],
+    ['Veracity', 'الموثوقية / الدقة', 'Quality, truthfulness, and reliability of data sources.'],
+    ['Value', 'القيمة', 'Useful insights extracted to make smarter, faster decisions.'],
+  ],
+  laws: [
+    ['The 5 Vs of Big Data', 'Volume · Velocity · Variety · Veracity · Value', 'Every V captures a key challenge or benefit.'],
+    ['Structured vs Unstructured', 'Tables (SQL/Excel) vs Media (Video/Photos/Posts)', 'Semi-structured sits in between (JSON, XML, Email).'],
+  ],
+  comparisons: [
+    {
+      title: 'Three Types of Big Data',
+      headers: ['Type', 'Structure', 'Examples'],
+      rows: [
+        ['Structured', 'Fixed rows & columns', 'Bank transactions, school grades table'],
+        ['Unstructured', 'No fixed schema', 'YouTube videos, photos, social comments'],
+        ['Semi-Structured', 'Tags + flexible text', 'JSON, XML, emails with headers'],
+      ],
+    },
+  ],
+  whyList: [
+    ['Why can Excel not handle Big Data?', 'Traditional tools choke on petabyte volume and real-time velocity.'],
+    ['Why must social media data be verified?', 'Posts can be rumors or fake—checking Veracity ensures reliability.'],
+    ['Why is email semi-structured?', 'Sender/Subject headers are structured while the message body is free text.'],
+    ['Why is Value the final V?', 'Data only matters once it leads to better decisions.'],
+  ],
+});
+
+const bdState = { sample: 'bank', g: null };
+function renderBd(s) {
+  const g = bdState.g;
+  if (!g) return;
+  g.replaceChildren();
+  const data = {
+    bank: { name: 'Bank Payment Table (Rows & Columns)', type: 'Structured Data', col: CC.v5, v: 'High Volume & High Veracity' },
+    video: { name: 'YouTube Video & Comments Stream', type: 'Unstructured Data', col: CC.v4, v: 'High Volume, Velocity & Variety' },
+    email: { name: 'JSON / Email (Headers + Free Text)', type: 'Semi-Structured Data', col: CC.v2, v: 'Mixed Format + Fast Velocity' },
+  }[s.sample] || { name: 'Bank Table', type: 'Structured Data', col: CC.v5, v: 'High Veracity' };
+  const box = ic_card(g, 800, 355, 1140, 330, data.col, null);
+  T(box, data.name, { x: 0, y: -76, size: 30, fill: COL.chalk, anchor: 'middle', weight: 800 });
+  T(box, data.type, { x: 0, y: 12, size: 42, fill: data.col, anchor: 'middle', weight: 800 });
+  T(box, `Key 5 Vs Focus: ${data.v}`, { x: 0, y: 92, size: 24, fill: CC.v1, anchor: 'middle', weight: 700 });
+}
+
+const BEATS = [
+  ['intro', 'Big Data', (m) => {
+    const p = panel(0);
+    pill(p, 'Unit 1 · Lesson 3', 800, 225, 250, CC.v1, 0.1, 20);
+    ct(p, 'Big Data', 800, 335, 0.2, { size: 64, fill: COL.chalk, weight: 800 });
+    ct(p, 'Volume · Velocity · Variety · Veracity · Value', 800, 412, 0.35, { size: 27, fill: CC.v2 });
+    ct(p, 'When data grows beyond Excel into smart decisions', 800, 505, m('sub'), { size: 26, fill: COL.dim, weight: 600 });
+  }],
+
+  ['hook', 'Every Second Online', (m) => {
+    const p = panel(0);
+    ct(p, 'Too Big & Fast for Traditional Tools', 800, 100, 0.1, { size: 36, fill: CC.v1 });
+    const g = ic_card(p, 800, 360, 1120, 280, CC.v1, 0.2);
+    T(g, 'Smartwatches · YouTube · Bank Cards · GPS Phones', { x: 0, y: -42, size: 32, fill: COL.chalk, anchor: 'middle', weight: 800 });
+    show(T(g, '⇒  Beyond Excel & Basic Spreadsheets!', { x: 0, y: 50, size: 38, fill: CC.v2, anchor: 'middle', weight: 800, o: 0 }), m('hit'), 0.55);
+  }],
+
+  ['sources', 'Sources of Big Data', (m) => {
+    const p = panel(0);
+    ct(p, 'Main Sources of Big Data', 800, 96, 0.1, { size: 38, fill: CC.v1 });
+    tipCard(p, 800, 240, 1160, 140, 'SOURCE 1', 'IoT & Smart Devices', 'Smartwatches, smart fridges, phones, and cameras.', CC.v1, m('s1'));
+    tipCard(p, 800, 412, 1160, 140, 'SOURCE 2', 'Social Media (Verify!)', 'Posts, comments, photos, likes — may be unreliable.', CC.v4, m('s2'));
+    tipCard(p, 800, 584, 1160, 140, 'SOURCE 3', 'Financial, Digital & Gov Data', 'Payments, banking, video views, and public records.', CC.v5, m('s3'));
+  }],
+
+  ['five_vs', 'The Five Vs', (m) => {
+    const p = panel(0);
+    ct(p, 'The 5 Vs of Big Data', 800, 82, 0.1, { size: 38, fill: CC.v2 });
+    [
+      ['v1', 'Volume', 'Massive size (TB / PB)', CC.v1, 185],
+      ['v2', 'Velocity', 'Generated at high speed', CC.v2, 295],
+      ['v3', 'Variety', 'Text, images, audio, video', CC.v3, 405],
+      ['v4', 'Veracity', 'Trust & accuracy of data', CC.v4, 515],
+      ['v5', 'Value', 'Actionable smart insights', CC.v5, 625],
+    ].forEach(([k, nm, ds, col, y]) => {
+      const g = ic_card(p, 800, y, 1120, 84, col, m(k));
+      T(g, nm, { x: -490, y: 10, size: 28, fill: col, anchor: 'start', weight: 800 });
+      T(g, ds, { x: -160, y: 10, size: 24, fill: COL.chalk, anchor: 'start', weight: 600 });
+    });
+  }],
+
+  ['q1', 'Quick Check 1', () => {
+    const p = panel(0);
+    ct(p, 'Quick Check — Name the "V"', 800, 160, 0.1, { size: 38, fill: CC.v4 });
+    const g = ic_card(p, 800, 330, 760, 160, CC.v4, 0.2);
+    T(g, 'Trustworthiness · Accuracy · Reliability', { x: 0, y: 12, size: 32, fill: COL.chalk, anchor: 'middle', weight: 800 });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'ict3-q1',
+      prompt: ['Which characteristic measures how trustworthy and accurate Big Data is?'],
+      build: choice([['Volume'], ['Velocity'], ['Variety'], ['Veracity']], 3,
+        'Correct! Veracity ensures data is truthful and reliable.', ['Volume is size.', 'Velocity is speed.', 'Variety is format diversity.', null]),
+    }], done, 'Quick Check'),
+  }],
+
+  ['types', '3 Types of Big Data', (m) => {
+    const p = panel(0);
+    ct(p, 'Three Types of Big Data', 800, 96, 0.1, { size: 38, fill: CC.v3 });
+    tipCard(p, 800, 240, 1160, 140, 'STRUCTURED', 'Fixed Rows & Columns', 'Databases, bank records, Excel tables.', CC.v5, m('t1'));
+    tipCard(p, 800, 412, 1160, 140, 'UNSTRUCTURED', 'No Fixed Format', 'Videos, photos, audio clips, social media posts.', CC.v4, m('t2'));
+    tipCard(p, 800, 584, 1160, 140, 'SEMI-STRUCTURED', 'Tags + Flexible Text', 'JSON, XML, emails with headers.', CC.v2, m('t3'));
+  }],
+
+  ['q2', 'Quick Check 2: Classify', () => {
+    const p = panel(0);
+    ct(p, 'Classify Each Big Data Example', 800, 140, 0.1, { size: 38, fill: CC.v5 });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'ict3-q2',
+      prompt: ['Match each example to its Big Data type:'],
+      build: grid(
+        [{ key: 's', label: 'Structured' }, { key: 'u', label: 'Unstructured' }, { key: 'm', label: 'Semi-Structured' }],
+        [
+          { parts: ['Bank account transactions table'], ans: ['s'], why: 'Fits strictly in rows and columns.' },
+          { parts: ['Uploaded YouTube videos'], ans: ['u'], why: 'Raw media has no fixed row/column schema.' },
+          { parts: ['JSON file or email with headers'], ans: ['m'], why: 'Mixes structured tags with free text.' },
+        ],
+        'Perfect classification!'
+      ),
+    }], done, 'Quick Match'),
+  }],
+
+  ['why_apply', 'Exam Tips', (m) => {
+    const p = panel(0);
+    ct(p, '4 Key Exam Tips — Big Data', 800, 90, 0.1, { size: 36, fill: CC.v2 });
+    tipCard(p, 440, 285, 620, 180, 'TIP 1', 'Excel Limit', 'Traditional tools fail at Big Data scale.', CC.v1, m('e1'));
+    tipCard(p, 1160, 285, 620, 180, 'TRAP', 'Social Media Reliability', 'Check Veracity before trusting posts.', CC.v4, m('e2'));
+    tipCard(p, 440, 515, 620, 180, 'TIP 3', 'Email = Semi-Structured', 'Headers are fixed; body text is free.', CC.v2, m('e3'));
+    tipCard(p, 1160, 515, 620, 180, 'GOAL', 'Value Drives Decisions', 'Raw data alone has no purpose.', CC.v5, m('e4'));
+  }],
+
+  ['lab', 'Big Data Classifier Lab', () => {
+    const p = panel(0);
+    ct(p, 'Interactive Big Data Classifier Lab', 800, 82, 0.1, { size: 34, fill: CC.v1 });
+    bdState.g = G(p);
+    renderBd(bdState);
+  }, {
+    ask: BOOK_STUDY.labAsk({
+      title: 'Big Data Classifier Lab',
+      prompt: 'Inspect different data samples to see their type and main 5 Vs.',
+      initial: { sample: 'bank' },
+      controls: [
+        { type: 'choice', key: 'sample', label: 'Sample:', options: [{ value: 'bank', label: 'Bank Table' }, { value: 'video', label: 'YouTube Video' }, { value: 'email', label: 'JSON / Email' }] },
+      ],
+      readout: s => ({ bank: 'Structured', video: 'Unstructured', email: 'Semi-Structured' }[s.sample]),
+      onChange: s => { bdState.sample = s.sample; renderBd(bdState); },
+      onLock: () => { bdState.g = null; },
+    }),
+  }],
+
+  ['wrap', 'Lesson Recap', (m) => {
+    const p = panel(0);
+    ct(p, 'Lesson 3 — Key Takeaways', 800, 92, 0.1, { size: 36, fill: CC.v5 });
+    [
+      ['w1', '1', 'Big Data cannot be processed efficiently by tools like Excel', CC.v1, 215],
+      ['w2', '2', 'Sources: IoT, social media, finance, smart devices, gov data', CC.v2, 345],
+      ['w3', '3', '5 Vs: Volume, Velocity, Variety, Veracity, Value', CC.v3, 475],
+      ['w4', '4', 'Types: Structured, Unstructured, and Semi-Structured', CC.v5, 605],
+    ].forEach(([k, num, txt, col, y]) => {
+      const g = ic_card(p, 800, y, 1200, 96, col, m(k));
+      mk('circle', { cx: -535, cy: 0, r: 26, fill: col, 'fill-opacity': 0.22, stroke: col, 'stroke-width': 2.2 }, g);
+      T(g, num, { x: -535, y: 9, size: 25, fill: col, weight: 800, anchor: 'middle' });
+      T(g, txt, { x: -480, y: 9, size: 25, fill: COL.chalk, weight: 700, anchor: 'start' });
+    });
+  }],
+
+  /* Balanced right indices: 0, 2, 1, 3, 2, 0 */
+  ['final1', 'Lesson 3 Assessment', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      { id: 'ict3-f1', prompt: ['Which of the following is an example of Structured data?'],
+        build: choice([['Bank transactions table'], ['Instagram photo'], ['Raw video clip'], ['Voice memo']], 0,
+          'Correct! Tables with fixed rows and columns are Structured.', [null, 'Unstructured.', 'Unstructured.', 'Unstructured.']) },
+      { id: 'ict3-f2', prompt: ['Which Big Data source is often noted as potentially unreliable?'],
+        build: choice([['Verified banking ledger'], ['National census'], ['Social media posts'], ['GPS hardware']], 2,
+          'Right! Always verify Social Media posts for Veracity.', ['Strictly audited.', 'Official record.', null, 'Hardware sensor.']) },
+      { id: 'ict3-f3', prompt: ['The speed at which Big Data is generated and processed is called:'],
+        build: choice([['Volume'], ['Velocity'], ['Value'], ['Variety']], 1,
+          'Yes! Velocity describes data speed.', ['Size.', null, 'Usefulness.', 'Formats.']) },
+      { id: 'ict3-f4', prompt: ['JSON files and emails are classified as:'],
+        build: choice([['Manual logs'], ['Purely unstructured'], ['Hard copy'], ['Semi-structured data']], 3,
+          'Exact! Tags/headers combine with flexible text.', ['Digital.', 'They have tags/headers.', 'Digital.', null]) },
+      { id: 'ict3-f5', prompt: ['Mixing numbers, text, photos, and videos refers to:'],
+        build: choice([['Veracity'], ['Volume'], ['Variety'], ['Backup']], 2,
+          'Correct! Variety means multiple data formats.', ['Accuracy.', 'Size.', null, 'Security.']) },
+      { id: 'ict3-f6', prompt: ['Turning huge raw datasets into useful business insights represents:'],
+        build: choice([['Value'], ['Virus'], ['Latency'], ['Padding']], 0,
+          'Great! Value is the end goal of Big Data.', [null, 'Malware.', 'Delay.', 'CSS spacing.']) },
+    ], done, 'Lesson 3 Quiz'),
+  }],
+
+  ['finish', 'End of Lesson 3', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+if (window.VOICE_PICK) window.VOICE_PICK.apply(CHAPTER);
+boot();
+</script>
+</body>
+</html>
