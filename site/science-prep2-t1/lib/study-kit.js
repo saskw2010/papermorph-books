@@ -517,3 +517,31 @@ window.SCI_STUDY = (() => {
 
   return { register, openSheet, closeSheet, labAsk };
 })();
+
+// لقطة صامتة لدرجات تمارين الدرس داخل localStorage لاستخدامها في بطاقة إنجاز الطالب ومشاركة واتساب
+(() => {
+  const SCORES_KEY = 'science-prep2-t1:scores';
+  function snapshotScore() {
+    try {
+      if (typeof CHAPTER !== 'object' || !CHAPTER || !CHAPTER.number) return;
+      if (typeof SCORE !== 'object' || !SCORE) return;
+      const entries = Object.values(SCORE);
+      if (!entries.length) return;
+      let right = 0, total = 0;
+      entries.forEach(v => {
+        if (!v) return;
+        right += Number(v.right || 0);
+        total += Number(v.total || 0);
+      });
+      if (!total) return;
+      const all = JSON.parse(localStorage.getItem(SCORES_KEY) || '{}') || {};
+      all[String(CHAPTER.number)] = { right, total, updatedAt: Date.now() };
+      localStorage.setItem(SCORES_KEY, JSON.stringify(all));
+    } catch {}
+  }
+  window.addEventListener('pagehide', snapshotScore);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') snapshotScore();
+  });
+  setInterval(snapshotScore, 8000);
+})();

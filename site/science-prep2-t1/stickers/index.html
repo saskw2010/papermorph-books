@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>استيكرات ليلة الامتحان — العلوم للصف الثاني الإعدادي</title>
+<meta name="description" content="مراجعة سريعة ليلة الامتحان: 213 استيكر وفخ امتحان وقانون ومقارنة وسؤال علّل بأسلوب ريلز وجدار قابل للطباعة.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141e26'/%3E%3Cpath d='M32 12l5 13 13 5-13 5-5 13-5-13-13-5 13-5z' fill='%23f2a65a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lib/student-card.css">
+<link rel="stylesheet" href="stickers.css">
+</head>
+<body>
+  <header class="st-top">
+    <div class="st-top-row">
+      <a class="st-home-back" href="../index.html#contents">← الفهرس</a>
+      <div class="st-brand">
+        <strong>✨ استيكرات ليلة الامتحان</strong>
+        <span id="stSubCount">مراجعة كل المنهج</span>
+      </div>
+      <div class="st-top-acts">
+        <button type="button" class="st-pill-btn is-active" id="btnViewReel">📱 ريلز</button>
+        <button type="button" class="st-pill-btn" id="btnViewWall">🧩 الجدار</button>
+        <button type="button" class="st-pill-btn" id="btnQuizMode" title="إخفاء الإجابات لاختبار نفسك قبل الكشف">👁️ اختبر نفسك</button>
+        <button type="button" class="st-pill-btn st-hide-sm" id="btnPrint">🖨️ طباعة</button>
+        <button type="button" class="sc-btn st-sc-trigger" id="btnStudentCard">🏅 بطاقتي</button>
+      </div>
+    </div>
+
+    <div class="st-filters">
+      <div class="st-filter-strip" id="unitStrip" role="group" aria-label="تصفية حسب الوحدة"></div>
+      <div class="st-filter-strip st-filter-row2">
+        <select class="st-select" id="chapterSelect" aria-label="تصفية حسب الدرس"></select>
+        <div class="st-type-strip" id="typeStrip" role="group" aria-label="تصفية حسب النوع"></div>
+        <button type="button" class="st-mini-btn" id="btnShuffle">🔀 خلط</button>
+      </div>
+    </div>
+
+    <div class="st-prog-bar">
+      <div class="st-prog-track"><div class="st-prog-fill" id="masteryFill"></div></div>
+      <span class="st-prog-txt" id="masteryTxt">أتقنت 0 من 0</span>
+    </div>
+  </header>
+
+  <main class="st-main">
+    <div class="reel-nav-pill" id="reelCounter" hidden>1 / 1</div>
+    <section id="reelStage" class="reel-stage" aria-label="وضع الريل للاستيكرات"></section>
+    <section id="wallStage" class="wall-stage" hidden aria-label="جدار الاستيكرات للطباعة"></section>
+    <div id="emptyState" class="st-empty" hidden>
+      <div class="st-empty-ico">⭐</div>
+      <p>لا توجد استيكرات مطابقة لهذا الفلتر حالياً.</p>
+      <button type="button" class="st-pill-btn is-active" id="btnResetFilters">عرض كل المنهج</button>
+    </div>
+  </main>
+
+  <div class="st-reel-arrows" id="reelArrows" aria-hidden="false">
+    <button type="button" id="btnPrevReel" title="الاستيكر السابق (↑)">▲</button>
+    <button type="button" id="btnNextReel" title="الاستيكر التالي (↓)">▼</button>
+  </div>
+
+  <div class="st-toast" id="stToast" role="status" aria-live="polite"></div>
+
+  <script src="stickers-data.js"></script>
+  <script src="../lib/student-card.js"></script>
+  <script src="stickers.js"></script>
+</body>
+</html>
