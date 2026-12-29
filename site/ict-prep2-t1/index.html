@@ -47,7 +47,7 @@ html, body {
 .voice-btn:hover { background: #1c2f4d; border-color: var(--quiz); transform: translateY(-1px); }
 .voice-btn[data-voice="en-m"] { border-color: var(--good); }
 .top-voice { margin-inline-start: 10px; font-size: 14px; padding: 6px 12px; }
-.top-shelf, .top-comp, .top-stick {
+.top-shelf, .top-comp, .top-stick, .top-map {
   display: inline-flex; align-items: center; gap: 5px;
   padding: 5px 12px; border-radius: 999px;
   font: 700 13.5px/1.3 "Segoe UI", "Inter", system-ui, sans-serif;
@@ -56,9 +56,11 @@ html, body {
 .top-shelf { background: rgba(34, 211, 238, .14); border: 1.5px solid var(--quiz); color: #a5f3fc; }
 .top-comp { background: rgba(251, 191, 36, .14); border: 1.5px solid var(--task); color: #fde68a; }
 .top-stick { background: rgba(16, 185, 129, .14); border: 1.5px solid var(--good); color: #a7f3d0; }
+.top-map { background: rgba(167, 139, 250, .14); border: 1.5px solid #a78bfa; color: #ddd6fe; }
 .top-shelf:hover { background: rgba(34, 211, 238, .25); }
 .top-comp:hover { background: rgba(251, 191, 36, .25); }
 .top-stick:hover { background: rgba(16, 185, 129, .25); }
+.top-map:hover { background: rgba(167, 139, 250, .25); }
 .companion-strip {
   max-width: 960px; margin: 28px auto 48px; padding: 20px 22px;
   background: var(--panel); border: 1.5px solid var(--edge); border-radius: 18px;
@@ -73,11 +75,13 @@ html, body {
 .comp-card:hover { transform: translateY(-2px); border-color: var(--quiz); }
 .comp-card.assess:hover { border-color: var(--task); }
 .comp-card.stick:hover { border-color: var(--good); }
+.comp-card.map:hover { border-color: #a78bfa; }
 .comp-card b { font-size: 17px; display: block; }
 .comp-card p { margin: 0; color: var(--dim); font-size: 14px; line-height: 1.6; }
 .comp-card .comp-cta { font-weight: 800; font-size: 14px; color: var(--quiz); }
 .comp-card.assess .comp-cta { color: #fcd34d; }
 .comp-card.stick .comp-cta { color: #6ee7b7; }
+.comp-card.map .comp-cta { color: #c4b5fd; }
 @media (max-width: 600px) {
   #cover { padding: 36px 18px 48px; }
   #cover h1 { font-size: clamp(30px, 8.8vw, 44px); margin-bottom: 14px; }
@@ -86,7 +90,7 @@ html, body {
   #contents header.top { padding: 10px 14px; gap: 8px; flex-wrap: wrap; }
   #contents .home { flex: 1 1 auto; min-width: 0; }
   #contents .home strong { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .top-voice, .top-shelf, .top-comp, .top-stick { margin-inline-start: 0; font-size: 12.5px; padding: 5px 10px; }
+  .top-voice, .top-shelf, .top-comp, .top-stick, .top-map { margin-inline-start: 0; font-size: 12.5px; padding: 5px 10px; }
   #contents .prog { width: 100%; font-size: 13px; margin-inline-start: 0; }
   .unit { padding: 20px 12px 0; }
   .unit::before { inset: 0 12px auto; }
@@ -109,6 +113,7 @@ html, body {
   <p class="lede">Master AI, cybersecurity, Big Data, UX/UI, CSS, and AI website builders with live labs, Jenny &amp; Guy narration, balanced shuffled quizzes, and official MOE weekly assessments.</p>
   <div class="acts">
     <a class="btn go" href="#contents" data-t="open">Open Book<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5 11.5 8 6 13.5 4.6 12.1 8.7 8 4.6 3.9z"/></svg></a>
+    <a class="btn quiet" href="mindmaps/">🧠 Mind Maps</a>
     <a class="btn quiet" href="assessments/">📋 Assessments &amp; Exams</a>
     <a class="btn quiet" href="stickers/">✨ Exam Stickers</a>
     <a class="btn quiet" href="../">← Bookshelf</a>
@@ -120,6 +125,7 @@ html, body {
 <main id="contents">
   <header class="top">
     <a class="home" href="#book" aria-label="Back to cover"><svg class="mascot" id="guideSmall" width="52" height="36" aria-hidden="true"></svg><strong>ICT — Grade 8 (Term 1)</strong></a>
+    <a class="top-map" href="mindmaps/">🧠 Mind Maps</a>
     <a class="top-comp" href="assessments/">📋 Assessments</a>
     <a class="top-stick" href="stickers/">✨ Stickers</a>
     <a class="top-shelf" href="../">📚 Bookshelf</a>
@@ -127,6 +133,13 @@ html, body {
   </header>
   <div id="units"></div>
   <section class="companion-strip" aria-label="Companion revision centers">
+    <a class="comp-card map" href="mindmaps/">
+      <div>
+        <b>🧠 Interactive Mind Maps (Full Curriculum + 2 Units)</b>
+        <p>Full-curriculum overview and unit-level mind maps grouping every term, rule, comparison, and exam trap with Recall Mode, Search, Tree view, Print &amp; SVG/PNG export.</p>
+      </div>
+      <span class="comp-cta">Open Mind Maps →</span>
+    </a>
     <a class="comp-card assess" href="assessments/">
       <div>
         <b>📋 Assessments &amp; Exams Hub (Forms A / B / C)</b>
