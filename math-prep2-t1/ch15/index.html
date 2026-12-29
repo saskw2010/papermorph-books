@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-book-slug="math-prep2-t1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدرس الخامس عشر: الزوايا الداخلة والخارجة للمضلعات</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101726'/%3E%3Cpath d='M12 36l8 12 12-30h20' fill='none' stroke='%2338bdf8' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ctext x='41' y='48' fill='%23f59e0b' font-size='22' font-family='serif' font-weight='bold'%3E%CF%80%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/voice-picker.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/math.js"></script>
+<script src="../lib/study-kit.js"></script>
+<script src="../lib/student-card.js"></script>
+<script src="../lib/noor-bridge.js"></script>
+<script src="audio/ar/timings.js"></script>
+<script>window.TIMINGS_AR = window.TIMINGS;</script>
+<script src="audio/ar-m/timings.js"></script>
+<script>window.TIMINGS_ARM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'ar-m') ? window.TIMINGS_ARM : window.TIMINGS_AR;</script>
+<script>
+'use strict';
+const CHAPTER = { number: 15, title: 'زوايا المضلعات', minutes: 9, language: 'ar', next: '../ch16/' };
+const MC = { a: '#38bdf8', b: '#f59e0b', res: '#34d399', geo: '#a78bfa', bad: '#fb7185' };
+
+const ch_tx = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'middle', weight = 700, dur = 0.5 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
+  if (t0 !== null) show(e, t0, dur);
+  return e;
+};
+const ch_card = (p, x, y, w, h, strokeCol, t0, { fill = '#141f33', rx = 20, sw = 2.6 } = {}) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx, fill, stroke: strokeCol, 'stroke-width': sw }, g);
+  if (t0 !== null) show(g, t0, 0.45);
+  return g;
+};
+const ch_pill = (p, label, x, y, w, col, t0, size = 20) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -19, width: w, height: 38, rx: 19, fill: col, 'fill-opacity': 0.18, stroke: col, 'stroke-width': 2 }, g);
+  T(g, label, { x: 0, y: 7, size, fill: col, weight: 800, anchor: 'middle' });
+  if (t0 !== null) show(g, t0, 0.4);
+  return g;
+};
+const ch_examCard = (p, x, y, w, h, tag, q, a, col, t0) => {
+  const g = ch_card(p, x, y, w, h, col, t0);
+  mk('rect', { x: w / 2 - 170, y: -h / 2 + 16, width: 150, height: 32, rx: 16, fill: col, 'fill-opacity': 0.2, stroke: col, 'stroke-width': 1.6 }, g);
+  T(g, tag, { x: w / 2 - 95, y: -h / 2 + 39, size: 18, fill: col, weight: 800, anchor: 'middle' });
+  T(g, q, { x: w / 2 - 24, y: -h / 2 + 90, size: 25, fill: COL.chalk, weight: 700, anchor: 'end' });
+  T(g, a, { x: w / 2 - 24, y: -h / 2 + 138, size: 22, fill: COL.dim, weight: 600, anchor: 'end' });
+  return g;
+};
+
+BOOK_STUDY.configure({
+  slug: 'math-prep2-t1',
+  labTag: '🧪 مختبر المضلعات المنتظمة',
+  tabLabels: { terms: 'المفاهيم', laws: 'القوانين', comparisons: 'جدول المضلعات', why: 'أفكار الامتحان' },
+});
+
+BOOK_STUDY.register({
+  title: 'ملخص وقواعد الدرس الخامس عشر: زوايا المضلعات',
+  subtitle: 'الوحدة الثالثة: الهندسة — مرجع سريع للمراجعة والطباعة',
+  terms: [
+    ['مضلع محدب', 'Convex Polygon', 'كل زاوية داخلة فيه أقل من 180° وكل أقطاره داخل الشكل.'],
+    ['مضلع منتظم', 'Regular Polygon', 'جميع أضلاعه متساوية وجميع زواياه الداخلة متساوية.'],
+    ['قطر المضلع', 'Diagonal', 'قطعة مستقيمة تصل بين رأسين غير متتاليين.'],
+  ],
+  laws: [
+    ['مجموع الزوايا الداخلة', '(n − 2) × 180°', 'حيث n عدد الأضلاع.'],
+    ['زاوية المضلع المنتظم الداخلة', '(n − 2) × 180° ÷ n', 'أو ببساطة: 180° − الزاوية الخارجة.'],
+    ['مجموع الزوايا الخارجة', '360° (ثابت لأي مضلع محدب!)', 'لا يعتمد على عدد الأضلاع n!'],
+    ['عدد أقطار المضلع', 'n(n − 3) ÷ 2', 'للمثلث = 0 · للرباعي = 2 · للخماسي = 5.'],
+  ],
+  comparisons: [
+    {
+      title: 'أشهر المضلعات المنتظمة',
+      headers: ['المضلع', 'الأضلاع (n)', 'مجموع الداخلة', 'الداخلة', 'الخارجة'],
+      rows: [
+        ['مثلث متساوي الأضلاع', '3', '180°', '60°', '120°'],
+        ['مربع', '4', '360°', '90°', '90°'],
+        ['خماسي منتظم', '5', '540°', '108°', '72°'],
+        ['سداسي منتظم', '6', '720°', '120°', '60°'],
+        ['ثماني منتظم', '8', '1080°', '135°', '45°'],
+      ],
+    },
+  ],
+  whyList: [
+    ['مجموع الزوايا الخارجة للسداسي؟', '360° (ثابت لكل المضلعات المحدبة!).'],
+    ['منتظم زاويته الداخلة 120°، كم ضلعه؟', 'الخارجة = 180 − 120 = 60° ⇒ n = 360 ÷ 60 = 6 (سداسي).'],
+    ['عدد أقطار المثلث', '3(3 − 3) ÷ 2 = 0 (لا توجد أقطار).'],
+    ['الداخلة + الخارجة عند نفس الرأس', '180° دائماً (زاويتان متكاملتان).'],
+  ],
+});
+
+const ch_lab = { n: 6, g: null };
+const ch_names = { 3: 'مثلث', 4: 'مربع', 5: 'خماسي', 6: 'سداسي', 7: 'سباعي', 8: 'ثماني', 9: 'تساعي', 10: 'عشاري', 12: 'اثنا عشري' };
+function ch_renderLab(s) {
+  const g = ch_lab.g;
+  if (!g) return;
+  g.replaceChildren();
+  const n = Number(s.n);
+  const sumIn = (n - 2) * 180;
+  const oneIn = sumIn / n;
+  const oneExt = 360 / n;
+  const diag = (n * (n - 3)) / 2;
+  const nm = ch_names[n] || `${n} أضلاع`;
+  const box = ch_card(g, 800, 355, 1140, 320, MC.geo, null);
+  const r = 108, cx = -270, cy = 8;
+  const pts = [];
+  for (let i = 0; i < n; i++) {
+    const a = -Math.PI / 2 + (2 * Math.PI * i) / n;
+    pts.push(`${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`);
+  }
+  mk('polygon', { points: pts.join(' '), fill: MC.geo, 'fill-opacity': 0.18, stroke: MC.geo, 'stroke-width': 3.5 }, box);
+  T(box, `${nm} منتظم`, { x: cx, y: 14, size: 24, fill: COL.chalk, weight: 800, anchor: 'middle' });
+  T(box, `مجموع الزوايا الداخلة = (${n} − 2) × 180° = ${sumIn}°`, { x: 490, y: -74, size: 26, fill: MC.a, anchor: 'end' });
+  T(box, `الزاوية الداخلة الواحدة = ${oneIn.toFixed(1).replace(/\.0$/, '')}°`, { x: 490, y: -16, size: 26, fill: MC.res, anchor: 'end' });
+  T(box, `الزاوية الخارجة الواحدة = 360° ÷ ${n} = ${oneExt.toFixed(1).replace(/\.0$/, '')}°`, { x: 490, y: 42, size: 26, fill: MC.b, anchor: 'end' });
+  T(box, `عدد الأقطار = ${diag} قطراً`, { x: 490, y: 100, size: 26, fill: MC.geo, anchor: 'end' });
+}
+
+const BEATS = [
+  ['intro', 'زوايا المضلعات', (m) => {
+    const p = panel(0);
+    ch_pill(p, 'الوحدة الثالثة · الدرس 3-6', 800, 225, 290, MC.geo, 0.1, 21);
+    ch_tx(p, 'الزوايا الداخلة والخارجة للمضلعات', 800, 340, 0.2, { size: 56, fill: COL.chalk, weight: 800 });
+    ch_tx(p, 'Interior & Exterior Angles of Polygons', 800, 412, 0.35, { size: 28, fill: MC.b });
+    ch_tx(p, 'ختام وحدة الهندسة: القوانين الأربعة الذهبية للمضلعات', 800, 505, m('sub'), { size: 27, fill: COL.dim, weight: 600 });
+  }],
+
+  ['hook', 'مبنى الأوكتاجون', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'تطبيق معماري: الأوكتاجون (ثماني منتظم)', 800, 108, 0.1, { size: 36, fill: MC.a });
+    const g = ch_card(p, 800, 360, 1020, 260, MC.geo, 0.25);
+    T(g, 'مجموع زوايا الثماني = (8 − 2) × 180° = 1080°', { x: 0, y: -32, size: 36, fill: COL.chalk, anchor: 'middle' });
+    show(ch_pill(g, 'كل زاوية داخلة فيه = 1080° ÷ 8 = 135°', 0, 56, 520, MC.res, null, 24), m('hit'), 0.45);
+  }],
+
+  ['interior', 'الزوايا الداخلة', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'مجموع الزوايا الداخلة لأي مضلع محدب', 800, 96, 0.1, { size: 36, fill: MC.a });
+    ch_examCard(p, 800, 240, 1140, 140, 'القانون', 'المجموع = (n − 2) × 180°', 'حيث n = عدد الأضلاع', MC.a, m('i1'));
+    ch_examCard(p, 800, 410, 1140, 140, 'أمثلة', 'الخماسي = 540°   ·   السداسي = 720°', 'الرباعي = 360°   ·   المثلث = 180°', MC.b, m('i2'));
+    ch_examCard(p, 800, 580, 1140, 140, 'المنتظم', 'قياس الزاوية الواحدة = (n − 2) × 180° ÷ n', 'في السداسي المنتظم: 720° ÷ 6 = 120°', MC.res, m('i3'));
+  }],
+
+  ['exterior', 'الزوايا الخارجة (360°)', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'مجموع الزوايا الخارجة = 360° دائماً!', 800, 96, 0.1, { size: 38, fill: MC.b });
+    ch_examCard(p, 800, 285, 1140, 180, 'حقيقة ثابتة', 'مجموع الزوايا الخارجة لأي مضلع محدب = 360°', 'سواء كان مثلثاً أو خماسياً أو سداسياً أو عشارياً!', MC.b, m('e1'));
+    ch_examCard(p, 800, 510, 1140, 180, 'عدد الأضلاع', 'n = 360° ÷ قياس الزاوية الخارجة', 'مثال: خارجة 60° ⇒ n = 360 ÷ 60 = 6 أضلاع', MC.res, m('e2'));
+  }],
+
+  ['q1', 'تحقق سريع: الزوايا الخارجة', () => {
+    const p = panel(0);
+    ch_tx(p, 'اختبار سريع — مجموع الزوايا الخارجة', 800, 150, 0.1, { size: 38, fill: MC.b });
+    const g = ch_card(p, 800, 320, 620, 175, MC.b, 0.2);
+    T(g, 'المضلع السداسي المحدب', { x: 0, y: 12, size: 42, fill: COL.chalk, anchor: 'middle' });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'c15-q1',
+      prompt: ['ما مجموع قياسات الزوايا الخارجة للمضلع السداسي المحدب؟'],
+      build: choice([['\u2066720°\u2069'], ['\u2066540°\u2069'], ['\u2066360°\u2069'], ['\u2066900°\u2069']], 2,
+        'ممتاز! مجموع الزوايا الخارجة ثابت = \u2066360°\u2069 لكل مضلع محدب!',
+        ['720° هو مجموع الزوايا الداخلة!', '540° مجموع داخلة الخماسي.', null, '900° مجموع داخلة السباعي.']),
+    }], done, 'اختبار سريع'),
+  }],
+
+  ['diagonals', 'عدد أقطار المضلع', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'قانون عدد الأقطار لأي مضلع', 800, 108, 0.1, { size: 38, fill: MC.geo });
+    ch_examCard(p, 800, 285, 1140, 175, 'القانون', 'عدد الأقطار = n(n − 3) ÷ 2', 'المثلث: 0  ·  الرباعي: 2  ·  الخماسي: 5', MC.geo, m('d1'));
+    ch_pill(p, 'السداسي به 9 أقطار!', 800, 480, 340, MC.res, m('d2'), 25);
+  }],
+
+  ['q2', 'تحقق سريع: مجموع الداخلة', () => {
+    const p = panel(0);
+    ch_tx(p, 'طابق كل مضلع بمجموع زواياه الداخلة', 800, 125, 0.1, { size: 38, fill: MC.a });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'c15-q2',
+      prompt: ['طابق كل مضلع بمجموع زواياه الداخلة:'],
+      build: grid(
+        [{ key: 'a', label: '540°' }, { key: 'b', label: '720°' }, { key: 'c', label: '360°' }],
+        [
+          { parts: ['الشكل الرباعي'], ans: ['c'], why: '(4−2)×180 = 360°.' },
+          { parts: ['الشكل الخماسي'], ans: ['a'], why: '(5−2)×180 = 540°.' },
+          { parts: ['الشكل السداسي'], ans: ['b'], why: '(6−2)×180 = 720°.' },
+        ],
+        'ممتاز! إتقان كامل.'
+      ),
+    }], done, 'تحدي سريع'),
+  }],
+
+  ['why_apply', 'أفخاخ الامتحان', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'أشهر 4 أفخاخ في درس المضلعات', 800, 88, 0.1, { size: 36, fill: MC.b });
+    ch_examCard(p, 1150, 275, 620, 185, 'ثابت', 'مجموع الخارجة = 360°', 'لأي مضلع محدب مهما كبرت n!', MC.b, m('t1'));
+    ch_examCard(p, 450,  275, 620, 185, 'اختصار', 'إيجاد n من الداخلة', 'الخارجة = 180° − الداخلة، ثم n = 360 ÷ الخارجة.', MC.res, m('t2'));
+    ch_examCard(p, 1150, 505, 620, 185, 'فخ 3', 'المثلث بلا أقطار', '3(3−3)÷2 = 0.', MC.bad, m('t3'));
+    ch_examCard(p, 450,  505, 620, 185, 'تذكّر', 'الداخلة + الخارجة', '= 180° عند نفس الرأس.', MC.a, m('t4'));
+  }],
+
+  ['lab', 'مختبر المضلعات المنتظمة', () => {
+    const p = panel(0);
+    ch_tx(p, 'مختبر المضلعات المنتظمة (3 إلى 12 ضلعاً)', 800, 82, 0.1, { size: 34, fill: MC.geo });
+    ch_lab.g = G(p);
+    ch_renderLab(ch_lab);
+  }, {
+    ask: BOOK_STUDY.labAsk({
+      title: 'مختبر المضلعات المنتظمة',
+      prompt: 'حرّك عدد الأضلاع n وشاهد المضلع وزواياه وأقطاره فوراً.',
+      initial: { n: 6 },
+      controls: [{ type: 'range', key: 'n', label: 'عدد الأضلاع n:', min: 3, max: 12, step: 1, unit: '' }],
+      readout: s => {
+        const n = Number(s.n);
+        return `الداخلة: \u2066${(((n - 2) * 180) / n).toFixed(1).replace(/\.0$/, '')}°\u2069 | الخارجة: \u2066${(360 / n).toFixed(1).replace(/\.0$/, '')}°\u2069`;
+      },
+      onChange: s => { ch_lab.n = s.n; ch_renderLab(ch_lab); },
+      onLock: () => { ch_lab.g = null; },
+    }),
+  }],
+
+  ['wrap', 'ملخص الدرس', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'أهم 4 قواعد في الدرس الخامس عشر', 800, 92, 0.1, { size: 36, fill: MC.res });
+    [
+      ['w1', '1', 'مجموع الداخلة = (n − 2) × 180°', MC.a, 215],
+      ['w2', '2', 'مجموع الخارجة = 360° ثابت لكل مضلع محدب', MC.b, 345],
+      ['w3', '3', 'في المنتظم: n = 360° ÷ الزاوية الخارجة', MC.res, 475],
+      ['w4', '4', 'عدد الأقطار = n(n − 3) ÷ 2', MC.geo, 605],
+    ].forEach(([k, num, txt, col, y]) => {
+      const g = ch_card(p, 800, y, 1220, 98, col, m(k));
+      mk('circle', { cx: 540, cy: 0, r: 27, fill: col, 'fill-opacity': 0.22, stroke: col, 'stroke-width': 2.2 }, g);
+      T(g, num, { x: 540, y: 9, size: 26, fill: col, font: MATH, weight: 800, anchor: 'middle' });
+      T(g, txt, { x: 485, y: 9, size: 25, fill: COL.chalk, weight: 700, anchor: 'end' });
+    });
+  }],
+
+  /* التقييم الختامي (توزيع متوازن: 3, 1, 0, 2, 3, 1 + خلط عشوائي) */
+  ['final1', 'تقييم الدرس الخامس عشر', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      { id: 'c15-f1', prompt: ['مجموع قياسات الزوايا الداخلة للشكل الخماسي يساوي:'],
+        build: choice([['\u2066360°\u2069'], ['\u2066720°\u2069'], ['\u2066900°\u2069'], ['\u2066540°\u2069']], 3,
+          'صحيح! \u2066(5−2)×180° = 540°\u2069.', ['360° للرباعي.', '720° للسداسي.', '900° للسباعي.', null]) },
+      { id: 'c15-f2', prompt: ['قياس الزاوية الداخلة للمضلع السداسي المنتظم يساوي:'],
+        build: choice([['\u2066108°\u2069'], ['\u2066120°\u2069'], ['\u2066135°\u2069'], ['\u206660°\u2069']], 1,
+          'ممتاز! \u2066720° ÷ 6 = 120°\u2069.', ['108° للخماسي المنتظم.', null, '135° للثماني المنتظم.', '60° هي الزاوية الخارجة!']) },
+      { id: 'c15-f3', prompt: ['مضلع منتظم قياس زاويته الخارجة \u206645°\u2069، فعدد أضلاعه:'],
+        build: choice([['\u20668\u2069'], ['\u20666\u2069'], ['\u206610\u2069'], ['\u20669\u2069']], 0,
+          'رائع! \u2066360° ÷ 45° = 8\u2069 (ثماني منتظم).', [null, '6 يعطي 60°.', '10 يعطي 36°.', '9 يعطي 40°.']) },
+      { id: 'c15-f4', prompt: ['عدد أقطار الشكل الخماسي يساوي:'],
+        build: choice([['\u20662\u2069'], ['\u20669\u2069'], ['\u20665\u2069'], ['\u20664\u2069']], 2,
+          'ممتاز! \u20665(5−3)÷2 = 5\u2069.', ['2 للرباعي.', '9 للسداسي.', null, 'تحقق من القانون.']) },
+      { id: 'c15-f5', prompt: ['مضلع منتظم قياس زاويته الداخلة \u2066135°\u2069، فعدد أضلاعه:'],
+        build: choice([['\u20666\u2069'], ['\u206610\u2069'], ['\u206612\u2069'], ['\u20668\u2069']], 3,
+          'صحيح! الخارجة \u2066180−135 = 45° ⇒ n = 360÷45 = 8\u2069.', ['6 زاويته 120°.', '10 زاويته 144°.', '12 زاويته 150°.', null]) },
+      { id: 'c15-f6', prompt: ['مجموع قياسات الزوايا الخارجة لأي مضلع محدب يساوي:'],
+        build: choice([['\u2066180°\u2069'], ['\u2066360°\u2069'], ['\u2066540°\u2069'], ['\u2066720°\u2069']], 1,
+          'ممتاز! ثابت دائماً ويساوي \u2066360°\u2069.', ['ليس 180°.', null, 'ليس 540°.', 'ليس 720°.']) },
+    ], done, 'تقييم الدرس الخامس عشر'),
+  }],
+
+  ['finish', 'نهاية الوحدة الثالثة', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+if (window.VOICE_PICK) window.VOICE_PICK.apply(CHAPTER);
+boot();
+</script>
+</body>
+</html>

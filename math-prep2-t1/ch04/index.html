@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-book-slug="math-prep2-t1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدرس الرابع: قوانين الجذور التربيعية والتكعيبية</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101726'/%3E%3Cpath d='M12 36l8 12 12-30h20' fill='none' stroke='%2338bdf8' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ctext x='41' y='48' fill='%23f59e0b' font-size='22' font-family='serif' font-weight='bold'%3E%CF%80%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/voice-picker.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/math.js"></script>
+<script src="../lib/study-kit.js"></script>
+<script src="../lib/student-card.js"></script>
+<script src="../lib/noor-bridge.js"></script>
+<script src="audio/ar/timings.js"></script>
+<script>window.TIMINGS_AR = window.TIMINGS;</script>
+<script src="audio/ar-m/timings.js"></script>
+<script>window.TIMINGS_ARM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'ar-m') ? window.TIMINGS_ARM : window.TIMINGS_AR;</script>
+<script>
+'use strict';
+const CHAPTER = { number: 4, title: 'قوانين الجذور التربيعية والتكعيبية', minutes: 8, language: 'ar', next: '../ch05/' };
+const MC = { a: '#38bdf8', b: '#f59e0b', res: '#34d399', cbrt: '#a78bfa', bad: '#fb7185' };
+
+const ch_tx = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'middle', weight = 700, dur = 0.5 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
+  if (t0 !== null) show(e, t0, dur);
+  return e;
+};
+const ch_card = (p, x, y, w, h, strokeCol, t0, { fill = '#141f33', rx = 20, sw = 2.6 } = {}) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx, fill, stroke: strokeCol, 'stroke-width': sw }, g);
+  if (t0 !== null) show(g, t0, 0.45);
+  return g;
+};
+const ch_pill = (p, label, x, y, w, col, t0, size = 20) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -19, width: w, height: 38, rx: 19, fill: col, 'fill-opacity': 0.18, stroke: col, 'stroke-width': 2 }, g);
+  T(g, label, { x: 0, y: 7, size, fill: col, weight: 800, anchor: 'middle' });
+  if (t0 !== null) show(g, t0, 0.4);
+  return g;
+};
+const ch_examCard = (p, x, y, w, h, tag, q, a, col, t0) => {
+  const g = ch_card(p, x, y, w, h, col, t0);
+  mk('rect', { x: w / 2 - 170, y: -h / 2 + 16, width: 150, height: 32, rx: 16, fill: col, 'fill-opacity': 0.2, stroke: col, 'stroke-width': 1.6 }, g);
+  T(g, tag, { x: w / 2 - 95, y: -h / 2 + 39, size: 18, fill: col, weight: 800, anchor: 'middle' });
+  T(g, q, { x: w / 2 - 24, y: -h / 2 + 90, size: 25, fill: COL.chalk, weight: 700, anchor: 'end' });
+  T(g, a, { x: w / 2 - 24, y: -h / 2 + 138, size: 22, fill: COL.dim, weight: 600, anchor: 'end' });
+  return g;
+};
+
+BOOK_STUDY.configure({
+  slug: 'math-prep2-t1',
+  labTag: '🧪 مختبر تبسيط الجذور',
+  tabLabels: { terms: 'المفاهيم', laws: 'القواعد والقوانين', comparisons: 'مقارنات', why: 'أفكار الامتحان' },
+});
+
+BOOK_STUDY.register({
+  title: 'ملخص وقواعد الدرس الرابع: قوانين الجذور التربيعية والتكعيبية',
+  subtitle: 'الوحدة الأولى: الأعداد والعمليات عليها — مرجع سريع للمراجعة والطباعة',
+  terms: [
+    ['مربع كامل', 'Perfect Square', 'عدد صحيح ناتج من ضرب عدد صحيح في نفسه مثل: 4, 9, 16, 25, 36.'],
+    ['مكعب كامل', 'Perfect Cube', 'عدد صحيح ناتج من ضرب عدد صحيح في نفسه ثلاث مرات مثل: 8, 27, 64, 125.'],
+    ['أبسط صورة للجذر', 'Simplest Form', 'إخراج أكبر مربع كامل (في √) أو مكعب كامل (في ∛) خارج علامة الجذر.'],
+  ],
+  laws: [
+    ['ضرب الجذور التربيعية', '√(ab) = √a · √b   (a, b ≥ 0)', 'مثال: √50 = √(25 × 2) = 5√2.'],
+    ['قسمة الجذور التربيعية', '√(a/b) = √a / √b   (a ≥ 0, b > 0)', 'مثال: √50 / √2 = √25 = 5.'],
+    ['ضرب وقسمة الجذور التكعيبية', '∛(ab) = ∛a · ∛b   |   ∛(a/b) = ∛a / ∛b', 'تعمل لجميع الأعداد الحقيقية بما فيها السالبة!'],
+    ['القيمة المطلقة', '√(a²) = |a|', 'مثال: √((−5)²) = |−5| = 5.'],
+  ],
+  comparisons: [
+    {
+      title: 'مقارنة قوانين √ و ∛',
+      headers: ['الوجه', 'الجذر التربيعي √', 'الجذر التكعيبي ∛'],
+      rows: [
+        ['مجال الضرب والقسمة', 'الأعداد غير السالبة فقط', 'جميع الأعداد الحقيقية R'],
+        ['إخراج السالب', 'غير موجود في R', '∛(−a) = −∛a'],
+        ['طريقة التبسيط', 'أكبر مربع كامل (4, 9, 16, 25…)', 'أكبر مكعب كامل (8, 27, 64…)'],
+      ],
+    },
+  ],
+  whyList: [
+    ['ما قيمة √((−7)²)؟', '|−7| = 7 وليس −7!'],
+    ['بسّط √18 + √32 − √8', '3√2 + 4√2 − 2√2 = 5√2.'],
+    ['بسّط ∛54 − ∛16', '3∛2 − 2∛2 = ∛2.'],
+    ['هل √(9 + 16) = 3 + 4؟', 'لا! √25 = 5 ≠ 7؛ لا يُوزّع الجذر على الجمع.'],
+  ],
+});
+
+const ch_lab = { mode: 'sqrt', k: 3, m: 2, g: null };
+function ch_renderLab(s) {
+  const g = ch_lab.g;
+  if (!g) return;
+  g.replaceChildren();
+  const isSqrt = s.mode === 'sqrt';
+  const k = Number(s.k), mVal = Number(s.m);
+  const insidePow = isSqrt ? k * k : k * k * k;
+  const fullN = insidePow * mVal;
+  const sym = isSqrt ? '√' : '∛';
+  const col = isSqrt ? MC.a : MC.cbrt;
+  const expLbl = isSqrt ? '²' : '³';
+
+  const box = ch_card(g, 800, 355, 1140, 320, col, null);
+  T(box, isSqrt ? 'تبسيط الجذر التربيعي باستخراج مربع كامل' : 'تبسيط الجذر التكعيبي باستخراج مكعب كامل', { x: 0, y: -108, size: 27, fill: col, anchor: 'middle' });
+  T(box, `${sym}${fullN}  =  ${sym}(${insidePow} × ${mVal})  =  ${sym}(${k}${expLbl} × ${mVal})`, { x: 0, y: -22, size: 42, fill: COL.chalk, font: MATH, anchor: 'middle' });
+  T(box, `= ${mVal === 1 ? k : k + sym + mVal}`, { x: 0, y: 78, size: 62, fill: MC.res, font: MATH, weight: 800, anchor: 'middle' });
+}
+
+const BEATS = [
+  ['intro', 'قوانين الجذور', (m) => {
+    const p = panel(0);
+    ch_pill(p, 'الوحدة الأولى · الدرس 1-4', 800, 225, 290, MC.a, 0.1, 21);
+    ch_tx(p, 'قوانين الجذور التربيعية والتكعيبية', 800, 340, 0.2, { size: 58, fill: COL.chalk, weight: 800 });
+    ch_tx(p, 'Laws of Square & Cube Roots', 800, 412, 0.35, { size: 30, fill: MC.b });
+    ch_tx(p, 'الضرب · القسمة · التبسيط لأبسط صورة', 800, 505, m('sub'), { size: 28, fill: COL.dim, weight: 600 });
+  }],
+
+  ['sqrt_laws', 'قوانين الجذور التربيعية', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'قوانين الجذور التربيعية (a, b ≥ 0)', 800, 96, 0.1, { size: 38, fill: MC.a });
+    const g1 = ch_card(p, 800, 250, 1080, 130, MC.a, m('s1'));
+    M(g1, [R('a × b'), '  =  ', R('a'), '  ×  ', R('b')], { x: 0, y: 12, size: 46, fill: COL.chalk, anchor: 'middle' });
+    const g2 = ch_card(p, 800, 415, 1080, 145, MC.res, m('s2'));
+    M(g2, [R(F('a', 'b')), '  =  ', F(R('a'), R('b')), '   (b > 0)'], { x: 0, y: 12, size: 44, fill: MC.res, anchor: 'middle' });
+    const g3 = ch_card(p, 800, 585, 1080, 125, MC.bad, m('s3'));
+    M(g3, [R('a ± b'), '  ≠  ', R('a'), '  ±  ', R('b')], { x: 0, y: 12, size: 44, fill: MC.bad, anchor: 'middle' });
+  }],
+
+  ['sqrt_simp', 'تبسيط الجذور التربيعية', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'تبسيط الجذور التربيعية بإخراج أكبر مربع كامل', 800, 96, 0.1, { size: 36, fill: MC.b });
+    const g1 = ch_card(p, 800, 265, 1140, 165, MC.a, m('p1'));
+    M(g1, [R('50'), '  =  ', R('25 × 2'), '  =  ', R('25'), ' × ', R('2'), '  =  5', R('2')], { x: 0, y: 14, size: 46, fill: COL.chalk, anchor: 'middle' });
+    ch_pill(p, 'المربعات الكاملة: 4 · 9 · 16 · 25 · 36 · 49 · 64', 800, 398, 590, MC.b, m('p2'), 21);
+    const g2 = ch_card(p, 800, 540, 1140, 175, MC.res, m('p3'));
+    M(g2, [R('18'), ' + ', R('32'), ' − ', R('8'), ' = 3', R('2'), ' + 4', R('2'), ' − 2', R('2'), ' = 5', R('2')], { x: 0, y: 14, size: 40, fill: MC.res, anchor: 'middle' });
+  }],
+
+  ['q1', 'تحقق سريع: تبسيط √50', () => {
+    const p = panel(0);
+    ch_tx(p, 'اختبار سريع — تبسيط الجذر التربيعي', 800, 150, 0.1, { size: 38, fill: MC.a });
+    const g = ch_card(p, 800, 320, 540, 175, MC.a, 0.2);
+    M(g, [R('50')], { x: 0, y: 18, size: 68, fill: COL.chalk, anchor: 'middle' });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'c4-q1',
+      prompt: ['ما أبسط صورة للعدد \u2066√50\u2069؟'],
+      build: choice([['\u20662√5\u2069'], ['\u206625√2\u2069'], ['\u20665√2\u2069'], ['\u206610√5\u2069']], 2,
+        'ممتاز! \u2066√(25 × 2) = 5√2\u2069.',
+        ['\u2066(2)² × 5 = 20\u2069 وليس 50.', 'نسيت أخذ الجذر التربيعي للعدد 25!', null, '\u206610² × 5 = 500\u2069.']),
+    }], done, 'اختبار سريع'),
+  }],
+
+  ['cbrt_laws', 'قوانين الجذور التكعيبية', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'قوانين الجذور التكعيبية (لكل a, b ∈ R)', 800, 96, 0.1, { size: 38, fill: MC.cbrt });
+    const g1 = ch_card(p, 800, 250, 1080, 130, MC.cbrt, m('c1'));
+    M(g1, [R('a × b', 3), '  =  ', R('a', 3), '  ×  ', R('b', 3)], { x: 0, y: 12, size: 46, fill: COL.chalk, anchor: 'middle' });
+    const g2 = ch_card(p, 800, 415, 1080, 145, MC.res, m('c2'));
+    M(g2, [R(F('a', 'b'), 3), '  =  ', F(R('a', 3), R('b', 3)), '   (b ≠ 0)'], { x: 0, y: 12, size: 44, fill: MC.res, anchor: 'middle' });
+    const g3 = ch_card(p, 800, 585, 1080, 125, MC.b, m('c3'));
+    M(g3, [R('−a', 3), '  =  −', R('a', 3), '    (مثال: ', R('−16', 3), ' = −2', R('2', 3), ')'], { x: 0, y: 12, size: 38, fill: MC.b, anchor: 'middle' });
+  }],
+
+  ['cbrt_simp', 'تبسيط الجذور التكعيبية', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'تبسيط  ∛54 − ∛16  بإخراج أكبر مكعب كامل', 800, 96, 0.1, { size: 36, fill: MC.cbrt });
+    ch_examCard(p, 1140, 275, 620, 170, 'الحد الأول', '∛54 = ∛(27 × 2)', '= 3∛2', MC.cbrt, m('k1'));
+    ch_examCard(p, 460,  275, 620, 170, 'الحد الثاني', '∛16 = ∛(8 × 2)', '= 2∛2', MC.b, m('k2'));
+    const g3 = ch_card(p, 800, 515, 1020, 155, MC.res, m('k3'));
+    M(g3, [R('54', 3), ' − ', R('16', 3), '  =  3', R('2', 3), ' − 2', R('2', 3), '  =  ', R('2', 3)], { x: 0, y: 14, size: 46, fill: MC.res, anchor: 'middle' });
+  }],
+
+  ['q2', 'تحقق سريع: مطابقة الجذور', () => {
+    const p = panel(0);
+    ch_tx(p, 'طابق كل جذر بأبسط صورة له', 800, 125, 0.1, { size: 38, fill: MC.cbrt });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'c4-q2',
+      prompt: ['طابق كل عبارة بأبسط صورة لها:'],
+      build: grid(
+        [{ key: 'a', label: '5' }, { key: 'b', label: '6' }, { key: 'c', label: '3∛2' }],
+        [
+          { parts: ['\u2066√3 × √12\u2069'], ans: ['b'], why: '√36 = 6.' },
+          { parts: ['\u2066√50 ÷ √2\u2069'], ans: ['a'], why: '√25 = 5.' },
+          { parts: ['\u2066∛54\u2069'], ans: ['c'], why: '∛(27×2) = 3∛2.' },
+        ],
+        'ممتاز! إجابات دقيقة.'
+      ),
+    }], done, 'تحدي سريع'),
+  }],
+
+  ['examples', '4 أمثلة سريعة', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'أمثلة امتحان مباشرة', 800, 88, 0.1, { size: 36, fill: MC.a });
+    ch_examCard(p, 1150, 275, 620, 185, 'ضرب', '√3 × √12', '= √36 = 6', MC.res, m('e1'));
+    ch_examCard(p, 450,  275, 620, 185, 'قسمة', '√50 / √2', '= √25 = 5', MC.a, m('e2'));
+    ch_examCard(p, 1150, 505, 620, 185, 'سالب تكعيبي', '∛(−16)', '= −2∛2', MC.cbrt, m('e3'));
+    ch_examCard(p, 450,  505, 620, 185, 'جمع وطرح', '∛54 + ∛(−16)', '= 3∛2 − 2∛2 = ∛2', MC.b, m('e4'));
+  }],
+
+  ['why_apply', 'أفخاخ الامتحان', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'أشهر 4 أفخاخ في قوانين الجذور', 800, 88, 0.1, { size: 36, fill: MC.b });
+    ch_examCard(p, 1150, 275, 620, 185, 'فخ 1', '√(a²) = |a| وليس a', 'مثال: √((−5)²) = 5 وليس −5.', MC.bad, m('t1'));
+    ch_examCard(p, 450,  275, 620, 185, 'فخ 2', 'لا توزّع الجذر على الجمع', '√(9 + 16) = 5 ≠ 3 + 4.', MC.bad, m('t2'));
+    ch_examCard(p, 1150, 505, 620, 185, 'فخ 3', 'فرّق بين المربع والمكعب الكامل', '8 مكعب كامل (∛8=2) وليست مربعاً كاملاً.', MC.a, m('t3'));
+    ch_examCard(p, 450,  505, 620, 185, 'فخ 4', 'إشارة الجذر التكعيبي', '∛(−a) = −∛a دائماً في R.', MC.cbrt, m('t4'));
+  }],
+
+  ['lab', 'مختبر تبسيط الجذور', () => {
+    const p = panel(0);
+    ch_tx(p, 'مختبر تبسيط الجذور التربيعية والتكعيبية', 800, 82, 0.1, { size: 34, fill: MC.a });
+    ch_lab.g = G(p);
+    ch_renderLab(ch_lab);
+  }, {
+    ask: BOOK_STUDY.labAsk({
+      title: 'مختبر تبسيط الجذور',
+      prompt: 'اختر نوع الجذر ثم غيّر المعامل k والعدد المتبقي m.',
+      initial: { mode: 'sqrt', k: 3, m: 2 },
+      controls: [
+        { type: 'pills', key: 'mode', label: 'النوع:', options: [['sqrt', 'تربيعي √', MC.a], ['cbrt', 'تكعيبي ∛', MC.cbrt]] },
+        { type: 'range', key: 'k', label: 'المعامل k:', min: 1, max: 5, step: 1, unit: '' },
+        { type: 'range', key: 'm', label: 'المتبقي m:', min: 1, max: 7, step: 1, unit: '' },
+      ],
+      readout: s => {
+        const isSqrt = s.mode === 'sqrt', k = Number(s.k), mv = Number(s.m);
+        const sym = isSqrt ? '√' : '∛';
+        const full = (isSqrt ? k * k : k * k * k) * mv;
+        return `\u2066${sym}${full} = ${mv === 1 ? k : k + sym + mv}\u2069`;
+      },
+      onChange: s => { ch_lab.mode = s.mode; ch_lab.k = s.k; ch_lab.m = s.m; ch_renderLab(ch_lab); },
+      onLock: () => { ch_lab.g = null; },
+    }),
+  }],
+
+  ['wrap', 'ملخص الدرس', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'أهم 4 قواعد في الدرس الرابع', 800, 92, 0.1, { size: 36, fill: MC.res });
+    [
+      ['w1', '1', '√(ab) = √a·√b و √(a/b) = √a/√b للأعداد غير السالبة', MC.a, 215],
+      ['w2', '2', '∛(ab) = ∛a·∛b و ∛(a/b) = ∛a/∛b لكل الأعداد الحقيقية', MC.cbrt, 345],
+      ['w3', '3', 'للتبسيط نستخرج أكبر مربع كامل (في √) أو مكعب كامل (في ∛)', MC.b, 475],
+      ['w4', '4', '√(a²) = |a|  |  ولا يتوزع الجذر فوق الجمع أو الطرح', MC.res, 605],
+    ].forEach(([k, num, txt, col, y]) => {
+      const g = ch_card(p, 800, y, 1220, 98, col, m(k));
+      mk('circle', { cx: 540, cy: 0, r: 27, fill: col, 'fill-opacity': 0.22, stroke: col, 'stroke-width': 2.2 }, g);
+      T(g, num, { x: 540, y: 9, size: 26, fill: col, font: MATH, weight: 800, anchor: 'middle' });
+      T(g, txt, { x: 485, y: 9, size: 25, fill: COL.chalk, weight: 700, anchor: 'end' });
+    });
+  }],
+
+  /* التقييم الختامي (توزيع متوازن: 1, 3, 0, 2, 1, 3 + خلط عشوائي) */
+  ['final1', 'تقييم الدرس الرابع', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      {
+        id: 'c4-f1',
+        prompt: ['ما قيمة \u2066√((−7)²)\u2069؟'],
+        build: choice([['\u2066−7\u2069'], ['\u20667\u2069'], ['\u206649\u2069'], ['غير معرّف']], 1,
+          'صحيح! \u2066√(a²) = |a|\u2069، إذن \u2066|−7| = 7\u2069.',
+          ['الجذر التربيعي الموجب لا يكون سالباً!', null, 'أخذنا الجذر بعد التربيع.', 'مربع −7 هو +49 موجب.']),
+      },
+      {
+        id: 'c4-f2',
+        prompt: ['ما أبسط صورة للمقدار \u2066√18 + √32 − √8\u2069؟'],
+        build: choice([['\u2066√42\u2069'], ['\u20669√2\u2069'], ['\u20663√2\u2069'], ['\u20665√2\u2069']], 3,
+          'ممتاز! \u20663√2 + 4√2 − 2√2 = 5√2\u2069.',
+          ['لا نجمع أو نطرح ما تحت الجذور.', 'جمعت \u20662√2\u2069 بدل طرحها!', 'تحقق من \u20663+4−2\u2069.', null]),
+      },
+      {
+        id: 'c4-f3',
+        prompt: ['ما أبسط صورة للعدد \u2066∛54\u2069؟'],
+        build: choice([['\u20663∛2\u2069'], ['\u20662∛3\u2069'], ['\u20669∛2\u2069'], ['\u20663√6\u2069']], 0,
+          'رائع! \u206654 = 27 × 2 ⇒ ∛54 = 3∛2\u2069.',
+          [null, '\u20662³ × 3 = 24\u2069.', '\u2066∛27 = 3\u2069 وليس 9.', 'يجب الحفاظ على الجذر التكعيبي.']),
+      },
+      {
+        id: 'c4-f4',
+        prompt: ['ما ناتج \u2066√2 × √8\u2069؟'],
+        build: choice([['\u2066√10\u2069'], ['\u20668\u2069'], ['\u20664\u2069'], ['\u20662√4\u2069']], 2,
+          'ممتاز! \u2066√(2 × 8) = √16 = 4\u2069.',
+          ['نضرب لا نجمع!', '\u2066√16 = 4\u2069.', null, 'يمكن تبسيطها أكثر إلى 4.']),
+      },
+      {
+        id: 'c4-f5',
+        prompt: ['ما ناتج \u2066∛54 − ∛16\u2069؟'],
+        build: choice([['\u2066∛38\u2069'], ['\u2066∛2\u2069'], ['\u20665∛2\u2069'], ['\u20662∛2\u2069']], 1,
+          'صحيح! \u20663∛2 − 2∛2 = ∛2\u2069.',
+          ['لا نطرح ما تحت الجذور.', null, 'العملية طرح وليست جمعاً.', '\u20663 − 2 = 1\u2069 وليس 2.']),
+      },
+      {
+        id: 'c4-f6',
+        prompt: ['ما أبسط صورة للعدد \u2066∛(−16)\u2069؟'],
+        build: choice([['غير حقيقي'], ['\u2066−4\u2069'], ['\u20662∛2\u2069'], ['\u2066−2∛2\u2069']], 3,
+          'رائع! \u2066−16 = (−8) × 2 ⇒ −2∛2\u2069.',
+          ['الجذر التكعيبي للسالب موجود في R!', '\u2066(−4)³ = −64\u2069.', 'لا تنسَ الإشارة السالبة!', null]),
+      },
+    ], done, 'تقييم الدرس الرابع'),
+  }],
+
+  ['finish', 'نهاية الدرس', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+if (window.VOICE_PICK) window.VOICE_PICK.apply(CHAPTER);
+boot();
+</script>
+</body>
+</html>

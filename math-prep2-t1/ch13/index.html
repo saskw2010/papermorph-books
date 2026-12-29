@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-book-slug="math-prep2-t1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدرس الثالث عشر: متوسطات المثلث</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101726'/%3E%3Cpath d='M12 36l8 12 12-30h20' fill='none' stroke='%2338bdf8' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ctext x='41' y='48' fill='%23f59e0b' font-size='22' font-family='serif' font-weight='bold'%3E%CF%80%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/voice-picker.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/math.js"></script>
+<script src="../lib/study-kit.js"></script>
+<script src="../lib/student-card.js"></script>
+<script src="../lib/noor-bridge.js"></script>
+<script src="audio/ar/timings.js"></script>
+<script>window.TIMINGS_AR = window.TIMINGS;</script>
+<script src="audio/ar-m/timings.js"></script>
+<script>window.TIMINGS_ARM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'ar-m') ? window.TIMINGS_ARM : window.TIMINGS_AR;</script>
+<script>
+'use strict';
+const CHAPTER = { number: 13, title: 'متوسطات المثلث', minutes: 8, language: 'ar', next: '../ch14/' };
+const MC = { a: '#38bdf8', b: '#f59e0b', res: '#34d399', geo: '#a78bfa', bad: '#fb7185' };
+
+const ch_tx = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'middle', weight = 700, dur = 0.5 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
+  if (t0 !== null) show(e, t0, dur);
+  return e;
+};
+const ch_card = (p, x, y, w, h, strokeCol, t0, { fill = '#141f33', rx = 20, sw = 2.6 } = {}) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx, fill, stroke: strokeCol, 'stroke-width': sw }, g);
+  if (t0 !== null) show(g, t0, 0.45);
+  return g;
+};
+const ch_pill = (p, label, x, y, w, col, t0, size = 20) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -19, width: w, height: 38, rx: 19, fill: col, 'fill-opacity': 0.18, stroke: col, 'stroke-width': 2 }, g);
+  T(g, label, { x: 0, y: 7, size, fill: col, weight: 800, anchor: 'middle' });
+  if (t0 !== null) show(g, t0, 0.4);
+  return g;
+};
+const ch_examCard = (p, x, y, w, h, tag, q, a, col, t0) => {
+  const g = ch_card(p, x, y, w, h, col, t0);
+  mk('rect', { x: w / 2 - 170, y: -h / 2 + 16, width: 150, height: 32, rx: 16, fill: col, 'fill-opacity': 0.2, stroke: col, 'stroke-width': 1.6 }, g);
+  T(g, tag, { x: w / 2 - 95, y: -h / 2 + 39, size: 18, fill: col, weight: 800, anchor: 'middle' });
+  T(g, q, { x: w / 2 - 24, y: -h / 2 + 90, size: 25, fill: COL.chalk, weight: 700, anchor: 'end' });
+  T(g, a, { x: w / 2 - 24, y: -h / 2 + 138, size: 22, fill: COL.dim, weight: 600, anchor: 'end' });
+  return g;
+};
+
+BOOK_STUDY.configure({
+  slug: 'math-prep2-t1',
+  labTag: '🧪 مختبر المتوسطات (2 : 1)',
+  tabLabels: { terms: 'المفاهيم', laws: 'النسب والنتائج', comparisons: 'مقارنات', why: 'أفكار الامتحان' },
+});
+
+BOOK_STUDY.register({
+  title: 'ملخص وقواعد الدرس الثالث عشر: متوسطات المثلث',
+  subtitle: 'الوحدة الثالثة: الهندسة — مرجع سريع للمراجعة والطباعة',
+  terms: [
+    ['المتوسط', 'Median', 'قطعة مستقيمة تصل بين رأس المثلث ومنتصف الضلع المقابل.'],
+    ['مركز الثقل (M)', 'Centroid', 'نقطة تقاطع متوسطات المثلث الثلاثة.'],
+  ],
+  laws: [
+    ['نسبة التقسيم', '2 : 1 من جهة الرأس  |  1 : 2 من جهة القاعدة', 'AM = ⅔ AD  ،  MD = ⅓ AD.'],
+    ['متوسط الوتر في القائم', 'BD = ½ AC', 'إذا خرج المتوسط من رأس الزاوية القائمة 90°.'],
+    ['المثلث الثلاثيني الستيني', 'الضلع المقابل لـ 30° = ½ الوتر', 'الضلع المقابل للزاوية 30° في المثلث القائم.'],
+  ],
+  comparisons: [
+    {
+      title: 'أطوال أجزاء المتوسط AD (إذا كان AD = 12)',
+      headers: ['الجزء', 'النسبة من الكل', 'القيمة'],
+      rows: [
+        ['AM (من الرأس)', '⅔', '8 سم'],
+        ['MD (من القاعدة)', '⅓', '4 سم'],
+        ['AD (المتوسط كله)', '1', '12 سم'],
+      ],
+    },
+  ],
+  whyList: [
+    ['إذا كان MD = 4 سم', 'إذن AM = 8 سم والمتوسط كله AD = 12 سم.'],
+    ['متوسط قائم وتره 10 سم', 'طول المتوسط = 5 سم.'],
+    ['مثلث قائم به زاوية 30° ووتر 14', 'الضلع المقابل لـ 30° = 7 سم.'],
+    ['عكس نظرية متوسط الوتر', 'إذا كان BD = ½ AC فإن ∠B = 90°.'],
+  ],
+});
+
+const ch_lab = { total: 12, g: null };
+function ch_renderLab(s) {
+  const g = ch_lab.g;
+  if (!g) return;
+  g.replaceChildren();
+  const tot = Number(s.total), top = (tot * 2) / 3, bot = tot / 3;
+  const box = ch_card(g, 800, 355, 1140, 320, MC.res, null);
+  T(box, `المتوسط الكلي AD = ${tot} سم   |   نسبة 2 : 1 من جهة الرأس`, { x: 0, y: -110, size: 28, fill: MC.a, anchor: 'middle' });
+  mk('line', { x1: -360, y1: 10, x2: 120, y2: 10, stroke: MC.a, 'stroke-width': 12 }, box);
+  mk('line', { x1: 120, y1: 10, x2: 360, y2: 10, stroke: MC.b, 'stroke-width': 12 }, box);
+  mk('circle', { cx: -360, cy: 10, r: 10, fill: COL.chalk }, box);
+  mk('circle', { cx: 120, cy: 10, r: 12, fill: MC.res, stroke: COL.board, 'stroke-width': 3 }, box);
+  mk('circle', { cx: 360, cy: 10, r: 10, fill: COL.chalk }, box);
+  T(box, 'A (الرأس)', { x: -360, y: -22, size: 22, fill: COL.chalk, anchor: 'middle' });
+  T(box, 'M (نقطة التقاطع)', { x: 120, y: -24, size: 22, fill: MC.res, anchor: 'middle' });
+  T(box, 'D (منتصف القاعدة)', { x: 360, y: -22, size: 22, fill: COL.chalk, anchor: 'middle' });
+  T(box, `AM = ⅔ × ${tot} = ${top.toFixed(1).replace(/\.0$/, '')} سم`, { x: -120, y: 74, size: 28, fill: MC.a, anchor: 'middle' });
+  T(box, `MD = ⅓ × ${tot} = ${bot.toFixed(1).replace(/\.0$/, '')} سم`, { x: 240, y: 74, size: 28, fill: MC.b, anchor: 'middle' });
+}
+
+const BEATS = [
+  ['intro', 'متوسطات المثلث', (m) => {
+    const p = panel(0);
+    ch_pill(p, 'الوحدة الثالثة · الدرس 3-4', 800, 225, 290, MC.res, 0.1, 21);
+    ch_tx(p, 'متوسطات المثلث', 800, 345, 0.2, { size: 70, fill: COL.chalk, weight: 800 });
+    ch_tx(p, 'Medians of a Triangle  (2 : 1 Centroid)', 800, 418, 0.35, { size: 30, fill: MC.b });
+    ch_tx(p, 'مركز الثقل · متوسط الوتر · المثلث الثلاثيني الستيني', 800, 505, m('sub'), { size: 28, fill: COL.dim, weight: 600 });
+  }],
+
+  ['hook', 'مركز ثقل الطائرة المسيرة', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'تطبيق: مركز الثقل في التصميم الهندسي', 800, 108, 0.1, { size: 36, fill: MC.a });
+    const g = ch_card(p, 800, 360, 1020, 260, MC.a, 0.25);
+    T(g, 'المتوسطات الثلاثة تتقاطع في نقطة واحدة = مركز الثقل', { x: 0, y: -32, size: 32, fill: COL.chalk, anchor: 'middle' });
+    show(ch_pill(g, 'نسبة التقسيم: 2 : 1 من جهة الرأس', 0, 54, 470, MC.res, null, 24), m('hit'), 0.45);
+  }],
+
+  ['ratio', 'نسبة 2 : 1 من الرأس', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'نظرية نقطة تقاطع متوسطات المثلث', 800, 96, 0.1, { size: 36, fill: MC.res });
+    ch_examCard(p, 800, 240, 1140, 140, 'التقاطع', 'تتقاطع جميعها في نقطة واحدة M', 'تُسمّى مركز الثقل', MC.a, m('r1'));
+    ch_examCard(p, 800, 410, 1140, 140, 'النسبة', 'AM : MD = 2 : 1 (من جهة الرأس)', 'MD : AM = 1 : 2 (من جهة القاعدة)', MC.b, m('r2'));
+    ch_examCard(p, 800, 580, 1140, 140, 'الكسور', 'AM = ⅔ AD   ·   MD = ⅓ AD', 'الجزء الكبير ضعف الصغير دائماً!', MC.res, m('r3'));
+  }],
+
+  ['right_med', 'متوسط الوتر والثلاثيني الستيني', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'نتيجتان ذهبيتان في المثلث القائم', 800, 96, 0.1, { size: 38, fill: MC.b });
+    ch_examCard(p, 800, 290, 1140, 180, 'متوسط الوتر', 'المتوسط الخارج من رأس القائمة = ½ الوتر', 'إذا كان AC = 12 فإن المتوسط BD = 6 سم', MC.a, m('m1'));
+    ch_examCard(p, 800, 515, 1140, 180, 'زاوية 30°', 'الضلع المقابل لـ 30° = ½ الوتر', 'في المثلث 30° - 60° - 90° دائماً', MC.res, m('m2'));
+  }],
+
+  ['q1', 'تحقق سريع: نسبة 2 : 1', () => {
+    const p = panel(0);
+    ch_tx(p, 'اختبار سريع — طول الجزء من جهة الرأس', 800, 150, 0.1, { size: 38, fill: MC.a });
+    const g = ch_card(p, 800, 320, 580, 175, MC.a, 0.2);
+    T(g, 'المتوسط AD = 9 سم', { x: 0, y: 12, size: 42, fill: COL.chalk, anchor: 'middle' });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'c13-q1',
+      prompt: ['إذا كان طول المتوسط كله \u20669 سم\u2069، فما طول الجزء من نقطة التقاطع إلى الرأس؟'],
+      build: choice([['\u20663 سم\u2069'], ['\u20664.5 سم\u2069'], ['\u20666 سم\u2069'], ['\u206618 سم\u2069']], 2,
+        'ممتاز! الجزء من الرأس = \u2066⅔ × 9 = 6 سم\u2069.',
+        ['3 سم هو الجزء من جهة القاعدة!', 'ليس النصف بل الثلثين!', null, 'لا نضرب في 2.']),
+    }], done, 'اختبار سريع'),
+  }],
+
+  ['q2', 'تحقق سريع: مطابقة المتوسطات', () => {
+    const p = panel(0);
+    ch_tx(p, 'طابق كل معطى بالإجابة الصحيحة', 800, 125, 0.1, { size: 38, fill: MC.geo });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'c13-q2',
+      prompt: ['طابق المعطى بالقيمة الصحيحة:'],
+      build: grid(
+        [{ key: 'a', label: '5 سم' }, { key: 'b', label: '8 سم' }, { key: 'c', label: '4 سم' }],
+        [
+          { parts: ['متوسط قائم وتره 10 سم'], ans: ['a'], why: 'نصف الوتر = 5.' },
+          { parts: ['من القاعدة = 4 ⇒ من الرأس؟'], ans: ['b'], why: 'ضعف الصغير = 8.' },
+          { parts: ['AD = 12 ⇒ MD (القاعدة)؟'], ans: ['c'], why: 'ثلث 12 = 4.' },
+        ],
+        'رائع! أتقنت نسب المتوسطات.'
+      ),
+    }], done, 'تحدي سريع'),
+  }],
+
+  ['why_apply', 'أفخاخ الامتحان', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'أشهر 4 أفخاخ في متوسطات المثلث', 800, 88, 0.1, { size: 36, fill: MC.b });
+    ch_examCard(p, 1150, 275, 620, 185, 'فخ 1', 'من الرأس أم من القاعدة؟', 'الرأس = ⅔ · القاعدة = ⅓.', MC.bad, m('t1'));
+    ch_examCard(p, 450,  275, 620, 185, 'فخ 2', 'متوسط الوتر للقائم فقط', 'نصف الوتر عند وجود زاوية 90°.', MC.a, m('t2'));
+    ch_examCard(p, 1150, 505, 620, 185, 'فخ 3', 'المقابل لزاوية 30°', 'يساوي ½ الوتر لا ½ الضلع الآخر.', MC.b, m('t3'));
+    ch_examCard(p, 450,  505, 620, 185, 'اختصار', 'الجزء الكبير = 2 × الصغير', 'والكل = 3 × الصغير.', MC.res, m('t4'));
+  }],
+
+  ['lab', 'مختبر المتوسطات 2 : 1', () => {
+    const p = panel(0);
+    ch_tx(p, 'مختبر نقطة تقاطع المتوسطات (2 : 1)', 800, 82, 0.1, { size: 34, fill: MC.res });
+    ch_lab.g = G(p);
+    ch_renderLab(ch_lab);
+  }, {
+    ask: BOOK_STUDY.labAsk({
+      title: 'مختبر المتوسطات (2 : 1)',
+      prompt: 'حرّك طول المتوسط الكلي AD وشاهد التقسيم الفوري.',
+      initial: { total: 12 },
+      controls: [{ type: 'range', key: 'total', label: 'المتوسط AD:', min: 3, max: 30, step: 3, unit: ' سم' }],
+      readout: s => `من الرأس: \u2066${(Number(s.total) * 2) / 3} سم\u2069 | من القاعدة: \u2066${Number(s.total) / 3} سم\u2069`,
+      onChange: s => { ch_lab.total = s.total; ch_renderLab(ch_lab); },
+      onLock: () => { ch_lab.g = null; },
+    }),
+  }],
+
+  ['wrap', 'ملخص الدرس', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'أهم 4 قواعد في الدرس الثالث عشر', 800, 92, 0.1, { size: 36, fill: MC.res });
+    [
+      ['w1', '1', 'المتوسطات تتقاطع في نقطة واحدة بنسبة 2 : 1 من الرأس', MC.res, 215],
+      ['w2', '2', 'من الرأس = ⅔ المتوسط  ·  من القاعدة = ⅓ المتوسط', MC.a, 345],
+      ['w3', '3', 'متوسط الوتر في المثلث القائم = ½ الوتر', MC.b, 475],
+      ['w4', '4', 'الضلع المقابل لزاوية 30° في القائم = ½ الوتر', MC.geo, 605],
+    ].forEach(([k, num, txt, col, y]) => {
+      const g = ch_card(p, 800, y, 1220, 98, col, m(k));
+      mk('circle', { cx: 540, cy: 0, r: 27, fill: col, 'fill-opacity': 0.22, stroke: col, 'stroke-width': 2.2 }, g);
+      T(g, num, { x: 540, y: 9, size: 26, fill: col, font: MATH, weight: 800, anchor: 'middle' });
+      T(g, txt, { x: 485, y: 9, size: 25, fill: COL.chalk, weight: 700, anchor: 'end' });
+    });
+  }],
+
+  /* التقييم الختامي (توزيع متوازن: 1, 3, 0, 2, 1, 3 + خلط عشوائي) */
+  ['final1', 'تقييم الدرس الثالث عشر', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      { id: 'c13-f1', prompt: ['إذا كان \u2066M\u2069 نقطة تقاطع المتوسطات و \u2066MD = 4 سم\u2069 من جهة القاعدة، فطول \u2066AD\u2069 الكلي:'],
+        build: choice([['\u20668 سم\u2069'], ['\u206612 سم\u2069'], ['\u20666 سم\u2069'], ['\u206616 سم\u2069']], 1,
+          'صحيح! \u2066AD = 3 × MD = 3 × 4 = 12 سم\u2069.', ['8 هو الجزء AM فقط!', null, 'تحقق من 3 × 4.', '4 × 4 = 16 خطأ.']) },
+      { id: 'c13-f2', prompt: ['مثلث قائم طول وتره \u206614 سم\u2069 وفيه زاوية \u206630°\u2069، فطول الضلع المقابل لـ \u206630°\u2069:'],
+        build: choice([['\u206628 سم\u2069'], ['\u206610 سم\u2069'], ['\u206614 سم\u2069'], ['\u20667 سم\u2069']], 3,
+          'ممتاز! نصف الوتر \u206614 ÷ 2 = 7 سم\u2069.', ['نضرب في ½ لا في 2.', '14 ÷ 2 = 7.', 'ليس مساوياً للوتر.', null]) },
+      { id: 'c13-f3', prompt: ['عدد متوسطات أي مثلث يساوي:'],
+        build: choice([['\u20663\u2069'], ['\u20662\u2069'], ['\u20661\u2069'], ['\u20666\u2069']], 0,
+          'رائع! لكل مثلث 3 متوسطات تتقاطع في نقطة واحدة.', [null, '3 رؤوس ⇒ 3 متوسطات.', 'يوجد متوسط لكل رأس.', 'عددها 3 فقط.']) },
+      { id: 'c13-f4', prompt: ['إذا كان طول المتوسط الخارج من رأس القائمة \u20666 سم\u2069 فإن طول الوتر:'],
+        build: choice([['\u20663 سم\u2069'], ['\u20669 سم\u2069'], ['\u206612 سم\u2069'], ['\u206618 سم\u2069']], 2,
+          'ممتاز! الوتر ضعف المتوسط: \u20666 × 2 = 12 سم\u2069.', ['قسمت بدل الضرب!', 'ليس ×1.5.', null, 'ليس ×3.']) },
+      { id: 'c13-f5', prompt: ['نقطة تقاطع المتوسطات تقسم المتوسط بنسبة …… من جهة القاعدة:'],
+        build: choice([['\u20662 : 1\u2069'], ['\u20661 : 2\u2069'], ['\u20661 : 3\u2069'], ['\u20663 : 1\u2069']], 1,
+          'صحيح! من القاعدة 1 إلى 2، ومن الرأس 2 إلى 1.', ['هذه من جهة الرأس!', null, '1 : 2 هي النسبة بين الجزأين.', 'ليست صحيحة.']) },
+      { id: 'c13-f6', prompt: ['إذا كان \u2066AM = 10 سم\u2069 (من الرأس) فإن \u2066MD =\u2069'],
+        build: choice([['\u206620 سم\u2069'], ['\u206615 سم\u2069'], ['\u206610 سم\u2069'], ['\u20665 سم\u2069']], 3,
+          'ممتاز! الصغير نصف الكبير: \u206610 ÷ 2 = 5 سم\u2069.', ['هذا ضعف الكبير.', 'هذا طول المتوسط كله.', 'ليسا متساويين.', null]) },
+    ], done, 'تقييم الدرس الثالث عشر'),
+  }],
+
+  ['finish', 'نهاية الدرس', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+if (window.VOICE_PICK) window.VOICE_PICK.apply(CHAPTER);
+boot();
+</script>
+</body>
+</html>

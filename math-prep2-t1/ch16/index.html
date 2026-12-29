@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-book-slug="math-prep2-t1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدرس السادس عشر: الجدول التكراري المتجمع الصاعد</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101726'/%3E%3Cpath d='M12 36l8 12 12-30h20' fill='none' stroke='%2338bdf8' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ctext x='41' y='48' fill='%23f59e0b' font-size='22' font-family='serif' font-weight='bold'%3E%CF%80%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/voice-picker.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/math.js"></script>
+<script src="../lib/study-kit.js"></script>
+<script src="../lib/student-card.js"></script>
+<script src="../lib/noor-bridge.js"></script>
+<script src="audio/ar/timings.js"></script>
+<script>window.TIMINGS_AR = window.TIMINGS;</script>
+<script src="audio/ar-m/timings.js"></script>
+<script>window.TIMINGS_ARM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'ar-m') ? window.TIMINGS_ARM : window.TIMINGS_AR;</script>
+<script>
+'use strict';
+const CHAPTER = { number: 16, title: 'الجدول المتجمع الصاعد', minutes: 8, language: 'ar', next: '../ch17/' };
+const MC = { a: '#38bdf8', b: '#f59e0b', res: '#34d399', stat: '#a78bfa', bad: '#fb7185' };
+
+const ch_tx = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'middle', weight = 700, dur = 0.5 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
+  if (t0 !== null) show(e, t0, dur);
+  return e;
+};
+const ch_card = (p, x, y, w, h, strokeCol, t0, { fill = '#141f33', rx = 20, sw = 2.6 } = {}) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx, fill, stroke: strokeCol, 'stroke-width': sw }, g);
+  if (t0 !== null) show(g, t0, 0.45);
+  return g;
+};
+const ch_pill = (p, label, x, y, w, col, t0, size = 20) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -19, width: w, height: 38, rx: 19, fill: col, 'fill-opacity': 0.18, stroke: col, 'stroke-width': 2 }, g);
+  T(g, label, { x: 0, y: 7, size, fill: col, weight: 800, anchor: 'middle' });
+  if (t0 !== null) show(g, t0, 0.4);
+  return g;
+};
+const ch_examCard = (p, x, y, w, h, tag, q, a, col, t0) => {
+  const g = ch_card(p, x, y, w, h, col, t0);
+  mk('rect', { x: w / 2 - 170, y: -h / 2 + 16, width: 150, height: 32, rx: 16, fill: col, 'fill-opacity': 0.2, stroke: col, 'stroke-width': 1.6 }, g);
+  T(g, tag, { x: w / 2 - 95, y: -h / 2 + 39, size: 18, fill: col, weight: 800, anchor: 'middle' });
+  T(g, q, { x: w / 2 - 24, y: -h / 2 + 90, size: 25, fill: COL.chalk, weight: 700, anchor: 'end' });
+  T(g, a, { x: w / 2 - 24, y: -h / 2 + 138, size: 22, fill: COL.dim, weight: 600, anchor: 'end' });
+  return g;
+};
+
+BOOK_STUDY.configure({
+  slug: 'math-prep2-t1',
+  labTag: '🧪 مختبر المنحنى الصاعد',
+  tabLabels: { terms: 'المفاهيم', laws: 'القواعد والوسيط', comparisons: 'مقارنات', why: 'أفكار الامتحان' },
+});
+
+BOOK_STUDY.register({
+  title: 'ملخص وقواعد الدرس السادس عشر: الجدول التكراري المتجمع الصاعد',
+  subtitle: 'الوحدة الرابعة: الإحصاء — مرجع سريع للمراجعة والطباعة',
+  terms: [
+    ['المتجمع الصاعد', 'Ascending Cumulative', 'جدول يعطي عدد القيم الأقل من كل حد أعلى للمجموعات.'],
+    ['ترتيب الوسيط', 'Median Rank', 'مجموع التكرارات مقسوماً على 2: (Σf ÷ 2).'],
+    ['المنحنى الصاعد (Ogive)', 'Ogive Curve', 'منحنى أملس يبدأ من 0 وينتهي عند المجموع الكلي Σf.'],
+  ],
+  laws: [
+    ['بداية ونهاية الصاعد', 'أول قيمة = 0   |   آخر قيمة = Σf', 'يتزايد تدريجياً بجمع كل تكرار للسابق.'],
+    ['ترتيب الوسيط', 'ترتيب الوسيط = Σf ÷ 2', 'مثال: إذا كان Σf = 60 فإن الترتيب = 30.'],
+    ['استخراج الوسيط من المنحنى', 'أفقي من (Σf/2) إلى المنحنى ثم رأسي للمحور الأفقي', 'نقرأ قيمة الوسيط من المحور الأفقي (الحدود العليا).'],
+  ],
+  comparisons: [
+    {
+      title: 'مقارنة ترتيب الوسيط وقيمة الوسيط',
+      headers: ['المصطلح', 'على أي محور؟', 'كيف نحصل عليه؟'],
+      rows: [
+        ['ترتيب الوسيط', 'المحور الرأسي (التكرار)', 'Σf ÷ 2'],
+        ['قيمة الوسيط', 'المحور الأفقي (المجموعات)', 'نقطة الإسقاط من المنحنى'],
+      ],
+    },
+  ],
+  whyList: [
+    ['يبدأ الصاعد من', 'الصفر (0) دائماً.'],
+    ['ينتهي الصاعد عند', 'مجموع التكرارات الكلي (Σf).'],
+    ['هل يمكن أن ينخفض المنحنى الصاعد؟', 'لا! لأن التكرارات موجبة فالمجموع لا يقل أبداً.'],
+    ['نقطة تقاطع الصاعد والهابط', 'إحداثيها السيني هو قيمة الوسيط وإحداثيها الصادي هو Σf ÷ 2!'],
+  ],
+});
+
+const ch_lab = { total: 60, g: null };
+function ch_renderLab(s) {
+  const g = ch_lab.g;
+  if (!g) return;
+  g.replaceChildren();
+  const tot = Number(s.total), medRank = tot / 2;
+  const box = ch_card(g, 800, 355, 1140, 320, MC.stat, null);
+  T(box, `مجموع التكرارات Σf = ${tot}   |   ترتيب الوسيط = ${medRank}`, { x: 0, y: -112, size: 28, fill: MC.stat, anchor: 'middle' });
+  // محاور المنحنى
+  mk('line', { x1: -340, y1: 110, x2: 340, y2: 110, stroke: COL.chalk, 'stroke-width': 3 }, box);
+  mk('line', { x1: -340, y1: 110, x2: -340, y2: -70, stroke: COL.chalk, 'stroke-width': 3 }, box);
+  // منحنى صاعد S-curve
+  mk('path', { d: 'M -340 110 C -200 104, -140 50, -20 20 C 100 -10, 200 -58, 320 -66', fill: 'none', stroke: MC.res, 'stroke-width': 5 }, box);
+  // خط أفقي من Σf/2 ورأسي إلى المحور السيني
+  const ym = 22, xm = -22;
+  mk('line', { x1: -340, y1: ym, x2: xm, y2: ym, stroke: MC.b, 'stroke-width': 2.8, 'stroke-dasharray': '7 6' }, box);
+  mk('line', { x1: xm, y1: ym, x2: xm, y2: 110, stroke: MC.b, 'stroke-width': 2.8, 'stroke-dasharray': '7 6' }, box);
+  mk('circle', { cx: xm, cy: ym, r: 9, fill: MC.b, stroke: COL.board, 'stroke-width': 2.5 }, box);
+  T(box, String(medRank), { x: -358, y: ym + 8, size: 22, fill: MC.b, font: MATH, anchor: 'end' });
+  T(box, String(tot), { x: -358, y: -62, size: 20, fill: MC.res, font: MATH, anchor: 'end' });
+  T(box, '0', { x: -358, y: 114, size: 20, fill: COL.dim, font: MATH, anchor: 'end' });
+  T(box, 'الوسيط', { x: xm, y: 138, size: 22, fill: MC.b, anchor: 'middle' });
+}
+
+const BEATS = [
+  ['intro', 'الجدول المتجمع الصاعد', (m) => {
+    const p = panel(0);
+    ch_pill(p, 'الوحدة الرابعة · الدرس 4-1', 800, 225, 290, MC.stat, 0.1, 21);
+    ch_tx(p, 'الجدول التكراري المتجمع الصاعد', 800, 340, 0.2, { size: 56, fill: COL.chalk, weight: 800 });
+    ch_tx(p, 'Ascending Cumulative Frequency & Ogive Curve', 800, 412, 0.35, { size: 28, fill: MC.b });
+    ch_tx(p, 'تمثيل البيانات بيانياً وإيجاد الوسيط من المنحنى', 800, 505, m('sub'), { size: 28, fill: COL.dim, weight: 600 });
+  }],
+
+  ['hook', 'أوقات انتظار 200 مريض', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'تطبيق: بيانات انتظار 200 مريض في مستشفى', 800, 108, 0.1, { size: 36, fill: MC.a });
+    const g = ch_card(p, 800, 360, 1020, 260, MC.a, 0.25);
+    T(g, 'كم مريضاً انتظر أقل من 20 دقيقة؟', { x: 0, y: -32, size: 38, fill: COL.chalk, anchor: 'middle' });
+    show(ch_pill(g, 'الإجابة السريعة: من الجدول المتجمع الصاعد!', 0, 56, 520, MC.res, null, 24), m('hit'), 0.45);
+  }],
+
+  ['build', 'بناء الجدول الصاعد', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'كيف نكوّن الجدول التكراري المتجمع الصاعد؟', 800, 96, 0.1, { size: 36, fill: MC.stat });
+    ch_examCard(p, 800, 240, 1140, 140, 'خطوة 1', 'عمود الحدود العليا: «أقل من …»', 'نكتب حدود المجموعات ثم نضيف حداً أخيراً', MC.a, m('b1'));
+    ch_examCard(p, 800, 410, 1140, 140, 'خطوة 2', 'التكرار الصاعد يبدأ بالصفر (0)', 'لأنه لا توجد قيم أقل من أصغر حد', MC.b, m('b2'));
+    ch_examCard(p, 800, 580, 1140, 140, 'خطوة 3', 'نجمع تدريجياً حتى المجموع الكلي Σf', 'آخر قيمة = مجموع التكرارات الكلي دائماً!', MC.res, m('b3'));
+  }],
+
+  ['curve', 'رسم المنحنى الصاعد', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'المنحنى التكراري المتجمع الصاعد (Ogive)', 800, 96, 0.1, { size: 36, fill: MC.res });
+    ch_examCard(p, 800, 285, 1140, 180, 'طريقة الرسم', 'الحدود العليا على المحور الأفقي · التكرار الصاعد على الرأسي', 'نصل النقاط بمنحنى أملس باليد (لا بالمسطرة)', MC.res, m('c1'));
+    ch_examCard(p, 800, 510, 1140, 180, 'خصائص المنحنى', 'يبدأ من 0 وينتهي عند Σf', 'يتزايد دائماً ولا ينخفض أبداً!', MC.a, m('c2'));
+  }],
+
+  ['q1', 'تحقق سريع: ترتيب الوسيط', () => {
+    const p = panel(0);
+    ch_tx(p, 'اختبار سريع — ترتيب الوسيط', 800, 150, 0.1, { size: 38, fill: MC.b });
+    const g = ch_card(p, 800, 320, 580, 175, MC.b, 0.2);
+    T(g, 'مجموع التكرارات Σf = 60', { x: 0, y: 12, size: 40, fill: COL.chalk, anchor: 'middle' });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'c16-q1',
+      prompt: ['إذا كان مجموع التكرارات الكلي \u206660\u2069، فما ترتيب الوسيط؟'],
+      build: choice([['\u206660\u2069'], ['\u206615\u2069'], ['\u206630\u2069'], ['\u2066120\u2069']], 2,
+        'ممتاز! ترتيب الوسيط = \u206660 ÷ 2 = 30\u2069.',
+        ['هذا المجموع الكلي.', 'هذا الربع الأول!', null, 'لا نضرب في 2.']),
+    }], done, 'اختبار سريع'),
+  }],
+
+  ['median', 'إيجاد الوسيط من المنحنى', (m) => {
+    const p = panel(0);
+    ch_tx(p, '3 خطوات لإيجاد الوسيط من المنحنى الصاعد', 800, 96, 0.1, { size: 36, fill: MC.b });
+    ch_examCard(p, 800, 240, 1140, 140, 'خطوة 1', 'احسب ترتيب الوسيط = Σf ÷ 2', 'وحدّده على المحور الرأسي', MC.a, m('m1'));
+    ch_examCard(p, 800, 410, 1140, 140, 'خطوة 2', 'ارسم خطاً أفقياً حتى يقطع المنحنى', 'من نقطة الترتيب', MC.b, m('m2'));
+    ch_examCard(p, 800, 580, 1140, 140, 'خطوة 3', 'انزل رأسياً للمحور الأفقي', 'اقرأ قيمة الوسيط فوراً!', MC.res, m('m3'));
+  }],
+
+  ['q2', 'تحقق سريع: مفاهيم الصاعد', () => {
+    const p = panel(0);
+    ch_tx(p, 'طابق كل مصطلح بمعناه الصحيح', 800, 125, 0.1, { size: 38, fill: MC.stat });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'c16-q2',
+      prompt: ['طابق المصطلح بما يمثّله:'],
+      build: grid(
+        [{ key: 'a', label: '0' }, { key: 'b', label: 'Σf' }, { key: 'c', label: 'Σf ÷ 2' }],
+        [
+          { parts: ['أول قيمة في التكرار الصاعد'], ans: ['a'], why: 'يبدأ من الصفر دائماً.' },
+          { parts: ['آخر قيمة في التكرار الصاعد'], ans: ['b'], why: 'ينتهي بالمجموع الكلي.' },
+          { parts: ['ترتيب الوسيط'], ans: ['c'], why: 'نصف مجموع التكرارات.' },
+        ],
+        'ممتاز! إتقان رائع.'
+      ),
+    }], done, 'تحدي سريع'),
+  }],
+
+  ['why_apply', 'أفخاخ الامتحان', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'أشهر 4 أفخاخ في المتجمع الصاعد', 800, 88, 0.1, { size: 36, fill: MC.b });
+    ch_examCard(p, 1150, 275, 620, 185, 'بداية/نهاية', 'الصفر إلى المجموع الكلي', 'لا تنسَ صف البداية (0).', MC.res, m('t1'));
+    ch_examCard(p, 450,  275, 620, 185, 'فخ 2', 'الترتيب ≠ قيمة الوسيط', 'الترتيب على الرأسي والقيمة على الأفقي.', MC.bad, m('t2'));
+    ch_examCard(p, 1150, 505, 620, 185, 'اتجاه', 'لا ينخفض أبداً', 'المنحنى الصاعد يتزايد باستمرار.', MC.a, m('t3'));
+    ch_examCard(p, 450,  505, 620, 185, 'رسم', 'منحنى أملس باليد', 'وليس خطوطاً منكسرة بالمسطرة.', MC.stat, m('t4'));
+  }],
+
+  ['lab', 'مختبر المنحنى الصاعد', () => {
+    const p = panel(0);
+    ch_tx(p, 'مختبر المنحنى المتجمع الصاعد وترتيب الوسيط', 800, 82, 0.1, { size: 34, fill: MC.stat });
+    ch_lab.g = G(p);
+    ch_renderLab(ch_lab);
+  }, {
+    ask: BOOK_STUDY.labAsk({
+      title: 'مختبر المنحنى الصاعد',
+      prompt: 'حرّك مجموع التكرارات الكلي Σf وشاهد ترتيب الوسيط.',
+      initial: { total: 60 },
+      controls: [{ type: 'range', key: 'total', label: 'Σf (المجموع):', min: 20, max: 200, step: 20, unit: '' }],
+      readout: s => `ترتيب الوسيط = \u2066${Number(s.total) / 2}\u2069`,
+      onChange: s => { ch_lab.total = s.total; ch_renderLab(ch_lab); },
+      onLock: () => { ch_lab.g = null; },
+    }),
+  }],
+
+  ['wrap', 'ملخص الدرس', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'أهم 4 قواعد في الدرس السادس عشر', 800, 92, 0.1, { size: 36, fill: MC.res });
+    [
+      ['w1', '1', 'المتجمع الصاعد يستخدم «أقل من» ويبدأ بالصفر', MC.a, 215],
+      ['w2', '2', 'الصف الأخير في الصاعد = مجموع التكرارات الكلي Σf', MC.res, 345],
+      ['w3', '3', 'ترتيب الوسيط = Σf ÷ 2 (على المحور الرأسي)', MC.b, 475],
+      ['w4', '4', 'نسقط من المنحنى للأفقي للحصول على قيمة الوسيط', MC.stat, 605],
+    ].forEach(([k, num, txt, col, y]) => {
+      const g = ch_card(p, 800, y, 1220, 98, col, m(k));
+      mk('circle', { cx: 540, cy: 0, r: 27, fill: col, 'fill-opacity': 0.22, stroke: col, 'stroke-width': 2.2 }, g);
+      T(g, num, { x: 540, y: 9, size: 26, fill: col, font: MATH, weight: 800, anchor: 'middle' });
+      T(g, txt, { x: 485, y: 9, size: 25, fill: COL.chalk, weight: 700, anchor: 'end' });
+    });
+  }],
+
+  /* التقييم الختامي (توزيع متوازن: 2, 0, 3, 1, 2, 0 + خلط عشوائي) */
+  ['final1', 'تقييم الدرس السادس عشر', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      { id: 'c16-f1', prompt: ['أول قيمة في عمود التكرار المتجمع الصاعد هي دائماً:'],
+        build: choice([['\u20661\u2069'], ['\u2066Σf\u2069'], ['\u20660\u2069'], ['\u2066Σf ÷ 2\u2069']], 2,
+          'صحيح! يبدأ الصاعد دائماً من الصفر.', ['ليس 1.', 'هذا آخر قيمة في الجدول.', null, 'هذا ترتيب الوسيط.']) },
+      { id: 'c16-f2', prompt: ['إذا كان مجموع التكرارات \u2066100\u2069 فإن ترتيب الوسيط:'],
+        build: choice([['\u206650\u2069'], ['\u206625\u2069'], ['\u206675\u2069'], ['\u2066100\u2069']], 0,
+          'ممتاز! \u2066100 ÷ 2 = 50\u2069.', [null, 'هذا الربع الأول.', 'هذا الربع الثالث.', 'هذا المجموع الكلي.']) },
+      { id: 'c16-f3', prompt: ['إذا كان ترتيب الوسيط \u206640\u2069 فإن مجموع التكرارات الكلي:'],
+        build: choice([['\u206620\u2069'], ['\u206640\u2069'], ['\u2066100\u2069'], ['\u206680\u2069']], 3,
+          'رائع! \u2066Σf = 40 × 2 = 80\u2069.', ['قسمنا بدل الضرب!', 'الترتيب نصف الكل.', 'تحقق من 40×2.', null]) },
+      { id: 'c16-f4', prompt: ['آخر نقطة في المنحنى التكراري المتجمع الصاعد تمثّل:'],
+        build: choice([['الصفر'], ['مجموع التكرارات الكلي'], ['ترتيب الوسيط'], ['الوسيط']], 1,
+          'ممتاز! ينتهي الصاعد عند المجموع الكلي للتكرارات.', ['الصفر هو أول نقطة.', null, 'ترتيب الوسيط في المنتصف.', 'الوسيط على المحور الأفقي.']) },
+      { id: 'c16-f5', prompt: ['يُحدَّد الوسيط على الرسم البياني للمنحنى الصاعد على:'],
+        build: choice([['المحور الرأسي'], ['خارج الرسم'], ['المحور الأفقي'], ['نقطة الأصل فقط']], 2,
+          'صحيح! نقرأ قيمة الوسيط من المحور الأفقي (الحدود العليا).', ['الرأسي عليه ترتيب الوسيط.', 'بل على المحور الأفقي.', null, 'ليس دائماً.']) },
+      { id: 'c16-f6', prompt: ['العبارة المستخدمة في عمود الحدود العليا للجدول المتجمع الصاعد هي:'],
+        build: choice([['أقل من'], ['فأكثر'], ['يساوي'], ['بين']], 0,
+          'ممتاز! نستخدم عبارة «أقل من» لكل حد.', [null, '«فأكثر» للهابط.', 'لا نستخدمها.', 'ليست للمتجمع الصاعد.']) },
+    ], done, 'تقييم الدرس السادس عشر'),
+  }],
+
+  ['finish', 'نهاية الدرس', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+if (window.VOICE_PICK) window.VOICE_PICK.apply(CHAPTER);
+boot();
+</script>
+</body>
+</html>

@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-book-slug="math-prep2-t1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدرس الخامس: قوانين الأسس في الأعداد الحقيقية</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101726'/%3E%3Cpath d='M12 36l8 12 12-30h20' fill='none' stroke='%2338bdf8' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ctext x='41' y='48' fill='%23f59e0b' font-size='22' font-family='serif' font-weight='bold'%3E%CF%80%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/voice-picker.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/math.js"></script>
+<script src="../lib/study-kit.js"></script>
+<script src="../lib/student-card.js"></script>
+<script src="../lib/noor-bridge.js"></script>
+<script src="audio/ar/timings.js"></script>
+<script>window.TIMINGS_AR = window.TIMINGS;</script>
+<script src="audio/ar-m/timings.js"></script>
+<script>window.TIMINGS_ARM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'ar-m') ? window.TIMINGS_ARM : window.TIMINGS_AR;</script>
+<script>
+'use strict';
+const CHAPTER = { number: 5, title: 'قوانين الأسس في الأعداد الحقيقية', minutes: 9, language: 'ar', next: '../ch06/' };
+const MC = { a: '#38bdf8', b: '#f59e0b', res: '#34d399', pow: '#a78bfa', bad: '#fb7185' };
+
+const ch_tx = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'middle', weight = 700, dur = 0.5 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
+  if (t0 !== null) show(e, t0, dur);
+  return e;
+};
+const ch_card = (p, x, y, w, h, strokeCol, t0, { fill = '#141f33', rx = 20, sw = 2.6 } = {}) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx, fill, stroke: strokeCol, 'stroke-width': sw }, g);
+  if (t0 !== null) show(g, t0, 0.45);
+  return g;
+};
+const ch_pill = (p, label, x, y, w, col, t0, size = 20) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -19, width: w, height: 38, rx: 19, fill: col, 'fill-opacity': 0.18, stroke: col, 'stroke-width': 2 }, g);
+  T(g, label, { x: 0, y: 7, size, fill: col, weight: 800, anchor: 'middle' });
+  if (t0 !== null) show(g, t0, 0.4);
+  return g;
+};
+const ch_examCard = (p, x, y, w, h, tag, q, a, col, t0) => {
+  const g = ch_card(p, x, y, w, h, col, t0);
+  mk('rect', { x: w / 2 - 170, y: -h / 2 + 16, width: 150, height: 32, rx: 16, fill: col, 'fill-opacity': 0.2, stroke: col, 'stroke-width': 1.6 }, g);
+  T(g, tag, { x: w / 2 - 95, y: -h / 2 + 39, size: 18, fill: col, weight: 800, anchor: 'middle' });
+  T(g, q, { x: w / 2 - 24, y: -h / 2 + 90, size: 25, fill: COL.chalk, weight: 700, anchor: 'end' });
+  T(g, a, { x: w / 2 - 24, y: -h / 2 + 138, size: 22, fill: COL.dim, weight: 600, anchor: 'end' });
+  return g;
+};
+
+BOOK_STUDY.configure({
+  slug: 'math-prep2-t1',
+  labTag: '🧪 مختبر قوانين الأسس',
+  tabLabels: { terms: 'المفاهيم', laws: 'القواعد والقوانين', comparisons: 'مقارنات', why: 'أفكار الامتحان' },
+});
+
+BOOK_STUDY.register({
+  title: 'ملخص وقواعد الدرس الخامس: قوانين الأسس في الأعداد الحقيقية',
+  subtitle: 'الوحدة الأولى: الأعداد والعمليات عليها — مرجع سريع للمراجعة والطباعة',
+  terms: [
+    ['الأس الصفري', 'Zero Exponent', 'a⁰ = 1 لكل عدد حقيقي a ≠ 0. (0⁰ غير معرّف).'],
+    ['الأس السالب', 'Negative Exponent', 'a⁻ⁿ = 1 / aⁿ لكل a ≠ 0؛ يعني مقلوب القوة الموجبة وليس إشارة سالبة!'],
+    ['المعادلة الأسية', 'Exponential Equation', 'معادلة يوجد فيها المتغير في الأس؛ نحلّها بتساوي الأساسين ثم الأسّين.'],
+  ],
+  laws: [
+    ['ضرب قوى نفس الأساس', 'aᵐ · aⁿ = aᵐ⁺ⁿ', 'نحتفظ بالأساس ونجمع الأسين.'],
+    ['قسمة قوى نفس الأساس', 'aᵐ / aⁿ = aᵐ⁻ⁿ   (a ≠ 0)', 'نحتفظ بالأساس ونطرح أس البسط ناقص أس المقام.'],
+    ['قوة القوة', '(aᵐ)ⁿ = aᵐ·ⁿ', 'نضرب الأسين معاً.'],
+    ['توزيع الأس', '(ab)ⁿ = aⁿbⁿ   |   (a/b)ⁿ = aⁿ/bⁿ', 'يُوزّع على الضرب والقسمة فقط، لا الجمع والطرح.'],
+  ],
+  comparisons: [
+    {
+      title: 'أشهر فروقات الأسس',
+      headers: ['التعبير', 'القيمة', 'السبب'],
+      rows: [
+        ['(−2)⁰', '+1', 'الأقواس تشمل الإشارة السالبة'],
+        ['−2⁰', '−1', 'الأس على 2 فقط والإشارة خارجه'],
+        ['3⁻²', '1 / 9', 'أس سالب = مقلوب، ليس −9'],
+        ['(√2)⁶', '8', '(2^(1/2))⁶ = 2³ = 8'],
+      ],
+    },
+  ],
+  whyList: [
+    ['هل 3⁻² = −9؟', 'خطأ! الأس السالب يقلب الكسر فيعطي 1/9 موجب.'],
+    ['حل 5^(x−2) = 1', '1 = 5⁰ ⇒ x − 2 = 0 ⇒ x = 2.'],
+    ['حل (√3)^x = 9', '9 = 3² = (√3)⁴ ⇒ x = 4.'],
+    ['هل (a + b)² = a² + b²؟', 'خطأ! يوجد حد أوسط 2ab.'],
+  ],
+});
+
+const ch_lab = { mode: 'mul', m: 2, n: 3, g: null };
+function ch_fmtVal(exp) {
+  if (exp === 0) return '1';
+  if (exp > 0) return String(Math.pow(2, exp));
+  return `1 / ${Math.pow(2, -exp)}`;
+}
+function ch_renderLab(s) {
+  const g = ch_lab.g;
+  if (!g) return;
+  g.replaceChildren();
+  const m = Number(s.m), n = Number(s.n);
+  let resExp, expr, ruleName;
+  if (s.mode === 'mul') {
+    resExp = m + n;
+    expr = `2^(${m}) × 2^(${n})  =  2^(${m} + (${n}))  =  2^(${resExp})`;
+    ruleName = 'ضرب القوى: نجمع الأسين';
+  } else if (s.mode === 'div') {
+    resExp = m - n;
+    expr = `2^(${m}) ÷ 2^(${n})  =  2^(${m} − (${n}))  =  2^(${resExp})`;
+    ruleName = 'قسمة القوى: نطرح الأسين';
+  } else {
+    resExp = m * n;
+    expr = `( 2^(${m}) )^(${n})  =  2^(${m} × (${n}))  =  2^(${resExp})`;
+    ruleName = 'قوة القوة: نضرب الأسين';
+  }
+  const col = s.mode === 'mul' ? MC.res : (s.mode === 'div' ? MC.a : MC.pow);
+  const box = ch_card(g, 800, 355, 1180, 320, col, null);
+  T(box, ruleName, { x: 0, y: -106, size: 28, fill: col, anchor: 'middle' });
+  T(box, expr, { x: 0, y: -18, size: 42, fill: COL.chalk, font: MATH, anchor: 'middle' });
+  const valTxt = Math.abs(resExp) > 10 ? `2^(${resExp})` : ch_fmtVal(resExp);
+  T(box, `القيمة = ${valTxt}`, { x: 0, y: 78, size: 54, fill: col, font: MATH, weight: 800, anchor: 'middle' });
+}
+
+const BEATS = [
+  ['intro', 'قوانين الأسس في R', (m) => {
+    const p = panel(0);
+    ch_pill(p, 'الوحدة الأولى · الدرس 1-5', 800, 225, 290, MC.pow, 0.1, 21);
+    ch_tx(p, 'قوانين الأسس في الأعداد الحقيقية', 800, 340, 0.2, { size: 58, fill: COL.chalk, weight: 800 });
+    ch_tx(p, 'Laws of Exponents in Real Numbers', 800, 412, 0.35, { size: 30, fill: MC.b });
+    ch_tx(p, 'الأس الصفري · السالب · الضرب والقسمة · المعادلات الأسية', 800, 505, m('sub'), { size: 27, fill: COL.dim, weight: 600 });
+  }],
+
+  ['zero_neg', 'الأس الصفري والسالب', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'الأس الصفري والأس السالب (a ≠ 0)', 800, 96, 0.1, { size: 38, fill: MC.b });
+    const g1 = ch_card(p, 1130, 355, 580, 290, MC.res, m('z1'));
+    T(g1, 'الأس الصفري', { x: 0, y: -88, size: 26, fill: MC.res, anchor: 'middle' });
+    M(g1, ['a', E('0'), '  =  1'], { x: 0, y: 0, size: 64, fill: COL.chalk, anchor: 'middle' });
+    M(g1, ['(√5)', E('0'), ' = 1   ·   (−7)', E('0'), ' = 1'], { x: 0, y: 86, size: 30, fill: MC.res, anchor: 'middle' });
+
+    const g2 = ch_card(p, 470, 355, 580, 290, MC.a, m('z2'));
+    T(g2, 'الأس السالب = مقلوب القوة', { x: 0, y: -88, size: 26, fill: MC.a, anchor: 'middle' });
+    M(g2, ['a', E('−n'), '  =  ', F('1', ['a', E('n')])], { x: 0, y: 0, size: 54, fill: COL.chalk, anchor: 'middle' });
+    M(g2, ['2', E('−3'), ' = ', F('1', ['2', E('3')]), ' = ', F('1', '8')], { x: 0, y: 92, size: 32, fill: MC.a, anchor: 'middle' });
+  }],
+
+  ['prod_quot', 'ضرب وقسمة القوى', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'الضرب والقسمة لنفس الأساس', 800, 96, 0.1, { size: 38, fill: MC.res });
+    const g1 = ch_card(p, 800, 275, 1100, 175, MC.res, m('p1'));
+    T(g1, 'الضرب ⇒ نجمع الأسس', { x: 500, y: -42, size: 24, fill: MC.res, anchor: 'end' });
+    M(g1, ['a', E('m'), ' × a', E('n'), '  =  a', E('m+n'), '    (مثال: 3', E('5'), ' × 3', E('−3'), ' = 3', E('2'), ' = 9)'], { x: -30, y: 26, size: 38, fill: COL.chalk, anchor: 'middle' });
+
+    const g2 = ch_card(p, 800, 505, 1100, 175, MC.a, m('p2'));
+    T(g2, 'القسمة ⇒ نطرح الأسس', { x: 500, y: -42, size: 24, fill: MC.a, anchor: 'end' });
+    M(g2, [F(['a', E('m')], ['a', E('n')]), ' = a', E('m−n'), '    (مثال: ', F(['5', E('4')], ['5', E('6')]), ' = 5', E('−2'), ' = ', F('1', '25'), ')'], { x: -20, y: 24, size: 38, fill: COL.chalk, anchor: 'middle' });
+  }],
+
+  ['power_rules', 'قوة القوة وتوزيع الأس', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'قوة القوة وتوزيع الأس على الضرب والقسمة', 800, 96, 0.1, { size: 36, fill: MC.pow });
+    const g1 = ch_card(p, 800, 255, 1080, 140, MC.pow, m('r1'));
+    M(g1, ['(a', E('m'), ')', E('n'), '  =  a', E('m·n'), '     ⇒     (2', E('3'), ')', E('2'), ' = 2', E('6'), ' = 64'], { x: 0, y: 14, size: 42, fill: COL.chalk, anchor: 'middle' });
+    const g2 = ch_card(p, 800, 425, 1080, 130, MC.res, m('r2'));
+    M(g2, ['(ab)', E('n'), ' = a', E('n'), 'b', E('n'), '     |     (', F('a', 'b'), ')', E('n'), ' = ', F(['a', E('n')], ['b', E('n')])], { x: 0, y: 12, size: 40, fill: MC.res, anchor: 'middle' });
+    const g3 = ch_card(p, 800, 585, 1080, 115, MC.bad, m('r2') + 0.45);
+    M(g3, ['(a + b)', E('n'), '  ≠  a', E('n'), ' + b', E('n'), '   (لا يتوزع على الجمع!)'], { x: 0, y: 12, size: 36, fill: MC.bad, anchor: 'middle' });
+  }],
+
+  ['q1', 'تحقق سريع: الأس السالب', () => {
+    const p = panel(0);
+    ch_tx(p, 'اختبار سريع — الأس السالب', 800, 150, 0.1, { size: 38, fill: MC.a });
+    const g = ch_card(p, 800, 320, 520, 175, MC.a, 0.2);
+    M(g, ['3', E('−2')], { x: 0, y: 18, size: 68, fill: COL.chalk, anchor: 'middle' });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'c5-q1',
+      prompt: ['ما قيمة \u20663⁻²\u2069؟'],
+      build: choice([['\u2066−9\u2069'], ['\u2066−6\u2069'], ['\u20661/9\u2069'], ['\u20661/6\u2069']], 2,
+        'ممتاز! الأس السالب يقلب القوة: \u20663⁻² = 1 / 3² = 1/9\u2069.',
+        ['الأس السالب لا يجعل الناتج سالباً!', 'تذكّر أن \u20663² = 9\u2069 وليس 6.', null, '\u20663² = 9\u2069 وليس 6.']),
+    }], done, 'اختبار سريع'),
+  }],
+
+  ['equations', 'حل المعادلات الأسية', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'المعادلات الأسية: إذا تساوى الأساسان تساوى الأسّان!', 800, 92, 0.1, { size: 35, fill: MC.b });
+    ch_examCard(p, 800, 238, 1140, 145, 'مثال 1', '2ˣ = 8  ⇒  2ˣ = 2³', 'إذن  x = 3', MC.res, m('e1'));
+    ch_examCard(p, 800, 412, 1140, 145, 'مثال 2', '(√3)ˣ = 9  ⇒  (√3)ˣ = (√3)⁴', 'إذن  x = 4', MC.pow, m('e2'));
+    ch_examCard(p, 800, 586, 1140, 145, 'مثال 3', '5ˣ⁻² = 1  ⇒  5ˣ⁻² = 5⁰', 'x − 2 = 0  ⇒  x = 2', MC.a, m('e3'));
+  }],
+
+  ['q2', 'تحقق سريع: مطابقة الأسس', () => {
+    const p = panel(0);
+    ch_tx(p, 'طابق كل تعبير أسّي بقيمته', 800, 125, 0.1, { size: 38, fill: MC.pow });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'c5-q2',
+      prompt: ['طابق كل تعبير بقيمته الصحيحة:'],
+      build: grid(
+        [{ key: 'a', label: '1' }, { key: 'b', label: '−1' }, { key: 'c', label: '8' }],
+        [
+          { parts: ['\u2066(−5)⁰\u2069'], ans: ['a'], why: 'الأقواس تشمل السالب، إذن الناتج +1.' },
+          { parts: ['\u2066−5⁰\u2069'], ans: ['b'], why: 'الأس على 5 فقط فيبقى السالب: −1.' },
+          { parts: ['\u2066(√2)⁶\u2069'], ans: ['c'], why: '(√2)² = 2 ثم 2³ = 8.' },
+        ],
+        'ممتاز! إجابات دقيقة جداً.'
+      ),
+    }], done, 'تحدي سريع'),
+  }],
+
+  ['examples', '4 تطبيقات نموذجية', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'أمثلة امتحان شاملة', 800, 88, 0.1, { size: 36, fill: MC.a });
+    ch_examCard(p, 1150, 275, 620, 185, 'جذر وأس', '(√2)⁶', '= ((√2)²)³ = 2³ = 8', MC.pow, m('x1'));
+    ch_examCard(p, 450,  275, 620, 185, 'ضرب', '3⁵ × 3⁻³', '= 3² = 9', MC.res, m('x2'));
+    ch_examCard(p, 1150, 505, 620, 185, 'قسمة', '5⁴ ÷ 5⁶', '= 5⁻² = 1/25', MC.a, m('x3'));
+    ch_examCard(p, 450,  505, 620, 185, 'فخ أقواس', '(−2)⁰  مقابل  −2⁰', '+1   مقابل   −1', MC.b, m('x4'));
+  }],
+
+  ['why_apply', 'أفخاخ الامتحان', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'أشهر 4 أفخاخ في الدرس الخامس', 800, 88, 0.1, { size: 36, fill: MC.b });
+    ch_examCard(p, 1150, 275, 620, 185, 'فخ 1', 'الأس السالب = مقلوب', '2⁻³ = +1/8 وليست −8!', MC.bad, m('t1'));
+    ch_examCard(p, 450,  275, 620, 185, 'فخ 2', 'الأقواس مع السالب', '(−2)⁰ = 1 لكن −2⁰ = −1.', MC.b, m('t2'));
+    ch_examCard(p, 1150, 505, 620, 185, 'فخ 3', 'لا توزيع على الجمع', '(a + b)² = a² + 2ab + b².', MC.bad, m('t3'));
+    ch_examCard(p, 450,  505, 620, 185, 'فخ 4', '0⁰ غير معرّف', 'قاعدة a⁰ = 1 بشرط a ≠ 0.', MC.pow, m('t4'));
+  }],
+
+  ['lab', 'مختبر قوانين الأسس', () => {
+    const p = panel(0);
+    ch_tx(p, 'مختبر قوانين الأسس (الأساس = 2)', 800, 82, 0.1, { size: 34, fill: MC.pow });
+    ch_lab.g = G(p);
+    ch_renderLab(ch_lab);
+  }, {
+    ask: BOOK_STUDY.labAsk({
+      title: 'مختبر قوانين الأسس',
+      prompt: 'اختر القانون وغيّر قيمتي الأسين m و n.',
+      initial: { mode: 'mul', m: 2, n: 3 },
+      controls: [
+        { type: 'pills', key: 'mode', label: 'القانون:', options: [['mul', 'ضرب قوى', MC.res], ['div', 'قسمة قوى', MC.a], ['pow', 'قوة القوة', MC.pow]] },
+        { type: 'range', key: 'm', label: 'الأس m:', min: -3, max: 5, step: 1, unit: '' },
+        { type: 'range', key: 'n', label: 'الأس n:', min: -3, max: 4, step: 1, unit: '' },
+      ],
+      readout: s => {
+        const m = Number(s.m), n = Number(s.n);
+        const e = s.mode === 'mul' ? m + n : (s.mode === 'div' ? m - n : m * n);
+        const v = Math.abs(e) > 10 ? `2^(${e})` : ch_fmtVal(e);
+        return `\u20662^(${e}) = ${v}\u2069`;
+      },
+      onChange: s => { ch_lab.mode = s.mode; ch_lab.m = s.m; ch_lab.n = s.n; ch_renderLab(ch_lab); },
+      onLock: () => { ch_lab.g = null; },
+    }),
+  }],
+
+  ['wrap', 'ملخص الدرس', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'أهم 4 قواعد في الدرس الخامس وختام الوحدة الأولى', 800, 92, 0.1, { size: 34, fill: MC.res });
+    [
+      ['w1', '1', 'a⁰ = 1 (a ≠ 0)   |   a⁻ⁿ = 1 / aⁿ (الأس السالب = مقلوب)', MC.b, 215],
+      ['w2', '2', 'aᵐ · aⁿ = aᵐ⁺ⁿ   |   aᵐ / aⁿ = aᵐ⁻ⁿ', MC.res, 345],
+      ['w3', '3', '(aᵐ)ⁿ = aᵐ·ⁿ   |   (ab)ⁿ = aⁿbⁿ', MC.pow, 475],
+      ['w4', '4', 'في المعادلة الأسية: إذا تساوى الأساسان تساوى الأسّان', MC.a, 605],
+    ].forEach(([k, num, txt, col, y]) => {
+      const g = ch_card(p, 800, y, 1220, 98, col, m(k));
+      mk('circle', { cx: 540, cy: 0, r: 27, fill: col, 'fill-opacity': 0.22, stroke: col, 'stroke-width': 2.2 }, g);
+      T(g, num, { x: 540, y: 9, size: 26, fill: col, font: MATH, weight: 800, anchor: 'middle' });
+      T(g, txt, { x: 485, y: 9, size: 25, fill: COL.chalk, weight: 700, anchor: 'end' });
+    });
+  }],
+
+  /* التقييم الختامي (توزيع متوازن: 2, 0, 3, 1, 2, 0 + خلط عشوائي) */
+  ['final1', 'تقييم الدرس الخامس', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      {
+        id: 'c5-f1',
+        prompt: ['ما قيمة \u2066(√2)⁶\u2069؟'],
+        build: choice([['\u206612\u2069'], ['\u20666\u2069'], ['\u20668\u2069'], ['\u206664\u2069']], 2,
+          'صحيح! \u2066((√2)²)³ = 2³ = 8\u2069.',
+          ['لا نضرب 2 × 6.', 'نصف الأس 6 هو 3، ثم 2³ = 8.', null, 'هذا \u20662⁶\u2069 وليس \u2066(√2)⁶\u2069.']),
+      },
+      {
+        id: 'c5-f2',
+        prompt: ['إذا كان \u20662ˣ = 8\u2069 فإن \u2066x = ...\u2069؟'],
+        build: choice([['\u20663\u2069'], ['\u20664\u2069'], ['\u20662\u2069'], ['\u206616\u2069']], 0,
+          'ممتاز! \u20668 = 2³ ⇒ x = 3\u2069.',
+          [null, '\u20662⁴ = 16\u2069.', '\u20662² = 4\u2069.', 'الأس 3 وليس 16.']),
+      },
+      {
+        id: 'c5-f3',
+        prompt: ['ما قيمة \u2066(−7)⁰\u2069؟'],
+        build: choice([['\u2066−1\u2069'], ['\u20660\u2069'], ['\u2066−7\u2069'], ['\u20661\u2069']], 3,
+          'رائع! أي عدد غير صفري داخل أقواس مرفوع للأس صفر يساوي \u2066+1\u2069.',
+          ['الأقواس تشمل الإشارة السالبة!', 'القيمة دائماً 1 وليس 0.', 'ليس −7.', null]),
+      },
+      {
+        id: 'c5-f4',
+        prompt: ['ما قيمة \u20665⁴ ÷ 5⁶\u2069؟'],
+        build: choice([['\u206625\u2069'], ['\u20661/25\u2069'], ['\u2066−25\u2069'], ['\u20661/10\u2069']], 1,
+          'ممتاز! \u20665⁴⁻⁶ = 5⁻² = 1/25\u2069.',
+          ['طرحنا 6 − 4 بدل 4 − 6!', null, 'الأس السالب لا يعني إشارة سالبة.', '\u20665² = 25\u2069 وليس 10.']),
+      },
+      {
+        id: 'c5-f5',
+        prompt: ['إذا كان \u20665ˣ⁻² = 1\u2069 فإن \u2066x = ...\u2069؟'],
+        build: choice([['\u20660\u2069'], ['\u20661\u2069'], ['\u20662\u2069'], ['\u2066−2\u2069']], 2,
+          'صحيح! \u20661 = 5⁰ ⇒ x − 2 = 0 ⇒ x = 2\u2069.',
+          ['بالتعويض بـ 0 نجد \u20665⁻² = 1/25\u2069.', 'بالتعويض بـ 1 نجد \u20665⁻¹ = 1/5\u2069.', null, 'بالتعويض بـ −2 نجد \u20665⁻⁴\u2069.']),
+      },
+      {
+        id: 'c5-f6',
+        prompt: ['ما قيمة \u20663⁵ × 3⁻³\u2069؟'],
+        build: choice([['\u20669\u2069'], ['\u20661/9\u2069'], ['\u20663⁸\u2069'], ['\u206627\u2069']], 0,
+          'ممتاز! \u20663⁵⁺⁽⁻³⁾ = 3² = 9\u2069.',
+          [null, 'الناتج موجب الأس \u20663⁺²\u2069.', 'نجمع مع الإشارة: \u20665 − 3 = 2\u2069.', '\u20663³ = 27\u2069.']),
+      },
+    ], done, 'تقييم الدرس الخامس'),
+  }],
+
+  ['finish', 'نهاية الوحدة الأولى', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+if (window.VOICE_PICK) window.VOICE_PICK.apply(CHAPTER);
+boot();
+</script>
+</body>
+</html>

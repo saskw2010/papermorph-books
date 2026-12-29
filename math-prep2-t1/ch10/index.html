@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-book-slug="math-prep2-t1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدرس العاشر: التطابق</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101726'/%3E%3Cpath d='M12 36l8 12 12-30h20' fill='none' stroke='%2338bdf8' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ctext x='41' y='48' fill='%23f59e0b' font-size='22' font-family='serif' font-weight='bold'%3E%CF%80%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/voice-picker.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/math.js"></script>
+<script src="../lib/study-kit.js"></script>
+<script src="../lib/student-card.js"></script>
+<script src="../lib/noor-bridge.js"></script>
+<script src="audio/ar/timings.js"></script>
+<script>window.TIMINGS_AR = window.TIMINGS;</script>
+<script src="audio/ar-m/timings.js"></script>
+<script>window.TIMINGS_ARM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'ar-m') ? window.TIMINGS_ARM : window.TIMINGS_AR;</script>
+<script>
+'use strict';
+const CHAPTER = { number: 10, title: 'التطابق', minutes: 8, language: 'ar', next: '../ch11/' };
+const MC = { a: '#38bdf8', b: '#f59e0b', res: '#34d399', geo: '#a78bfa', bad: '#fb7185' };
+
+const ch_tx = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'middle', weight = 700, dur = 0.5 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
+  if (t0 !== null) show(e, t0, dur);
+  return e;
+};
+const ch_card = (p, x, y, w, h, strokeCol, t0, { fill = '#141f33', rx = 20, sw = 2.6 } = {}) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx, fill, stroke: strokeCol, 'stroke-width': sw }, g);
+  if (t0 !== null) show(g, t0, 0.45);
+  return g;
+};
+const ch_pill = (p, label, x, y, w, col, t0, size = 20) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -19, width: w, height: 38, rx: 19, fill: col, 'fill-opacity': 0.18, stroke: col, 'stroke-width': 2 }, g);
+  T(g, label, { x: 0, y: 7, size, fill: col, weight: 800, anchor: 'middle' });
+  if (t0 !== null) show(g, t0, 0.4);
+  return g;
+};
+const ch_examCard = (p, x, y, w, h, tag, q, a, col, t0) => {
+  const g = ch_card(p, x, y, w, h, col, t0);
+  mk('rect', { x: w / 2 - 170, y: -h / 2 + 16, width: 150, height: 32, rx: 16, fill: col, 'fill-opacity': 0.2, stroke: col, 'stroke-width': 1.6 }, g);
+  T(g, tag, { x: w / 2 - 95, y: -h / 2 + 39, size: 18, fill: col, weight: 800, anchor: 'middle' });
+  T(g, q, { x: w / 2 - 24, y: -h / 2 + 90, size: 25, fill: COL.chalk, weight: 700, anchor: 'end' });
+  T(g, a, { x: w / 2 - 24, y: -h / 2 + 138, size: 22, fill: COL.dim, weight: 600, anchor: 'end' });
+  return g;
+};
+
+BOOK_STUDY.configure({
+  slug: 'math-prep2-t1',
+  labTag: '🧪 مختبر التطابق',
+  tabLabels: { terms: 'المفاهيم', laws: 'حالات التطابق', comparisons: 'مقارنات', why: 'أفكار الامتحان' },
+});
+
+BOOK_STUDY.register({
+  title: 'ملخص وقواعد الدرس العاشر: التطابق',
+  subtitle: 'الوحدة الثالثة: الهندسة — مرجع سريع للمراجعة والطباعة',
+  terms: [
+    ['التطابق (≅)', 'Congruence', 'تساوي الأضلاع المتناظرة وتساوي الزوايا المتناظرة في الشكلين.'],
+    ['ضلع مشترك', 'Common Side', 'ضلع ينتمي للمثلثين معاً فيكون متساوياً تلقائياً في البرهان.'],
+    ['زاويتان متقابلتان بالرأس', 'Vertical Angles', 'متساويتان في القياس عند تقاطع مستقيمين.'],
+  ],
+  laws: [
+    ['الحالة 1 (SSS)', 'ثلاثة أضلاع متناظرة (ض . ض . ض)', 'تساوي الأضلاع الثلاثة يضمن التطابق.'],
+    ['الحالة 2 (SAS)', 'ضلعان والزاوية المحصورة (ض . ز . ض)', 'الزاوية يجب أن تكون بين الضلعين.'],
+    ['الحالة 3 (ASA)', 'زاويتان والضلع المرسوم بينهما (ز . ض . ز)', 'ضلع واصل بين رأسي الزاويتين.'],
+    ['الحالة 4 (RHS)', 'وتر وضلع قائمة في مثلثين قائمين', 'شرط الزاوية القائمة 90° أساسي.'],
+  ],
+  comparisons: [
+    {
+      title: 'حالات صالحة مقابل حالات غير صالحة',
+      headers: ['الحالة', 'تُثبت التطابق؟', 'السبب'],
+      rows: [
+        ['SSS · SAS · ASA · RHS', '✅ نعم', 'تحدد مثلثاً وحيداً'],
+        ['AAA (3 زوايا)', '❌ لا', 'تثبت التشابه فقط لا التطابق'],
+        ['SSA (ضلعان وزاوية غير محصورة)', '❌ لا', 'قد تنتج مثلثين مختلفين'],
+      ],
+    },
+  ],
+  whyList: [
+    ['لماذا الترتيب مهم في ΔABC ≅ ΔDEF؟', 'لأن AB = DE و ∠A = ∠D حسب ترتيب الحروف.'],
+    ['إذا تقاطع AC و BD في H', 'فإن ∠AHB = ∠DHC بالتقابل بالرأس.'],
+    ['محيط المثلثين المتطابقين', 'متساوٍ دائماً، ومساحتهما متساوية أيضاً.'],
+    ['زاوية محصورة في SAS', 'بين AB و AC الزاوية المحصورة هي ∠A.'],
+  ],
+});
+
+const ch_lab = { mode: 'sas', g: null };
+function ch_renderLab(s) {
+  const g = ch_lab.g;
+  if (!g) return;
+  g.replaceChildren();
+  const map = {
+    sss: { title: 'SSS — ثلاثة أضلاع متناظرة (ض . ض . ض)', desc: 'AB = DE · BC = EF · AC = DF', col: MC.res },
+    sas: { title: 'SAS — ضلعان والزاوية المحصورة (ض . ز . ض)', desc: 'AB = DE · AC = DF · ∠A = ∠D', col: MC.a },
+    asa: { title: 'ASA — زاويتان وضلع واصل بينهما (ز . ض . ز)', desc: '∠B = ∠E · ∠C = ∠F · BC = EF', col: MC.b },
+    rhs: { title: 'RHS — وتر وضلع في مثلثين قائمين', desc: '∠B = ∠E = 90° · AC = DF · AB = DE', col: MC.geo },
+  };
+  const info = map[s.mode];
+  const box = ch_card(g, 800, 355, 1140, 320, info.col, null);
+  T(box, info.title, { x: 0, y: -112, size: 28, fill: info.col, anchor: 'middle' });
+  // رسم مثلثين متطابقين
+  const drawTri = (ox, lbls) => {
+    const t = G(box, { x: ox, y: 30 });
+    const pts = s.mode === 'rhs' ? '0,-80 0,60 170,60' : '15,-85 -110,60 140,60';
+    mk('polygon', { points: pts, fill: info.col, 'fill-opacity': 0.14, stroke: COL.chalk, 'stroke-width': 3 }, t);
+    if (s.mode === 'rhs') mk('path', { d: 'M0 40h20v20', fill: 'none', stroke: info.col, 'stroke-width': 2.6 }, t);
+    if (s.mode === 'sas' || s.mode === 'sss') {
+      mk('line', { x1: 15, y1: -85, x2: -110, y2: 60, stroke: info.col, 'stroke-width': 5 }, t);
+      mk('line', { x1: 15, y1: -85, x2: 140, y2: 60, stroke: info.col, 'stroke-width': 5 }, t);
+    }
+    if (s.mode === 'sss' || s.mode === 'asa') {
+      mk('line', { x1: -110, y1: 60, x2: 140, y2: 60, stroke: MC.b, 'stroke-width': 5 }, t);
+    }
+    T(t, lbls[0], { x: s.mode === 'rhs' ? -18 : 15, y: -96, size: 22, fill: COL.chalk, font: MATH, anchor: 'middle' });
+    T(t, lbls[1], { x: s.mode === 'rhs' ? -22 : -128, y: 72, size: 22, fill: COL.chalk, font: MATH, anchor: 'middle' });
+    T(t, lbls[2], { x: s.mode === 'rhs' ? 186 : 158, y: 72, size: 22, fill: COL.chalk, font: MATH, anchor: 'middle' });
+  };
+  drawTri(-250, ['A', 'B', 'C']);
+  T(box, '≅', { x: 0, y: 20, size: 54, fill: info.col, font: MATH, anchor: 'middle' });
+  drawTri(250, ['D', 'E', 'F']);
+  T(box, info.desc, { x: 0, y: 128, size: 25, fill: COL.dim, font: MATH, anchor: 'middle' });
+}
+
+const BEATS = [
+  ['intro', 'التطابق', (m) => {
+    const p = panel(0);
+    ch_pill(p, 'الوحدة الثالثة · الدرس 3-1', 800, 225, 290, MC.geo, 0.1, 21);
+    ch_tx(p, 'التطابق', 800, 345, 0.2, { size: 78, fill: COL.chalk, weight: 800 });
+    ch_tx(p, 'Congruence of Triangles  (ΔABC ≅ ΔDEF)', 800, 418, 0.35, { size: 30, fill: MC.b });
+    ch_tx(p, 'الحالات الأربع والبرهان الهندسي خطوة بخطوة', 800, 505, m('sub'), { size: 28, fill: COL.dim, weight: 600 });
+  }],
+
+  ['hook', 'مثلثات الكباري الفولاذية', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'لماذا نعتمد على التطابق في هندسة الكباري؟', 800, 108, 0.1, { size: 36, fill: MC.a });
+    const g = ch_card(p, 800, 360, 1060, 280, MC.a, 0.25);
+    T(g, 'الشكلان يتطابقان إذا تساوت أضلاعهما وزواياهما المتناظرة', { x: 0, y: -38, size: 32, fill: COL.chalk, anchor: 'middle' });
+    show(ch_pill(g, 'الرمز: ≅   ·   نفس الشكل ونفس المقاسات تماماً', 0, 58, 560, MC.res, null, 23), m('hit'), 0.45);
+  }],
+
+  ['cases', 'حالات التطابق الأربع', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'حالات تطابق المثلثين الأربع', 800, 88, 0.1, { size: 38, fill: MC.res });
+    ch_examCard(p, 1150, 275, 620, 185, 'الحالة 1 (SSS)', 'ثلاثة أضلاع متناظرة', 'ض . ض . ض', MC.res, m('c1'));
+    ch_examCard(p, 450,  275, 620, 185, 'الحالة 2 (SAS)', 'ضلعان والزاوية المحصورة', 'ض . ز . ض', MC.a, m('c2'));
+    ch_examCard(p, 1150, 505, 620, 185, 'الحالة 3 (ASA)', 'زاويتان والضلع الواصل بينهما', 'ز . ض . ز', MC.b, m('c3'));
+    ch_examCard(p, 450,  505, 620, 185, 'الحالة 4 (RHS)', 'وتر وضلع في مثلثين قائمين', 'القائمة 90° شرط أساسي', MC.geo, m('c4'));
+  }],
+
+  ['not_cases', 'حالات لا تثبت التطابق', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'احذر! حالتان لا تثبتان التطابق أبداً', 800, 108, 0.1, { size: 38, fill: MC.bad });
+    ch_examCard(p, 800, 290, 1120, 180, '❌ AAA', 'تساوي 3 زوايا متناظرة', 'يثبت التشابه فقط، لا التطابق (قد يختلف الحجم)!', MC.bad, m('n1'));
+    ch_examCard(p, 800, 515, 1120, 180, '❌ SSA', 'ضلعان وزاوية غير محصورة', 'لا تحدد مثلثاً وحيداً في كل الحالات.', MC.bad, m('n2'));
+  }],
+
+  ['q1', 'تحقق سريع: التطابق', () => {
+    const p = panel(0);
+    ch_tx(p, 'اختبار سريع — أي حالة لا تثبت التطابق؟', 800, 150, 0.1, { size: 38, fill: MC.bad });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'c10-q1',
+      prompt: ['أي مما يلي لا يُعد حالة لتطابق مثلثين؟'],
+      build: choice([['ثلاثة أضلاع (SSS)'], ['ضلعان وزاوية محصورة (SAS)'], ['ثلاث زوايا (AAA)'], ['وتر وضلع قائمة (RHS)']], 2,
+        'ممتاز! تساوي 3 زوايا يضمن التشابه فقط وليس التطابق.',
+        ['SSS حالة تطابق صحيحة.', 'SAS حالة تطابق صحيحة.', null, 'RHS حالة تطابق صحيحة.']),
+    }], done, 'اختبار سريع'),
+  }],
+
+  ['proof', 'خطوات البرهان الهندسي', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'كيف تكتب برهان تطابق مثلثين بثقة؟', 800, 96, 0.1, { size: 36, fill: MC.a });
+    ch_examCard(p, 800, 240, 1140, 140, 'خطوة 1', 'اذكر المثلثين بالترتيب الصحيح', 'في ΔAHB و ΔDHC فيها:', MC.a, m('p1'));
+    ch_examCard(p, 800, 410, 1140, 140, 'خطوة 2', 'اذكر 3 شروط (معطيات + مشترك / تقابل بالرأس)', 'مثلاً: HA = HD ، ∠A = ∠D ، ∠AHB = ∠DHC', MC.b, m('p2'));
+    ch_examCard(p, 800, 580, 1140, 140, 'خطوة 3', 'استنتج التطابق ثم المطلوب', '∴ ΔAHB ≅ ΔDHC  ⇒  تتساوى بقية الأضلاع والزوايا', MC.res, m('p3'));
+  }],
+
+  ['q2', 'تحقق سريع: مطابقة الحالات', () => {
+    const p = panel(0);
+    ch_tx(p, 'طابق كل معطيات بحالتها', 800, 125, 0.1, { size: 38, fill: MC.geo });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'c10-q2',
+      prompt: ['طابق المعطيات بحالة التطابق المناسبة:'],
+      build: grid(
+        [{ key: 'a', label: 'SSS' }, { key: 'b', label: 'SAS' }, { key: 'c', label: 'RHS' }],
+        [
+          { parts: ['ثلاثة أضلاع متساوية'], ans: ['a'], why: 'ض . ض . ض.' },
+          { parts: ['ضلعان والزاوية المحصورة'], ans: ['b'], why: 'ض . ز . ض.' },
+          { parts: ['وتر وضلع في مثلث قائم'], ans: ['c'], why: 'Right-Hypotenuse-Side.' },
+        ],
+        'ممتاز! إجابات هندسية دقيقة.'
+      ),
+    }], done, 'تحدي سريع'),
+  }],
+
+  ['why_apply', 'أفخاخ الامتحان', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'أشهر 4 أفخاخ في التطابق', 800, 88, 0.1, { size: 36, fill: MC.b });
+    ch_examCard(p, 1150, 275, 620, 185, 'فخ 1', 'ترتيب الرؤوس المتناظرة', 'ΔABC ≅ ΔDEF ⇒ AB = DE.', MC.a, m('t1'));
+    ch_examCard(p, 450,  275, 620, 185, 'فخ 2', 'الزاوية المحصورة فقط', 'بين AB و BC هي ∠B.', MC.b, m('t2'));
+    ch_examCard(p, 1150, 505, 620, 185, 'مفتاح برهان', 'الضلع المشترك', 'يُكتب كشرط أول في كثير من المسائل.', MC.res, m('t3'));
+    ch_examCard(p, 450,  505, 620, 185, 'فخ 4', 'الوتر في RHS', 'هو الضلع المقابل للزاوية القائمة.', MC.geo, m('t4'));
+  }],
+
+  ['lab', 'مختبر حالات التطابق', () => {
+    const p = panel(0);
+    ch_tx(p, 'مختبر حالات تطابق المثلثات الـ 4', 800, 82, 0.1, { size: 34, fill: MC.geo });
+    ch_lab.g = G(p);
+    ch_renderLab(ch_lab);
+  }, {
+    ask: BOOK_STUDY.labAsk({
+      title: 'مختبر حالات التطابق',
+      prompt: 'اختر إحدى الحالات الأربع لمشاهدة الأضلاع والزوايا المتناظرة.',
+      initial: { mode: 'sas' },
+      controls: [
+        { type: 'pills', key: 'mode', label: 'الحالة:', options: [['sss', 'SSS', MC.res], ['sas', 'SAS', MC.a], ['asa', 'ASA', MC.b], ['rhs', 'RHS', MC.geo]] },
+      ],
+      readout: s => `الحالة النشطة: ${s.mode.toUpperCase()}`,
+      onChange: s => { ch_lab.mode = s.mode; ch_renderLab(ch_lab); },
+      onLock: () => { ch_lab.g = null; },
+    }),
+  }],
+
+  ['wrap', 'ملخص الدرس', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'أهم 4 قواعد في الدرس العاشر', 800, 92, 0.1, { size: 36, fill: MC.res });
+    [
+      ['w1', '1', 'الحالات الأربع: SSS · SAS · ASA · RHS', MC.res, 215],
+      ['w2', '2', '3 زوايا (AAA) لا تثبت التطابق بل التشابه فقط', MC.bad, 345],
+      ['w3', '3', 'استفد من الضلع المشترك والزوايا المتقابلة بالرأس', MC.a, 475],
+      ['w4', '4', 'رتّب حروف المثلثين حسب التناظر دائماً', MC.b, 605],
+    ].forEach(([k, num, txt, col, y]) => {
+      const g = ch_card(p, 800, y, 1220, 98, col, m(k));
+      mk('circle', { cx: 540, cy: 0, r: 27, fill: col, 'fill-opacity': 0.22, stroke: col, 'stroke-width': 2.2 }, g);
+      T(g, num, { x: 540, y: 9, size: 26, fill: col, font: MATH, weight: 800, anchor: 'middle' });
+      T(g, txt, { x: 485, y: 9, size: 25, fill: COL.chalk, weight: 700, anchor: 'end' });
+    });
+  }],
+
+  /* التقييم الختامي (توزيع متوازن: 1, 3, 0, 2, 1, 3 + خلط عشوائي) */
+  ['final1', 'تقييم الدرس العاشر', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      { id: 'c10-f1', prompt: ['إذا كان \u2066ΔABC ≅ ΔXYZ\u2069 فإن \u2066AB = ...\u2069'],
+        build: choice([['\u2066YZ\u2069'], ['\u2066XY\u2069'], ['\u2066XZ\u2069'], ['\u2066AC\u2069']], 1,
+          'صحيح! حسب ترتيب الحروف: أول حرفين \u2066AB\u2069 يناظرهما \u2066XY\u2069.', ['YZ يناظر BC.', null, 'XZ يناظر AC.', 'AC ضلع آخر.']) },
+      { id: 'c10-f2', prompt: ['يتطابق المثلثان القائمان إذا تساوى فيهما:'],
+        build: choice([['زاويتان حادتان'], ['ثلاث زوايا'], ['ضلع واحد فقط'], ['وتر وأحد ضلعي القائمة']], 3,
+          'ممتاز! حالة RHS (وتر وضلع قائمة).', ['الزوايا وحدها لا تكفي.', 'AAA لا تثبت التطابق.', 'ضلع واحد لا يكفي.', null]) },
+      { id: 'c10-f3', prompt: ['الزاوية المحصورة بين الضلعين \u2066AB\u2069 و \u2066AC\u2069 هي:'],
+        build: choice([['\u2066∠A\u2069'], ['\u2066∠B\u2069'], ['\u2066∠C\u2069'], ['لا توجد']], 0,
+          'رائع! الحرف المشترك بين الضلعين هو \u2066A\u2069.', [null, 'B ليس مشتركاً.', 'C ليس مشتركاً.', 'A مشترك بين الضلعين.']) },
+      { id: 'c10-f4', prompt: ['إذا تساوت قياسات 3 زوايا في مثلثين فإنهما يكونان:'],
+        build: choice([['متطابقين دائماً'], ['قائمين'], ['متشابهين وليس بالضرورة متطابقين'], ['متساويَي الساقين']], 2,
+          'ممتاز! AAA تثبت التشابه فقط.', ['قد تختلف أطوال الأضلاع.', 'لا يلزم أن يكونا قائمين.', null, 'لا يلزم تساوي الساقين.']) },
+      { id: 'c10-f5', prompt: ['إذا تقاطعت القطعتان \u2066AC\u2069 و \u2066BD\u2069 في \u2066H\u2069 فإن \u2066∠AHB = ∠DHC\u2069 بـ:'],
+        build: choice([['التبادل'], ['التقابل بالرأس'], ['التكامل'], ['التناظر']], 1,
+          'صحيح! الزاويتان المتقابلتان بالرأس متساويتان دائماً.', ['التبادل يحتاج توازي.', null, 'مجموع المتكاملتين 180°.', 'التناظر يحتاج توازي.']) },
+      { id: 'c10-f6', prompt: ['إذا كان محيط \u2066ΔABC = 24 سم\u2069 و \u2066ΔABC ≅ ΔDEF\u2069 فإن محيط \u2066ΔDEF =\u2069'],
+        build: choice([['\u206612 سم\u2069'], ['\u206648 سم\u2069'], ['\u206618 سم\u2069'], ['\u206624 سم\u2069']], 3,
+          'ممتاز! المثلثان المتطابقان لهما نفس المحيط تماماً.', ['لا نقسم على 2.', 'لا نضرب في 2.', 'يجب تساوي المحيطين.', null]) },
+    ], done, 'تقييم الدرس العاشر'),
+  }],
+
+  ['finish', 'نهاية الدرس', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+if (window.VOICE_PICK) window.VOICE_PICK.apply(CHAPTER);
+boot();
+</script>
+</body>
+</html>
