@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-book-slug="math-prep2-t1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدرس السابع: تحليل ثلاثية الحدود</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101726'/%3E%3Cpath d='M12 36l8 12 12-30h20' fill='none' stroke='%2338bdf8' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ctext x='41' y='48' fill='%23f59e0b' font-size='22' font-family='serif' font-weight='bold'%3E%CF%80%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/voice-picker.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/math.js"></script>
+<script src="../lib/study-kit.js"></script>
+<script src="../lib/student-card.js"></script>
+<script src="../lib/noor-bridge.js"></script>
+<script src="audio/ar/timings.js"></script>
+<script>window.TIMINGS_AR = window.TIMINGS;</script>
+<script src="audio/ar-m/timings.js"></script>
+<script>window.TIMINGS_ARM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'ar-m') ? window.TIMINGS_ARM : window.TIMINGS_AR;</script>
+<script>
+'use strict';
+const CHAPTER = { number: 7, title: 'تحليل ثلاثية الحدود', minutes: 9, language: 'ar', next: '../ch08/' };
+const MC = { a: '#38bdf8', b: '#f59e0b', res: '#34d399', tri: '#a78bfa', bad: '#fb7185' };
+
+const ch_tx = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'middle', weight = 700, dur = 0.5 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
+  if (t0 !== null) show(e, t0, dur);
+  return e;
+};
+const ch_card = (p, x, y, w, h, strokeCol, t0, { fill = '#141f33', rx = 20, sw = 2.6 } = {}) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx, fill, stroke: strokeCol, 'stroke-width': sw }, g);
+  if (t0 !== null) show(g, t0, 0.45);
+  return g;
+};
+const ch_pill = (p, label, x, y, w, col, t0, size = 20) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -19, width: w, height: 38, rx: 19, fill: col, 'fill-opacity': 0.18, stroke: col, 'stroke-width': 2 }, g);
+  T(g, label, { x: 0, y: 7, size, fill: col, weight: 800, anchor: 'middle' });
+  if (t0 !== null) show(g, t0, 0.4);
+  return g;
+};
+const ch_examCard = (p, x, y, w, h, tag, q, a, col, t0) => {
+  const g = ch_card(p, x, y, w, h, col, t0);
+  mk('rect', { x: w / 2 - 170, y: -h / 2 + 16, width: 150, height: 32, rx: 16, fill: col, 'fill-opacity': 0.2, stroke: col, 'stroke-width': 1.6 }, g);
+  T(g, tag, { x: w / 2 - 95, y: -h / 2 + 39, size: 18, fill: col, weight: 800, anchor: 'middle' });
+  T(g, q, { x: w / 2 - 24, y: -h / 2 + 90, size: 25, fill: COL.chalk, weight: 700, anchor: 'end' });
+  T(g, a, { x: w / 2 - 24, y: -h / 2 + 138, size: 22, fill: COL.dim, weight: 600, anchor: 'end' });
+  return g;
+};
+
+BOOK_STUDY.configure({
+  slug: 'math-prep2-t1',
+  labTag: '🧪 مختبر ثلاثية الحدود',
+  tabLabels: { terms: 'المفاهيم', laws: 'القواعد والقوانين', comparisons: 'مقارنات', why: 'أفكار الامتحان' },
+});
+
+BOOK_STUDY.register({
+  title: 'ملخص وقواعد الدرس السابع: تحليل ثلاثية الحدود',
+  subtitle: 'الوحدة الثانية: الجبر والتحليل — مرجع سريع للمراجعة والطباعة',
+  terms: [
+    ['ثلاثية بسيطة', 'Simple Trinomial', 'على صورة x² + bx + c (معامل x² يساوي 1).'],
+    ['ثلاثية غير بسيطة', 'Non-Simple Trinomial', 'على صورة ax² + bx + c حيث a ≠ 1 ولا يمكن إخراجه عاملاً مشتركاً.'],
+    ['قاعدة الإشارات', 'Sign Rules', 'إشارة الأخير (+) ⇒ متشابهتان كالأوسط | إشارة الأخير (−) ⇒ مختلفتان والأكبر كالأوسط.'],
+  ],
+  laws: [
+    ['تحليل البسيطة', 'x² + (p+q)x + pq = (x+p)(x+q)', 'نبحث عن عددين ضربهما c ومجموعهما b.'],
+    ['تحليل غير البسيطة (ac)', 'نحلّل ac إلى عددين مجموعهما b ثم نقسّم الحد الأوسط', 'مثال: 2x² − 7x − 15 = (2x+3)(x−5).'],
+    ['التحقق', 'مجموع الطرفين + الوسطين = الحد الأوسط', 'خطوة سريعة تضمن 100% صحة التحليل.'],
+  ],
+  comparisons: [
+    {
+      title: 'ملخص إشارات القوسين',
+      headers: ['إشارة c (الأخير)', 'إشارة b (الأوسط)', 'إشارتا القوسين', 'العملية'],
+      rows: [
+        ['+', '+', '( + ) ( + )', 'نجمع العددين'],
+        ['+', '−', '( − ) ( − )', 'نجمع العددين'],
+        ['−', '+', 'الكبير (+) · الصغير (−)', 'نطرح العددين'],
+        ['−', '−', 'الكبير (−) · الصغير (+)', 'نطرح العددين'],
+      ],
+    },
+  ],
+  whyList: [
+    ['رتّب وأخرج ع.م.أ أولاً', 'مثال: 3x² + 15x + 18 = 3(x² + 5x + 6) = 3(x+2)(x+3).'],
+    ['صفّر المعادلة قبل التحليل', 'x² + x = 20 ⇒ x² + x − 20 = 0 ⇒ (x+5)(x−4) = 0.'],
+    ['إذا كان (x−5) عاملاً لـ 2x²−7x−15', 'فالعامل الآخر هو (2x + 3) بالتأكد من الحد الأول والأخير.'],
+    ['إذا كان (x+a)(x+b) = x²+5x+6', 'فإن a+b = 5 و ab = 6.'],
+  ],
+});
+
+const ch_lab = { p: 3, q: -2, g: null };
+function ch_fmtTerm(b) {
+  if (b === 0) return '';
+  if (b === 1) return ' + x';
+  if (b === -1) return ' − x';
+  return b > 0 ? ` + ${b}x` : ` − ${Math.abs(b)}x`;
+}
+function ch_fmtConst(c) {
+  if (c === 0) return '';
+  return c > 0 ? ` + ${c}` : ` − ${Math.abs(c)}`;
+}
+function ch_fmtBin(v) {
+  if (v === 0) return 'x';
+  return v > 0 ? `(x + ${v})` : `(x − ${Math.abs(v)})`;
+}
+function ch_renderLab(s) {
+  const g = ch_lab.g;
+  if (!g) return;
+  g.replaceChildren();
+  const pv = Number(s.p), qv = Number(s.q);
+  const b = pv + qv, c = pv * qv;
+  const poly = `x²${ch_fmtTerm(b)}${ch_fmtConst(c)}`;
+  const fact = `${ch_fmtBin(pv)} ${ch_fmtBin(qv)}`;
+  const box = ch_card(g, 800, 355, 1140, 320, MC.tri, null);
+  T(box, `المجموع (b) = ${pv} + (${qv}) = ${b}    |    الضرب (c) = ${pv} × (${qv}) = ${c}`, { x: 0, y: -104, size: 27, fill: MC.b, anchor: 'middle' });
+  T(box, poly, { x: 0, y: -18, size: 54, fill: COL.chalk, font: MATH, anchor: 'middle' });
+  T(box, `= ${fact}`, { x: 0, y: 80, size: 56, fill: MC.res, font: MATH, weight: 800, anchor: 'middle' });
+}
+
+const BEATS = [
+  ['intro', 'تحليل ثلاثية الحدود', (m) => {
+    const p = panel(0);
+    ch_pill(p, 'الوحدة الثانية · الدرس 2-2', 800, 225, 290, MC.tri, 0.1, 21);
+    ch_tx(p, 'تحليل ثلاثية الحدود', 800, 340, 0.2, { size: 64, fill: COL.chalk, weight: 800 });
+    ch_tx(p, 'Factoring Trinomials:  ax² + bx + c', 800, 412, 0.35, { size: 30, fill: MC.b });
+    ch_tx(p, 'البسيطة · قاعدة الإشارات · المقص · حل المعادلات', 800, 505, m('sub'), { size: 28, fill: COL.dim, weight: 600 });
+  }],
+
+  ['hook', 'مساحة شاشة الهاتف', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'تطبيق: أبعاد شاشة هاتف ذكي', 800, 96, 0.1, { size: 36, fill: MC.a });
+    const g = ch_card(p, 800, 360, 1060, 280, MC.a, 0.25);
+    T(g, 'المساحة = x² + 5x + 6', { x: 0, y: -62, size: 48, fill: COL.chalk, font: MATH, anchor: 'middle' });
+    show(T(g, '⇒  (x + 2) (x + 3)', { x: 0, y: 50, size: 56, fill: MC.res, font: MATH, anchor: 'middle', o: 0 }), m('hit'), 0.55);
+    ch_pill(p, '2 + 3 = 5   |   2 × 3 = 6', 800, 585, 420, MC.res, m('hit') + 0.35, 23);
+  }],
+
+  ['simple', 'الثلاثية البسيطة', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'تحليل الثلاثية البسيطة:  x² + bx + c', 800, 96, 0.1, { size: 38, fill: MC.tri });
+    ch_examCard(p, 800, 240, 1100, 140, 'خطوة 1', 'نفتح قوسين (x …)(x …)', 'لأن x × x = x²', MC.a, m('s1'));
+    ch_examCard(p, 800, 410, 1100, 140, 'خطوة 2', 'ابحث عن عددين ضربهما c ومجموعهما b', 'مثال: ضرب 12 ومجموع 7 هما 3 و 4', MC.b, m('s2'));
+    const g = ch_card(p, 800, 580, 1100, 130, MC.res, m('s3'));
+    T(g, 'x² + 7x + 12  =  (x + 3)(x + 4)', { x: 0, y: 12, size: 46, fill: MC.res, font: MATH, anchor: 'middle' });
+  }],
+
+  ['signs', 'قاعدة الإشارات الذهبية', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'قاعدة الإشارات الذهبية', 800, 96, 0.1, { size: 38, fill: MC.b });
+    ch_examCard(p, 800, 290, 1140, 180, 'الأخير (+)', 'إشارتان متشابهتان مثل الأوسط', 'x² − 7x + 12 = (x − 3)(x − 4)   ·   نجمع العددين', MC.res, m('g1'));
+    ch_examCard(p, 800, 515, 1140, 180, 'الأخير (−)', 'إشارتان مختلفتان والأكبر مثل الأوسط', 'x² + x − 12 = (x + 4)(x − 3)   ·   نطرح العددين', MC.bad, m('g2'));
+  }],
+
+  ['q1', 'تحقق سريع: تحليل ثلاثية', () => {
+    const p = panel(0);
+    ch_tx(p, 'اختبار سريع — حلّل المقدار التالي', 800, 150, 0.1, { size: 38, fill: MC.tri });
+    const g = ch_card(p, 800, 320, 620, 175, MC.tri, 0.2);
+    M(g, ['x', E('2'), ' + x − 30'], { x: 0, y: 16, size: 54, fill: COL.chalk, anchor: 'middle' });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'c7-q1',
+      prompt: ['تحليل \u2066x² + x − 30\u2069 هو:'],
+      build: choice([['\u2066(x − 6)(x + 5)\u2069'], ['\u2066(x + 6)(x − 5)\u2069'], ['\u2066(x + 6)(x + 5)\u2069'], ['\u2066(x − 10)(x + 3)\u2069']], 1,
+        'ممتاز! ضربهما −30 ومجموعهما +1 (الأكبر 6 يأخذ +).',
+        ['مجموعهما −1 وليس +1!', null, 'ضربهما +30 وليس −30.', 'مجموعهما −7 وليس +1.']),
+    }], done, 'اختبار سريع'),
+  }],
+
+  ['nonsimple', 'الثلاثية غير البسيطة', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'تحليل غير البسيطة:  2x² − 7x − 15', 800, 96, 0.1, { size: 38, fill: MC.a });
+    ch_examCard(p, 800, 240, 1120, 140, 'خطوة 1', 'نضرب الأول × الأخير', '2 × (−15) = −30', MC.a, m('n1'));
+    ch_examCard(p, 800, 410, 1120, 140, 'خطوة 2', 'عددان ضربهما −30 ومجموعهما −7', 'العددان: −10 و +3', MC.b, m('n2'));
+    const g = ch_card(p, 800, 580, 1120, 130, MC.res, m('n3'));
+    T(g, '=  (2x + 3)(x − 5)', { x: 0, y: 12, size: 48, fill: MC.res, font: MATH, anchor: 'middle' });
+  }],
+
+  ['solve', 'حل المعادلات التربيعية', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'حل المعادلة:  x² + x = 20  في R', 800, 100, 0.1, { size: 38, fill: MC.res });
+    ch_examCard(p, 800, 250, 1080, 140, 'صفّرها', 'x² + x − 20 = 0', 'ننقل 20 للطرف الأيمن بعكس الإشارة', MC.a, m('e1'));
+    ch_examCard(p, 800, 415, 1080, 140, 'حلّلها', '(x + 5)(x − 4) = 0', 'إما x = −5  أو  x = 4', MC.b, m('e2'));
+    ch_pill(p, 'مجموعة الحل في R = { −5 , 4 }', 800, 590, 440, MC.res, m('e3'), 26);
+  }],
+
+  ['q2', 'تحقق سريع: مطابقة', () => {
+    const p = panel(0);
+    ch_tx(p, 'طابق كل مقدار بتحليله', 800, 125, 0.1, { size: 38, fill: MC.b });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'c7-q2',
+      prompt: ['طابق كل مقدار بتحليله الصحيح:'],
+      build: grid(
+        [{ key: 'a', label: '(x−3)(x−4)' }, { key: 'b', label: '(x+5)(x−2)' }, { key: 'c', label: '(x+2)(x+3)' }],
+        [
+          { parts: ['\u2066x² − 7x + 12\u2069'], ans: ['a'], why: 'متشابهتان سالبتان، ضرب 12 ومجموع 7.' },
+          { parts: ['\u2066x² + 3x − 10\u2069'], ans: ['b'], why: 'مختلفتان والأكبر 5 موجب.' },
+          { parts: ['\u2066x² + 5x + 6\u2069'], ans: ['c'], why: 'متشابهتان موجبتان.' },
+        ],
+        'ممتاز! إتقان رائع لقاعدة الإشارات.'
+      ),
+    }], done, 'تحدي سريع'),
+  }],
+
+  ['why_apply', 'أفخاخ الامتحان', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'أشهر 4 أفخاخ في تحليل ثلاثية الحدود', 800, 88, 0.1, { size: 36, fill: MC.b });
+    ch_examCard(p, 1150, 275, 620, 185, 'فخ 1', 'ع.م.أ أولاً دائماً', '3x²+15x+18 = 3(x+2)(x+3).', MC.a, m('t1'));
+    ch_examCard(p, 450,  275, 620, 185, 'فخ 2', 'إشارة الأخير السالبة', 'الأكبر فقط يأخذ إشارة الأوسط.', MC.bad, m('t2'));
+    ch_examCard(p, 1150, 505, 620, 185, 'فخ 3', 'تصفير المعادلة', 'لا تحلّل قبل جعل الطرف = 0.', MC.bad, m('t3'));
+    ch_examCard(p, 450,  505, 620, 185, 'تحقق', 'الطرفان + الوسطان', 'يساويان الحد الأوسط دائماً.', MC.res, m('t4'));
+  }],
+
+  ['lab', 'مختبر ثلاثية الحدود', () => {
+    const p = panel(0);
+    ch_tx(p, 'مختبر ثلاثية الحدود: (x + p)(x + q)', 800, 82, 0.1, { size: 34, fill: MC.tri });
+    ch_lab.g = G(p);
+    ch_renderLab(ch_lab);
+  }, {
+    ask: BOOK_STUDY.labAsk({
+      title: 'مختبر ثلاثية الحدود',
+      prompt: 'حرّك العددين p و q لمشاهدة المجموع b وحاصل الضرب c.',
+      initial: { p: 3, q: -2 },
+      controls: [
+        { type: 'range', key: 'p', label: 'p:', min: -8, max: 8, step: 1, unit: '' },
+        { type: 'range', key: 'q', label: 'q:', min: -8, max: 8, step: 1, unit: '' },
+      ],
+      readout: s => `\u2066x²${ch_fmtTerm(Number(s.p) + Number(s.q))}${ch_fmtConst(Number(s.p) * Number(s.q))}\u2069`,
+      onChange: s => { ch_lab.p = s.p; ch_lab.q = s.q; ch_renderLab(ch_lab); },
+      onLock: () => { ch_lab.g = null; },
+    }),
+  }],
+
+  ['wrap', 'ملخص الدرس', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'أهم 4 قواعد في الدرس السابع', 800, 92, 0.1, { size: 36, fill: MC.res });
+    [
+      ['w1', '1', 'أخرج ع.م.أ أولاً دائماً قبل أي تحليل', MC.a, 215],
+      ['w2', '2', 'الأخير (+): متشابهتان مثل الأوسط (جمع)', MC.res, 345],
+      ['w3', '3', 'الأخير (−): مختلفتان والأكبر مثل الأوسط (طرح)', MC.bad, 475],
+      ['w4', '4', 'صفّر المعادلة ثم حلّل ثم استخدم الضرب الصفري', MC.b, 605],
+    ].forEach(([k, num, txt, col, y]) => {
+      const g = ch_card(p, 800, y, 1220, 98, col, m(k));
+      mk('circle', { cx: 540, cy: 0, r: 27, fill: col, 'fill-opacity': 0.22, stroke: col, 'stroke-width': 2.2 }, g);
+      T(g, num, { x: 540, y: 9, size: 26, fill: col, font: MATH, weight: 800, anchor: 'middle' });
+      T(g, txt, { x: 485, y: 9, size: 25, fill: COL.chalk, weight: 700, anchor: 'end' });
+    });
+  }],
+
+  /* التقييم الختامي (توزيع متوازن: 3, 1, 0, 2, 3, 1 + خلط عشوائي) */
+  ['final1', 'تقييم الدرس السابع', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      { id: 'c7-f1', prompt: ['تحليل \u2066x² − 7x + 12\u2069 هو:'],
+        build: choice([['\u2066(x+3)(x+4)\u2069'], ['\u2066(x−6)(x−2)\u2069'], ['\u2066(x+3)(x−4)\u2069'], ['\u2066(x−3)(x−4)\u2069']], 3,
+          'صحيح! الأخير موجب والأوسط سالب، إذن إشارتان سالبتان.', ['الأوسط هنا +7 وليس −7.', 'مجموعهما −8 وليس −7.', 'ضربهما −12 وليس +12.', null]) },
+      { id: 'c7-f2', prompt: ['إذا كان \u2066(x − 2)(x + 5) = 0\u2069 فإن:'],
+        build: choice([['\u2066x = −2 أو x = 5\u2069'], ['\u2066x = 2 أو x = −5\u2069'], ['\u2066x = 2 أو x = 5\u2069'], ['\u2066x = −2 أو x = −5\u2069']], 1,
+          'ممتاز! نعكس إشارة العدد داخل كل قوس.', ['الإشارتان معكوستين!', null, 'الثاني يعطي −5.', 'الأول يعطي +2.']) },
+      { id: 'c7-f3', prompt: ['إذا كان \u2066(x − 5)\u2069 عاملاً للمقدار \u20662x² − 7x − 15\u2069 فإن العامل الآخر:'],
+        build: choice([['\u20662x + 3\u2069'], ['\u20662x − 3\u2069'], ['\u2066x + 3\u2069'], ['\u20662x + 5\u2069']], 0,
+          'رائع! \u2066(2x+3)(x−5) = 2x²−7x−15\u2069.', [null, 'الحد الأخير يصبح +15.', 'الحد الأول يصبح x².', 'الحد الأخير يصبح −25.']) },
+      { id: 'c7-f4', prompt: ['إذا كان \u2066(x + a)(x + b) = x² + 10x + 24\u2069، فما قيمة \u2066a + b\u2069؟'],
+        build: choice([['\u206624\u2069'], ['\u206614\u2069'], ['\u206610\u2069'], ['\u20664\u2069']], 2,
+          'ممتاز! \u2066a + b\u2069 يساوي معامل \u2066x\u2069 وهو 10.', ['24 هو حاصل الضرب ab.', 'تحقق من معامل x.', null, 'المجموع 10 وليس 4.']) },
+      { id: 'c7-f5', prompt: ['ما حل المعادلة \u2066x² + x = 20\u2069 في \u2066R\u2069؟'],
+        build: choice([['\u2066{4, 5}\u2069'], ['\u2066{−4, 5}\u2069'], ['\u2066{0, 20}\u2069'], ['\u2066{−5, 4}\u2069']], 3,
+          'صحيح! \u2066(x+5)(x−4)=0 ⇒ {−5, 4}\u2069.', ['تحقق من التعويض بـ 5.', 'مجموع الجذرين −1 وليس +1.', 'لا نحلل قبل التصفير.', null]) },
+      { id: 'c7-f6', prompt: ['أول خطوة لتحليل \u20666x³ − 60x − 2x²\u2069 هي:'],
+        build: choice([['طريقة المقص مباشرة'], ['إخراج العامل المشترك الأكبر (−2x)'], ['استخدام القانون العام'], ['فرق بين مكعبين']], 1,
+          'ممتاز! نبدأ دائماً بإخراج ع.م.أ وهو \u20662x\u2069 ثم نرتب ونحلل.', ['ابحث عن ع.م.أ أولاً.', null, 'التحليل المباشر أسهل بعد ع.م.أ.', 'ليس فرقاً بين مكعبين.']) },
+    ], done, 'تقييم الدرس السابع'),
+  }],
+
+  ['finish', 'نهاية الدرس', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+if (window.VOICE_PICK) window.VOICE_PICK.apply(CHAPTER);
+boot();
+</script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+{
+  "bookSlug": "math-prep2-t1",
+  "subject": "الرياضيات",
+  "grade": "الصف الثاني الإعدادي — الترم الأول",
+  "version": "1.0.0",
+  "units": [
+    {
+      "unitId": "u01",
+      "title": "الوحدة الأولى: الأعداد والعمليات عليها",
+      "chapters": [
+        {
+          "chapterId": "ch01",
+          "title": "الأعداد الحقيقية",
+          "skills": [
+            { "skillId": "math-p2-u1-s1", "title": "تصنيف الأعداد إلى نسبية وغير نسبية وحقيقية", "chapterId": "ch01", "beatId": "venn_real", "difficultyRange": ["L1", "L2", "L3", "L4"] },
+            { "skillId": "math-p2-u1-s2", "title": "تقدير الجذور التربيعية والتكعيبية وحل المعادلات في R", "chapterId": "ch01", "beatId": "est_sqrt", "difficultyRange": ["L1", "L2", "L3", "L4"] }
+          ]
+        },
+        {
+          "chapterId": "ch02",
+          "title": "الفترات والعمليات عليها",
+          "skills": [
+            { "skillId": "math-p2-u1-s3", "title": "كتابة الفترات المحدودة وغير المحدودة وتمثيلها على خط الأعداد", "chapterId": "ch02", "beatId": "bounded", "difficultyRange": ["L1", "L2", "L3", "L4"] },
+            { "skillId": "math-p2-u1-s4", "title": "الاتحاد والتقاطع والفرق والمكملة على الفترات", "chapterId": "ch02", "beatId": "union_inter", "difficultyRange": ["L1", "L2", "L3", "L4"] }
+          ]
+        },
+        {
+          "chapterId": "ch03",
+          "title": "العمليات على الأعداد الحقيقية",
+          "skills": [
+            { "skillId": "math-p2-u1-s5", "title": "جمع وطرح وضرب الجذور المتشابهة وخواص العمليات في R", "chapterId": "ch03", "beatId": "like_radicals", "difficultyRange": ["L1", "L2", "L3", "L4"] },
+            { "skillId": "math-p2-u1-s6", "title": "العددان المترافقان وإنطاق المقام في R", "chapterId": "ch03", "beatId": "conjugates", "difficultyRange": ["L1", "L2", "L3", "L4"] }
+          ]
+        },
+        {
+          "chapterId": "ch04",
+          "title": "قوانين الجذور التربيعية والتكعيبية",
+          "skills": [
+            { "skillId": "math-p2-u1-s7", "title": "تبسيط الجذور التربيعية باستخدام خواص الضرب والقسمة", "chapterId": "ch04", "beatId": "sqrt_laws", "difficultyRange": ["L1", "L2", "L3", "L4"] },
+            { "skillId": "math-p2-u1-s8", "title": "تبسيط الجذور التكعيبية وإزالة الجذر من المقام", "chapterId": "ch04", "beatId": "cbrt_laws", "difficultyRange": ["L1", "L2", "L3", "L4"] }
+          ]
+        },
+        {
+          "chapterId": "ch05",
+          "title": "قوانين الأسس في الأعداد الحقيقية",
+          "skills": [
+            { "skillId": "math-p2-u1-s9", "title": "الأس الصفري والسالب وقوانين ضرب وقسمة القوى", "chapterId": "ch05", "beatId": "zero_neg", "difficultyRange": ["L1", "L2", "L3", "L4"] },
+            { "skillId": "math-p2-u1-s10", "title": "رفع القوى وحل المعادلات الأسية البسيطة", "chapterId": "ch05", "beatId": "equations", "difficultyRange": ["L1", "L2", "L3", "L4"] }
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "u02",
+      "title": "الوحدة الثانية: الجبر — التحليل",
+      "chapters": [
+        {
+          "chapterId": "ch06",
+          "title": "التحليل بإخراج العامل المشترك الأكبر",
+          "skills": [
+            { "skillId": "math-p2-u2-s1", "title": "تحديد وإخراج العامل المشترك الأكبر للحدود الجبرية", "chapterId": "ch06", "beatId": "mono", "difficultyRange": ["L1", "L2", "L3", "L4"] },
+            { "skillId": "math-p2-u2-s2", "title": "إخراج القوس المشترك وحل المعادلات التربيعية بالتحليل", "chapterId": "ch06", "beatId": "binomial", "difficultyRange": ["L1", "L2", "L3", "L4"] }
+          ]
+        },
+        {
+          "chapterId": "ch07",
+          "title": "تحليل ثلاثية الحدود",
+          "skills": [
+            { "skillId": "math-p2-u2-s3", "title": "تحليل ثلاثية الحدود البسيطة x² + bx + c", "chapterId": "ch07", "beatId": "simple", "difficultyRange": ["L1", "L2", "L3", "L4"] },
+            { "skillId": "math-p2-u2-s4", "title": "تحليل ثلاثية الحدود غير البسيطة ax² + bx + c", "chapterId": "ch07", "beatId": "nonsimple", "difficultyRange": ["L1", "L2", "L3", "L4"] }
+          ]
+        },
+        {
+          "chapterId": "ch08",
+          "title": "تحليل الحالات الخاصة",
+          "skills": [
+            { "skillId": "math-p2-u2-s5", "title": "تحليل الفرق بين مربعين والمربع الكامل", "chapterId": "ch08", "beatId": "diff_sq", "difficultyRange": ["L1", "L2", "L3", "L4"] },
+            { "skillId": "math-p2-u2-s6", "title": "تحليل مجموع المكعبين والفرق بينهما", "chapterId": "ch08", "beatId": "cubes", "difficultyRange": ["L1", "L2", "L3", "L4"] }
+          ]
+        },
+        {
+          "chapterId": "ch09",
+          "title": "التحليل بالتقسيم",
+          "skills": [
+            { "skillId": "math-p2-u2-s7", "title": "التحليل بالتقسيم بطريقة (2 + 2) وإخراج القوس المشترك", "chapterId": "ch09", "beatId": "two_two", "difficultyRange": ["L1", "L2", "L3", "L4"] },
+            { "skillId": "math-p2-u2-s8", "title": "التحليل بالتقسيم بطريقة (3 + 1) وإكمال المربع", "chapterId": "ch09", "beatId": "three_one", "difficultyRange": ["L1", "L2", "L3", "L4"] }
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "u03",
+      "title": "الوحدة الثالثة: الهندسة",
+      "chapters": [
+        {
+          "chapterId": "ch10",
+          "title": "التطابق",
+          "skills": [
+            { "skillId": "math-p2-u3-s1", "title": "تمييز حالات تطابق المثلثات الأربع والحالات غير الكافية", "chapterId": "ch10", "beatId": "cases", "difficultyRange": ["L1", "L2", "L3", "L4"] },
+            { "skillId": "math-p2-u3-s2", "title": "استخدام التطابق في البرهان وإيجاد الأطوال والزوايا", "chapterId": "ch10", "beatId": "proof", "difficultyRange": ["L1", "L2", "L3", "L4"] }
+          ]
+        },
+        {
+          "chapterId": "ch11",
+          "title": "نظرية فيثاغورس وعكسها",
+          "skills": [
+            { "skillId": "math-p2-u3-s3", "title": "حساب طول الوتر أو ضلع القائمة بنظرية فيثاغورس", "chapterId": "ch11", "beatId": "theorem", "difficultyRange": ["L1", "L2", "L3", "L4"] },
+            { "skillId": "math-p2-u3-s4", "title": "استخدام عكس فيثاغورس لتحديد نوع المثلث", "chapterId": "ch11", "beatId": "converse", "difficultyRange": ["L1", "L2", "L3", "L4"] }
+          ]
+        },
+        {
+          "chapterId": "ch12",
+          "title": "تطبيقات التوازي",
+          "skills": [
+            { "skillId": "math-p2-u3-s5", "title": "الزوايا الناتجة عن قاطع لمستقيمين متوازيين", "chapterId": "ch12", "beatId": "parallel", "difficultyRange": ["L1", "L2", "L3", "L4"] },
+            { "skillId": "math-p2-u3-s6", "title": "نظرية القطعة الواصلة بين منتصفي ضلعين في مثلث", "chapterId": "ch12", "beatId": "midsegment", "difficultyRange": ["L1", "L2", "L3", "L4"] }
+          ]
+        },
+        {
+          "chapterId": "ch13",
+          "title": "متوسطات المثلث",
+          "skills": [
+            { "skillId": "math-p2-u3-s7", "title": "نسبة تقسيم نقطة تقاطع المتوسطات (1 : 2 من القاعدة)", "chapterId": "ch13", "beatId": "ratio", "difficultyRange": ["L1", "L2", "L3", "L4"] },
+            { "skillId": "math-p2-u3-s8", "title": "المتوسط الخارج من رأس القائمة والضلع المقابل لزاوية 30°", "chapterId": "ch13", "beatId": "right_med", "difficultyRange": ["L1", "L2", "L3", "L4"] }
+          ]
+        },
+        {
+          "chapterId": "ch14",
+          "title": "المثلث المتساوي الساقين",
+          "skills": [
+            { "skillId": "math-p2-u3-s9", "title": "حساب زوايا المثلث المتساوي الساقين والمتساوي الأضلاع", "chapterId": "ch14", "beatId": "theorems", "difficultyRange": ["L1", "L2", "L3", "L4"] },
+            { "skillId": "math-p2-u3-s10", "title": "محور تماثل المثلث المتساوي الساقين ونتائجه", "chapterId": "ch14", "beatId": "axis", "difficultyRange": ["L1", "L2", "L3", "L4"] }
+          ]
+        },
+        {
+          "chapterId": "ch15",
+          "title": "الزوايا الداخلة والخارجة للمضلعات",
+          "skills": [
+            { "skillId": "math-p2-u3-s11", "title": "مجموع الزوايا الداخلة وقياس زاوية المضلع المنتظم", "chapterId": "ch15", "beatId": "interior", "difficultyRange": ["L1", "L2", "L3", "L4"] },
+            { "skillId": "math-p2-u3-s12", "title": "الزوايا الخارجة للمضلع وعدد الأقطار", "chapterId": "ch15", "beatId": "exterior", "difficultyRange": ["L1", "L2", "L3", "L4"] }
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "u04",
+      "title": "الوحدة الرابعة: الإحصاء",
+      "chapters": [
+        {
+          "chapterId": "ch16",
+          "title": "الجدول التكراري المتجمع الصاعد",
+          "skills": [
+            { "skillId": "math-p2-u4-s1", "title": "تكوين الجدول التكراري المتجمع الصاعد ورسم منحناه", "chapterId": "ch16", "beatId": "build", "difficultyRange": ["L1", "L2", "L3", "L4"] },
+            { "skillId": "math-p2-u4-s2", "title": "إيجاد ترتيب وقيمة الوسيط من المنحنى المتجمع الصاعد", "chapterId": "ch16", "beatId": "median", "difficultyRange": ["L1", "L2", "L3", "L4"] }
+          ]
+        },
+        {
+          "chapterId": "ch17",
+          "title": "مقاييس النزعة المركزية",
+          "skills": [
+            { "skillId": "math-p2-u4-s3", "title": "حساب الوسط الحسابي للجدول التكراري ذي المجموعات", "chapterId": "ch17", "beatId": "mean", "difficultyRange": ["L1", "L2", "L3", "L4"] },
+            { "skillId": "math-p2-u4-s4", "title": "المقارنة بين الوسط والوسيط والمنوال واختيار الأنسب", "chapterId": "ch17", "beatId": "mode_med", "difficultyRange": ["L1", "L2", "L3", "L4"] }
+          ]
+        }
+      ]
+    }
+  ]
+}

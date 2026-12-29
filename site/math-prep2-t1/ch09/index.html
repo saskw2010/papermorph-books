@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-book-slug="math-prep2-t1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدرس التاسع: التحليل بالتقسيم</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101726'/%3E%3Cpath d='M12 36l8 12 12-30h20' fill='none' stroke='%2338bdf8' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ctext x='41' y='48' fill='%23f59e0b' font-size='22' font-family='serif' font-weight='bold'%3E%CF%80%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/voice-picker.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/math.js"></script>
+<script src="../lib/study-kit.js"></script>
+<script src="../lib/student-card.js"></script>
+<script src="../lib/noor-bridge.js"></script>
+<script src="audio/ar/timings.js"></script>
+<script>window.TIMINGS_AR = window.TIMINGS;</script>
+<script src="audio/ar-m/timings.js"></script>
+<script>window.TIMINGS_ARM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'ar-m') ? window.TIMINGS_ARM : window.TIMINGS_AR;</script>
+<script>
+'use strict';
+const CHAPTER = { number: 9, title: 'التحليل بالتقسيم', minutes: 8, language: 'ar', next: '../ch10/' };
+const MC = { a: '#38bdf8', b: '#f59e0b', res: '#34d399', grp: '#a78bfa', bad: '#fb7185' };
+
+const ch_tx = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'middle', weight = 700, dur = 0.5 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
+  if (t0 !== null) show(e, t0, dur);
+  return e;
+};
+const ch_card = (p, x, y, w, h, strokeCol, t0, { fill = '#141f33', rx = 20, sw = 2.6 } = {}) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx, fill, stroke: strokeCol, 'stroke-width': sw }, g);
+  if (t0 !== null) show(g, t0, 0.45);
+  return g;
+};
+const ch_pill = (p, label, x, y, w, col, t0, size = 20) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -19, width: w, height: 38, rx: 19, fill: col, 'fill-opacity': 0.18, stroke: col, 'stroke-width': 2 }, g);
+  T(g, label, { x: 0, y: 7, size, fill: col, weight: 800, anchor: 'middle' });
+  if (t0 !== null) show(g, t0, 0.4);
+  return g;
+};
+const ch_examCard = (p, x, y, w, h, tag, q, a, col, t0) => {
+  const g = ch_card(p, x, y, w, h, col, t0);
+  mk('rect', { x: w / 2 - 170, y: -h / 2 + 16, width: 150, height: 32, rx: 16, fill: col, 'fill-opacity': 0.2, stroke: col, 'stroke-width': 1.6 }, g);
+  T(g, tag, { x: w / 2 - 95, y: -h / 2 + 39, size: 18, fill: col, weight: 800, anchor: 'middle' });
+  T(g, q, { x: w / 2 - 24, y: -h / 2 + 90, size: 25, fill: COL.chalk, weight: 700, anchor: 'end' });
+  T(g, a, { x: w / 2 - 24, y: -h / 2 + 138, size: 22, fill: COL.dim, weight: 600, anchor: 'end' });
+  return g;
+};
+
+BOOK_STUDY.configure({
+  slug: 'math-prep2-t1',
+  labTag: '🧪 مختبر التحليل بالتقسيم',
+  tabLabels: { terms: 'المفاهيم', laws: 'القواعد والقوانين', comparisons: 'مقارنات', why: 'أفكار الامتحان' },
+});
+
+BOOK_STUDY.register({
+  title: 'ملخص وقواعد الدرس التاسع: التحليل بالتقسيم',
+  subtitle: 'الوحدة الثانية: الجبر والتحليل — مرجع سريع للمراجعة والطباعة',
+  terms: [
+    ['التقسيم (2 + 2)', 'Grouping 2+2', 'جمع كل حدين بينهما عامل مشترك لإظهار قوس مشترك.'],
+    ['التقسيم (3 + 1)', 'Grouping 3+1', 'جمع 3 حدود تكوّن مربعاً كاملاً، ثم فرق بين مربعين مع الحد الرابع.'],
+    ['إكمال المربع', 'Completing Square', 'إضافة وطرح حد أوسط لتحويل مقدار إلى فرق بين مربعين (مثل x⁴ + 4y⁴).'],
+  ],
+  laws: [
+    ['تقسيم 2 + 2', 'am + an + bm + bn = a(m+n) + b(m+n) = (m+n)(a+b)', 'أخرج ع.م.أ من كل زوج ثم أخرج القوس.'],
+    ['تقسيم 3 + 1', '(a² + 2ab + b²) − c² = (a+b)² − c² = (a+b−c)(a+b+c)', 'لا تنسَ أن يكون الحد الرابع مطروحاً ومربعاً كاملاً.'],
+  ],
+  comparisons: [
+    {
+      title: 'متى نختار (2+2) ومتى (3+1)؟',
+      headers: ['الطريقة', 'العلامة المميزة', 'الخطوة الأخيرة'],
+      rows: [
+        ['2 + 2', 'أزواج حدود بينها عامل مشترك', 'إخراج قوس مشترك'],
+        ['3 + 1', 'وجود ثلاثي مربع كامل − مربع رابع', 'فرق بين مربعين'],
+        ['إكمال المربع', 'x⁴ + 4y⁴ (مجموع مربعين من الدرجة 4)', 'إضافة وطرح 2√الأول√الثاني'],
+      ],
+    },
+  ],
+  whyList: [
+    ['سحب إشارة سالبة قبل قوس', '−ab − ac = −a(b + c) (نعكس إشارة ما داخل القوس!).'],
+    ['عدم ظهور قوس مشترك', 'أعد ترتيب الحدود في أزواج مختلفة وجرّب مرة أخرى.'],
+    ['التحليل التام', 'مثلاً m² + 4m + km + 4k = (m+4)(m+k).'],
+    ['إكمال المربع لـ x⁴ + 4y⁴', '(x² + 2y²)² − (2xy)² = (x²−2xy+2y²)(x²+2xy+2y²).'],
+  ],
+});
+
+const ch_lab = { mode: '22', k: 4, g: null };
+function ch_renderLab(s) {
+  const g = ch_lab.g;
+  if (!g) return;
+  g.replaceChildren();
+  const k = Number(s.k);
+  const col = s.mode === '22' ? MC.a : MC.grp;
+  const box = ch_card(g, 800, 355, 1180, 320, col, null);
+  if (s.mode === '22') {
+    T(box, 'تقسيم (2 + 2): نُخرج ع.م.أ من كل زوج', { x: 0, y: -108, size: 28, fill: col, anchor: 'middle' });
+    T(box, `(m² + ${k}m)  +  (km + ${k}k)  =  m(m + ${k}) + k(m + ${k})`, { x: 0, y: -22, size: 38, fill: COL.chalk, font: MATH, anchor: 'middle' });
+    T(box, `= (m + ${k})(m + k)`, { x: 0, y: 78, size: 54, fill: MC.res, font: MATH, weight: 800, anchor: 'middle' });
+  } else {
+    const k2 = k * k;
+    T(box, 'تقسيم (3 + 1): مربع كامل − مربع كامل', { x: 0, y: -108, size: 28, fill: col, anchor: 'middle' });
+    T(box, `(a² + 2ab + b²) − ${k2}  =  (a + b)² − ${k}²`, { x: 0, y: -22, size: 38, fill: COL.chalk, font: MATH, anchor: 'middle' });
+    T(box, `= (a + b − ${k})(a + b + ${k})`, { x: 0, y: 78, size: 48, fill: MC.res, font: MATH, weight: 800, anchor: 'middle' });
+  }
+}
+
+const BEATS = [
+  ['intro', 'التحليل بالتقسيم', (m) => {
+    const p = panel(0);
+    ch_pill(p, 'الوحدة الثانية · الدرس 2-4', 800, 225, 290, MC.grp, 0.1, 21);
+    ch_tx(p, 'التحليل بالتقسيم', 800, 340, 0.2, { size: 64, fill: COL.chalk, weight: 800 });
+    ch_tx(p, 'Factoring by Grouping  (2+2  &  3+1)', 800, 412, 0.35, { size: 30, fill: MC.b });
+    ch_tx(p, 'ختام وحدة الجبر: تجميع الحدود وإكمال المربع', 800, 505, m('sub'), { size: 28, fill: COL.dim, weight: 600 });
+  }],
+
+  ['hook', 'تقسيم المساحة إلى 4 أجزاء', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'عندما يتكون المقدار من 4 حدود بلا ع.م.أ واحد', 800, 108, 0.1, { size: 36, fill: MC.a });
+    const g = ch_card(p, 800, 370, 1080, 270, MC.grp, 0.25);
+    T(g, 'لا يوجد عامل واحد للكل ⇒ نقسّم الحدود!', { x: 0, y: -38, size: 38, fill: COL.chalk, anchor: 'middle' });
+    show(ch_pill(g, 'طريقة (2 + 2)   أو   طريقة (3 + 1)', 0, 58, 520, MC.res, null, 24), m('hit'), 0.45);
+  }],
+
+  ['two_two', 'تقسيم 2 + 2', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'الطريقة الأولى: التقسيم (2 + 2)', 800, 96, 0.1, { size: 38, fill: MC.a });
+    ch_examCard(p, 800, 240, 1140, 140, 'خطوة 1', 'm² + 4m + km + 4k = (m² + 4m) + (km + 4k)', 'نجمع كل زوج بينه عامل مشترك', MC.a, m('g1'));
+    ch_examCard(p, 800, 410, 1140, 140, 'خطوة 2', '= m(m + 4) + k(m + 4)', 'ظهر القوس المشترك (m + 4)!', MC.b, m('g2'));
+    const g = ch_card(p, 800, 580, 1140, 130, MC.res, m('g3'));
+    T(g, '=  (m + 4)(m + k)', { x: 0, y: 12, size: 50, fill: MC.res, font: MATH, anchor: 'middle' });
+  }],
+
+  ['three_one', 'تقسيم 3 + 1', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'الطريقة الثانية: التقسيم (3 + 1)', 800, 96, 0.1, { size: 38, fill: MC.grp });
+    ch_examCard(p, 800, 240, 1140, 140, 'خطوة 1', 'a² + 2ab + b² − 36 = (a² + 2ab + b²) − 36', 'ثلاثة حدود تكوّن مربعاً كاملاً', MC.grp, m('h1'));
+    ch_examCard(p, 800, 410, 1140, 140, 'خطوة 2', '= (a + b)² − 6²', 'فرق بين مربعين!', MC.b, m('h2'));
+    const g = ch_card(p, 800, 580, 1140, 130, MC.res, m('h3'));
+    T(g, '=  (a + b − 6)(a + b + 6)', { x: 0, y: 12, size: 48, fill: MC.res, font: MATH, anchor: 'middle' });
+  }],
+
+  ['q1', 'تحقق سريع: نوع التقسيم', () => {
+    const p = panel(0);
+    ch_tx(p, 'اختبار سريع — أي تقسيم نختار؟', 800, 150, 0.1, { size: 38, fill: MC.grp });
+    const g = ch_card(p, 800, 320, 740, 175, MC.grp, 0.2);
+    M(g, ['a', E('2'), ' + 2ab + b', E('2'), ' − 36'], { x: 0, y: 16, size: 50, fill: COL.chalk, anchor: 'middle' });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'c9-q1',
+      prompt: ['ما الطريقة الأنسب لتحليل \u2066a² + 2ab + b² − 36\u2069؟'],
+      build: choice([['فرق بين مكعبين'], ['تقسيم (3 + 1) ثم فرق بين مربعين'], ['إخراج ع.م.أ فقط'], ['ثلاثية بسيطة']], 1,
+        'ممتاز! أول 3 حدود مربع كامل (a+b)²، ناقص مربع كامل 6².',
+        ['لا توجد أسس تكعيبية.', null, 'لا يوجد عامل مشترك بين الأربعة.', 'المقدار مكون من 4 حدود.']),
+    }], done, 'اختبار سريع'),
+  }],
+
+  ['complete_sq', 'التحليل بإكمال المربع', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'للمتميزين: التحليل بإكمال المربع', 800, 108, 0.1, { size: 38, fill: MC.b });
+    const g1 = ch_card(p, 800, 275, 1140, 155, MC.b, m('c1'));
+    M(g1, ['x', E('4'), ' + 4y', E('4'), '  =  (x', E('4'), ' + 4x', E('2'), 'y', E('2'), ' + 4y', E('4'), ') − 4x', E('2'), 'y', E('2')], { x: 0, y: 14, size: 38, fill: COL.chalk, anchor: 'middle' });
+    const g2 = ch_card(p, 800, 495, 1140, 165, MC.res, m('c2'));
+    M(g2, ['=  (x', E('2'), ' + 2y', E('2'), ')', E('2'), ' − (2xy)', E('2'), '  =  (x', E('2'), '−2xy+2y', E('2'), ')(x', E('2'), '+2xy+2y', E('2'), ')'], { x: 0, y: 14, size: 32, fill: MC.res, anchor: 'middle' });
+  }],
+
+  ['q2', 'تحقق سريع: مطابقة', () => {
+    const p = panel(0);
+    ch_tx(p, 'طابق كل مقدار بطريقة التحليل المناسبة', 800, 125, 0.1, { size: 38, fill: MC.a });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'c9-q2',
+      prompt: ['طابق كل مقدار بالطريقة المناسبة:'],
+      build: grid(
+        [{ key: 'a', label: 'تقسيم 2+2' }, { key: 'b', label: 'تقسيم 3+1' }, { key: 'c', label: 'إكمال مربع' }],
+        [
+          { parts: ['\u2066ax + ay + bx + by\u2069'], ans: ['a'], why: 'زوجان لكل منهما عامل مشترك.' },
+          { parts: ['\u2066x² + 2x + 1 − y²\u2069'], ans: ['b'], why: '(x+1)² − y².' },
+          { parts: ['\u2066x⁴ + 4y⁴\u2069'], ans: ['c'], why: 'نضيف ونطرح 4x²y².' },
+        ],
+        'ممتاز! إتقان كامل للوحدة الثانية!'
+      ),
+    }], done, 'تحدي سريع'),
+  }],
+
+  ['why_apply', 'أفخاخ الامتحان', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'أشهر 4 أفخاخ في التحليل بالتقسيم', 800, 88, 0.1, { size: 36, fill: MC.b });
+    ch_examCard(p, 1150, 275, 620, 185, 'فخ 1', 'السالب قبل القوس', '−ax − ay = −a(x + y) وليس (x − y)!', MC.bad, m('t1'));
+    ch_examCard(p, 450,  275, 620, 185, 'فخ 2', 'الحد الرابع في 3+1', 'يجب أن يكون مطروحاً ليصبح فرق مربعين.', MC.b, m('t2'));
+    ch_examCard(p, 1150, 505, 620, 185, 'حيلة', 'غيّر ترتيب التجميع', 'إن لم يظهر قوس مشترك جرّب زوجاً آخر.', MC.a, m('t3'));
+    ch_examCard(p, 450,  505, 620, 185, 'تحليل تام', 'تأكد من عدم بقاء تحليل إضافي', 'اختبر كل قوس في الناتج النهائي.', MC.res, m('t4'));
+  }],
+
+  ['lab', 'مختبر التحليل بالتقسيم', () => {
+    const p = panel(0);
+    ch_tx(p, 'مختبر التحليل بالتقسيم (2+2 و 3+1)', 800, 82, 0.1, { size: 34, fill: MC.grp });
+    ch_lab.g = G(p);
+    ch_renderLab(ch_lab);
+  }, {
+    ask: BOOK_STUDY.labAsk({
+      title: 'مختبر التحليل بالتقسيم',
+      prompt: 'اختر نوع التقسيم وغيّر الثابت k.',
+      initial: { mode: '22', k: 4 },
+      controls: [
+        { type: 'pills', key: 'mode', label: 'الطريقة:', options: [['22', 'تقسيم 2+2', MC.a], ['31', 'تقسيم 3+1', MC.grp]] },
+        { type: 'range', key: 'k', label: 'الثابت k:', min: 1, max: 9, step: 1, unit: '' },
+      ],
+      readout: s => s.mode === '22' ? `\u2066(m + ${s.k})(m + k)\u2069` : `\u2066(a + b − ${s.k})(a + b + ${s.k})\u2069`,
+      onChange: s => { ch_lab.mode = s.mode; ch_lab.k = s.k; ch_renderLab(ch_lab); },
+      onLock: () => { ch_lab.g = null; },
+    }),
+  }],
+
+  ['wrap', 'ملخص الدرس', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'أهم 4 قواعد في الدرس التاسع', 800, 92, 0.1, { size: 36, fill: MC.res });
+    [
+      ['w1', '1', 'المقدار الرباعي بلا ع.م.أ واحد يُحلّل بالتقسيم', MC.grp, 215],
+      ['w2', '2', '(2+2): أخرج ع.م.أ من كل زوج ثم أخرج القوس المشترك', MC.a, 345],
+      ['w3', '3', '(3+1): مربع كامل − مربع رابع = فرق بين مربعين', MC.res, 475],
+      ['w4', '4', 'إكمال المربع: أضف واطرح الحد الأوسط للمربع الكامل', MC.b, 605],
+    ].forEach(([k, num, txt, col, y]) => {
+      const g = ch_card(p, 800, y, 1220, 98, col, m(k));
+      mk('circle', { cx: 540, cy: 0, r: 27, fill: col, 'fill-opacity': 0.22, stroke: col, 'stroke-width': 2.2 }, g);
+      T(g, num, { x: 540, y: 9, size: 26, fill: col, font: MATH, weight: 800, anchor: 'middle' });
+      T(g, txt, { x: 485, y: 9, size: 25, fill: COL.chalk, weight: 700, anchor: 'end' });
+    });
+  }],
+
+  /* التقييم الختامي (توزيع متوازن: 3, 1, 0, 2, 3, 1 + خلط عشوائي) */
+  ['final1', 'تقييم الدرس التاسع', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      { id: 'c9-f1', prompt: ['تحليل \u2066m² + 4m + km + 4k\u2069 هو:'],
+        build: choice([['\u2066(m − 4)(m + k)\u2069'], ['\u2066(m + 4)(m − k)\u2069'], ['\u2066m(m + 4k)\u2069'], ['\u2066(m + 4)(m + k)\u2069']], 3,
+          'صحيح! \u2066m(m+4) + k(m+4) = (m+4)(m+k)\u2069.', ['الإشارات كلها موجبة.', 'الإشارات موجبة.', 'لم يشمل الحد الأخير.', null]) },
+      { id: 'c9-f2', prompt: ['تحليل \u2066a² + 2ab + b² − 36\u2069 هو:'],
+        build: choice([['\u2066(a+b+6)²\u2069'], ['\u2066(a+b−6)(a+b+6)\u2069'], ['\u2066(a−b−6)(a+b+6)\u2069'], ['\u2066(a+b−36)(a+b+1)\u2069']], 1,
+          'ممتاز! \u2066(a+b)² − 6² = (a+b−6)(a+b+6)\u2069.', ['الفرق بين مربعين قوسان مختلفا الإشارة.', null, 'المربع الكامل (a+b)².', '√36 = 6 وليس 36.']) },
+      { id: 'c9-f3', prompt: ['عند سحب إشارة سالبة من \u2066−3x − 3y\u2069 نحصل على:'],
+        build: choice([['\u2066−3(x + y)\u2069'], ['\u2066−3(x − y)\u2069'], ['\u20663(x − y)\u2069'], ['\u20663(x + y)\u2069']], 0,
+          'رائع! تنعكس إشارتا الحدين داخل القوس عند سحب السالب.', [null, 'سحب السالب يغيّر إشارة −3y إلى +y!', 'نسيت الإشارة السالبة خارج القوس.', 'الإشارة الأصلية سالبة.']) },
+      { id: 'c9-f4', prompt: ['لتحليل \u2066x⁴ + 4y⁴\u2069 بإكمال المربع نضيف ونطرح:'],
+        build: choice([['\u20662x²y²\u2069'], ['\u20668x²y²\u2069'], ['\u20664x²y²\u2069'], ['\u2066x²y²\u2069']], 2,
+          'ممتاز! \u20662 × √(x⁴) × √(4y⁴) = 4x²y²\u2069.', ['نسيت ضرب 2 في √4 = 2.', 'ضعف القيمة المطلوبة.', null, 'ناقص المعامل 4.']) },
+      { id: 'c9-f5', prompt: ['تحليل \u2066ax − ay + bx − by\u2069 هو:'],
+        build: choice([['\u2066(x+y)(a+b)\u2069'], ['\u2066(x−y)(a−b)\u2069'], ['\u2066(x+y)(a−b)\u2069'], ['\u2066(x−y)(a+b)\u2069']], 3,
+          'صحيح! \u2066a(x−y) + b(x−y) = (x−y)(a+b)\u2069.', ['العلامة داخل القوس الأول طرح.', 'بين a و b جمع.', 'تحقق من التوزيع.', null]) },
+      { id: 'c9-f6', prompt: ['تحليل \u2066x² − 4x + 4 − y²\u2069 يبدأ بتجميع:'],
+        build: choice([['\u20662 + 2\u2069'], ['\u20663 + 1: (x − 2)² − y²\u2069'], ['إخراج x فقط'], ['مجموع مكعبين']], 1,
+          'ممتاز! أول 3 حدود تكوّن \u2066(x − 2)²\u2069 ثم فرق بين مربعين.', ['لا يوجد عامل مشترك واضح لزوجين.', null, '4 و y² بلا x.', 'لا توجد أسس تكعيبية.']) },
+    ], done, 'تقييم الدرس التاسع'),
+  }],
+
+  ['finish', 'نهاية الوحدة الثانية', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+if (window.VOICE_PICK) window.VOICE_PICK.apply(CHAPTER);
+boot();
+</script>
+</body>
+</html>

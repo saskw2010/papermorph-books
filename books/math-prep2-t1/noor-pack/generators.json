@@ -1,0 +1,84 @@
+{
+  "generators": [
+    {
+      "generatorId": "gen-sqrt-estimate",
+      "skillId": "math-p2-u1-s2",
+      "difficulty": "L2",
+      "templateAr": "يقع العدد √{n} بين عددين صحيحين متتاليين؛ ما العدد الصحيح الأصغر في هذا الحصر؟",
+      "variables": { "n": [5, 7, 11, 13, 19, 23, 30, 42, 55, 70] },
+      "formula": "floor(sqrt(n))",
+      "unit": "عدد صحيح",
+      "stepsAr": "نحصر {n} بين مربعين كاملين متتاليين، فنأخذ الجذر التربيعي للمربع الأصغر: floor(√{n})."
+    },
+    {
+      "generatorId": "gen-interval-length",
+      "skillId": "math-p2-u1-s3",
+      "difficulty": "L1",
+      "templateAr": "ما طول الفترة المغلقة [{a}, {b}]؟",
+      "variables": { "a": [-5, -3, -2, 0, 1, 2], "b": [4, 6, 7, 9, 10, 12] },
+      "formula": "b - a",
+      "unit": "وحدة طول",
+      "stepsAr": "طول الفترة المغلقة [a, b] يساوي الفرق بين النهاية والبداية: {b} - ({a})."
+    },
+    {
+      "generatorId": "gen-like-radicals",
+      "skillId": "math-p2-u1-s5",
+      "difficulty": "L2",
+      "templateAr": "ما معامل √3 عند تبسيط المقدار {a}√3 + {b}√3 − {c}√3؟",
+      "variables": { "a": [4, 5, 6, 7, 8], "b": [2, 3, 5, 6], "c": [1, 2, 3, 4] },
+      "formula": "a + b - c",
+      "unit": "معامل",
+      "stepsAr": "نجمع ونطرح معاملات الجذر المتشابه √3 فقط: ({a} + {b} - {c})."
+    },
+    {
+      "generatorId": "gen-gcf-coeff",
+      "skillId": "math-p2-u2-s1",
+      "difficulty": "L2",
+      "templateAr": "ما العامل المشترك الأكبر العددي بين الحدين {a}x² و {b}x؟",
+      "variables": { "a": [6, 12, 18, 24], "b": [9, 15, 21, 30] },
+      "formula": "gcd(a, b)",
+      "unit": "معامل",
+      "stepsAr": "نوجد أكبر قاسم مشترك للعددين {a} و{b}."
+    },
+    {
+      "generatorId": "gen-trinomial-sum",
+      "skillId": "math-p2-u2-s3",
+      "difficulty": "L3",
+      "templateAr": "إذا كان (x + {p})(x + {q}) = x² + bx + c، فما قيمة b + c؟",
+      "variables": { "p": [1, 2, 3, 4], "q": [2, 3, 4, 5, 6] },
+      "formula": "(p + q) + (p * q)",
+      "unit": "قيمة عددية",
+      "stepsAr": "بالمقارنة: b = {p} + {q}، و c = {p} × {q}، ثم نجمع b + c."
+    },
+    {
+      "generatorId": "gen-pythagoras-hyp",
+      "skillId": "math-p2-u3-s3",
+      "difficulty": "L2",
+      "templateAr": "مثلث قائم الزاوية طولا ضلعي القائمة فيه {a} سم و{b} سم؛ احسب مربع طول الوتر (c²).",
+      "variables": { "a": [3, 5, 6, 8, 9], "b": [4, 12, 8, 15, 12] },
+      "formula": "a * a + b * b",
+      "unit": "سم²",
+      "stepsAr": "بتطبيق فيثاغورس: c² = {a}² + {b}²."
+    },
+    {
+      "generatorId": "gen-polygon-interior",
+      "skillId": "math-p2-u3-s11",
+      "difficulty": "L2",
+      "templateAr": "احسب مجموع قياسات الزوايا الداخلة لمضلع محدّب عدد أضلاعه {n}.",
+      "variables": { "n": [4, 5, 6, 7, 8, 9, 10, 12] },
+      "formula": "(n - 2) * 180",
+      "unit": "درجة",
+      "stepsAr": "نستخدم القانون: مجموع الزوايا الداخلة = ({n} - 2) × 180°."
+    },
+    {
+      "generatorId": "gen-grouped-midpoint",
+      "skillId": "math-p2-u4-s3",
+      "difficulty": "L1",
+      "templateAr": "ما مركز المجموعة التكرارية [{lo} - {hi}[؟",
+      "variables": { "lo": [10, 20, 30, 40, 50], "hi": [20, 30, 40, 50, 60] },
+      "formula": "(lo + hi) / 2",
+      "unit": "قيمة",
+      "stepsAr": "مركز المجموعة = (الحد الأدنى + الحد الأعلى) ÷ 2 = ({lo} + {hi}) ÷ 2."
+    }
+  ]
+}

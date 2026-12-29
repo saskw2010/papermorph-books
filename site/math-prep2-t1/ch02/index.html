@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-book-slug="math-prep2-t1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدرس الثاني: الفترات والعمليات عليها</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101726'/%3E%3Cpath d='M12 36l8 12 12-30h20' fill='none' stroke='%2338bdf8' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ctext x='41' y='48' fill='%23f59e0b' font-size='22' font-family='serif' font-weight='bold'%3E%CF%80%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/voice-picker.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/math.js"></script>
+<script src="../lib/study-kit.js"></script>
+<script src="../lib/student-card.js"></script>
+<script src="../lib/noor-bridge.js"></script>
+<script src="audio/ar/timings.js"></script>
+<script>window.TIMINGS_AR = window.TIMINGS;</script>
+<script src="audio/ar-m/timings.js"></script>
+<script>window.TIMINGS_ARM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'ar-m') ? window.TIMINGS_ARM : window.TIMINGS_AR;</script>
+<script>
+'use strict';
+const CHAPTER = { number: 2, title: 'الفترات والعمليات عليها', minutes: 9, language: 'ar', next: '../ch03/' };
+
+const MC = { a: '#38bdf8', b: '#f59e0b', res: '#34d399', diff: '#a78bfa', bad: '#fb7185' };
+
+const ch_tx = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'middle', weight = 700, dur = 0.5 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
+  if (t0 !== null) show(e, t0, dur);
+  return e;
+};
+const ch_card = (p, x, y, w, h, strokeCol, t0, { fill = '#141f33', rx = 20, sw = 2.6 } = {}) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx, fill, stroke: strokeCol, 'stroke-width': sw }, g);
+  if (t0 !== null) show(g, t0, 0.45);
+  return g;
+};
+const ch_pill = (p, label, x, y, w, col, t0, size = 20) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -19, width: w, height: 38, rx: 19, fill: col, 'fill-opacity': 0.18, stroke: col, 'stroke-width': 2 }, g);
+  T(g, label, { x: 0, y: 7, size, fill: col, weight: 800, anchor: 'middle' });
+  if (t0 !== null) show(g, t0, 0.4);
+  return g;
+};
+const ch_examCard = (p, x, y, w, h, tag, q, a, col, t0) => {
+  const g = ch_card(p, x, y, w, h, col, t0);
+  mk('rect', { x: w / 2 - 170, y: -h / 2 + 16, width: 150, height: 32, rx: 16, fill: col, 'fill-opacity': 0.2, stroke: col, 'stroke-width': 1.6 }, g);
+  T(g, tag, { x: w / 2 - 95, y: -h / 2 + 39, size: 18, fill: col, weight: 800, anchor: 'middle' });
+  T(g, q, { x: w / 2 - 24, y: -h / 2 + 90, size: 25, fill: COL.chalk, weight: 700, anchor: 'end' });
+  T(g, a, { x: w / 2 - 24, y: -h / 2 + 138, size: 22, fill: COL.dim, weight: 600, anchor: 'end' });
+  return g;
+};
+const ch_drawLine = (p, lo, hi, cx, y, width, t0 = null) => {
+  const x0 = cx - width / 2, x1 = cx + width / 2;
+  const toX = v => x0 + ((v - lo) / (hi - lo)) * width;
+  const g = G(p, { o: t0 === null ? 1 : 0 });
+  mk('line', { x1: x0 - 26, y1: y, x2: x1 + 26, y2: y, stroke: COL.chalk, 'stroke-width': 3.2 }, g);
+  mk('path', { d: `M${x1 + 14} ${y - 9}L${x1 + 28} ${y}L${x1 + 14} ${y + 9}`, fill: 'none', stroke: COL.chalk, 'stroke-width': 3 }, g);
+  mk('path', { d: `M${x0 - 14} ${y - 9}L${x0 - 28} ${y}L${x0 - 14} ${y + 9}`, fill: 'none', stroke: COL.chalk, 'stroke-width': 3 }, g);
+  for (let v = lo; v <= hi; v++) {
+    const xv = toX(v);
+    mk('line', { x1: xv, y1: y - 9, x2: xv, y2: y + 9, stroke: COL.dim, 'stroke-width': 2 }, g);
+    T(g, String(v), { x: xv, y: y + 34, size: 20, fill: COL.dim, font: MATH, anchor: 'middle' });
+  }
+  if (t0 !== null) show(g, t0, 0.45);
+  return { toX, g };
+};
+const ch_interval = (p, toX, a, b, ca, cb, y, col, t0 = null, { h = 14 } = {}) => {
+  const xa = toX(a), xb = toX(b);
+  const g = G(p, { o: t0 === null ? 1 : 0 });
+  mk('rect', { x: xa, y: y - h / 2, width: Math.max(2, xb - xa), height: h, rx: h / 2, fill: col, 'fill-opacity': 0.38, stroke: col, 'stroke-width': 2.5 }, g);
+  mk('circle', { cx: xa, cy: y, r: 9.5, fill: ca ? col : COL.board, stroke: col, 'stroke-width': 3 }, g);
+  mk('circle', { cx: xb, cy: y, r: 9.5, fill: cb ? col : COL.board, stroke: col, 'stroke-width': 3 }, g);
+  if (t0 !== null) show(g, t0, 0.45);
+  return g;
+};
+
+BOOK_STUDY.configure({
+  slug: 'math-prep2-t1',
+  labTag: '🧪 قناص الفترات',
+  tabLabels: {
+    terms: 'المفاهيم',
+    laws: 'القواعد والقوانين',
+    comparisons: 'مقارنات',
+    why: 'أفكار الامتحان',
+  },
+});
+
+BOOK_STUDY.register({
+  title: 'ملخص وقواعد الدرس الثاني: الفترات والعمليات عليها',
+  subtitle: 'الوحدة الأولى: الأعداد والعمليات عليها — مرجع سريع للمراجعة والطباعة',
+  terms: [
+    ['الفترة', 'Interval', 'مجموعة جزئية متصلة من الأعداد الحقيقية لا يمكن سرد عناصرها لكثرتها اللانهائية.'],
+    ['فترة مغلقة [a, b]', 'Closed', 'تشمل الطرفين a و b معاً وكل ما بينهما؛ تُرسم بنقطتين مظللتين.'],
+    ['فترة مفتوحة ]a, b[', 'Open', 'لا تشمل الطرفين a أو b، وتشمل فقط ما بينهما؛ تُرسم بدائرتين مفرغتين.'],
+    ['فترة غير محدودة', 'Unbounded', 'تمتد إلى +∞ أو −∞، ويكون القوس مفتوحاً دائماً عند اللانهاية.'],
+    ['التقاطع (X ∩ Y)', 'Intersection', 'العناصر المشتركة بين الفترتين X و Y.'],
+    ['الاتحاد (X ∪ Y)', 'Union', 'جميع العناصر الموجودة في X أو Y أو كليهما.'],
+    ['الفرق (X − Y)', 'Difference', 'العناصر الموجودة في X وغير الموجودة في Y.'],
+    ['المكملة (X′)', 'Complement', 'كل الأعداد الحقيقية خارج X، أي R − X.'],
+  ],
+  laws: [
+    ['قوس اللانهاية', '[a, ∞[   |   ]−∞, b]', 'القوس عند ∞ و −∞ مفتوح دائماً بلا استثناء.'],
+    ['قاعدة عكس القوس في الفرق', '[a, b] − [c, b] = [a, c[', 'الطرف c المغلق في Y يُحذف من X فيصبح مفتوحاً في الناتج.'],
+    ['مكملة الفترة المغلقة', '[a, b]′ = R − [a, b] = ]−∞, a[ ∪ ]b, ∞[', 'تُستبعد نقطتا a و b فتصبحان مفتوحتين.'],
+    ['الفترتان المتباعدتان', 'إذا لم تتداخل الفترتان ⇒ X ∩ Y = ∅', 'مثلاً [−3, −1] ∩ [2, 5] = ∅.'],
+  ],
+  comparisons: [
+    {
+      title: 'أنواع الفترات المحدودة',
+      headers: ['النوع', 'الكتابة', 'الشرط', 'النقاط على الخط'],
+      rows: [
+        ['مغلقة', '[a, b]', 'a ≤ x ≤ b', 'مظللة · مظللة'],
+        ['مفتوحة', ']a, b[', 'a < x < b', 'مفرغة · مفرغة'],
+        ['نصف مغلقة', '[a, b[', 'a ≤ x < b', 'مظللة · مفرغة'],
+        ['نصف مفتوحة', ']a, b]', 'a < x ≤ b', 'مفرغة · مظللة'],
+      ],
+    },
+  ],
+  whyList: [
+    ['هل ]−∞, 5] فترة مغلقة؟', 'لا، لأن −∞ ليس عدداً حقيقياً فلا يُغلق قوسه أبداً.'],
+    ['ما ناتج [−2, 4] − [1, 6]؟', '[−2, 1[ لأن العدد 1 ينتمي للفترة الثانية فتم حذفه.'],
+    ['ما ناتج ]−2, 4[ − ]1, 6[؟', ']−2, 1] لأن العدد 1 لا ينتمي للثانية فلا يُحذف، ويبقى مغلقاً!'],
+    ['كيف نكتب مجموعة الأعداد الحقيقية كفترة؟', 'R = ]−∞, ∞[ ، و R⁺ = ]0, ∞[ ، و R⁻ = ]−∞, 0[.'],
+  ],
+});
+
+/* ---------- مختبر قناص الفترات ---------- */
+const ch_lab = { op: 'inter', b1: 1, b2: 6, g: null };
+function ch_computeOp(op, b1, b2) {
+  const a1 = -1, a2 = 4; // A ثابتة = [-1, 4]
+  if (op === 'union') {
+    if (b2 < a1 || b1 > a2) return { segs: [[a1, a2, true, true], [b1, b2, true, true]], text: `[−1, 4] ∪ [${b1}, ${b2}]` };
+    const lo = Math.min(a1, b1), hi = Math.max(a2, b2);
+    return { segs: [[lo, hi, true, true]], text: `[${lo}, ${hi}]` };
+  }
+  if (op === 'inter') {
+    const lo = Math.max(a1, b1), hi = Math.min(a2, b2);
+    if (lo > hi) return { segs: [], text: '∅ (لا يوجد تقاطع)' };
+    if (lo === hi) return { segs: [[lo, hi, true, true]], text: `{${lo}}` };
+    return { segs: [[lo, hi, true, true]], text: `[${lo}, ${hi}]` };
+  }
+  // diff: A - B
+  if (b2 < a1 || b1 > a2) return { segs: [[a1, a2, true, true]], text: '[−1, 4]' };
+  if (b1 <= a1 && b2 >= a2) return { segs: [], text: '∅' };
+  const segs = [];
+  const parts = [];
+  if (b1 > a1) { segs.push([a1, b1, true, false]); parts.push(`[${a1}, ${b1}[`); }
+  if (b2 < a2) { segs.push([b2, a2, false, true]); parts.push(`]${b2}, ${a2}]`); }
+  return { segs, text: parts.join(' ∪ ') };
+}
+function ch_renderLab(state) {
+  const g = ch_lab.g;
+  if (!g) return;
+  g.replaceChildren();
+  const b1 = Math.min(Number(state.b1), Number(state.b2));
+  const b2 = Math.max(Number(state.b1), Number(state.b2));
+  const op = state.op;
+  const opSym = op === 'union' ? '∪' : (op === 'inter' ? '∩' : '−');
+  const opNm = op === 'union' ? 'الاتحاد' : (op === 'inter' ? 'التقاطع' : 'الفرق');
+  const res = ch_computeOp(op, b1, b2);
+
+  T(g, `A = [−1, 4]   ${opSym}   B = [${b1}, ${b2}]`, { x: 800, y: 156, size: 42, fill: COL.chalk, font: MATH, weight: 800, anchor: 'middle' });
+  const pillG = G(g, { x: 800, y: 222 });
+  mk('rect', { x: -290, y: -26, width: 580, height: 52, rx: 26, fill: MC.res, 'fill-opacity': 0.16, stroke: MC.res, 'stroke-width': 2.2 }, pillG);
+  T(pillG, `${opNm}:  \u2066${res.text}\u2069`, { x: 0, y: 9, size: 28, fill: MC.res, weight: 800, anchor: 'middle' });
+
+  const { toX } = ch_drawLine(g, -4, 7, 800, 390, 1080, null);
+  T(g, 'A', { x: 210, y: 342, size: 24, fill: MC.a, font: MATH, weight: 800, anchor: 'middle' });
+  ch_interval(g, toX, -1, 4, true, true, 336, MC.a, null);
+  T(g, 'B', { x: 210, y: 454, size: 24, fill: MC.b, font: MATH, weight: 800, anchor: 'middle' });
+  ch_interval(g, toX, b1, b2, true, true, 448, MC.b, null);
+
+  T(g, 'الناتج', { x: 210, y: 536, size: 22, fill: MC.res, weight: 800, anchor: 'middle' });
+  if (res.segs.length === 0) {
+    T(g, 'المجموعة الخالية  ∅', { x: 800, y: 538, size: 28, fill: MC.bad, weight: 800, anchor: 'middle' });
+  } else {
+    res.segs.forEach(([s1, s2, c1, c2]) => ch_interval(g, toX, s1, s2, c1, c2, 530, MC.res, null, { h: 16 }));
+  }
+}
+
+const BEATS = [
+  ['intro', 'الفترات والعمليات عليها', (m) => {
+    const p = panel(0);
+    ch_pill(p, 'الوحدة الأولى · الدرس 1-2', 800, 210, 290, MC.a, 0.1, 21);
+    ch_tx(p, 'الفترات والعمليات عليها', 800, 315, 0.2, { size: 68, fill: COL.chalk, weight: 800 });
+    ch_tx(p, 'Intervals & Their Operations (∪ , ∩ , − , ′)', 800, 385, 0.35, { size: 30, fill: MC.b });
+    const { toX } = ch_drawLine(p, -4, 6, 800, 520, 960, m('sub') - 0.1);
+    ch_interval(p, toX, -2, 3, true, false, 520, MC.res, m('sub') + 0.15);
+  }],
+
+  ['hook', 'مثال الغوص بالغردقة', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'تطبيق حياتي: أعماق الأسماك في الغردقة', 800, 98, 0.1, { size: 36, fill: MC.a });
+    ch_examCard(p, 1140, 235, 580, 145, 'النوع الأول', 'يعيش بين 15 م و 60 م', '[15 , 60]', MC.a, 0.2);
+    ch_examCard(p, 460,  235, 580, 145, 'النوع الثاني', 'يعيش بين 10 م و 25 م', '[10 , 25]', MC.b, 0.4);
+    const toX = v => 300 + (v / 65) * 1000;
+    const g = G(p, { o: 0 });
+    mk('line', { x1: 280, y1: 470, x2: 1320, y2: 470, stroke: COL.chalk, 'stroke-width': 3 }, g);
+    [0, 10, 15, 25, 40, 60].forEach(v => {
+      mk('line', { x1: toX(v), y1: 458, x2: toX(v), y2: 482, stroke: COL.dim, 'stroke-width': 2.2 }, g);
+      T(g, `${v}م`, { x: toX(v), y: 512, size: 22, fill: COL.dim, anchor: 'middle' });
+    });
+    show(g, 0.6, 0.45);
+    ch_interval(p, toX, 15, 60, true, true, 415, MC.a, 0.8);
+    ch_interval(p, toX, 10, 25, true, true, 442, MC.b, 1.0);
+    ch_interval(p, toX, 15, 25, true, true, 470, MC.res, m('hit'), { h: 18 });
+    ch_pill(p, 'العمق المشترك: [15 , 25]  (مثلاً غواص على عمق 20 م)', 800, 600, 660, MC.res, m('hit') + 0.35, 23);
+  }],
+
+  ['bounded', 'الفترات المحدودة', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'أنواع الفترات المحدودة', 800, 92, 0.1, { size: 38, fill: MC.a });
+    const rows = [
+      ['c1', 'فترة مغلقة [−1 , 3]', -1, 3, true, true, MC.res, 240, '−1 ≤ x ≤ 3 (تضم الطرفين)'],
+      ['c2', 'فترة مفتوحة ]−1 , 3[', -1, 3, false, false, MC.b, 415, '−1 < x < 3 (لا تضم الطرفين)'],
+      ['c3', 'نصف مغلقة [−1 , 3[', -1, 3, true, false, MC.diff, 590, '−1 ≤ x < 3 (تضم −1 فقط)'],
+    ];
+    rows.forEach(([key, title, a, b, ca, cb, col, y, cond]) => {
+      const g = ch_card(p, 800, y, 1180, 140, col, m(key) - 0.1);
+      T(g, title, { x: 540, y: -22, size: 28, fill: col, weight: 800, anchor: 'end' });
+      T(g, cond, { x: 540, y: 26, size: 22, fill: COL.dim, anchor: 'end' });
+      const toX = v => -460 + ((v + 3) / 8) * 580;
+      mk('line', { x1: -480, y1: 6, x2: 140, y2: 6, stroke: COL.chalk, 'stroke-width': 2.6 }, g);
+      [-2, -1, 0, 1, 2, 3, 4].forEach(v => {
+        mk('line', { x1: toX(v), y1: -2, x2: toX(v), y2: 14, stroke: COL.dim, 'stroke-width': 1.8 }, g);
+        T(g, String(v), { x: toX(v), y: 40, size: 18, fill: COL.dim, font: MATH, anchor: 'middle' });
+      });
+      ch_interval(g, toX, a, b, ca, cb, 6, col, null, { h: 12 });
+    });
+  }],
+
+  ['unbounded', 'الفترات غير المحدودة', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'الفترات غير المحدودة ورمز اللانهاية (∞)', 800, 92, 0.1, { size: 36, fill: MC.b });
+    ch_pill(p, 'القوس عند +∞ و −∞ مفتوح دائماً!', 800, 162, 460, MC.bad, m('u1'), 22);
+
+    const g1 = ch_card(p, 800, 340, 1180, 165, MC.res, m('u2'));
+    T(g1, '{ x ∈ R : x ≥ 2 }  =  [2 , ∞[', { x: 540, y: -28, size: 30, fill: MC.res, font: MATH, anchor: 'end' });
+    T(g1, 'مغلقة عند 2 وتمتد لليمين بلا نهاية', { x: 540, y: 24, size: 22, fill: COL.dim, anchor: 'end' });
+    mk('line', { x1: -470, y1: 12, x2: 120, y2: 12, stroke: COL.chalk, 'stroke-width': 2.6 }, g1);
+    mk('rect', { x: -200, y: 5, width: 320, height: 14, rx: 7, fill: MC.res, 'fill-opacity': 0.4, stroke: MC.res, 'stroke-width': 2.2 }, g1);
+    mk('path', { d: 'M105 2L126 12L105 22', fill: 'none', stroke: MC.res, 'stroke-width': 3.2 }, g1);
+    mk('circle', { cx: -200, cy: 12, r: 9.5, fill: MC.res, stroke: COL.board, 'stroke-width': 2.5 }, g1);
+    T(g1, '2', { x: -200, y: 46, size: 22, fill: MC.res, font: MATH, anchor: 'middle' });
+    T(g1, '+∞', { x: 112, y: 46, size: 22, fill: MC.res, font: MATH, anchor: 'middle' });
+
+    const g2 = ch_card(p, 800, 555, 1180, 165, MC.a, m('u3'));
+    T(g2, '{ x ∈ R : x < 5 }  =  ]−∞ , 5[', { x: 540, y: -28, size: 30, fill: MC.a, font: MATH, anchor: 'end' });
+    T(g2, 'مفتوحة عند 5 وتمتد لليسار بلا نهاية', { x: 540, y: 24, size: 22, fill: COL.dim, anchor: 'end' });
+    mk('line', { x1: -470, y1: 12, x2: 120, y2: 12, stroke: COL.chalk, 'stroke-width': 2.6 }, g2);
+    mk('rect', { x: -468, y: 5, width: 410, height: 14, rx: 7, fill: MC.a, 'fill-opacity': 0.4, stroke: MC.a, 'stroke-width': 2.2 }, g2);
+    mk('path', { d: 'M-450 2L-472 12L-450 22', fill: 'none', stroke: MC.a, 'stroke-width': 3.2 }, g2);
+    mk('circle', { cx: -58, cy: 12, r: 9.5, fill: COL.board, stroke: MC.a, 'stroke-width': 3 }, g2);
+    T(g2, '5', { x: -58, y: 46, size: 22, fill: MC.a, font: MATH, anchor: 'middle' });
+    T(g2, '−∞', { x: -454, y: 46, size: 22, fill: MC.a, font: MATH, anchor: 'middle' });
+  }],
+
+  ['q1', 'تحقق سريع: كتابة الفترة', () => {
+    const p = panel(0);
+    ch_tx(p, 'اختبار سريع — أي فترة تطابق المتباينة؟', 800, 140, 0.1, { size: 38, fill: MC.a });
+    const g = ch_card(p, 800, 320, 680, 190, MC.b, 0.2);
+    M(g, ['−1  <  x  ≤  3'], { x: 0, y: 12, size: 52, fill: COL.chalk, anchor: 'middle' });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'q1-int',
+      prompt: ['ما الفترة التي تمثّل المتباينة \u2066−1 < x ≤ 3\u2069؟'],
+      build: choice(
+        [
+          ['\u2066[−1 , 3]\u2069'],
+          ['\u2066[−1 , 3[\u2069'],
+          ['\u2066]−1 , 3]\u2069'],
+          ['\u2066]−1 , 3[\u2069'],
+        ],
+        2,
+        'ممتاز! العلامة < تعني مفتوحة عند −1، والعلامة ≤ تعني مغلقة عند 3.',
+        [
+          'انتبه: لا توجد علامة مساواة عند −1.',
+          'القوسان معكوسان! اليسار مفتوح واليمين مغلق.',
+          null,
+          'العدد 3 داخل الفترة لأن المتباينة فيها ≤.',
+        ]
+      ),
+    }], done, 'اختبار سريع'),
+  }],
+
+  ['union_inter', 'الاتحاد والتقاطع', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'مثال:  X = [−2 , 3]   ،   Y = [1 , 5]', 800, 96, 0.1, { size: 36, fill: COL.chalk });
+    const { toX } = ch_drawLine(p, -3, 6, 800, 300, 1020, 0.2);
+    ch_interval(p, toX, -2, 3, true, true, 245, MC.a, 0.35);
+    T(p, 'X', { x: 240, y: 252, size: 24, fill: MC.a, font: MATH, weight: 800 });
+    ch_interval(p, toX, 1, 5, true, true, 355, MC.b, 0.55);
+    T(p, 'Y', { x: 240, y: 362, size: 24, fill: MC.b, font: MATH, weight: 800 });
+
+    const u = ch_card(p, 1130, 545, 580, 165, MC.res, m('u1'));
+    T(u, 'الاتحاد:  X ∪ Y = [−2 , 5]', { x: 0, y: -22, size: 30, fill: MC.res, font: MATH, anchor: 'middle' });
+    T(u, 'كل العناصر في X أو Y (من الأصغر للأكبر)', { x: 0, y: 32, size: 22, fill: COL.dim, anchor: 'middle' });
+
+    const it = ch_card(p, 470, 545, 580, 165, MC.diff, m('u2'));
+    T(it, 'التقاطع:  X ∩ Y = [1 , 3]', { x: 0, y: -22, size: 30, fill: MC.diff, font: MATH, anchor: 'middle' });
+    T(it, 'المنطقة المشتركة بين الفترتين فقط', { x: 0, y: 32, size: 22, fill: COL.dim, anchor: 'middle' });
+  }],
+
+  ['diff_comp', 'الفرق والمكملة', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'الفرق (X − Y) والمكملة (X′)', 800, 96, 0.1, { size: 38, fill: MC.diff });
+    ch_examCard(p, 800, 250, 1120, 155, 'قاعدة الفرق', '[−2 , 3]  −  [1 , 5]  =  [−2 , 1[', 'حذفنا 1 لأنها في Y، فانقلب القوس من مغلق [ إلى مفتوح [ !', MC.b, m('d1'));
+    ch_pill(p, 'قاعدة ذهبية: عند الحذف ينقلب القوس عند الحد المشترك', 800, 385, 620, MC.bad, m('d2'), 22);
+    ch_examCard(p, 800, 545, 1120, 155, 'المكملة', '[2 , 5]′  =  R − [2 , 5]  =  ]−∞ , 2[  ∪  ]5 , ∞[', 'تُحذف الفترتان عند الحدين فتصبح النقطتان مفتوحتين', MC.res, m('d3'));
+  }],
+
+  ['q2', 'تحقق سريع: عمليات الفترات', () => {
+    const p = panel(0);
+    ch_tx(p, 'طابق كل عملية بالناتج الصحيح', 800, 120, 0.1, { size: 38, fill: MC.b });
+    ch_tx(p, 'انتبه لتفاصيل الأقواس المفتوحة والمغلقة', 800, 174, 0.25, { size: 25, fill: COL.dim, weight: 600 });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'q2-ops',
+      prompt: ['طابق كل عملية بالنتيجة الصحيحة:'],
+      build: grid(
+        [
+          { key: 'a', label: '[1, 4]' },
+          { key: 'b', label: '[−1, 2[' },
+          { key: 'c', label: '∅' },
+        ],
+        [
+          { parts: ['\u2066[−1, 4] ∩ [1, 6]\u2069'], ans: ['a'], why: 'المنطقة المشتركة بين الفترتين هي [1, 4].' },
+          { parts: ['\u2066[−1, 5] − [2, 8]\u2069'], ans: ['b'], why: 'بحذف 2 يصبح الطرف مفتوحاً: [−1, 2[.' },
+          { parts: ['\u2066[−3, 0] ∩ [2, 5]\u2069'], ans: ['c'], why: 'الفترتان منفصلتان فلا يوجد تقاطع: ∅.' },
+        ],
+        'رائع! أتقنت عمليات الفترات بدقة.'
+      ),
+    }], done, 'تحدي العمليات'),
+  }],
+
+  ['examples', '4 أمثلة نموذجية', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'أمثلة امتحان محلولة خطوة بخطوة', 800, 88, 0.1, { size: 36, fill: MC.a });
+    ch_examCard(p, 1150, 275, 620, 185, 'مثال 1', '[−2, 3] ∪ [0, 5]', 'متداخلتان ⇒ [−2, 5]', MC.res, m('e1'));
+    ch_examCard(p, 450,  275, 620, 185, 'مثال 2', '[−4, −1] ∩ [2, 5]', 'لا يوجد تداخل ⇒ ∅', MC.bad, m('e2'));
+    ch_examCard(p, 1150, 505, 620, 185, 'مثال 3', '[−3, 2] − [0, 4]', 'نحذف 0 المغلقة ⇒ [−3, 0[', MC.b, m('e3'));
+    ch_examCard(p, 450,  505, 620, 185, 'مثال 4', 'مكملة [2, 5] في R', ']−∞, 2[ ∪ ]5, ∞[', MC.diff, m('e4'));
+  }],
+
+  ['why_apply', 'أفخاخ الامتحان', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'أشهر 4 أفخاخ في درس الفترات', 800, 88, 0.1, { size: 36, fill: MC.b });
+    ch_examCard(p, 1150, 275, 620, 185, 'فخ 1', 'قوس اللانهاية ∞ و −∞', 'مفتوح دائماً، لا يُكتب مغلقاً أبداً!', MC.bad, m('t1'));
+    ch_examCard(p, 450,  275, 620, 185, 'فخ 2', 'عكس القوس في الفرق', 'المغلق في Y يُحذف فيصير مفتوحاً في الناتج.', MC.b, m('t2'));
+    ch_examCard(p, 1150, 505, 620, 185, 'فخ 3', 'المسائل الحياتية', 'الموعد/العمق المشترك دائماً هو التقاطع ∩.', MC.res, m('t3'));
+    ch_examCard(p, 450,  505, 620, 185, 'فخ 4', 'الفرق غير إبدالي', 'X − Y ≠ Y − X في أغلب الحالات.', MC.diff, m('t4'));
+  }],
+
+  ['lab', 'قناص الفترات التفاعلي', () => {
+    const p = panel(0);
+    ch_tx(p, 'مختبر قناص الفترات على خط الأعداد', 800, 82, 0.1, { size: 34, fill: MC.a });
+    ch_lab.g = G(p);
+    ch_renderLab(ch_lab);
+  }, {
+    ask: BOOK_STUDY.labAsk({
+      title: 'قناص الفترات على خط الأعداد',
+      prompt: 'اختر العملية ثم حرّك طرفي الفترة B مقابل الفترة الثابتة A = [−1, 4].',
+      initial: { op: 'inter', b1: 1, b2: 6 },
+      controls: [
+        { type: 'pills', key: 'op', label: 'العملية:', options: [['union', 'الاتحاد ∪', MC.res], ['inter', 'التقاطع ∩', MC.diff], ['diff', 'الفرق A − B', MC.b]] },
+        { type: 'range', key: 'b1', label: 'بداية B:', min: -3, max: 6, step: 1, unit: '' },
+        { type: 'range', key: 'b2', label: 'نهاية B:', min: -2, max: 7, step: 1, unit: '' },
+      ],
+      readout: s => {
+        const b1 = Math.min(Number(s.b1), Number(s.b2)), b2 = Math.max(Number(s.b1), Number(s.b2));
+        return `الناتج: \u2066${ch_computeOp(s.op, b1, b2).text}\u2069`;
+      },
+      onChange: s => { ch_lab.op = s.op; ch_lab.b1 = s.b1; ch_lab.b2 = s.b2; ch_renderLab(ch_lab); },
+      onLock: () => { ch_lab.g = null; },
+    }),
+  }],
+
+  ['wrap', 'ملخص الدرس', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'أهم 4 قواعد تتذكّرها من الدرس الثاني', 800, 92, 0.1, { size: 36, fill: MC.res });
+    [
+      ['w1', '1', 'المغلقة [ ] تضم الطرفين · المفتوحة ] [ تستبعدهما', MC.a, 215],
+      ['w2', '2', 'القوس عند +∞ و −∞ مفتوح دائماً بلا استثناء', MC.bad, 345],
+      ['w3', '3', 'الاتحاد ∪ يجمع الكل · التقاطع ∩ يأخذ المشترك فقط', MC.res, 475],
+      ['w4', '4', 'في الفرق − والمكملة ′ ينعكس حال القوس عند الحد المشترك', MC.b, 605],
+    ].forEach(([k, num, txt, col, y]) => {
+      const g = ch_card(p, 800, y, 1220, 98, col, m(k));
+      mk('circle', { cx: 540, cy: 0, r: 27, fill: col, 'fill-opacity': 0.22, stroke: col, 'stroke-width': 2.2 }, g);
+      T(g, num, { x: 540, y: 9, size: 26, fill: col, font: MATH, weight: 800, anchor: 'middle' });
+      T(g, txt, { x: 485, y: 9, size: 25, fill: COL.chalk, weight: 700, anchor: 'end' });
+    });
+  }],
+
+  /* التقييم الختامي (توزيع متوازن: 2, 0, 3, 1, 2, 0 + خلط عشوائي) */
+  ['final1', 'تقييم الدرس الثاني', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      {
+        id: 'c2-f1',
+        prompt: ['ما ناتج \u2066[−2, 3] ∩ [1, 5]\u2069؟'],
+        build: choice([['\u2066[−2, 5]\u2069'], ['\u2066[−2, 1[\u2069'], ['\u2066[1, 3]\u2069'], ['\u2066∅\u2069']], 2,
+          'صحيح! المنطقة المشتركة بين الفترتين هي \u2066[1, 3]\u2069.',
+          ['هذا هو الاتحاد وليس التقاطع.', 'هذا هو الفرق \u2066X − Y\u2069.', null, 'الفترتان متداخلتان بين 1 و 3.']),
+      },
+      {
+        id: 'c2-f2',
+        prompt: ['أي مما يلي يمثّل جميع الأعداد الحقيقية الأكبر من أو تساوي 4؟'],
+        build: choice([['\u2066[4, ∞[\u2069'], ['\u2066]4, ∞[\u2069'], ['\u2066[4, ∞]\u2069'], ['\u2066]−∞, 4]\u2069']], 0,
+          'ممتاز! مغلقة عند 4 ومفتوحة عند \u2066∞\u2069.',
+          [null, 'المتباينة فيها مساواة (≥) فالقوس عند 4 مغلق.', 'قوس اللانهاية مفتوح دائماً!', 'هذه للأعداد الأقل من أو تساوي 4.']),
+      },
+      {
+        id: 'c2-f3',
+        prompt: ['ما ناتج \u2066[−3, 4] − [1, 6]\u2069؟'],
+        build: choice([['\u2066[−3, 1]\u2069'], ['\u2066]1, 4]\u2069'], ['\u2066[−3, 6]\u2069'], ['\u2066[−3, 1[\u2069']], 3,
+          'رائع! لأن 1 ينتمي للفترة الثانية فقد حُذف وانفتح قوسه.',
+          ['العدد 1 محذوف لأنه موجود في الثانية.', 'هذا هو التقاطع وليس الفرق.', 'هذا هو الاتحاد.', null]),
+      },
+      {
+        id: 'c2-f4',
+        prompt: ['ما مكملة الفترة \u2066[2, 5]\u2069 في \u2066R\u2069؟'],
+        build: choice([['\u2066]2, 5[\u2069'], ['\u2066R − [2, 5]\u2069'], ['\u2066[−2, −5]\u2069'], ['\u2066[2, 5]\u2069']], 1,
+          'صحيح! مكملة أي فترة هي \u2066R\u2069 ناقص تلك الفترة.',
+          ['هذا داخل الفترة وليس خارجها.', null, 'المكملة ليست عكس الإشارة.', 'هذا نفس الفترة الأصلية.']),
+      },
+      {
+        id: 'c2-f5',
+        prompt: ['ما ناتج \u2066[−5, −2] ∪ [−2, 3]\u2069؟'],
+        build: choice([['\u2066{−2}\u2069'], ['\u2066∅\u2069'], ['\u2066[−5, 3]\u2069'], ['\u2066]−5, 3[\u2069']], 2,
+          'ممتاز! تتصل الفترتان عند −2 لتكوّنا فترة واحدة \u2066[−5, 3]\u2069.',
+          ['هذا هو التقاطع وليس الاتحاد.', 'بل تشتركان في −2 وتتحدان.', null, 'الطرفان −5 و 3 مغلقان.']),
+      },
+      {
+        id: 'c2-f6',
+        prompt: ['ما ناتج \u2066]−2, 4[ − [−2, 4]\u2069؟'],
+        build: choice([['\u2066∅\u2069'], ['\u2066{−2, 4}\u2069'], ['\u2066[−2, 4]\u2069'], ['\u2066]−2, 4[\u2069']], 0,
+          'رائع! لأن الفترة المفتوحة جزء كامل من المغلقة فلا يتبقى أي عنصر.',
+          [null, 'هذا عكس الطرح \u2066[−2, 4] − ]−2, 4[\u2069!', 'لا يبقى شيء بعد حذف الكل.', 'تم حذف كل عناصرها.']),
+      },
+    ], done, 'تقييم الدرس الثاني'),
+  }],
+
+  ['finish', 'نهاية الدرس', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+if (window.VOICE_PICK) window.VOICE_PICK.apply(CHAPTER);
+boot();
+</script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-book-slug="math-prep2-t1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدرس الثاني عشر: تطبيقات التوازي</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101726'/%3E%3Cpath d='M12 36l8 12 12-30h20' fill='none' stroke='%2338bdf8' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ctext x='41' y='48' fill='%23f59e0b' font-size='22' font-family='serif' font-weight='bold'%3E%CF%80%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/voice-picker.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/math.js"></script>
+<script src="../lib/study-kit.js"></script>
+<script src="../lib/student-card.js"></script>
+<script src="../lib/noor-bridge.js"></script>
+<script src="audio/ar/timings.js"></script>
+<script>window.TIMINGS_AR = window.TIMINGS;</script>
+<script src="audio/ar-m/timings.js"></script>
+<script>window.TIMINGS_ARM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'ar-m') ? window.TIMINGS_ARM : window.TIMINGS_AR;</script>
+<script>
+'use strict';
+const CHAPTER = { number: 12, title: 'تطبيقات التوازي', minutes: 7, language: 'ar', next: '../ch13/' };
+const MC = { a: '#38bdf8', b: '#f59e0b', res: '#34d399', geo: '#a78bfa', bad: '#fb7185' };
+
+const ch_tx = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'middle', weight = 700, dur = 0.5 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
+  if (t0 !== null) show(e, t0, dur);
+  return e;
+};
+const ch_card = (p, x, y, w, h, strokeCol, t0, { fill = '#141f33', rx = 20, sw = 2.6 } = {}) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx, fill, stroke: strokeCol, 'stroke-width': sw }, g);
+  if (t0 !== null) show(g, t0, 0.45);
+  return g;
+};
+const ch_pill = (p, label, x, y, w, col, t0, size = 20) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -19, width: w, height: 38, rx: 19, fill: col, 'fill-opacity': 0.18, stroke: col, 'stroke-width': 2 }, g);
+  T(g, label, { x: 0, y: 7, size, fill: col, weight: 800, anchor: 'middle' });
+  if (t0 !== null) show(g, t0, 0.4);
+  return g;
+};
+const ch_examCard = (p, x, y, w, h, tag, q, a, col, t0) => {
+  const g = ch_card(p, x, y, w, h, col, t0);
+  mk('rect', { x: w / 2 - 170, y: -h / 2 + 16, width: 150, height: 32, rx: 16, fill: col, 'fill-opacity': 0.2, stroke: col, 'stroke-width': 1.6 }, g);
+  T(g, tag, { x: w / 2 - 95, y: -h / 2 + 39, size: 18, fill: col, weight: 800, anchor: 'middle' });
+  T(g, q, { x: w / 2 - 24, y: -h / 2 + 90, size: 25, fill: COL.chalk, weight: 700, anchor: 'end' });
+  T(g, a, { x: w / 2 - 24, y: -h / 2 + 138, size: 22, fill: COL.dim, weight: 600, anchor: 'end' });
+  return g;
+};
+
+BOOK_STUDY.configure({
+  slug: 'math-prep2-t1',
+  labTag: '🧪 مختبر التوازي والمنتصفات',
+  tabLabels: { terms: 'المفاهيم', laws: 'النظريات والنتائج', comparisons: 'علاقات سريعة', why: 'أفكار الامتحان' },
+});
+
+BOOK_STUDY.register({
+  title: 'ملخص وقواعد الدرس الثاني عشر: تطبيقات التوازي',
+  subtitle: 'الوحدة الثالثة: الهندسة — مرجع سريع للمراجعة والطباعة',
+  terms: [
+    ['القطعة بين منتصفي ضلعين', 'Midsegment', 'قطعة مستقيمة تصل بين منتصفي ضلعين في مثلث.'],
+    ['مثلث المنتصفات', 'Midpoint Triangle', 'مثلث رؤوسه منتصفات أضلاع المثلث الأصلي ومحيطه نصف المحيط الأصلي.'],
+  ],
+  laws: [
+    ['نظرية القطعة الواصلة', 'DE ∥ BC   و   DE = ½ BC', 'حيث D منتصف AB و E منتصف AC.'],
+    ['محيط مثلث المنتصفات', 'محيط ΔDEF = ½ محيط ΔABC', 'كل ضلع فيه نصف الضلع الموازي له.'],
+    ['الموازي من منتصف ضلع', 'ينصّف الضلع الثالث', 'شعاع من منتصف AB يوازي BC يقطع AC في منتصفه.'],
+  ],
+  comparisons: [
+    {
+      title: 'تحويلات سريعة',
+      headers: ['المعطى', 'المطلوب', 'القاعدة'],
+      rows: [
+        ['القاعدة BC = 12', 'القطعة DE', '12 ÷ 2 = 6'],
+        ['القطعة GH = 3x', 'القاعدة BC = 12', '3x = 6 ⇒ x = 2'],
+        ['محيط الصغير = 15', 'محيط الكبير', '15 × 2 = 30'],
+      ],
+    },
+  ],
+  whyList: [
+    ['عارضة منتصف السلم = 0.75 م', 'المسافة على الأرض = 0.75 × 2 = 1.5 م.'],
+    ['إذا كان 3x = ½ × 12', 'إذن 3x = 6 ⇒ x = 2 سم.'],
+    ['مساحة مثلث المنتصفات', 'تساوي ¼ مساحة المثلث الأصلي!'],
+    ['لا تنسَ شرط التوازي', 'نحتاج منتصفين معاً أو منتصف + توازي.'],
+  ],
+});
+
+const ch_lab = { base: 12, g: null };
+function ch_renderLab(s) {
+  const g = ch_lab.g;
+  if (!g) return;
+  g.replaceChildren();
+  const base = Number(s.base), mid = base / 2;
+  const box = ch_card(g, 800, 355, 1140, 320, MC.res, null);
+  T(box, `القاعدة BC = ${base} سم   ⇒   القطعة الوسطى DE = ½ BC = ${mid} سم`, { x: 0, y: -110, size: 28, fill: MC.res, anchor: 'middle' });
+  mk('polygon', { points: '0,-80 -210,110 210,110', fill: MC.a, 'fill-opacity': 0.12, stroke: COL.chalk, 'stroke-width': 3 }, box);
+  mk('line', { x1: -105, y1: 15, x2: 105, y2: 15, stroke: MC.b, 'stroke-width': 5 }, box);
+  mk('circle', { cx: -105, cy: 15, r: 7, fill: MC.b }, box);
+  mk('circle', { cx: 105, cy: 15, r: 7, fill: MC.b }, box);
+  T(box, `DE = ${mid}`, { x: 0, y: 2, size: 24, fill: MC.b, font: MATH, anchor: 'middle' });
+  T(box, `BC = ${base}`, { x: 0, y: 140, size: 26, fill: MC.a, font: MATH, anchor: 'middle' });
+}
+
+const BEATS = [
+  ['intro', 'تطبيقات التوازي', (m) => {
+    const p = panel(0);
+    ch_pill(p, 'الوحدة الثالثة · الدرس 3-3', 800, 225, 290, MC.a, 0.1, 21);
+    ch_tx(p, 'تطبيقات التوازي', 800, 345, 0.2, { size: 70, fill: COL.chalk, weight: 800 });
+    ch_tx(p, 'Parallel Lines & Triangle Midsegment Theorem', 800, 418, 0.35, { size: 28, fill: MC.b });
+    ch_tx(p, 'الأجزاء المتساوية · القطعة الواصلة بين المنتصفين', 800, 505, m('sub'), { size: 28, fill: COL.dim, weight: 600 });
+  }],
+
+  ['hook', 'عارضة السلم', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'مسألة السلم: عارضة المنتصف = 0.75 م', 800, 108, 0.1, { size: 36, fill: MC.a });
+    const g = ch_card(p, 800, 370, 980, 280, MC.a, 0.25);
+    T(g, 'العارضة عند منتصفي جانبي السلم توازي الأرض', { x: 0, y: -42, size: 32, fill: COL.chalk, anchor: 'middle' });
+    show(ch_pill(g, 'المسافة على الأرض = 2 × 0.75 = 1.5 م', 0, 54, 520, MC.res, null, 25), m('hit'), 0.45);
+  }],
+
+  ['parallel', 'الأجزاء المتساوية', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'نظرية المستقيمات المتوازية والقواطع', 800, 96, 0.1, { size: 36, fill: MC.a });
+    ch_examCard(p, 800, 345, 1140, 240, 'النتيجة', 'مستقيمات متوازية تقطع أجزاء متساوية على قاطع', 'فإنها تقطع أجزاء متساوية على أي قاطع آخر!', MC.res, m('p1'));
+  }],
+
+  ['midsegment', 'القطعة بين منتصفي ضلعين', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'القطعة المستقيمة بين منتصفي ضلعين في مثلث', 800, 96, 0.1, { size: 36, fill: MC.b });
+    ch_examCard(p, 800, 245, 1120, 140, 'الاتجاه', 'DE ∥ BC', 'توازي الضلع الثالث', MC.a, m('m1'));
+    ch_examCard(p, 800, 412, 1120, 140, 'الطول', 'DE = ½ BC', 'تساوي نصف طول الضلع الثالث', MC.b, m('m2'));
+    ch_examCard(p, 800, 579, 1120, 140, 'المحيط', 'محيط مثلث المنتصفات = ½ محيط المثلث الكبير', 'ومساحته = ¼ المساحة الأصلية', MC.res, m('m3'));
+  }],
+
+  ['q1', 'تحقق سريع: طول القطعة الوسطى', () => {
+    const p = panel(0);
+    ch_tx(p, 'اختبار سريع — طول القطعة بين المنتصفين', 800, 150, 0.1, { size: 38, fill: MC.b });
+    const g = ch_card(p, 800, 320, 580, 175, MC.b, 0.2);
+    T(g, 'القاعدة BC = 12 سم', { x: 0, y: 12, size: 42, fill: COL.chalk, anchor: 'middle' });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'c12-q1',
+      prompt: ['إذا كان طول الضلع \u2066BC = 12 سم\u2069، فما طول القطعة الواصلة بين منتصفي الضلعين الآخرين؟'],
+      build: choice([['\u206624 سم\u2069'], ['\u20664 سم\u2069'], ['\u20666 سم\u2069'], ['\u20663 سم\u2069']], 2,
+        'ممتاز! القطعة تساوي نصف القاعدة: \u206612 ÷ 2 = 6 سم\u2069.',
+        ['لا تضرب في 2!', '12 ÷ 2 = 6 وليس 4.', null, '12 ÷ 4 = 3 وليس نصف 12.']),
+    }], done, 'اختبار سريع'),
+  }],
+
+  ['converse', 'الموازي من منتصف ضلع', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'عكس النظرية (من منتصف + توازي)', 800, 108, 0.1, { size: 38, fill: MC.geo });
+    const g = ch_card(p, 800, 360, 1080, 260, MC.geo, m('c1'));
+    T(g, 'الشعاع المرسوم من منتصف ضلع في مثلث موازياً ضلعاً ثانياً', { x: 0, y: -35, size: 32, fill: COL.chalk, anchor: 'middle' });
+    T(g, 'ينصّف الضلع الثالث!', { x: 0, y: 50, size: 46, fill: MC.res, weight: 800, anchor: 'middle' });
+  }],
+
+  ['q2', 'تحقق سريع: مطابقة', () => {
+    const p = panel(0);
+    ch_tx(p, 'طابق كل معطى هندسي بنتيجته', 800, 125, 0.1, { size: 38, fill: MC.res });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'c12-q2',
+      prompt: ['طابق المعطى بالنتيجة الصحيحة:'],
+      build: grid(
+        [{ key: 'a', label: '6 سم' }, { key: 'b', label: '20 سم' }, { key: 'c', label: '2' }],
+        [
+          { parts: ['\u2066BC = 12 ⇒ DE = ?\u2069'], ans: ['a'], why: 'نصف 12 يساوي 6.' },
+          { parts: ['محيط المنتصفات = 10 ⇒ محيط الكبير؟'], ans: ['b'], why: 'ضعف 10 يساوي 20.' },
+          { parts: ['\u20663x = ½ × 12 ⇒ x = ?\u2069'], ans: ['c'], why: '3x = 6 ⇒ x = 2.' },
+        ],
+        'ممتاز! إتقان رائع.'
+      ),
+    }], done, 'تحدي سريع'),
+  }],
+
+  ['why_apply', 'أفخاخ الامتحان', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'أشهر 4 أفخاخ في تطبيقات التوازي', 800, 88, 0.1, { size: 36, fill: MC.b });
+    ch_examCard(p, 1150, 275, 620, 185, 'فخ 1', 'من الكبير للصغير ÷ 2', 'DE = ½ BC.', MC.a, m('t1'));
+    ch_examCard(p, 450,  275, 620, 185, 'فخ 2', 'من الصغير للكبير × 2', 'BC = 2 DE.', MC.b, m('t2'));
+    ch_examCard(p, 1150, 505, 620, 185, 'فخ 3', 'المحيط ≠ المساحة', 'المحيط ½ بينما المساحة ¼!', MC.bad, m('t3'));
+    ch_examCard(p, 450,  505, 620, 185, 'شرط', 'تحقق من المنتصفين', 'أو منتصف + علامة توازي.', MC.res, m('t4'));
+  }],
+
+  ['lab', 'مختبر التوازي والمنتصفات', () => {
+    const p = panel(0);
+    ch_tx(p, 'مختبر القطعة الواصلة بين منتصفي ضلعين', 800, 82, 0.1, { size: 34, fill: MC.res });
+    ch_lab.g = G(p);
+    ch_renderLab(ch_lab);
+  }, {
+    ask: BOOK_STUDY.labAsk({
+      title: 'مختبر القطعة الوسطى',
+      prompt: 'حرّك طول القاعدة BC وشاهد تغيّر القطعة الوسطى DE.',
+      initial: { base: 12 },
+      controls: [{ type: 'range', key: 'base', label: 'طول القاعدة BC:', min: 4, max: 24, step: 2, unit: ' سم' }],
+      readout: s => `\u2066DE = ${Number(s.base) / 2} سم\u2069  (نصف القاعدة)`,
+      onChange: s => { ch_lab.base = s.base; ch_renderLab(ch_lab); },
+      onLock: () => { ch_lab.g = null; },
+    }),
+  }],
+
+  ['wrap', 'ملخص الدرس', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'أهم 4 قواعد في الدرس الثاني عشر', 800, 92, 0.1, { size: 36, fill: MC.res });
+    [
+      ['w1', '1', 'المستقيمات المتوازية تقسم أي قاطع بأجزاء متساوية', MC.a, 215],
+      ['w2', '2', 'القطعة بين منتصفي ضلعين: DE ∥ BC و DE = ½ BC', MC.b, 345],
+      ['w3', '3', 'محيط مثلث المنتصفات = ½ المحيط الكبير', MC.res, 475],
+      ['w4', '4', 'الموازي من منتصف ضلع ينصّف الضلع الثالث', MC.geo, 605],
+    ].forEach(([k, num, txt, col, y]) => {
+      const g = ch_card(p, 800, y, 1220, 98, col, m(k));
+      mk('circle', { cx: 540, cy: 0, r: 27, fill: col, 'fill-opacity': 0.22, stroke: col, 'stroke-width': 2.2 }, g);
+      T(g, num, { x: 540, y: 9, size: 26, fill: col, font: MATH, weight: 800, anchor: 'middle' });
+      T(g, txt, { x: 485, y: 9, size: 25, fill: COL.chalk, weight: 700, anchor: 'end' });
+    });
+  }],
+
+  /* التقييم الختامي (توزيع متوازن: 3, 1, 0, 2, 3, 1 + خلط عشوائي) */
+  ['final1', 'تقييم الدرس الثاني عشر', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      { id: 'c12-f1', prompt: ['إذا كان محيط مثلث المنتصفات \u206615 سم\u2069 فإن محيط المثلث الأصلي:'],
+        build: choice([['\u20667.5 سم\u2069'], ['\u206660 سم\u2069'], ['\u206645 سم\u2069'], ['\u206630 سم\u2069']], 3,
+          'صحيح! محيط الكبير ضعف محيط الصغير: \u206615 × 2 = 30 سم\u2069.', ['قسمت بدل الضرب!', 'المساحة ×4 أما المحيط ×2.', 'ليس ×3.', null]) },
+      { id: 'c12-f2', prompt: ['في \u2066ΔABC\u2069: \u2066G, H\u2069 منتصفا \u2066AB, AC\u2069 و \u2066BC = 12 سم\u2069 و \u2066GH = 3x\u2069، فما قيمة \u2066x\u2069؟'],
+        build: choice([['\u20664\u2069'], ['\u20662\u2069'], ['\u20666\u2069'], ['\u20663\u2069']], 1,
+          'ممتاز! \u2066GH = 6 ⇒ 3x = 6 ⇒ x = 2\u2069.', ['نسيت القسمة على 2 للوصول لـ 6.', null, '6 قيمة GH وليست x.', 'تحقق: 3×3 = 9 ≠ 6.']) },
+      { id: 'c12-f3', prompt: ['القطعة المستقيمة الواصلة بين منتصفي ضلعين في مثلث …… الضلع الثالث:'],
+        build: choice([['توازي'], ['تعامد'], ['تساوي ضعف'], ['تقاطع']], 0,
+          'رائع! توازي الضلع الثالث وتساوي نصفه.', [null, 'ليس بالضرورة تعامداً.', 'تساوي نصفه لا ضعفه.', 'المتوازيتان لا تتقاطعان.']) },
+      { id: 'c12-f4', prompt: ['مساحة مثلث المنتصفات بالنسبة لمساحة المثلث الأصلي تساوي:'],
+        build: choice([['النصف (½)'], ['الضعف (2)'], ['الربع (¼)'], ['الثلث (⅓)']], 2,
+          'ممتاز! المساحة تتناسب مع مربع النسبة: \u2066(½)² = ¼\u2069.', ['المحيط هو النصف!', 'ليست أكبر من الأصل.', null, 'ليس الثلث.']) },
+      { id: 'c12-f5', prompt: ['إذا كان \u2066DE = 4.5 سم\u2069 قطعة واصلة بين منتصفي ضلعين، فطول القاعدة المقابلة:'],
+        build: choice([['\u20662.25 سم\u2069'], ['\u20664.5 سم\u2069'], ['\u206613.5 سم\u2069'], ['\u20669 سم\u2069']], 3,
+          'صحيح! \u20664.5 × 2 = 9 سم\u2069.', ['قسمت بدل الضرب.', 'نضرب في 2.', 'ضربت في 3.', null]) },
+      { id: 'c12-f6', prompt: ['الشعاع من منتصف ضلع في مثلث موازياً ضلعاً ثانياً:'],
+        build: choice([['يعامد الثالث'], ['ينصّف الثالث'], ['يوازي الثالث'], ['يساوي الثالث']], 1,
+          'ممتاز! ينصّف الضلع الثالث.', ['ليس شرطاً.', null, 'الموازي يقطع الثالث.', 'ليس شرطاً.']) },
+    ], done, 'تقييم الدرس الثاني عشر'),
+  }],
+
+  ['finish', 'نهاية الدرس', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+if (window.VOICE_PICK) window.VOICE_PICK.apply(CHAPTER);
+boot();
+</script>
+</body>
+</html>

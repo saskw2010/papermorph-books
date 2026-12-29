@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-book-slug="math-prep2-t1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدرس الحادي عشر: نظرية فيثاغورس وعكسها</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101726'/%3E%3Cpath d='M12 36l8 12 12-30h20' fill='none' stroke='%2338bdf8' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ctext x='41' y='48' fill='%23f59e0b' font-size='22' font-family='serif' font-weight='bold'%3E%CF%80%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/voice-picker.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/math.js"></script>
+<script src="../lib/study-kit.js"></script>
+<script src="../lib/student-card.js"></script>
+<script src="../lib/noor-bridge.js"></script>
+<script src="audio/ar/timings.js"></script>
+<script>window.TIMINGS_AR = window.TIMINGS;</script>
+<script src="audio/ar-m/timings.js"></script>
+<script>window.TIMINGS_ARM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'ar-m') ? window.TIMINGS_ARM : window.TIMINGS_AR;</script>
+<script>
+'use strict';
+const CHAPTER = { number: 11, title: 'نظرية فيثاغورس وعكسها', minutes: 9, language: 'ar', next: '../ch12/' };
+const MC = { a: '#38bdf8', b: '#f59e0b', res: '#34d399', geo: '#a78bfa', bad: '#fb7185' };
+
+const ch_tx = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'middle', weight = 700, dur = 0.5 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
+  if (t0 !== null) show(e, t0, dur);
+  return e;
+};
+const ch_card = (p, x, y, w, h, strokeCol, t0, { fill = '#141f33', rx = 20, sw = 2.6 } = {}) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx, fill, stroke: strokeCol, 'stroke-width': sw }, g);
+  if (t0 !== null) show(g, t0, 0.45);
+  return g;
+};
+const ch_pill = (p, label, x, y, w, col, t0, size = 20) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -19, width: w, height: 38, rx: 19, fill: col, 'fill-opacity': 0.18, stroke: col, 'stroke-width': 2 }, g);
+  T(g, label, { x: 0, y: 7, size, fill: col, weight: 800, anchor: 'middle' });
+  if (t0 !== null) show(g, t0, 0.4);
+  return g;
+};
+const ch_examCard = (p, x, y, w, h, tag, q, a, col, t0) => {
+  const g = ch_card(p, x, y, w, h, col, t0);
+  mk('rect', { x: w / 2 - 170, y: -h / 2 + 16, width: 150, height: 32, rx: 16, fill: col, 'fill-opacity': 0.2, stroke: col, 'stroke-width': 1.6 }, g);
+  T(g, tag, { x: w / 2 - 95, y: -h / 2 + 39, size: 18, fill: col, weight: 800, anchor: 'middle' });
+  T(g, q, { x: w / 2 - 24, y: -h / 2 + 90, size: 25, fill: COL.chalk, weight: 700, anchor: 'end' });
+  T(g, a, { x: w / 2 - 24, y: -h / 2 + 138, size: 22, fill: COL.dim, weight: 600, anchor: 'end' });
+  return g;
+};
+
+BOOK_STUDY.configure({
+  slug: 'math-prep2-t1',
+  labTag: '🧪 مختبر فيثاغورس',
+  tabLabels: { terms: 'المفاهيم', laws: 'القوانين والثلاثيات', comparisons: 'تصنيف المثلث', why: 'أفكار الامتحان' },
+});
+
+BOOK_STUDY.register({
+  title: 'ملخص وقواعد الدرس الحادي عشر: نظرية فيثاغورس وعكسها',
+  subtitle: 'الوحدة الثالثة: الهندسة — مرجع سريع للمراجعة والطباعة',
+  terms: [
+    ['الوتر', 'Hypotenuse', 'أطول ضلع في المثلث القائم، وهو المقابل للزاوية القائمة 90°.'],
+    ['ثلاثية فيثاغورس', 'Pythagorean Triple', 'ثلاثة أعداد صحيحة موجبة تحقق c² = a² + b² مثل (3,4,5) و (5,12,13).'],
+  ],
+  laws: [
+    ['إيجاد الوتر', 'c = √(a² + b²)', 'جمع المربعات تحت الجذر.'],
+    ['إيجاد ضلع القائمة', 'a = √(c² − b²)', 'طرح مربع الضلع من مربع الوتر.'],
+    ['تصنيف المثلث', 'c² = a²+b² (قائم) | c² < a²+b² (حاد) | c² > a²+b² (منفرج)', 'حيث c هو أطول ضلع في المثلث.'],
+  ],
+  comparisons: [
+    {
+      title: 'الثلاثيات الشهيرة',
+      headers: ['الثلاثية الأساسية', 'مثال مضاعف', 'التحقق'],
+      rows: [
+        ['3 , 4 , 5', '6 , 8 , 10', '9 + 16 = 25'],
+        ['5 , 12 , 13', '10 , 24 , 26', '25 + 144 = 169'],
+        ['7 , 24 , 25', '—', '49 + 576 = 625'],
+        ['8 , 15 , 17', '—', '64 + 225 = 289'],
+      ],
+    },
+  ],
+  whyList: [
+    ['سلم طوله 13 قدماً ويبعد 5 أقدام', 'الارتفاع = √(13² − 5²) = √144 = 12 قدماً.'],
+    ['متى نجمع ومتى نطرح؟', 'للوتر نجمع (a²+b²)، ولضلع القائمة نطرح (c²−b²).'],
+    ['تصنيف مثلث (6, 7, 10)', '10² = 100 > 36 + 49 = 85 ⇒ منفرج الزاوية!'],
+    ['لا تنسَ متباينة المثلث', 'مجموع أصغر ضلعين يجب أن يكون أكبر من الثالث.'],
+  ],
+});
+
+const ch_lab = { a: 3, b: 4, c: 5, g: null };
+function ch_classify(a, b, c) {
+  const arr = [a, b, c].sort((x, y) => x - y);
+  const s1 = arr[0], s2 = arr[1], big = arr[2];
+  if (s1 + s2 <= big) return { verdict: 'لا يصلح مثلثاً (مجموع الأصغرين ≤ الأكبر)', col: MC.bad, cmp: '—' };
+  const lhs = big * big, rhs = s1 * s1 + s2 * s2;
+  if (lhs === rhs) return { verdict: 'مثلث قائم الزاوية (90°)', col: MC.res, cmp: `${lhs} = ${rhs}` };
+  if (lhs < rhs) return { verdict: 'مثلث حاد الزوايا', col: MC.a, cmp: `${lhs} < ${rhs}` };
+  return { verdict: 'مثلث منفرج الزاوية', col: MC.b, cmp: `${lhs} > ${rhs}` };
+}
+function ch_renderLab(s) {
+  const g = ch_lab.g;
+  if (!g) return;
+  g.replaceChildren();
+  const a = Number(s.a), b = Number(s.b), c = Number(s.c);
+  const info = ch_classify(a, b, c);
+  const box = ch_card(g, 800, 355, 1140, 320, info.col, null);
+  T(box, `الأضلاع: (${a} ، ${b} ، ${c})   |   مقارنة المربعات: ${info.cmp}`, { x: 0, y: -104, size: 28, fill: COL.dim, font: MATH, anchor: 'middle' });
+  T(box, info.verdict, { x: 0, y: -14, size: 44, fill: info.col, weight: 800, anchor: 'middle' });
+  // مثلث رمزي
+  const pts = info.verdict.includes('قائم') ? '-110,120 -110,15 80,120' : (info.verdict.includes('منفرج') ? '-140,120 -20,25 140,120' : '-100,120 0,20 100,120');
+  mk('polygon', { points: pts, fill: info.col, 'fill-opacity': 0.16, stroke: info.col, 'stroke-width': 3.5 }, box);
+  if (info.verdict.includes('قائم')) mk('path', { d: 'M-110 100h20v20', fill: 'none', stroke: info.col, 'stroke-width': 2.6 }, box);
+}
+
+const BEATS = [
+  ['intro', 'نظرية فيثاغورس وعكسها', (m) => {
+    const p = panel(0);
+    ch_pill(p, 'الوحدة الثالثة · الدرس 3-2', 800, 225, 290, MC.a, 0.1, 21);
+    ch_tx(p, 'نظرية فيثاغورس وعكسها', 800, 340, 0.2, { size: 62, fill: COL.chalk, weight: 800 });
+    ch_tx(p, 'Pythagorean Theorem:  c² = a² + b²', 800, 412, 0.35, { size: 30, fill: MC.b });
+    ch_tx(p, 'حساب الأضلاع · الثلاثيات الشهيرة · تصنيف المثلث', 800, 505, m('sub'), { size: 28, fill: COL.dim, weight: 600 });
+  }],
+
+  ['hook', 'مسألة السلم والحائط', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'تطبيق: سلم طوله 13 قدماً يستند إلى حائط', 800, 96, 0.1, { size: 36, fill: MC.a });
+    const g = ch_card(p, 800, 370, 980, 310, MC.a, 0.25);
+    mk('polygon', { points: '-140,90 -140,-90 120,90', fill: MC.a, 'fill-opacity': 0.15, stroke: MC.a, 'stroke-width': 3.5 }, g);
+    mk('path', { d: 'M-140 70h20v20', fill: 'none', stroke: MC.b, 'stroke-width': 2.6 }, g);
+    T(g, '13', { x: 18, y: -12, size: 30, fill: MC.b, font: MATH });
+    T(g, '5', { x: -10, y: 124, size: 30, fill: COL.chalk, font: MATH });
+    show(T(g, '√(13²−5²) = 12', { x: -240, y: 6, size: 28, fill: MC.res, font: MATH, anchor: 'middle', o: 0 }), m('hit'), 0.5);
+  }],
+
+  ['theorem', 'قانون فيثاغورس', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'نظرية فيثاغورس في المثلث القائم الزاوية', 800, 96, 0.1, { size: 36, fill: MC.res });
+    ch_examCard(p, 800, 270, 1120, 175, 'إيجاد الوتر (c)', 'c² = a² + b²   ⇒   c = √(a² + b²)', 'نجمع المربعين لأن الوتر هو أطول ضلع', MC.res, m('p1'));
+    ch_examCard(p, 800, 495, 1120, 175, 'إيجاد ضلع قائمة', 'a² = c² − b²   ⇒   a = √(c² − b²)', 'نطرح مربع الضلع من مربع الوتر', MC.b, m('p2'));
+  }],
+
+  ['triples', 'الثلاثيات الشهيرة', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'احفظ أشهر 4 ثلاثيات فيثاغورس', 800, 92, 0.1, { size: 38, fill: MC.b });
+    ch_examCard(p, 1150, 275, 620, 180, 'ثلاثية 1', '( 3 , 4 , 5 )', 'ومضاعفاتها: (6, 8, 10) · (9, 12, 15)', MC.res, m('r1'));
+    ch_examCard(p, 450,  275, 620, 180, 'ثلاثية 2', '( 5 , 12 , 13 )', '25 + 144 = 169', MC.a, m('r2'));
+    ch_examCard(p, 1150, 505, 620, 180, 'ثلاثية 3', '( 7 , 24 , 25 )', '49 + 576 = 625', MC.b, m('r3'));
+    ch_examCard(p, 450,  505, 620, 180, 'ثلاثية 4', '( 8 , 15 , 17 )', '64 + 225 = 289', MC.geo, m('r4'));
+  }],
+
+  ['q1', 'تحقق سريع: إيجاد الوتر', () => {
+    const p = panel(0);
+    ch_tx(p, 'اختبار سريع — ما طول الوتر؟', 800, 150, 0.1, { size: 38, fill: MC.res });
+    const g = ch_card(p, 800, 320, 620, 175, MC.res, 0.2);
+    T(g, 'ضلعا القائمة: 7 سم  و  24 سم', { x: 0, y: 12, size: 36, fill: COL.chalk, anchor: 'middle' });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'c11-q1',
+      prompt: ['مثلث قائم ضلعا قائمته \u20667 سم\u2069 و \u206624 سم\u2069، فما طول وتره؟'],
+      build: choice([['\u206631 سم\u2069'], ['\u206617 سم\u2069'], ['\u206625 سم\u2069'], ['\u206626 سم\u2069']], 2,
+        'ممتاز! \u2066√(7² + 24²) = √(49 + 576) = √625 = 25 سم\u2069.',
+        ['لا نجمع الضلعين مباشرة!', '24 − 7 ليس طول الوتر.', null, 'تحقق من الثلاثية (7, 24, 25).']),
+    }], done, 'اختبار سريع'),
+  }],
+
+  ['converse', 'عكس النظرية وتصنيف المثلث', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'تصنيف المثلث باستخدام أكبر ضلع (c)', 800, 96, 0.1, { size: 36, fill: MC.geo });
+    ch_examCard(p, 800, 240, 1140, 140, 'قائم الزاوية', 'c²  =  a² + b²', 'مثل: (6, 8, 10) ⇒ 100 = 36 + 64', MC.res, m('c1'));
+    ch_examCard(p, 800, 410, 1140, 140, 'حاد الزوايا', 'c²  <  a² + b²', 'مثل: (5, 6, 7) ⇒ 49 < 25 + 36 = 61', MC.a, m('c2'));
+    ch_examCard(p, 800, 580, 1140, 140, 'منفرج الزاوية', 'c²  >  a² + b²', 'مثل: (6, 7, 10) ⇒ 100 > 36 + 49 = 85', MC.b, m('c3'));
+  }],
+
+  ['q2', 'تحقق سريع: تصنيف المثلث', () => {
+    const p = panel(0);
+    ch_tx(p, 'صنّف كل مثلث حسب أطوال أضلاعه', 800, 125, 0.1, { size: 38, fill: MC.b });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'c11-q2',
+      prompt: ['صنّف كل مثلث من أضلاعه الثلاثة:'],
+      build: grid(
+        [{ key: 'r', label: 'قائم' }, { key: 'a', label: 'حاد' }, { key: 'o', label: 'منفرج' }],
+        [
+          { parts: ['\u2066(6, 8, 10)\u2069'], ans: ['r'], why: '100 = 36 + 64.' },
+          { parts: ['\u2066(5, 6, 7)\u2069'], ans: ['a'], why: '49 < 25 + 36.' },
+          { parts: ['\u2066(4, 5, 8)\u2069'], ans: ['o'], why: '64 > 16 + 25.' },
+        ],
+        'رائع! أتقنت عكس فيثاغورس.'
+      ),
+    }], done, 'تحدي سريع'),
+  }],
+
+  ['why_apply', 'أفخاخ الامتحان', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'أشهر 4 أفخاخ في فيثاغورس وعكسها', 800, 88, 0.1, { size: 36, fill: MC.b });
+    ch_examCard(p, 1150, 275, 620, 185, 'فخ 1', 'الوتر هو أطول ضلع', 'ويقابل الزاوية القائمة 90°.', MC.a, m('t1'));
+    ch_examCard(p, 450,  275, 620, 185, 'فخ 2', 'لضلع القائمة نطرح', 'لا تجمع عند حساب ضلع القائمة!', MC.bad, m('t2'));
+    ch_examCard(p, 1150, 505, 620, 185, 'فخ 3', 'في التصنيف نختبر أكبر ضلع', 'قارن مربعه بمجموع مربعي الآخرين.', MC.b, m('t3'));
+    ch_examCard(p, 450,  505, 620, 185, 'تأكد', 'متباينة المثلث أولاً', 'مجموع أصغر ضلعين > الضلع الثالث.', MC.res, m('t4'));
+  }],
+
+  ['lab', 'مختبر فيثاغورس', () => {
+    const p = panel(0);
+    ch_tx(p, 'مختبر فيثاغورس وتصنيف المثلث', 800, 82, 0.1, { size: 34, fill: MC.res });
+    ch_lab.g = G(p);
+    ch_renderLab(ch_lab);
+  }, {
+    ask: BOOK_STUDY.labAsk({
+      title: 'مختبر فيثاغورس وتصنيف المثلث',
+      prompt: 'حرّك أطوال الأضلاع a, b, c لترى نوع المثلث فوراً.',
+      initial: { a: 3, b: 4, c: 5 },
+      controls: [
+        { type: 'range', key: 'a', label: 'الضلع a:', min: 2, max: 12, step: 1, unit: '' },
+        { type: 'range', key: 'b', label: 'الضلع b:', min: 2, max: 12, step: 1, unit: '' },
+        { type: 'range', key: 'c', label: 'الضلع c:', min: 2, max: 15, step: 1, unit: '' },
+      ],
+      readout: s => ch_classify(Number(s.a), Number(s.b), Number(s.c)).verdict,
+      onChange: s => { ch_lab.a = s.a; ch_lab.b = s.b; ch_lab.c = s.c; ch_renderLab(ch_lab); },
+      onLock: () => { ch_lab.g = null; },
+    }),
+  }],
+
+  ['wrap', 'ملخص الدرس', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'أهم 4 قواعد في الدرس الحادي عشر', 800, 92, 0.1, { size: 36, fill: MC.res });
+    [
+      ['w1', '1', 'الوتر: c = √(a² + b²)  ·  ضلع القائمة: a = √(c² − b²)', MC.res, 215],
+      ['w2', '2', 'c² = a²+b² قائم · c² < a²+b² حاد · c² > a²+b² منفرج', MC.a, 345],
+      ['w3', '3', 'الثلاثيات: (3,4,5) · (5,12,13) · (7,24,25) · (8,15,17)', MC.b, 475],
+      ['w4', '4', 'تحقق دائماً من متباينة المثلث قبل التصنيف', MC.geo, 605],
+    ].forEach(([k, num, txt, col, y]) => {
+      const g = ch_card(p, 800, y, 1220, 98, col, m(k));
+      mk('circle', { cx: 540, cy: 0, r: 27, fill: col, 'fill-opacity': 0.22, stroke: col, 'stroke-width': 2.2 }, g);
+      T(g, num, { x: 540, y: 9, size: 26, fill: col, font: MATH, weight: 800, anchor: 'middle' });
+      T(g, txt, { x: 485, y: 9, size: 25, fill: COL.chalk, weight: 700, anchor: 'end' });
+    });
+  }],
+
+  /* التقييم الختامي (توزيع متوازن: 2, 0, 3, 1, 2, 0 + خلط عشوائي) */
+  ['final1', 'تقييم الدرس الحادي عشر', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      { id: 'c11-f1', prompt: ['مثلث قائم وتره \u206613 سم\u2069 وأحد ضلعي قائمته \u20665 سم\u2069، فطول الآخر:'],
+        build: choice([['\u20668 سم\u2069'], ['\u206618 سم\u2069'], ['\u206612 سم\u2069'], ['\u206614 سم\u2069']], 2,
+          'صحيح! \u2066√(169 − 25) = √144 = 12 سم\u2069.', ['طرحنا الأعداد مباشرة!', 'جمعنا بدل الطرح!', null, 'تحقق من الثلاثية (5,12,13).']) },
+      { id: 'c11-f2', prompt: ['مثلث أطوال أضلاعه \u20666, 7, 10 سم\u2069 يكون:'],
+        build: choice([['منفرج الزاوية'], ['قائم الزاوية'], ['حاد الزوايا'], ['متساوي الأضلاع']], 0,
+          'ممتاز! \u206610² = 100 > 36 + 49 = 85\u2069.', [null, 'ليس متساوياً (100 ≠ 85).', '100 أكبر من 85 لا أصغر.', 'أضلاعه مختلفة.']) },
+      { id: 'c11-f3', prompt: ['مثلث أطوال أضلاعه \u20668, 15, 17 سم\u2069 يكون:'],
+        build: choice([['حاد الزوايا'], ['منفرج الزاوية'], ['لا يصلح مثلثاً'], ['قائم الزاوية']], 3,
+          'رائع! \u20668² + 15² = 64 + 225 = 289 = 17²\u2069.', ['تحقق من المربعات.', 'تحقق من المربعات.', '8+15 > 17.', null]) },
+      { id: 'c11-f4', prompt: ['طول قطر مستطيل بعداه \u20666 سم\u2069 و \u20668 سم\u2069 يساوي:'],
+        build: choice([['\u206614 سم\u2069'], ['\u206610 سم\u2069'], ['\u20662 سم\u2069'], ['\u206612 سم\u2069']], 1,
+          'ممتاز! القطر وتر مثلث قائم ضلعاه 6 و 8 ⇒ \u206610 سم\u2069.', ['هذا مجموع البعدين.', null, 'ليس الفرق.', 'تحقق من (6,8,10).']) },
+      { id: 'c11-f5', prompt: ['في \u2066ΔABC\u2069 إذا كان \u2066AB² + BC² = AC²\u2069 فإن الزاوية القائمة هي:'],
+        build: choice([['\u2066∠A\u2069'], ['\u2066∠C\u2069'], ['\u2066∠B\u2069'], ['لا توجد']], 2,
+          'صحيح! الوتر هو \u2066AC\u2069 وتقابله الزاوية \u2066∠B\u2069.', ['الوتر AC لا يقابل A.', 'الوتر AC لا يقابل C.', null, 'المثلث قائم عند B.']) },
+      { id: 'c11-f6', prompt: ['أي مجموعة أضلاع تكوّن مثلثاً حاد الزوايا؟'],
+        build: choice([['\u2066(5, 6, 7)\u2069'], ['\u2066(3, 4, 5)\u2069'], ['\u2066(4, 5, 8)\u2069'], ['\u2066(5, 12, 13)\u2069']], 0,
+          'ممتاز! \u206649 < 25 + 36 = 61\u2069.', [null, 'مثلث قائم.', 'مثلث منفرج.', 'مثلث قائم.']) },
+    ], done, 'تقييم الدرس الحادي عشر'),
+  }],
+
+  ['finish', 'نهاية الدرس', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+if (window.VOICE_PICK) window.VOICE_PICK.apply(CHAPTER);
+boot();
+</script>
+</body>
+</html>

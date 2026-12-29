@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-book-slug="math-prep2-t1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدرس الثالث: العمليات على الأعداد الحقيقية</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101726'/%3E%3Cpath d='M12 36l8 12 12-30h20' fill='none' stroke='%2338bdf8' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ctext x='41' y='48' fill='%23f59e0b' font-size='22' font-family='serif' font-weight='bold'%3E%CF%80%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/voice-picker.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/math.js"></script>
+<script src="../lib/study-kit.js"></script>
+<script src="../lib/student-card.js"></script>
+<script src="../lib/noor-bridge.js"></script>
+<script src="audio/ar/timings.js"></script>
+<script>window.TIMINGS_AR = window.TIMINGS;</script>
+<script src="audio/ar-m/timings.js"></script>
+<script>window.TIMINGS_ARM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'ar-m') ? window.TIMINGS_ARM : window.TIMINGS_AR;</script>
+<script>
+'use strict';
+const CHAPTER = { number: 3, title: 'العمليات على الأعداد الحقيقية', minutes: 9, language: 'ar', next: '../ch04/' };
+const MC = { a: '#38bdf8', b: '#f59e0b', res: '#34d399', conj: '#a78bfa', bad: '#fb7185' };
+
+const ch_tx = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'middle', weight = 700, dur = 0.5 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
+  if (t0 !== null) show(e, t0, dur);
+  return e;
+};
+const ch_card = (p, x, y, w, h, strokeCol, t0, { fill = '#141f33', rx = 20, sw = 2.6 } = {}) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx, fill, stroke: strokeCol, 'stroke-width': sw }, g);
+  if (t0 !== null) show(g, t0, 0.45);
+  return g;
+};
+const ch_pill = (p, label, x, y, w, col, t0, size = 20) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -19, width: w, height: 38, rx: 19, fill: col, 'fill-opacity': 0.18, stroke: col, 'stroke-width': 2 }, g);
+  T(g, label, { x: 0, y: 7, size, fill: col, weight: 800, anchor: 'middle' });
+  if (t0 !== null) show(g, t0, 0.4);
+  return g;
+};
+const ch_examCard = (p, x, y, w, h, tag, q, a, col, t0) => {
+  const g = ch_card(p, x, y, w, h, col, t0);
+  mk('rect', { x: w / 2 - 170, y: -h / 2 + 16, width: 150, height: 32, rx: 16, fill: col, 'fill-opacity': 0.2, stroke: col, 'stroke-width': 1.6 }, g);
+  T(g, tag, { x: w / 2 - 95, y: -h / 2 + 39, size: 18, fill: col, weight: 800, anchor: 'middle' });
+  T(g, q, { x: w / 2 - 24, y: -h / 2 + 90, size: 25, fill: COL.chalk, weight: 700, anchor: 'end' });
+  T(g, a, { x: w / 2 - 24, y: -h / 2 + 138, size: 22, fill: COL.dim, weight: 600, anchor: 'end' });
+  return g;
+};
+
+BOOK_STUDY.configure({
+  slug: 'math-prep2-t1',
+  labTag: '🧪 مختبر المترافقات والعمليات',
+  tabLabels: { terms: 'المفاهيم', laws: 'القواعد والقوانين', comparisons: 'مقارنات', why: 'أفكار الامتحان' },
+});
+
+BOOK_STUDY.register({
+  title: 'ملخص وقواعد الدرس الثالث: العمليات على الأعداد الحقيقية',
+  subtitle: 'الوحدة الأولى: الأعداد والعمليات عليها — مرجع سريع للمراجعة والطباعة',
+  terms: [
+    ['المحايد الجمعي', 'Additive Identity', 'العدد 0؛ لأن a + 0 = a دائماً.'],
+    ['المحايد الضربي', 'Multiplicative Identity', 'العدد 1؛ لأن a × 1 = a دائماً.'],
+    ['المعكوس الجمعي', 'Additive Inverse', 'للعدد a هو −a (وللمقدار a − b هو b − a)؛ مجموعهما 0.'],
+    ['المعكوس الضربي', 'Multiplicative Inverse', 'للعدد a ≠ 0 هو 1/a؛ حاصل ضربهما 1. (الصفر بلا معكوس ضربي).'],
+    ['العددان المترافقان', 'Conjugates', '(√a + √b) و (√a − √b)؛ حاصل ضربهما دائماً عدد نسبي (a − b).'],
+    ['إنطاق المقام', 'Rationalizing', 'ضرب البسط والمقام في الجذر أو في المرافق لجعل المقام عدداً صحيحاً.'],
+  ],
+  laws: [
+    ['جمع الجذور المتشابهة', 'm√a ± n√a = (m ± n)√a', 'نجمع أو نطرح المعاملات فقط بشرط تساوي ما تحت الجذر.'],
+    ['ضرب المترافقين', '(√a + √b)(√a − √b) = a − b', 'يختفي الحد الأوسط وتزول الجذور فوراً.'],
+    ['مربع مجموع/فرق حدين', '(√a ± √b)² = a + b ± 2√(ab)', 'لا تنسَ الحد الأوسط ±2√(ab)!'],
+    ['إنطاق مقام مركب', 'c / (√a − √b) = c(√a + √b) / (a − b)', 'نضرب في مرافق المقام بسطاً ومقاماً.'],
+  ],
+  comparisons: [
+    {
+      title: 'مقارنة بين المعكوس الجمعي والمعكوس الضربي',
+      headers: ['الوجه', 'المعكوس الجمعي', 'المعكوس الضربي'],
+      rows: [
+        ['القاعدة للعدد a', '−a', '1 / a  (a ≠ 0)'],
+        ['ناتج العملية', 'a + (−a) = 0 (المحايد الجمعي)', 'a × (1/a) = 1 (المحايد الضربي)'],
+        ['حالة الصفر', 'موجود وهو 0', 'غير موجود!'],
+        ['للعدد √5 − 2', '2 − √5 (نعكس إشارة الكل)', '√5 + 2 (لأن المقام 5−4 = 1)'],
+      ],
+    },
+  ],
+  whyList: [
+    ['هل √2 + √3 = √5؟', 'خطأ شائع جداً! لا يُجمع جذران مختلفان تحت جذر واحد.'],
+    ['ما المعكوس الجمعي لـ √7 + 3؟', '−√7 − 3 (نعكس إشارة الحدين كليهما).'],
+    ['بسّط 6 / √3', 'نضرب البسط والمقام في √3 فنحصل على 6√3 / 3 = 2√3.'],
+    ['ما قيمة (√5 + √2)²؟', '5 + 2√10 + 2 = 7 + 2√10 (وليس 7 فقط!).'],
+  ],
+});
+
+const ch_lab = { mode: 'conj', a: 5, b: 2, g: null };
+function ch_labText(s) {
+  const a = Number(s.a), b = Number(s.b);
+  if (s.mode === 'add') return `${a}√2 + ${b}√2 = ${a + b}√2`;
+  if (s.mode === 'conj') return `(√${a} + √${b})(√${a} − √${b}) = ${a} − ${b} = ${a - b}`;
+  const den = a - b;
+  if (den === 0) return `غير معرّف (المقام ${a} − ${b} = 0)`;
+  return `1 / (√${a} − √${b}) = (√${a} + √${b}) / (${den})`;
+}
+function ch_renderLab(s) {
+  const g = ch_lab.g;
+  if (!g) return;
+  g.replaceChildren();
+  const a = Number(s.a), b = Number(s.b);
+  const box = ch_card(g, 800, 355, 1140, 320, s.mode === 'conj' ? MC.conj : (s.mode === 'add' ? MC.res : MC.b), null);
+  if (s.mode === 'add') {
+    T(box, 'جمع الجذور المتشابهة', { x: 0, y: -102, size: 28, fill: MC.res, anchor: 'middle' });
+    T(box, `${a}√2  +  ${b}√2  =  (${a} + ${b})√2`, { x: 0, y: -18, size: 48, fill: COL.chalk, font: MATH, anchor: 'middle' });
+    T(box, `= ${a + b}√2`, { x: 0, y: 74, size: 58, fill: MC.res, font: MATH, weight: 800, anchor: 'middle' });
+  } else if (s.mode === 'conj') {
+    T(box, 'ضرب العددين المترافقين', { x: 0, y: -102, size: 28, fill: MC.conj, anchor: 'middle' });
+    T(box, `(√${a} + √${b})(√${a} − √${b})`, { x: 0, y: -22, size: 48, fill: COL.chalk, font: MATH, anchor: 'middle' });
+    T(box, `= ${a} − ${b} = ${a - b}`, { x: 0, y: 74, size: 58, fill: MC.conj, font: MATH, weight: 800, anchor: 'middle' });
+  } else {
+    const den = a - b;
+    T(box, 'المعكوس الضربي وإنطاق المقام', { x: 0, y: -102, size: 28, fill: MC.b, anchor: 'middle' });
+    M(box, [F('1', [R(String(a)), ' − ', R(String(b))]), '  ×  ', F([R(String(a)), ' + ', R(String(b))], [R(String(a)), ' + ', R(String(b))])], { x: 0, y: -10, size: 40, fill: COL.chalk, anchor: 'middle' });
+    if (den === 0) {
+      T(box, 'غير معرّف لأن المقام يساوي صفراً!', { x: 0, y: 84, size: 32, fill: MC.bad, weight: 800, anchor: 'middle' });
+    } else {
+      M(box, ['=  ', F([R(String(a)), ' + ', R(String(b))], String(den))], { x: 0, y: 84, size: 46, fill: MC.b, anchor: 'middle' });
+    }
+  }
+}
+
+const BEATS = [
+  ['intro', 'العمليات على الأعداد الحقيقية', (m) => {
+    const p = panel(0);
+    ch_pill(p, 'الوحدة الأولى · الدرس 1-3', 800, 225, 290, MC.a, 0.1, 21);
+    ch_tx(p, 'العمليات على الأعداد الحقيقية', 800, 340, 0.2, { size: 62, fill: COL.chalk, weight: 800 });
+    ch_tx(p, 'Operations & Conjugates on Real Numbers', 800, 412, 0.35, { size: 30, fill: MC.b });
+    ch_tx(p, 'جمع الجذور · الخواص · المترافقات · إنطاق المقام', 800, 505, m('sub'), { size: 28, fill: COL.dim, weight: 600 });
+  }],
+
+  ['like_radicals', 'جمع وطرح الجذور المتشابهة', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'جمع وطرح الجذور المتشابهة', 800, 96, 0.1, { size: 38, fill: MC.res });
+    const g1 = ch_card(p, 800, 270, 980, 175, MC.res, m('r1'));
+    M(g1, ['3', R('2'), '  +  5', R('2'), '  =  (3 + 5)', R('2'), '  =  8', R('2')], { x: 0, y: 12, size: 46, fill: MC.res, anchor: 'middle' });
+    T(g1, 'متشابهان: نجمع المعاملات ونحتفظ بنفس الجذر', { x: 0, y: -48, size: 24, fill: COL.dim, anchor: 'middle' });
+
+    const g2 = ch_card(p, 800, 505, 980, 175, MC.bad, m('r2'));
+    M(g2, [R('2'), '  +  ', R('3'), '  ≠  ', R('5')], { x: 0, y: 14, size: 48, fill: MC.bad, anchor: 'middle' });
+    T(g2, 'فخ مشهور: الجذران مختلفان فلا يُجمعان تحت جذر واحد!', { x: 0, y: -48, size: 24, fill: MC.bad, anchor: 'middle' });
+  }],
+
+  ['props', 'خواص العمليات في R', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'خواص الجمع والضرب في الأعداد الحقيقية (R)', 800, 92, 0.1, { size: 36, fill: MC.a });
+    ch_examCard(p, 1150, 270, 620, 180, 'أساسية', 'الانغلاق · الإبدال · الدمج', 'a + b = b + a  |  a × b = b × a', MC.a, m('p1'));
+    ch_examCard(p, 450,  270, 620, 180, 'المحايد', 'الجمعي = 0  |  الضربي = 1', 'a + 0 = a   |   a × 1 = a', MC.res, m('p2'));
+    ch_examCard(p, 1150, 500, 620, 180, 'المعكوس الجمعي', 'معكوس a هو −a', 'a + (−a) = 0   (معكوس √3−1 هو 1−√3)', MC.b, m('p3'));
+    ch_examCard(p, 450,  500, 620, 180, 'المعكوس الضربي', 'معكوس a هو 1 / a  (a ≠ 0)', 'a × (1/a) = 1   (الصفر بلا معكوس!)', MC.conj, m('p4'));
+  }],
+
+  ['dist', 'خاصية التوزيع', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'خاصية التوزيع وفك الأقواس', 800, 108, 0.1, { size: 38, fill: MC.b });
+    const g = ch_card(p, 800, 380, 1080, 280, MC.b, m('d1') - 0.1);
+    M(g, [R('2'), ' ( ', R('2'), ' + 3 )'], { x: 0, y: -56, size: 54, fill: COL.chalk, anchor: 'middle' });
+    show(M(g, ['=  ', R('2'), '×', R('2'), '  +  3', R('2'), '  =  2 + 3', R('2')], { x: 0, y: 58, size: 46, fill: MC.res, anchor: 'middle', o: 0 }), m('d1') + 0.45, 0.55);
+  }],
+
+  ['q1', 'تحقق سريع: المعكوس الجمعي', () => {
+    const p = panel(0);
+    ch_tx(p, 'اختبار سريع — المعكوس الجمعي', 800, 150, 0.1, { size: 38, fill: MC.b });
+    const g = ch_card(p, 800, 320, 640, 180, MC.b, 0.2);
+    M(g, [R('5'), '  −  2'], { x: 0, y: 12, size: 54, fill: COL.chalk, anchor: 'middle' });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'c3-q1',
+      prompt: ['ما المعكوس الجمعي للعدد \u2066√5 − 2\u2069؟'],
+      build: choice(
+        [['\u2066−√5 − 2\u2069'], ['\u20662 − √5\u2069'], ['\u2066√5 + 2\u2069'], ['\u2066√5 − 2\u2069']], 1,
+          'ممتاز! نعكس إشارة الحدين معاً: \u2066−(√5 − 2) = 2 − √5\u2069 ومجموعهما 0.',
+          ['عكست إشارة √5 فقط ونسيت عكس −2!', null, 'هذا هو المرافق وليس المعكوس الجمعي.', 'هذا نفس العدد.']),
+    }], done, 'اختبار سريع'),
+  }],
+
+  ['conjugates', 'العددان المترافقان', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'العددان المترافقان: سحر إزالة الجذور!', 800, 96, 0.1, { size: 38, fill: MC.conj });
+    const g1 = ch_card(p, 800, 250, 1080, 145, MC.conj, m('c1'));
+    M(g1, ['( ', R('a'), ' + ', R('b'), ' )   و   ( ', R('a'), ' − ', R('b'), ' )'], { x: 0, y: 14, size: 46, fill: COL.chalk, anchor: 'middle' });
+    const g2 = ch_card(p, 800, 425, 1080, 130, MC.res, m('c2'));
+    M(g2, ['( ', R('a'), ' + ', R('b'), ' )( ', R('a'), ' − ', R('b'), ' )  =  a − b'], { x: 0, y: 12, size: 44, fill: MC.res, anchor: 'middle' });
+    const g3 = ch_card(p, 800, 595, 1080, 130, MC.b, m('c3'));
+    M(g3, ['( ', R('5'), ' + ', R('2'), ' )( ', R('5'), ' − ', R('2'), ' )  =  5 − 2  =  3'], { x: 0, y: 12, size: 42, fill: MC.b, anchor: 'middle' });
+  }],
+
+  ['rationalize', 'إنطاق المقام', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'إنطاق المقام (جعله عدداً صحيحاً)', 800, 96, 0.1, { size: 38, fill: MC.a });
+    const g1 = ch_card(p, 800, 285, 1140, 185, MC.a, m('m1'));
+    T(g1, '1) مقام من حد واحد:', { x: 520, y: -42, size: 24, fill: MC.a, anchor: 'end' });
+    M(g1, [F('6', R('3')), '  ×  ', F(R('3'), R('3')), '  =  ', F(['6', R('3')], '3'), '  =  2', R('3')], { x: -40, y: 24, size: 42, fill: COL.chalk, anchor: 'middle' });
+
+    const g2 = ch_card(p, 800, 520, 1140, 200, MC.conj, m('m2'));
+    T(g2, '2) مقام من حدّين (نضرب في المرافق):', { x: 520, y: -50, size: 24, fill: MC.conj, anchor: 'end' });
+    M(g2, [F('4', [R('5'), ' − 1']), ' × ', F([R('5'), ' + 1'], [R('5'), ' + 1']), ' = ', F(['4(', R('5'), ' + 1)'], '4'), ' = ', R('5'), ' + 1'], { x: -20, y: 28, size: 38, fill: MC.res, anchor: 'middle' });
+  }],
+
+  ['q2', 'تحقق سريع: خواص ومترافقات', () => {
+    const p = panel(0);
+    ch_tx(p, 'طابق كل عبارة بالإجابة الصحيحة', 800, 125, 0.1, { size: 38, fill: MC.conj });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'c3-q2',
+      prompt: ['طابق كل عبارة بقيمتها الدقيقة:'],
+      build: grid(
+        [{ key: 'a', label: '0' }, { key: 'b', label: '4' }, { key: 'c', label: '1' }],
+        [
+          { parts: ['\u2066(√7 + √3)(√7 − √3)\u2069'], ans: ['b'], why: '7 − 3 = 4.' },
+          { parts: ['مجموع العدد ومعكوسه الجمعي'], ans: ['a'], why: 'a + (−a) = 0.' },
+          { parts: ['ناتج ضرب العدد في معكوسه الضربي'], ans: ['c'], why: 'a × (1/a) = 1.' },
+        ],
+        'ممتاز! إجابات دقيقة 100%.'
+      ),
+    }], done, 'تحدي سريع'),
+  }],
+
+  ['examples', '4 تطبيقات نموذجية', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'أمثلة امتحان شاملة', 800, 88, 0.1, { size: 36, fill: MC.a });
+    ch_examCard(p, 1150, 275, 620, 185, 'جمع وطرح', '4√3 + 2 − √3 + 5', '= 3√3 + 7', MC.res, m('e1'));
+    ch_examCard(p, 450,  275, 620, 185, 'مترافقان', '(√6 + 2)(√6 − 2)', '= 6 − 4 = 2', MC.conj, m('e2'));
+    ch_examCard(p, 1150, 505, 620, 185, 'مربع كامل', '(√5 + √2)²', '= 5 + 2√10 + 2 = 7 + 2√10', MC.b, m('e3'));
+    ch_examCard(p, 450,  505, 620, 185, 'خواص', 'المحايد الجمعي + المحايد الضربي', '= 0 + 1 = 1', MC.a, m('e4'));
+  }],
+
+  ['why_apply', 'أفخاخ الامتحان', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'أشهر 4 أفخاخ في الدرس الثالث', 800, 88, 0.1, { size: 36, fill: MC.b });
+    ch_examCard(p, 1150, 275, 620, 185, 'فخ 1', '√a + √b ≠ √(a + b)', 'لا تدمج الجذور عند الجمع أو الطرح!', MC.bad, m('t1'));
+    ch_examCard(p, 450,  275, 620, 185, 'فخ 2', 'المعكوس الجمعي لمقدار', 'اعكس إشارة كل الحدود وليس الأول فقط.', MC.b, m('t2'));
+    ch_examCard(p, 1150, 505, 620, 185, 'فخ 3', 'المعكوس الضربي للصفر', 'غير موجود لأن 1/0 غير معرّف.', MC.bad, m('t3'));
+    ch_examCard(p, 450,  505, 620, 185, 'فخ 4', 'المرافق ≠ المعكوس الجمعي', 'المرافق يغيّر الإشارة الوسطى فقط.', MC.conj, m('t4'));
+  }],
+
+  ['lab', 'مختبر العمليات والمترافقات', () => {
+    const p = panel(0);
+    ch_tx(p, 'مختبر العمليات والمترافقات في R', 800, 82, 0.1, { size: 34, fill: MC.conj });
+    ch_lab.g = G(p);
+    ch_renderLab(ch_lab);
+  }, {
+    ask: BOOK_STUDY.labAsk({
+      title: 'مختبر العمليات والمترافقات',
+      prompt: 'اختر العملية وغيّر a و b لمشاهدة التبسيط الدقيق فوراً.',
+      initial: { mode: 'conj', a: 5, b: 2 },
+      controls: [
+        { type: 'pills', key: 'mode', label: 'الوضع:', options: [['add', 'جمع جذور', MC.res], ['conj', 'ضرب المترافقين', MC.conj], ['inv', 'إنطاق المقام', MC.b]] },
+        { type: 'range', key: 'a', label: 'a:', min: 1, max: 12, step: 1, unit: '' },
+        { type: 'range', key: 'b', label: 'b:', min: 1, max: 10, step: 1, unit: '' },
+      ],
+      readout: s => `\u2066${ch_labText(s)}\u2069`,
+      onChange: s => { ch_lab.mode = s.mode; ch_lab.a = s.a; ch_lab.b = s.b; ch_renderLab(ch_lab); },
+      onLock: () => { ch_lab.g = null; },
+    }),
+  }],
+
+  ['wrap', 'ملخص الدرس', (m) => {
+    const p = panel(0);
+    ch_tx(p, 'أهم 4 قواعد في الدرس الثالث', 800, 92, 0.1, { size: 36, fill: MC.res });
+    [
+      ['w1', '1', 'نجمع معاملات الجذور المتشابهة فقط', MC.res, 215],
+      ['w2', '2', 'المحايد الجمعي 0 · المحايد الضربي 1 · الصفر بلا معكوس ضربي', MC.a, 345],
+      ['w3', '3', '(√a + √b)(√a − √b) = a − b (ناتج نسبي بلا جذور)', MC.conj, 475],
+      ['w4', '4', 'لإنطاق المقام نضرب البسط والمقام في الجذر أو المرافق', MC.b, 605],
+    ].forEach(([k, num, txt, col, y]) => {
+      const g = ch_card(p, 800, y, 1220, 98, col, m(k));
+      mk('circle', { cx: 540, cy: 0, r: 27, fill: col, 'fill-opacity': 0.22, stroke: col, 'stroke-width': 2.2 }, g);
+      T(g, num, { x: 540, y: 9, size: 26, fill: col, font: MATH, weight: 800, anchor: 'middle' });
+      T(g, txt, { x: 485, y: 9, size: 25, fill: COL.chalk, weight: 700, anchor: 'end' });
+    });
+  }],
+
+  /* التقييم الختامي (توزيع متوازن: 3, 1, 0, 2, 3, 1 + خلط عشوائي) */
+  ['final1', 'تقييم الدرس الثالث', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      {
+        id: 'c3-f1',
+        prompt: ['ما أبسط صورة للمقدار \u20663√2 + 5√2 − √2\u2069؟'],
+        build: choice([['\u20668√2\u2069'], ['\u20667√6\u2069'], ['\u20666√2\u2069'], ['\u20667√2\u2069']], 3,
+          'صحيح! \u20663 + 5 − 1 = 7\u2069، إذن الناتج \u20667√2\u2069.',
+          ['نسيت طرح المعامل −1 من آخر حد.', 'لا نجمع ما تحت الجذور!', 'خطأ في جمع المعاملات.', null]),
+      },
+      {
+        id: 'c3-f2',
+        prompt: ['ما ناتج ضرب \u2066(√7 + √3)(√7 − √3)\u2069؟'],
+        build: choice([['\u206610\u2069'], ['\u20664\u2069'], ['\u2066√4\u2069'], ['\u20662√7\u2069']], 1,
+          'ممتاز! \u20667 − 3 = 4\u2069.',
+          ['نطرح المربعين لا نجمعهما.', null, 'الجذور تزول تماماً بعد الضرب.', 'هذا ليس حاصل الضرب.']),
+      },
+      {
+        id: 'c3-f3',
+        prompt: ['ما أبسط صورة للكسر \u20666 / √3\u2069؟'],
+        build: choice([['\u20662√3\u2069'], ['\u20663√2\u2069'], ['\u20666√3\u2069'], ['\u20662\u2069']], 0,
+          'رائع! بضرب البسط والمقام في \u2066√3\u2069: \u20666√3 / 3 = 2√3\u2069.',
+          [null, 'بدّلت بين العددين تحت الجذر.', 'نسيت القسمة على المقام 3.', 'أبقِ \u2066√3\u2069 في البسط.']),
+      },
+      {
+        id: 'c3-f4',
+        prompt: ['ما مرافق العدد \u2066√5 − √2\u2069؟'],
+        build: choice([['\u2066√2 − √5\u2069'], ['\u2066−√5 − √2\u2069'], ['\u2066√5 + √2\u2069'], ['\u20661 / (√5 − √2)\u2069']], 2,
+          'ممتاز! المرافق نغيّر فيه الإشارة الوسطى فقط.',
+          ['هذا هو المعكوس الجمعي!', 'عكست إشارة الحد الأول أيضاً.', null, 'هذا هو المعكوس الضربي.']),
+      },
+      {
+        id: 'c3-f5',
+        prompt: ['ما قيمة \u2066(√3 + √2)²\u2069؟'],
+        build: choice([['\u20665\u2069'], ['\u20666\u2069'], ['\u20665 + √6\u2069'], ['\u20665 + 2√6\u2069']], 3,
+          'صحيح! \u20663 + 2 + 2√6 = 5 + 2√6\u2069.',
+          ['نسيت الحد الأوسط \u20662√6\u2069!', 'لا نضرب العددين فقط.', 'الحد الأوسط مضروب في 2.', null]),
+      },
+      {
+        id: 'c3-f6',
+        prompt: ['أي عدد حقيقي ليس له معكوس ضربي؟'],
+        build: choice([['\u20661\u2069'], ['\u20660\u2069'], ['\u2066−1\u2069'], ['\u2066√2\u2069']], 1,
+          'ممتاز! القسمة على صفر غير معرّفة، لذا فالصفر وحده بلا معكوس ضربي.',
+          ['المعكوس الضربي للواحد هو 1.', null, 'المعكوس الضربي لـ −1 هو −1.', 'المعكوس الضربي لـ √2 هو √2 / 2.']),
+      },
+    ], done, 'تقييم الدرس الثالث'),
+  }],
+
+  ['finish', 'نهاية الدرس', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+if (window.VOICE_PICK) window.VOICE_PICK.apply(CHAPTER);
+boot();
+</script>
+</body>
+</html>

@@ -60,23 +60,41 @@ h1, .kicker, .lede, .btn, .chalk span, .top strong, .prog, .meta {
   text-decoration: none; white-space: nowrap; margin-inline-start: 8px;
 }
 .top-shelf:hover { background: rgba(56, 189, 248, .25); }
-.roadmap-note {
+.top-comp {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 12px; border-radius: 999px;
+  background: rgba(245, 158, 11, .14); border: 1.5px solid var(--task); color: #fde68a;
+  font: 700 14px/1.3 "Segoe UI", "Tahoma", "Cairo", system-ui, sans-serif;
+  text-decoration: none; white-space: nowrap; margin-inline-start: 6px;
+}
+.top-comp:hover { background: rgba(245, 158, 11, .25); }
+.top-stick {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 12px; border-radius: 999px;
+  background: rgba(167, 139, 250, .14); border: 1.5px solid #a78bfa; color: #ddd6fe;
+  font: 700 14px/1.3 "Segoe UI", "Tahoma", "Cairo", system-ui, sans-serif;
+  text-decoration: none; white-space: nowrap; margin-inline-start: 6px;
+}
+.top-stick:hover { background: rgba(167, 139, 250, .25); }
+.companion-strip {
   max-width: 960px; margin: 28px auto 48px; padding: 20px 22px;
   background: var(--panel); border: 1.5px solid var(--edge); border-radius: 18px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px;
 }
-.roadmap-note h3 { margin: 0 0 12px; font-size: 19px; color: var(--quiz); }
-.rm-grid {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px;
+.comp-card {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+  background: rgba(11, 17, 29, .62); border: 1.5px solid #2a3c5c; border-radius: 14px;
+  padding: 16px 18px; text-decoration: none; color: var(--chalk);
+  transition: transform .18s, border-color .18s;
 }
-.rm-card {
-  background: rgba(11, 17, 29, .55); border: 1px solid #24344f; border-radius: 12px; padding: 12px 14px;
-}
-.rm-card b { display: block; color: var(--chalk); font-size: 15px; margin-bottom: 6px; }
-.rm-card ul { margin: 0; padding-inline-start: 18px; color: var(--dim); font-size: 13.5px; line-height: 1.75; }
-.rm-tag {
-  display: inline-block; margin-top: 8px; padding: 2px 9px; border-radius: 999px;
-  font-size: 11.5px; font-weight: 700; background: rgba(245, 158, 11, .16); color: #fcd34d;
-}
+.comp-card:hover { transform: translateY(-2px); border-color: var(--quiz); }
+.comp-card.assess:hover { border-color: var(--task); }
+.comp-card.stick:hover { border-color: #a78bfa; }
+.comp-card b { font-size: 18px; display: block; }
+.comp-card p { margin: 0; color: var(--dim); font-size: 14px; line-height: 1.65; }
+.comp-card .comp-cta { font-weight: 800; font-size: 14px; color: var(--quiz); }
+.comp-card.assess .comp-cta { color: #fcd34d; }
+.comp-card.stick .comp-cta { color: #c4b5fd; }
 @media (max-width: 600px) {
   #cover { padding: 36px 18px 48px; }
   #cover h1 { font-size: clamp(32px, 9.5vw, 46px); margin-bottom: 14px; }
@@ -85,12 +103,12 @@ h1, .kicker, .lede, .btn, .chalk span, .top strong, .prog, .meta {
   #contents header.top { padding: 10px 14px; gap: 8px 10px; flex-wrap: wrap; }
   #contents .home { flex: 1 1 auto; min-width: 0; }
   #contents .home strong { font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .top-voice, .top-shelf { margin-inline-start: 0; font-size: 13px; padding: 5px 10px; }
+  .top-voice, .top-shelf, .top-comp, .top-stick { margin-inline-start: 0; font-size: 13px; padding: 5px 10px; }
   #contents .prog { width: 100%; font-size: 13.5px; margin-inline-start: 0; }
   .unit { padding: 20px 12px 0; }
   .unit::before { inset: 0 12px auto; }
   .unit h2 { font-size: 22px; padding-top: 96px; }
-  .roadmap-note { margin: 20px 12px 36px; padding: 16px; }
+  .companion-strip { margin: 20px 12px 36px; padding: 14px; }
 }
 </style>
 </head>
@@ -108,7 +126,9 @@ h1, .kicker, .lede, .btn, .chalk span, .top strong, .prog, .meta {
   <p class="lede">شرح بصري حي بالصوتين (سلمى وحامد)، مختبر خط الأعداد والجذور، ملخص قابل للطباعة، واختبارات بخلط عشوائي ذكي لكل سؤال.</p>
   <div class="acts">
     <a class="btn go" href="#contents" data-t="open">افتح الكتاب<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5 11.5 8 6 13.5 4.6 12.1 8.7 8 4.6 3.9z"/></svg></a>
-    <a class="btn quiet" href="../">← العودة للمكتبة</a>
+    <a class="btn quiet" href="assessments/">📋 التقييمات والامتحانات</a>
+    <a class="btn quiet" href="stickers/">✨ استيكرات ليلة الامتحان</a>
+    <a class="btn quiet" href="../">← المكتبة</a>
     <a class="btn quiet" id="resume" hidden></a>
   </div>
   <p class="meta" id="meta"></p>
@@ -117,53 +137,27 @@ h1, .kicker, .lede, .btn, .chalk span, .top strong, .prog, .meta {
 <main id="contents">
   <header class="top">
     <a class="home" href="#book" aria-label="العودة إلى الغلاف" data-t-label="toCover"><svg class="mascot" id="guideSmall" width="52" height="36" aria-hidden="true"></svg><strong>الرياضيات — الصف الثاني الإعدادي</strong></a>
+    <a class="top-comp" href="assessments/">📋 التقييمات</a>
+    <a class="top-stick" href="stickers/">✨ الاستيكرات</a>
     <a class="top-shelf" href="../">📚 المكتبة</a>
     <span class="prog" id="prog"></span>
   </header>
   <div id="units"></div>
-  <section class="roadmap-note" aria-label="خريطة بقية دروس المنهج">
-    <h3>🗺️ خريطة المنهج الكاملة (4 وحدات — 17 درساً)</h3>
-    <div class="rm-grid">
-      <div class="rm-card">
-        <b>الوحدة 1: الأعداد والعمليات عليها</b>
-        <ul>
-          <li>✅ 1-1 الأعداد الحقيقية (متاح الآن)</li>
-          <li>⏳ 1-2 الفترات والعمليات عليها</li>
-          <li>⏳ 1-3 العمليات على الأعداد الحقيقية</li>
-          <li>⏳ 1-4 قوانين الجذور التربيعية والتكعيبية</li>
-          <li>⏳ 1-5 قوانين الأسس في الأعداد الحقيقية</li>
-        </ul>
+  <section class="companion-strip" aria-label="مراكز المراجعة والتقييمات المرافقة">
+    <a class="comp-card assess" href="assessments/">
+      <div>
+        <b>📋 مركز التقييمات والامتحانات (أ / ب / ج)</b>
+        <p>12 أسبوع تقييم بثلاث مجموعات متوازية، 40 سؤال صح وخطأ، امتحانات الشهور، الامتحان النهائي، مواصفات الورقة، ومولّد خطة المذاكرة مع طباعة PDF بنموذج الإجابة.</p>
       </div>
-      <div class="rm-card">
-        <b>الوحدة 2: الجبر (التحليل)</b>
-        <ul>
-          <li>⏳ 2-1 إخراج العامل المشترك الأكبر</li>
-          <li>⏳ 2-2 تحليل ثلاثية الحدود</li>
-          <li>⏳ 2-3 تحليل الحالات الخاصة</li>
-          <li>⏳ 2-4 التحليل بالتقسيم</li>
-        </ul>
-        <span class="rm-tag">قيد الإعداد بعد اعتماد الدرس 1</span>
+      <span class="comp-cta">افتح مركز التقييمات ←</span>
+    </a>
+    <a class="comp-card stick" href="stickers/">
+      <div>
+        <b>✨ استيكرات ليلة الامتحان (238 بطاقة)</b>
+        <p>مراجعة سريعة بأسلوب الريلز أو الجدار القابل للطباعة: كل القوانين والمفاهيم والمقارنات وأفكار الامتحان + 34 فخ امتحان من الدروس الـ 17.</p>
       </div>
-      <div class="rm-card">
-        <b>الوحدة 3: الهندسة</b>
-        <ul>
-          <li>⏳ 3-1 التطابق · 3-2 فيثاغورس وعكسها</li>
-          <li>⏳ 3-3 تطبيقات التوازي</li>
-          <li>⏳ 3-4 متوسطات المثلث</li>
-          <li>⏳ 3-5 المثلث المتساوي الساقين</li>
-          <li>⏳ 3-6 زوايا المضلعات</li>
-        </ul>
-        <span class="rm-tag">قيد الإعداد</span>
-      </div>
-      <div class="rm-card">
-        <b>الوحدة 4: الإحصاء</b>
-        <ul>
-          <li>⏳ 4-1 الجدول التكراري المتجمع الصاعد</li>
-          <li>⏳ 4-2 مقاييس النزعة المركزية</li>
-        </ul>
-        <span class="rm-tag">قيد الإعداد</span>
-      </div>
-    </div>
+      <span class="comp-cta">افتح الاستيكرات ←</span>
+    </a>
   </section>
   <p class="refs-more" id="refsMore" hidden><a href="#references"><b data-t="references">المراجع</b><span id="refsCount"></span><i data-t="viewAll">عرض الكل ←</i></a></p>
 </main>
@@ -186,6 +180,28 @@ Contents.book({
   units: [
     ['الوحدة الأولى: الأعداد والعمليات عليها', [
       ['الأعداد الحقيقية', 9],
+      ['الفترات والعمليات عليها', 9],
+      ['العمليات على الأعداد الحقيقية', 9],
+      ['قوانين الجذور التربيعية والتكعيبية', 8],
+      ['قوانين الأسس في الأعداد الحقيقية', 9],
+    ]],
+    ['الوحدة الثانية: الجبر — التحليل', [
+      ['التحليل بإخراج العامل المشترك الأكبر', 8],
+      ['تحليل ثلاثية الحدود', 9],
+      ['تحليل الحالات الخاصة', 9],
+      ['التحليل بالتقسيم', 8],
+    ]],
+    ['الوحدة الثالثة: الهندسة', [
+      ['التطابق', 8],
+      ['نظرية فيثاغورس وعكسها', 9],
+      ['تطبيقات التوازي', 8],
+      ['متوسطات المثلث', 8],
+      ['المثلث المتساوي الساقين', 8],
+      ['الزوايا الداخلة والخارجة للمضلعات', 9],
+    ]],
+    ['الوحدة الرابعة: الإحصاء', [
+      ['الجدول التكراري المتجمع الصاعد وتمثيله بيانياً', 8],
+      ['مقاييس النزعة المركزية للجدول ذي المجموعات', 9],
     ]],
   ],
   hues: ['#38bdf8', '#f59e0b', '#34d399', '#a78bfa'],
