@@ -1127,21 +1127,41 @@ function qlayer() {
 const keyAct = (el, fn) => el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } });
 
 /* ---------- question builders ---------- */
-// Single answer from buttons; each wrong option has its own explanation.
+// Single answer from buttons; shuffles options with Fisher-Yates (pinning "all/none of the above" last) while keeping each option's feedback aligned.
+const _pinLastOptRe = /جميع\s+ما\s+سبق|كل\s+ما\s+سبق|لا\s+شيء\s+مما\s+سبق|all\s+of\s+the\s+above|none\s+of\s+the\s+above/i;
+function _optPlainText(o) {
+  if (typeof o === 'string') return o;
+  if (Array.isArray(o)) return o.map(_optPlainText).join(' ');
+  if (o && typeof o === 'object') return String(o.t || o.text || o.label || '');
+  return o == null ? '' : String(o);
+}
 const choice = (opts, right, yes, no, onRight) => (body, api) => {
   const row = h('div', 'opts');
-  const bs = opts.map((o, i) => {
-    const b = h('button', 'opt', [kbd(String(i + 1)), rich(o, 32)]);
+  const movable = [];
+  const pinned = [];
+  opts.forEach((o, i) => {
+    const entry = { o, orig: i };
+    if (_pinLastOptRe.test(_optPlainText(o))) pinned.push(entry);
+    else movable.push(entry);
+  });
+  for (let i = movable.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = movable[i]; movable[i] = movable[j]; movable[j] = tmp;
+  }
+  const ordered = movable.concat(pinned);
+  const rightPos = ordered.findIndex(x => x.orig === right);
+  const bs = ordered.map((item, idx) => {
+    const b = h('button', 'opt', [kbd(String(idx + 1)), rich(item.o, 32)]);
     b.onclick = () => {
-      if (i === right) { b.classList.add('good'); onRight?.(); api.grade(true, yes); }
-      else { b.classList.add('bad'); b.disabled = true; api.grade(false, no[i]); }
+      if (item.orig === right) { b.classList.add('good'); onRight?.(); api.grade(true, yes); }
+      else { b.classList.add('bad'); b.disabled = true; api.grade(false, no ? no[item.orig] : undefined); }
     };
     row.append(b);
     return b;
   });
   body.append(row);
   return {
-    reveal() { bs[right].classList.add('good'); onRight?.(); return yes; },
+    reveal() { if (rightPos >= 0 && bs[rightPos]) bs[rightPos].classList.add('good'); onRight?.(); return yes; },
     lock() { bs.forEach(b => { b.disabled = true; }); },
     key(e) { const b = bs[+e.key - 1]; if (!b || b.disabled) return false; b.click(); return true; },
   };
