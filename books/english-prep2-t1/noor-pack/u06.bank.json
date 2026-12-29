@@ -1,0 +1,209 @@
+{
+  "unitId": "u06",
+  "questions": [
+    {
+      "id": "e-u06-01",
+      "skillId": "eng-p2-u6-s1",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 25,
+      "status": "Reviewed",
+      "stem": "If she ............ hard, she will pass.",
+      "options": [
+        "study",
+        "will study",
+        "studied",
+        "studies"
+      ],
+      "answerIndex": 3,
+      "remediation": "Type 1: Present + will."
+    },
+    {
+      "id": "e-u06-02",
+      "skillId": "eng-p2-u6-s2",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 25,
+      "status": "Reviewed",
+      "stem": "If I had wings, I ............ fly.",
+      "options": [
+        "would",
+        "will",
+        "am",
+        "was"
+      ],
+      "answerIndex": 0,
+      "remediation": "Type 2: Past + would."
+    },
+    {
+      "id": "e-u06-03",
+      "skillId": "eng-p2-u6-s3",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 25,
+      "status": "Reviewed",
+      "stem": "If I ............ a bird, I'd fly to school.",
+      "options": [
+        "am",
+        "were",
+        "will be",
+        "been"
+      ],
+      "answerIndex": 1,
+      "remediation": "Unreal wish → were."
+    },
+    {
+      "id": "e-u06-04",
+      "skillId": "eng-p2-u6-s4",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 25,
+      "status": "Reviewed",
+      "stem": "Choose the CORRECT sentence:",
+      "options": [
+        "If it will rain, stay.",
+        "If I win, I'd cheer.",
+        "If it rains, we will stay.",
+        "If I had a bike, I will ride."
+      ],
+      "answerIndex": 2,
+      "remediation": "Never 'will' after 'If'."
+    },
+    {
+      "id": "e-u06-05",
+      "skillId": "eng-p2-u6-s1",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "If you help me, I ............ faster.",
+      "options": [
+        "finishing",
+        "would finish",
+        "finished",
+        "will finish"
+      ],
+      "answerIndex": 3,
+      "remediation": "Real future Type 1."
+    },
+    {
+      "id": "e-u06-06",
+      "skillId": "eng-p2-u6-s2",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "If I ............ a car, I would drive.",
+      "options": [
+        "had",
+        "have",
+        "has",
+        "will have"
+      ],
+      "answerIndex": 0,
+      "remediation": "Type 2 needs Past Simple."
+    },
+    {
+      "id": "e-u06-07",
+      "skillId": "eng-p2-u6-s3",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "Ahmed Zewail won the 1999 Nobel Prize in:",
+      "options": [
+        "Physics",
+        "Chemistry",
+        "Medicine",
+        "Literature"
+      ],
+      "answerIndex": 1,
+      "remediation": "Nobel Prize in Chemistry."
+    },
+    {
+      "id": "e-u06-08",
+      "skillId": "eng-p2-u6-s4",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "status": "Reviewed",
+      "stem": "Where was Ahmed Zewail born?",
+      "options": [
+        "Giza",
+        "Luxor",
+        "Damanhur",
+        "Aswan"
+      ],
+      "answerIndex": 2,
+      "remediation": "Damanhur, Egypt."
+    },
+    {
+      "id": "e-u06-09",
+      "skillId": "eng-p2-u6-s1",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "status": "Reviewed",
+      "stem": "The four friends became 'The Island ............'.",
+      "options": [
+        "Teachers",
+        "Pilots",
+        "Guards",
+        "Explorers"
+      ],
+      "answerIndex": 3,
+      "remediation": "The Island Explorers!"
+    },
+    {
+      "id": "e-u06-10",
+      "skillId": "eng-p2-u6-s2",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "status": "Reviewed",
+      "stem": "They sailed back under a ............ sky.",
+      "options": [
+        "pink",
+        "dark",
+        "stormy",
+        "gray"
+      ],
+      "answerIndex": 0,
+      "remediation": "Sunset pink sky."
+    },
+    {
+      "id": "e-u06-11",
+      "skillId": "eng-p2-u6-s3",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "status": "Reviewed",
+      "stem": "Leadership means helping others:",
+      "options": [
+        "quit",
+        "shine",
+        "hide",
+        "lose"
+      ],
+      "answerIndex": 1,
+      "remediation": "Hany's key lesson."
+    },
+    {
+      "id": "e-u06-12",
+      "skillId": "eng-p2-u6-s4",
+      "difficulty": "L4",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "Zewail taught chemistry at:",
+      "options": [
+        "Oxford",
+        "Cairo School",
+        "Caltech",
+        "Paris Lab"
+      ],
+      "answerIndex": 2,
+      "remediation": "California Institute of Technology."
+    }
+  ]
+}

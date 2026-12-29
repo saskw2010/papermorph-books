@@ -1,0 +1,209 @@
+{
+  "unitId": "u03",
+  "questions": [
+    {
+      "id": "e-u03-01",
+      "skillId": "eng-p2-u3-s1",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 25,
+      "status": "Reviewed",
+      "stem": "While I ............ home, it started to rain.",
+      "options": [
+        "walked",
+        "walk",
+        "was walking",
+        "am walking"
+      ],
+      "answerIndex": 2,
+      "remediation": "While + Past Continuous."
+    },
+    {
+      "id": "e-u03-02",
+      "skillId": "eng-p2-u3-s2",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 25,
+      "status": "Reviewed",
+      "stem": "They ............ football yesterday.",
+      "options": [
+        "plays",
+        "playing",
+        "were play",
+        "played"
+      ],
+      "answerIndex": 3,
+      "remediation": "Completed past action."
+    },
+    {
+      "id": "e-u03-03",
+      "skillId": "eng-p2-u3-s3",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 25,
+      "status": "Reviewed",
+      "stem": "We were eating when the phone ............ .",
+      "options": [
+        "rang",
+        "rings",
+        "ring",
+        "was ringing"
+      ],
+      "answerIndex": 0,
+      "remediation": "when + Past Simple."
+    },
+    {
+      "id": "e-u03-04",
+      "skillId": "eng-p2-u3-s4",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 25,
+      "status": "Reviewed",
+      "stem": "Something blocking your way is an:",
+      "options": [
+        "emoji",
+        "obstacle",
+        "award",
+        "email"
+      ],
+      "answerIndex": 1,
+      "remediation": "Obstacle = barrier."
+    },
+    {
+      "id": "e-u03-05",
+      "skillId": "eng-p2-u3-s1",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "She ............ dinner when he arrived.",
+      "options": [
+        "cooks",
+        "cooked",
+        "was cooking",
+        "is cooking"
+      ],
+      "answerIndex": 2,
+      "remediation": "Ongoing interrupted action."
+    },
+    {
+      "id": "e-u03-06",
+      "skillId": "eng-p2-u3-s2",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "Opposite of 'discouraged':",
+      "options": [
+        "bored",
+        "afraid",
+        "weak",
+        "determined"
+      ],
+      "answerIndex": 3,
+      "remediation": "Determined = motivated."
+    },
+    {
+      "id": "e-u03-07",
+      "skillId": "eng-p2-u3-s3",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "Amal's robot said: 'Be yourself. ............!'",
+      "options": [
+        "Never give up",
+        "Give up",
+        "Hide away",
+        "Stop trying"
+      ],
+      "answerIndex": 0,
+      "remediation": "Inspiring fair finale!"
+    },
+    {
+      "id": "e-u03-08",
+      "skillId": "eng-p2-u3-s4",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "status": "Reviewed",
+      "stem": "Laila won against her ............ in the race.",
+      "options": [
+        "clock",
+        "fear",
+        "teacher",
+        "desk"
+      ],
+      "answerIndex": 1,
+      "remediation": "True victory = conquering fear."
+    },
+    {
+      "id": "e-u03-09",
+      "skillId": "eng-p2-u3-s1",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "status": "Reviewed",
+      "stem": "Teacher praised Amal's determination and:",
+      "options": [
+        "fear",
+        "anger",
+        "honesty",
+        "laziness"
+      ],
+      "answerIndex": 2,
+      "remediation": "Honesty & perseverance."
+    },
+    {
+      "id": "e-u03-10",
+      "skillId": "eng-p2-u3-s2",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "status": "Reviewed",
+      "stem": "Present Continuous of 'write' with 'he':",
+      "options": [
+        "he writing",
+        "he writes",
+        "he wrote",
+        "he is writing"
+      ],
+      "answerIndex": 3,
+      "remediation": "is + V-ing."
+    },
+    {
+      "id": "e-u03-11",
+      "skillId": "eng-p2-u3-s3",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "status": "Reviewed",
+      "stem": "Passive of 'Users keep data safe':",
+      "options": [
+        "Data is kept safe.",
+        "Data keep safe.",
+        "Data keeping safe.",
+        "Data kept."
+      ],
+      "answerIndex": 0,
+      "remediation": "is + P.P."
+    },
+    {
+      "id": "e-u03-12",
+      "skillId": "eng-p2-u3-s4",
+      "difficulty": "L4",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "To put art where others see it means:",
+      "options": [
+        "hide",
+        "display",
+        "break",
+        "forget"
+      ],
+      "answerIndex": 1,
+      "remediation": "Display = exhibit."
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "unitId": "u05",
+  "questions": [
+    {
+      "id": "e-u05-01",
+      "skillId": "eng-p2-u5-s1",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 25,
+      "status": "Reviewed",
+      "stem": "Cairo is the ............ city in Egypt.",
+      "options": [
+        "biggest",
+        "bigger",
+        "more big",
+        "most big"
+      ],
+      "answerIndex": 0,
+      "remediation": "Superlative → biggest."
+    },
+    {
+      "id": "e-u05-02",
+      "skillId": "eng-p2-u5-s2",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 25,
+      "status": "Reviewed",
+      "stem": "Mount Fuji is ............ impressive than others.",
+      "options": [
+        "most",
+        "more",
+        "the most",
+        "very"
+      ],
+      "answerIndex": 1,
+      "remediation": "than → comparative."
+    },
+    {
+      "id": "e-u05-03",
+      "skillId": "eng-p2-u5-s3",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 25,
+      "status": "Reviewed",
+      "stem": "Small keepsakes from a trip are:",
+      "options": [
+        "glaciers",
+        "trends",
+        "souvenirs",
+        "obstacles"
+      ],
+      "answerIndex": 2,
+      "remediation": "Souvenirs = memories."
+    },
+    {
+      "id": "e-u05-04",
+      "skillId": "eng-p2-u5-s4",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 25,
+      "status": "Reviewed",
+      "stem": "July is usually the ............ month.",
+      "options": [
+        "hot",
+        "hotter",
+        "most hot",
+        "hottest"
+      ],
+      "answerIndex": 3,
+      "remediation": "Double t + est."
+    },
+    {
+      "id": "e-u05-05",
+      "skillId": "eng-p2-u5-s1",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "Correct irregular sequence:",
+      "options": [
+        "good → better → best",
+        "good → gooder → goodest",
+        "bad → more bad → most bad",
+        "far → farest → far"
+      ],
+      "answerIndex": 0,
+      "remediation": "Memorize irregulars."
+    },
+    {
+      "id": "e-u05-06",
+      "skillId": "eng-p2-u5-s2",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "Trains are ............ comfortable than planes.",
+      "options": [
+        "most",
+        "more",
+        "the most",
+        "very"
+      ],
+      "answerIndex": 1,
+      "remediation": "Long adj + than."
+    },
+    {
+      "id": "e-u05-07",
+      "skillId": "eng-p2-u5-s3",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "Where is the Grand Egyptian Museum?",
+      "options": [
+        "Tahrir",
+        "Khan El-Khalili",
+        "Near Giza Pyramids",
+        "Aswan"
+      ],
+      "answerIndex": 2,
+      "remediation": "Near Giza Pyramids."
+    },
+    {
+      "id": "e-u05-08",
+      "skillId": "eng-p2-u5-s4",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "status": "Reviewed",
+      "stem": "Preserved ancient bodies are:",
+      "options": [
+        "compasses",
+        "sculptors",
+        "trends",
+        "mummies"
+      ],
+      "answerIndex": 3,
+      "remediation": "Ancient Egyptian mummies."
+    },
+    {
+      "id": "e-u05-09",
+      "skillId": "eng-p2-u5-s1",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "status": "Reviewed",
+      "stem": "Friends explored safely by:",
+      "options": [
+        "splitting into pairs",
+        "hiding",
+        "going alone",
+        "leaving early"
+      ],
+      "answerIndex": 0,
+      "remediation": "Pairs stay safe."
+    },
+    {
+      "id": "e-u05-10",
+      "skillId": "eng-p2-u5-s2",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "status": "Reviewed",
+      "stem": "Which sentence is an OPINION?",
+      "options": [
+        "Giza has pyramids.",
+        "The waterfall was coolest!",
+        "4 friends sailed.",
+        "Compass points north."
+      ],
+      "answerIndex": 1,
+      "remediation": "Subjective judgment."
+    },
+    {
+      "id": "e-u05-11",
+      "skillId": "eng-p2-u5-s3",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "status": "Reviewed",
+      "stem": "Visitors buy souvenirs at:",
+      "options": [
+        "A math quiz",
+        "The lab",
+        "Khan El-Khalili",
+        "A cave"
+      ],
+      "answerIndex": 2,
+      "remediation": "Historic bazaar."
+    },
+    {
+      "id": "e-u05-12",
+      "skillId": "eng-p2-u5-s4",
+      "difficulty": "L4",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "New Administrative Capital helps ease:",
+      "options": [
+        "snowstorms",
+        "island caves",
+        "ship traffic",
+        "life in Cairo"
+      ],
+      "answerIndex": 3,
+      "remediation": "Modern city near Cairo."
+    }
+  ]
+}

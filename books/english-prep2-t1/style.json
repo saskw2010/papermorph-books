@@ -1,0 +1,27 @@
+{
+  "slug": "english-prep2-t1",
+  "title": "English — Grade 8 (Term 1)",
+  "titleAr": "اللغة الإنجليزية — الصف الثاني الإعدادي (الترم الأول)",
+  "language": "en",
+  "dir": "ltr",
+  "tier": "lessons",
+  "units": 6,
+  "chapters": 12,
+  "palette": {
+    "page": "#0a1412",
+    "board": "#0f1d1b",
+    "panel": "#162926",
+    "edge": "#27443f",
+    "chalk": "#f2fbf8",
+    "dim": "#9ec0b8",
+    "quiz": "#34d399",
+    "task": "#fbbf24",
+    "good": "#38bdf8",
+    "bad": "#fb7185"
+  },
+  "voices": {
+    "en": "en-US-JennyNeural",
+    "en-m": "en-US-GuyNeural"
+  },
+  "standard": "noor-edu-studio v1.3.0"
+}

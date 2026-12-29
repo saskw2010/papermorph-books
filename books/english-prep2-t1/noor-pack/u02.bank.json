@@ -1,0 +1,209 @@
+{
+  "unitId": "u02",
+  "questions": [
+    {
+      "id": "e-u02-01",
+      "skillId": "eng-p2-u2-s1",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 25,
+      "status": "Reviewed",
+      "stem": "The online trail you leave behind is your:",
+      "options": [
+        "gallery",
+        "compass",
+        "monorail",
+        "digital footprint"
+      ],
+      "answerIndex": 3,
+      "remediation": "Every click leaves data."
+    },
+    {
+      "id": "e-u02-02",
+      "skillId": "eng-p2-u2-s2",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 25,
+      "status": "Reviewed",
+      "stem": "Important data ............ every hour by the system.",
+      "options": [
+        "is saved",
+        "save",
+        "are saving",
+        "be saved"
+      ],
+      "answerIndex": 0,
+      "remediation": "Present simple passive."
+    },
+    {
+      "id": "e-u02-03",
+      "skillId": "eng-p2-u2-s3",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 25,
+      "status": "Reviewed",
+      "stem": "Passwords ............ often by users.",
+      "options": [
+        "should change",
+        "should be changed",
+        "changing",
+        "change"
+      ],
+      "answerIndex": 1,
+      "remediation": "Modal passive = should be + P.P."
+    },
+    {
+      "id": "e-u02-04",
+      "skillId": "eng-p2-u2-s4",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 25,
+      "status": "Reviewed",
+      "stem": "Opposite of 'comfortable' using a prefix:",
+      "options": [
+        "imcomfortable",
+        "discomfortable",
+        "uncomfortable",
+        "recomfortable"
+      ],
+      "answerIndex": 2,
+      "remediation": "Prefix un- gives opposite."
+    },
+    {
+      "id": "e-u02-05",
+      "skillId": "eng-p2-u2-s1",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "Personal photos should not ............ without permission.",
+      "options": [
+        "share",
+        "shared",
+        "sharing",
+        "be shared"
+      ],
+      "answerIndex": 3,
+      "remediation": "should not be + P.P."
+    },
+    {
+      "id": "e-u02-06",
+      "skillId": "eng-p2-u2-s2",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "A person believed to be honest is:",
+      "options": [
+        "trusted",
+        "unknown",
+        "noisy",
+        "empty"
+      ],
+      "answerIndex": 0,
+      "remediation": "Trusted adult = honest & reliable."
+    },
+    {
+      "id": "e-u02-07",
+      "skillId": "eng-p2-u2-s3",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "When wires broke, Amal decided to:",
+      "options": [
+        "quit",
+        "persevere",
+        "cry all week",
+        "copy online"
+      ],
+      "answerIndex": 1,
+      "remediation": "She refused to give up."
+    },
+    {
+      "id": "e-u02-08",
+      "skillId": "eng-p2-u2-s4",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "status": "Reviewed",
+      "stem": "Understanding how others feel is:",
+      "options": [
+        "laziness",
+        "anger",
+        "empathy",
+        "risk"
+      ],
+      "answerIndex": 2,
+      "remediation": "Yara showed empathy."
+    },
+    {
+      "id": "e-u02-09",
+      "skillId": "eng-p2-u2-s1",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "status": "Reviewed",
+      "stem": "If something online upsets you, tell a:",
+      "options": [
+        "stranger",
+        "hacker",
+        "bot",
+        "trusted adult"
+      ],
+      "answerIndex": 3,
+      "remediation": "Report to parents/teachers."
+    },
+    {
+      "id": "e-u02-10",
+      "skillId": "eng-p2-u2-s2",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "status": "Reviewed",
+      "stem": "Which password is STRONGEST?",
+      "options": [
+        "G8_R0b0t!#9",
+        "Ali2012",
+        "password",
+        "123456"
+      ],
+      "answerIndex": 0,
+      "remediation": "Mix cases, digits & symbols."
+    },
+    {
+      "id": "e-u02-11",
+      "skillId": "eng-p2-u2-s3",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "status": "Reviewed",
+      "stem": "Amal's robot finally blinked and said:",
+      "options": [
+        "Stop!",
+        "Hello!",
+        "Bye!",
+        "Oops!"
+      ],
+      "answerIndex": 1,
+      "remediation": "Her perseverance paid off!"
+    },
+    {
+      "id": "e-u02-12",
+      "skillId": "eng-p2-u2-s4",
+      "difficulty": "L4",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "Listening Tip: Focus on the:",
+      "options": [
+        "font size",
+        "page margin",
+        "big picture",
+        "comma count"
+      ],
+      "answerIndex": 2,
+      "remediation": "Understand the overall message."
+    }
+  ]
+}

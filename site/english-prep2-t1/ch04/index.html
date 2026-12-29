@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-book-slug="english-prep2-t1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 4: The Little Inventor (Ch. 2) & Online Safety Tips</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1412'/%3E%3Cpath d='M16 18h14c6 0 10 4 10 10v20H24c-4 0-8-3-8-8V18z' fill='none' stroke='%2334d399' stroke-width='4'/%3E%3Cpath d='M48 18H34c-4 0-6 3-6 7v23h12c4 0 8-3 8-8V18z' fill='none' stroke='%23fbbf24' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/voice-picker.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/study-kit.js"></script>
+<script src="../lib/student-card.js"></script>
+<script src="../lib/noor-bridge.js"></script>
+<script src="audio/en/timings.js"></script>
+<script>window.TIMINGS_EN = window.TIMINGS;</script>
+<script src="audio/en-m/timings.js"></script>
+<script>window.TIMINGS_ENM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'en-m') ? window.TIMINGS_ENM : window.TIMINGS_EN;</script>
+<script>
+'use strict';
+const CHAPTER = { number: 4, title: "The Little Inventor (Ch. 2) & Online Safety Tips", minutes: 9, language: 'en', next: '../ch05/' };
+const EC = { main: "#38bdf8", acc: '#fbbf24', sec: '#38bdf8', pink: '#f472b6', vio: '#a78bfa', bad: '#fb7185' };
+
+const et = (p, str, x, y, t0, { size = 28, fill = COL.chalk, anchor = 'middle', weight = 700, dur = 0.42 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
+  if (t0 !== null) show(e, t0, dur);
+  return e;
+};
+const en_card = (p, x, y, w, h, colr, t0, { fill = '#132622', rx = 20, sw = 2.6 } = {}) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx, fill, stroke: colr, 'stroke-width': sw }, g);
+  if (t0 !== null) show(g, t0, 0.42);
+  return g;
+};
+const epill = (p, label, x, y, w, colr, t0, size = 19) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -19, width: w, height: 38, rx: 19, fill: colr, 'fill-opacity': 0.18, stroke: colr, 'stroke-width': 2 }, g);
+  T(g, label, { x: 0, y: 7, size, fill: colr, weight: 800, anchor: 'middle' });
+  if (t0 !== null) show(g, t0, 0.38);
+  return g;
+};
+const ewrap = (s, n) => {
+  const w = String(s || '').split(' ');
+  const out = []; let cur = '';
+  for (const x of w) {
+    if ((cur + ' ' + x).trim().length <= n) cur = (cur + ' ' + x).trim();
+    else { if (cur) out.push(cur); cur = x; }
+  }
+  if (cur) out.push(cur);
+  return out;
+};
+const ebox = (p, x, y, w, h, tag, head, body, colr, t0) => {
+  const g = en_card(p, x, y, w, h, colr, t0);
+  const tw = Math.min(260, Math.max(130, tag.length * 11 + 36));
+  mk('rect', { x: -w / 2 + 20, y: -h / 2 + 16, width: tw, height: 30, rx: 15, fill: colr, 'fill-opacity': 0.2, stroke: colr, 'stroke-width': 1.6 }, g);
+  T(g, tag, { x: -w / 2 + 20 + tw / 2, y: -h / 2 + 37, size: 16, fill: colr, weight: 800, anchor: 'middle' });
+  T(g, head, { x: -w / 2 + 24, y: -h / 2 + 80, size: 24, fill: COL.chalk, weight: 800, anchor: 'start' });
+  const lines = ewrap(body, Math.floor((w - 52) / 10.5));
+  lines.slice(0, 2).forEach((ln, i) => T(g, ln, { x: -w / 2 + 24, y: -h / 2 + 114 + i * 26, size: 19, fill: COL.dim, weight: 600, anchor: 'start' }));
+  return g;
+};
+
+BOOK_STUDY.configure({
+  slug: 'english-prep2-t1',
+  labTag: "🧪 Password & Privacy Lab",
+  tabLabels: { terms: 'Vocabulary', laws: 'Grammar Rules', comparisons: 'Compare', why: 'Exam Tips' },
+});
+
+BOOK_STUDY.register({
+  title: "Lesson 4 Summary: The Little Inventor (Ch. 2) & Online Safety Tips",
+  subtitle: "Unit 2 · Lesson 2 — Story Time, Listening & Safety Writing",
+  terms: [["persevere", "يثابر", "To keep trying hard even when things feel very difficult."], ["empathy", "تعاطف", "Understanding and caring about how another person feels."], ["trustworthy", "جدير بالثقة", "Reliable and safe — you can depend on it honestly."], ["giving up", "الاستسلام", "Stopping your effort before finishing a task."], ["experience", "خبرة", "Knowledge or skill gained by doing and learning."]],
+  laws: [["Use Imperatives", "Keep / Check / Tell / Never share", "Direct action verbs make safety tips easy to remember."], ["Use Modal Advice", "should / shouldn't + inf  |  Passive", "Passwords should be kept secret like a secret code."], ["Ask a Trusted Adult", "Report uncomfortable content", "Never ignore risky messages — tell a parent or teacher."]],
+  comparisons: [{"title": "Weak vs. Strong Passwords", "headers": ["Type", "Example", "Safety Level"], "rows": [["Weak Password", "123456 or your name", "Easy to guess — risky!"], ["Strong Password", "R@b0t#2025!Mix", "Letters + numbers + symbols — safe!"]]}],
+  whyList: [["Why shouldn't you ignore uncomfortable messages?", "You should tell a trusted adult so they can keep you safe."], ["Why did Amal check online sources carefully?", "To learn from safe, trustworthy sites and avoid copying."], ["What helped Amal finish her robot?", "Her perseverance and Yara's empathy and ideas."], ["Why keep privacy settings updated?", "Apps change features often, so checking keeps personal data safe."]],
+});
+
+const LAB_ITEMS = [{"label": "Password: 123456", "meta": "Numbers only · Common", "out": "Strength: WEAK ❌ (20%) — Hacked in under 1 second!", "note": "Fix: Mix uppercase, lowercase, numbers & symbols."}, {"label": "Password: Ali2012", "meta": "Name + Birth Year", "out": "Strength: LOW ⚠️ (45%) — Personal clues are guessable!", "note": "Fix: Avoid names, birthdays, or school names."}, {"label": "Strong Code", "meta": "G8_R0b0t!Safe#9", "out": "Strength: STRONG ✅ (95%) — Long & unpredictable!", "note": "Keep it private — never share it in chats."}, {"label": "Privacy Check", "meta": "Private + Trusted Adult", "out": "Shield: PROTECTED 🌟 (100%) — Full online safety!", "note": "Always think carefully before posting photos."}];
+const labState = { idx: 0, g: null };
+function renderLab(s) {
+  const g = labState.g;
+  if (!g) return;
+  g.replaceChildren();
+  const it = LAB_ITEMS[s.idx] || LAB_ITEMS[0];
+  const box = en_card(g, 800, 350, 1200, 330, EC.main, null);
+  epill(box, it.label, 0, -110, 300, EC.main, null, 20);
+  T(box, it.meta, { x: 0, y: -42, size: 26, fill: EC.acc, anchor: 'middle', weight: 700 });
+  const lines = ewrap(it.out, 58);
+  lines.slice(0, 2).forEach((ln, i) => T(box, ln, { x: 0, y: 24 + i * 40, size: 32, fill: COL.chalk, anchor: 'middle', weight: 800 }));
+  T(box, it.note, { x: 0, y: 120, size: 21, fill: EC.sec, anchor: 'middle', weight: 600 });
+}
+
+const BEATS = [
+  ['intro', "The Little Inventor (Ch. 2) & Online Safety Tips", (m) => {
+    const p = panel(0);
+    epill(p, "Unit 2 · Lesson 4", 800, 215, 290, EC.main, 0.1, 20);
+    const tl = ewrap("The Little Inventor (Ch. 2) & Online Safety Tips", 32);
+    tl.forEach((ln, i) => et(p, ln, 800, 315 + i * 64, 0.2, { size: 50, fill: COL.chalk, weight: 800 }));
+    et(p, "Writing Clear Online Safety Tips", 800, 465, 0.35, { size: 28, fill: EC.acc });
+    et(p, "Amal perseveres to fix her talking robot while staying safe & honest online", 800, 535, m('sub'), { size: 24, fill: COL.dim, weight: 600 });
+  }],
+
+  ['hook', 'Big Idea', (m) => {
+    const p = panel(0);
+    et(p, "The Little Inventor — Chapter 2: Never Stop Trying", 800, 120, 0.1, { size: 38, fill: EC.main, weight: 800 });
+    const g = en_card(p, 800, 360, 1180, 280, EC.main, 0.2);
+    T(g, "Persevere  +  Empathy  +  Trustworthy Sources", { x: 0, y: -38, size: 32, fill: COL.chalk, anchor: 'middle', weight: 800 });
+    show(T(g, "The robot blinked its eyes and said, 'Hello!'", { x: 0, y: 54, size: 36, fill: EC.acc, anchor: 'middle', weight: 800, o: 0 }), m('hit'), 0.5);
+    epill(p, 'Read  ·  Understand  ·  Apply', 800, 595, 420, EC.sec, m('hit') + 0.25, 21);
+  }],
+
+  ['vocab', 'Key Vocabulary', (m) => {
+    const p = panel(0);
+    et(p, 'Key Vocabulary (EN / AR)', 800, 82, 0.1, { size: 36, fill: EC.sec, weight: 800 });
+    const items = [["persevere", "يثابر", "To keep trying hard even when things feel very difficult."], ["empathy", "تعاطف", "Understanding and caring about how another person feels."], ["trustworthy", "جدير بالثقة", "Reliable and safe — you can depend on it honestly."], ["giving up", "الاستسلام", "Stopping your effort before finishing a task."], ["experience", "خبرة", "Knowledge or skill gained by doing and learning."]];
+    items.forEach((v, i) => {
+      const col = i < 3 ? 430 : 1170;
+      const row = i < 3 ? (215 + i * 165) : (295 + (i - 3) * 165);
+      ebox(p, col, row, 680, 140, v[1], v[0], v[2], EC.main, m('v' + (i + 1)));
+    });
+  }],
+
+  ['grammar', 'Language in Use', (m) => {
+    const p = panel(0);
+    et(p, "Writing Clear Online Safety Tips", 800, 92, 0.1, { size: 38, fill: EC.acc, weight: 800 });
+    const laws = [["Use Imperatives", "Keep / Check / Tell / Never share", "Direct action verbs make safety tips easy to remember."], ["Use Modal Advice", "should / shouldn't + inf  |  Passive", "Passwords should be kept secret like a secret code."], ["Ask a Trusted Adult", "Report uncomfortable content", "Never ignore risky messages — tell a parent or teacher."]];
+    laws.forEach((lw, i) => {
+      ebox(p, 800, 230 + i * 172, 1180, 148, 'RULE ' + (i + 1), lw[0] + '  →  ' + lw[1], lw[2], i === 1 ? EC.sec : EC.acc, m('r' + (i + 1)));
+    });
+  }],
+
+  ['examples', 'Worked Examples', (m) => {
+    const p = panel(0);
+    et(p, 'Examples in Context', 800, 92, 0.1, { size: 38, fill: EC.main, weight: 800 });
+    const ex = [["SAFE HABIT", "A strong password is like a secret code.", "Combine letters, numbers, and symbols."], ["HONEST RESEARCH", "Amal never copied others' work without permission.", "Respecting digital copyright and honesty."], ["YARA'S EMPATHY", "'It's okay to make mistakes. You can do it!'", "Kind words help friends stay confident."]];
+    ex.forEach((e, i) => {
+      ebox(p, 800, 232 + i * 172, 1180, 148, e[0], e[1], e[2], [EC.main, EC.sec, EC.acc][i % 3], m('e' + (i + 1)));
+    });
+  }],
+
+  ['check1', 'Quick Check', () => {
+    const p = panel(0);
+    et(p, 'Quick Check — Choose the Best Answer', 800, 170, 0.1, { size: 38, fill: EC.sec, weight: 800 });
+    const g = en_card(p, 800, 325, 960, 160, EC.sec, 0.2);
+    const pl = ewrap("If something online makes you feel uncomfortable, you should ............ .", 46);
+    pl.forEach((ln, i) => T(g, ln, { x: 0, y: (pl.length === 1 ? 10 : -14 + i * 42), size: 32, fill: COL.chalk, anchor: 'middle', weight: 800 }));
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'ch04-q1',
+      prompt: ["If something online makes you feel uncomfortable, you should ............ ."],
+      build: choice([["tell a trusted adult"], ["ignore it silently"], ["share your password"], ["post it publicly"]], 0, "Correct! Always report uncomfortable online events to a trusted adult.", [null, "Ignoring risks can make problems worse.", "Never share passwords!", "Do not spread unsafe content."]),
+    }], done, 'Quick Check'),
+  }],
+
+  ['skills', 'Story & Skills', (m) => {
+    const p = panel(0);
+    et(p, "Listening Tip: Focus on the Big Picture", 800, 96, 0.1, { size: 36, fill: EC.pink, weight: 800 });
+    const sc = [["BIG PICTURE", "Catch the Main Message", "Don't stop on one unknown word — follow the overall meaning."], ["THINK FIRST", "Before You Post", "Ask: Is it kind, respectful, and safe for my future?"], ["PRIVACY SETTINGS", "Control Who Sees You", "Limit posts to trusted friends and update settings regularly."]];
+    sc.forEach((c, i) => {
+      const g = en_card(p, 320 + i * 480, 375, 430, 320, [EC.main, EC.sec, EC.acc][i % 3], m('s' + (i + 1)));
+      epill(g, c[0], 0, -108, 280, [EC.main, EC.sec, EC.acc][i % 3], null, 17);
+      T(g, c[1], { x: 0, y: -32, size: 26, fill: COL.chalk, anchor: 'middle', weight: 800 });
+      ewrap(c[2], 28).slice(0, 3).forEach((ln, li) => T(g, ln, { x: 0, y: 28 + li * 30, size: 20, fill: COL.dim, anchor: 'middle', weight: 600 }));
+    });
+  }],
+
+  ['lab', "Online Safety Shield Tester", () => {
+    const p = panel(0);
+    et(p, "Online Safety Shield Tester", 800, 86, 0.1, { size: 36, fill: EC.main, weight: 800 });
+    et(p, "Test different passwords & habits to inspect the safety rating.", 800, 132, 0.2, { size: 22, fill: COL.dim });
+    labState.g = G(p, {});
+    labState.idx = 0;
+    renderLab(labState);
+  }, {
+    ask: BOOK_STUDY.labAsk({
+      title: "Online Safety Shield Tester",
+      prompt: "Test different passwords & habits to inspect the safety rating.",
+      initial: { idx: 0 },
+      controls: [
+        { type: 'pills', key: 'idx', label: 'Case:', options: LAB_ITEMS.map((it, i) => [i, it.label, EC.main]) },
+      ],
+      readout: s => (LAB_ITEMS[s.idx] || LAB_ITEMS[0]).out,
+      onChange: s => { labState.idx = s.idx; renderLab(s); },
+      onLock: () => { labState.g = null; },
+    }),
+  }],
+
+  ['why_apply', 'Exam Tips', (m) => {
+    const p = panel(0);
+    et(p, 'Key Exam Tips & Common Traps', 800, 86, 0.1, { size: 36, fill: EC.acc, weight: 800 });
+    const wh = [["Why shouldn't you ignore uncomfortable messages?", "You should tell a trusted adult so they can keep you safe."], ["Why did Amal check online sources carefully?", "To learn from safe, trustworthy sites and avoid copying."], ["What helped Amal finish her robot?", "Her perseverance and Yara's empathy and ideas."], ["Why keep privacy settings updated?", "Apps change features often, so checking keeps personal data safe."]];
+    wh.forEach((w, i) => {
+      const col = i % 2 === 0 ? 430 : 1170;
+      const row = i < 2 ? 275 : 495;
+      ebox(p, col, row, 690, 185, 'TIP ' + (i + 1), w[0].slice(0, 44), w[1], i % 2 === 0 ? EC.sec : EC.acc, m('t' + (i + 1)));
+    });
+  }],
+
+  ['final1', 'Lesson Practice Quiz', () => {
+    const p = panel(0);
+    et(p, "Final Practice — Lesson 4", 800, 180, 0.1, { size: 42, fill: EC.main, weight: 800 });
+    et(p, '6 Balanced Questions · Shuffled Options', 800, 260, 0.2, { size: 28, fill: COL.dim });
+  }, {
+    ask: done => quiz(BAND, [
+
+      {
+        id: 'ch04-f1',
+        prompt: ["In Chapter 2, what did Amal do when the wires kept breaking?"],
+        build: choice([["She quit immediately"], ["She blamed Yara"], ["She persevered and fixed them"], ["She bought a toy"]], 2, "Amal decided not to give up and repaired the robot step by step.", ["Review the lesson rule and try again!", "Review the lesson rule and try again!", null, "Review the lesson rule and try again!"]),
+      },
+      {
+        id: 'ch04-f2',
+        prompt: ["Which value did Yara show when Amal felt frustrated?"],
+        build: choice([["Anger"], ["Empathy"], ["Jealousy"], ["Laziness"]], 1, "Yara understood Amal's feelings and cheered her on.", ["Review the lesson rule and try again!", null, "Review the lesson rule and try again!", "Review the lesson rule and try again!"]),
+      },
+      {
+        id: 'ch04-f3',
+        prompt: ["A strong password is like a ............ ."],
+        build: choice([["public poster"], ["blog comment"], ["open door"], ["secret code"]], 3, "Passwords must be secret, unique, and hard to guess.", ["Review the lesson rule and try again!", "Review the lesson rule and try again!", "Review the lesson rule and try again!", null]),
+      },
+      {
+        id: 'ch04-f4',
+        prompt: ["What happened on the night before the Creative Fair?"],
+        build: choice([["The robot blinked and said Hello!"], ["The robot broke forever"], ["The fair was canceled"], ["Yara left town"]], 0, "Amal's hard work succeeded — the robot came to life!", [null, "Review the lesson rule and try again!", "Review the lesson rule and try again!", "Review the lesson rule and try again!"]),
+      },
+      {
+        id: 'ch04-f5',
+        prompt: ["Listening Tip: Focus on the ............ instead of every single word."],
+        build: choice([["spelling rules"], ["big picture"], ["font color"], ["page number"]], 1, "Grasping the overall message keeps listening comprehension smooth.", ["Review the lesson rule and try again!", null, "Review the lesson rule and try again!", "Review the lesson rule and try again!"]),
+      },
+      {
+        id: 'ch04-f6',
+        prompt: ["Amal checked her sources online to make sure they were ............ ."],
+        build: choice([["copied"], ["noisy"], ["trustworthy"], ["secret"]], 2, "Checking sources prevents misinformation and protects honesty.", ["Review the lesson rule and try again!", "Review the lesson rule and try again!", null, "Review the lesson rule and try again!"]),
+      }
+    ], done, 'Practice Quiz'),
+  }],
+
+  ['finish', 'Lesson Complete', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+if (window.VOICE_PICK) window.VOICE_PICK.apply(CHAPTER);
+boot();
+</script>
+</body>
+</html>

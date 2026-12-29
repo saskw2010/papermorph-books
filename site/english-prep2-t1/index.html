@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-book-slug="english-prep2-t1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English — Grade 8 (Term 1)</title>
+<meta name="description" content="Animated, dual-voice interactive textbook for Grade 8 English (Term 1): Gen Alpha, Digital Footprint, Facing Challenges, Art & Expression, Around the World & Young Innovators.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1412'/%3E%3Cpath d='M16 18h14c6 0 10 4 10 10v20H24c-4 0-8-3-8-8V18z' fill='none' stroke='%2334d399' stroke-width='4'/%3E%3Cpath d='M48 18H34c-4 0-6 3-6 7v23h12c4 0 8-3 8-8V18z' fill='none' stroke='%23fbbf24' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="lib/units.css">
+<link rel="stylesheet" href="lib/contents.css">
+<link rel="stylesheet" href="lib/student-card.css">
+<script src="lib/units.js"></script>
+<script src="lib/contents.js"></script>
+<script src="lib/voice-picker.js"></script>
+<script src="lib/student-card.js"></script>
+<script src="unit-art.js"></script>
+<link rel="expect" href="#ch01" blocking="render">
+<style>
+:root {
+  --page: #0a1412;
+  --board: #0f1d1b;
+  --panel: #162926;
+  --edge: #27443f;
+  --chalk: #f2fbf8;
+  --dim: #9ec0b8;
+  --faint: #5f877f;
+  --task: #fbbf24;
+  --quiz: #34d399;
+  --good: #38bdf8;
+  --top-bg: rgba(15, 29, 27, .92);
+  --top-line: #233f3a;
+  --lift: rgba(0, 0, 0, .48);
+  color-scheme: dark;
+}
+html, body {
+  font-family: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+}
+#cover h1 { line-height: 1.18; margin-bottom: 18px; }
+.voice-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 16px; border-radius: 999px;
+  background: #162926; border: 1.5px solid #2e5952; color: var(--chalk);
+  font: 600 15.5px/1.3 "Segoe UI", "Inter", system-ui, sans-serif;
+  cursor: pointer; white-space: nowrap;
+  transition: background-color .2s, border-color .2s, transform .15s;
+}
+.voice-btn:hover { background: #1e3834; border-color: var(--quiz); transform: translateY(-1px); }
+.voice-btn[data-voice="en-m"] { border-color: var(--good); }
+.top-voice { margin-inline-start: 10px; font-size: 14px; padding: 6px 12px; }
+.top-shelf, .top-comp, .top-stick, .top-map {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 12px; border-radius: 999px;
+  font: 700 13.5px/1.3 "Segoe UI", "Inter", system-ui, sans-serif;
+  text-decoration: none; white-space: nowrap; margin-inline-start: 6px;
+}
+.top-shelf { background: rgba(56, 189, 248, .14); border: 1.5px solid var(--good); color: #bae6fd; }
+.top-comp { background: rgba(251, 191, 36, .14); border: 1.5px solid var(--task); color: #fde68a; }
+.top-stick { background: rgba(52, 211, 153, .14); border: 1.5px solid var(--quiz); color: #a7f3d0; }
+.top-map { background: rgba(167, 139, 250, .14); border: 1.5px solid #a78bfa; color: #ddd6fe; }
+.top-shelf:hover { background: rgba(56, 189, 248, .25); }
+.top-comp:hover { background: rgba(251, 191, 36, .25); }
+.top-stick:hover { background: rgba(52, 211, 153, .25); }
+.top-map:hover { background: rgba(167, 139, 250, .25); }
+.companion-strip {
+  max-width: 960px; margin: 28px auto 48px; padding: 20px 22px;
+  background: var(--panel); border: 1.5px solid var(--edge); border-radius: 18px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px;
+}
+.comp-card {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+  background: rgba(10, 20, 18, .66); border: 1.5px solid var(--edge); border-radius: 14px;
+  padding: 16px 18px; text-decoration: none; color: var(--chalk);
+  transition: transform .18s, border-color .18s;
+}
+.comp-card:hover { transform: translateY(-2px); border-color: var(--quiz); }
+.comp-card.assess:hover { border-color: var(--task); }
+.comp-card.map:hover { border-color: #a78bfa; }
+.comp-card b { font-size: 17px; display: block; }
+.comp-card p { margin: 0; color: var(--dim); font-size: 14px; line-height: 1.6; }
+.comp-card .comp-cta { font-weight: 800; font-size: 14px; color: var(--quiz); }
+.comp-card.assess .comp-cta { color: #fcd34d; }
+.comp-card.map .comp-cta { color: #c4b5fd; }
+@media (max-width: 600px) {
+  #cover { padding: 36px 18px 48px; }
+  #cover h1 { font-size: clamp(30px, 8.8vw, 44px); margin-bottom: 14px; }
+  #cover .acts { flex-direction: column; width: 100%; max-width: 320px; gap: 10px; }
+  #cover .acts .btn, #cover .acts .voice-btn, #cover .acts .sc-btn { width: 100%; justify-content: center; font-size: 15.5px; padding: 11px 18px; }
+  #contents header.top { padding: 10px 14px; gap: 8px; flex-wrap: wrap; }
+  #contents .home { flex: 1 1 auto; min-width: 0; }
+  #contents .home strong { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .top-voice, .top-shelf, .top-comp, .top-stick, .top-map { margin-inline-start: 0; font-size: 12.5px; padding: 5px 10px; }
+  #contents .prog { width: 100%; font-size: 13px; margin-inline-start: 0; }
+  .unit { padding: 20px 12px 0; }
+  .unit::before { inset: 0 12px auto; }
+  .unit h2 { font-size: 21px; padding-top: 96px; }
+  .companion-strip { margin: 20px 12px 36px; padding: 14px; }
+}
+</style>
+</head>
+<body>
+<section id="cover">
+  <div class="chalk" aria-hidden="true">
+    <span style="left:6%;top:13%;--d:1.6">am / is / are + V-ing</span>
+    <span style="right:7%;top:16%;--d:1.9">Active → Passive</span>
+    <span style="left:5%;bottom:19%;--d:2.2">While + Past Continuous</span>
+    <span style="right:6%;bottom:15%;--d:2.5">If + Past, would + inf</span>
+  </div>
+  <svg class="mascot draw" id="guide" width="210" height="147" aria-hidden="true"></svg>
+  <h1>English<br>Grade 8 — Term 1</h1>
+  <p class="kicker">Animated · Dual-Voice · Interactive Web Textbook</p>
+  <p class="lede">Master all 6 MOE units — grammar, vocabulary, stories (The Little Inventor &amp; The Hidden Island), writing skills, live labs, Jenny &amp; Guy narration, and balanced quizzes.</p>
+  <div class="acts">
+    <a class="btn go" href="#contents" data-t="open">Open Book<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5 11.5 8 6 13.5 4.6 12.1 8.7 8 4.6 3.9z"/></svg></a>
+    <a class="btn quiet" href="mindmaps/">🧠 Mind Maps</a>
+    <a class="btn quiet" href="assessments/">📋 Assessments &amp; Exams</a>
+    <a class="btn quiet" href="stickers/">✨ Exam Stickers</a>
+    <a class="btn quiet" href="../">← Bookshelf</a>
+    <a class="btn quiet" id="resume" hidden></a>
+  </div>
+  <p class="meta" id="meta"></p>
+</section>
+
+<main id="contents">
+  <header class="top">
+    <a class="home" href="#book" aria-label="Back to cover"><svg class="mascot" id="guideSmall" width="52" height="36" aria-hidden="true"></svg><strong>English — Grade 8 (Term 1)</strong></a>
+    <a class="top-map" href="mindmaps/">🧠 Mind Maps</a>
+    <a class="top-comp" href="assessments/">📋 Assessments</a>
+    <a class="top-stick" href="stickers/">✨ Stickers</a>
+    <a class="top-shelf" href="../">📚 Bookshelf</a>
+    <span class="prog" id="prog"></span>
+  </header>
+  <div id="units"></div>
+  <section class="companion-strip" aria-label="Companion revision centers">
+    <a class="comp-card map" href="mindmaps/">
+      <div>
+        <b>🧠 Interactive Mind Maps (Full Curriculum + 6 Units)</b>
+        <p>Full-curriculum overview and 6 unit mind maps organizing vocabulary, grammar formulas, story tips, and exam traps with Recall Mode, Search, Tree view, Print &amp; SVG/PNG export.</p>
+      </div>
+      <span class="comp-cta">Open Mind Maps →</span>
+    </a>
+    <a class="comp-card assess" href="assessments/">
+      <div>
+        <b>📋 Assessments &amp; Exams Hub (Forms A / B / C)</b>
+        <p>12 weekly assessments with 3 parallel forms covering Units 1–6 &amp; Reviews 1–2, 48 True/False speed rounds, Monthly &amp; Final exams, Blueprint, and Study Plan generator.</p>
+      </div>
+      <span class="comp-cta">Open Assessments →</span>
+    </a>
+    <a class="comp-card stick" href="stickers/">
+      <div>
+        <b>✨ Exam-Night Stickers Hub</b>
+        <p>Rapid revision Reels &amp; Printable Wall containing bilingual EN/AR vocabulary, grammar rules, comparisons, story tips, and 24 high-yield English exam traps.</p>
+      </div>
+      <span class="comp-cta">Open Stickers →</span>
+    </a>
+  </section>
+  <p class="refs-more" id="refsMore" hidden><a href="#references"><b>References</b><span id="refsCount"></span><i>View all →</i></a></p>
+</main>
+
+<main id="refpage" aria-labelledby="refsTitle">
+  <header class="top">
+    <a class="back" href="#contents">← Contents</a>
+    <span class="rp-book" id="rpBook"></span>
+  </header>
+  <section class="refs" id="references">
+    <h1 id="refsTitle" tabindex="-1">References</h1>
+    <p class="lead">Official Ministry of Education curriculum sources referenced across the lessons.</p>
+    <ol id="refList"></ol>
+  </section>
+</main>
+
+<script>
+Contents.book({
+  start: { unit: 1, chapter: 1 },
+  units: [
+    ['Unit 1: Gen Alpha', [
+      ['Meet Gen Alpha & Present Continuous', 9],
+      ['The Little Inventor (Ch. 1) & Digital Habits Blog', 9],
+    ]],
+    ['Unit 2: My Digital Footprint', [
+      ['Digital Footprint & Passive Voice', 9],
+      ['The Little Inventor (Ch. 2) & Online Safety Tips', 9],
+    ]],
+    ['Unit 3: Facing Challenges', [
+      ['Overcoming Obstacles & Past Tenses', 9],
+      ['The Little Inventor (Ch. 3) & Challenge Paragraph', 9],
+    ]],
+    ['Unit 4: Art and Expression', [
+      ['World of Art & Connectors', 9],
+      ['The Hidden Island (Ch. 1) & Art Email Writing', 9],
+    ]],
+    ['Unit 5: Around the World', [
+      ['World Landmarks & Comparatives/Superlatives', 9],
+      ['The Hidden Island (Ch. 2) & Travel Post Writing', 9],
+    ]],
+    ['Unit 6: Young Innovators', [
+      ['Young Inventors & If Conditionals (Type 1 & 2)', 9],
+      ['The Hidden Island (Ch. 3) & Zewail Biography', 9],
+    ]],
+  ],
+  hues: ['#34d399', '#38bdf8', '#fbbf24', '#f472b6', '#a78bfa', '#fb923c'],
+});
+</script>
+</body>
+</html>

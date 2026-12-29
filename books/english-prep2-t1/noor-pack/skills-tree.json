@@ -1,0 +1,404 @@
+{
+  "bookSlug": "english-prep2-t1",
+  "subject": "English",
+  "grade": "Grade 8 — Term 1",
+  "version": "1.0.0",
+  "units": [
+    {
+      "unitId": "u01",
+      "title": "Unit 1: Gen Alpha",
+      "chapters": [
+        {
+          "chapterId": "ch01",
+          "title": "Meet Gen Alpha & Present Continuous",
+          "skills": [
+            {
+              "skillId": "eng-p2-u1-s1",
+              "title": "Use Gen Alpha digital vocabulary in context",
+              "chapterId": "ch01",
+              "beatId": "vocab",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            {
+              "skillId": "eng-p2-u1-s2",
+              "title": "Form Present Continuous (now, temporary & future)",
+              "chapterId": "ch01",
+              "beatId": "grammar",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterId": "ch02",
+          "title": "The Little Inventor (Ch. 1) & Blog Writing",
+          "skills": [
+            {
+              "skillId": "eng-p2-u1-s3",
+              "title": "Analyze characters & events in Little Inventor Ch. 1",
+              "chapterId": "ch02",
+              "beatId": "skills",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            {
+              "skillId": "eng-p2-u1-s4",
+              "title": "Structure a balanced digital habits blog post",
+              "chapterId": "ch02",
+              "beatId": "grammar",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "u02",
+      "title": "Unit 2: My Digital Footprint",
+      "chapters": [
+        {
+          "chapterId": "ch03",
+          "title": "Digital Footprint & Passive Voice",
+          "skills": [
+            {
+              "skillId": "eng-p2-u2-s1",
+              "title": "Transform Active to Present Simple & Modal Passive",
+              "chapterId": "ch03",
+              "beatId": "grammar",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            {
+              "skillId": "eng-p2-u2-s2",
+              "title": "Apply negative prefixes (un-/in-/im-/dis-)",
+              "chapterId": "ch03",
+              "beatId": "skills",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterId": "ch04",
+          "title": "The Little Inventor (Ch. 2) & Online Safety",
+          "skills": [
+            {
+              "skillId": "eng-p2-u2-s3",
+              "title": "Evaluate password strength & safe online habits",
+              "chapterId": "ch04",
+              "beatId": "lab",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            {
+              "skillId": "eng-p2-u2-s4",
+              "title": "Explain perseverance & empathy in Ch. 2",
+              "chapterId": "ch04",
+              "beatId": "skills",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "u03",
+      "title": "Unit 3: Facing Challenges",
+      "chapters": [
+        {
+          "chapterId": "ch05",
+          "title": "Overcoming Obstacles & Past Tenses",
+          "skills": [
+            {
+              "skillId": "eng-p2-u3-s1",
+              "title": "Distinguish Past Simple vs. Past Continuous",
+              "chapterId": "ch05",
+              "beatId": "grammar",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            {
+              "skillId": "eng-p2-u3-s2",
+              "title": "Use While/As & When correctly in past stories",
+              "chapterId": "ch05",
+              "beatId": "examples",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterId": "ch06",
+          "title": "The Little Inventor (Ch. 3) & Paragraph Writing",
+          "skills": [
+            {
+              "skillId": "eng-p2-u3-s3",
+              "title": "Identify themes of honesty & determination in Ch. 3",
+              "chapterId": "ch06",
+              "beatId": "skills",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            {
+              "skillId": "eng-p2-u3-s4",
+              "title": "Organize a narrative challenge paragraph",
+              "chapterId": "ch06",
+              "beatId": "lab",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "u04",
+      "title": "Unit 4: Art and Expression",
+      "chapters": [
+        {
+          "chapterId": "ch07",
+          "title": "World of Art & Connectors",
+          "skills": [
+            {
+              "skillId": "eng-p2-u4-s1",
+              "title": "Apply cause & result connectors (because / so)",
+              "chapterId": "ch07",
+              "beatId": "grammar",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            {
+              "skillId": "eng-p2-u4-s2",
+              "title": "Apply contrast connectors (but / although)",
+              "chapterId": "ch07",
+              "beatId": "examples",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterId": "ch08",
+          "title": "The Hidden Island (Ch. 1) & Email Writing",
+          "skills": [
+            {
+              "skillId": "eng-p2-u4-s3",
+              "title": "Track explorers & teamwork in Hidden Island Ch. 1",
+              "chapterId": "ch08",
+              "beatId": "skills",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            {
+              "skillId": "eng-p2-u4-s4",
+              "title": "Structure a friendly email about art",
+              "chapterId": "ch08",
+              "beatId": "lab",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "u05",
+      "title": "Unit 5: Around the World",
+      "chapters": [
+        {
+          "chapterId": "ch09",
+          "title": "World Landmarks & Comparatives/Superlatives",
+          "skills": [
+            {
+              "skillId": "eng-p2-u5-s1",
+              "title": "Form regular & spelling-change comparatives/superlatives",
+              "chapterId": "ch09",
+              "beatId": "grammar",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            {
+              "skillId": "eng-p2-u5-s2",
+              "title": "Apply irregular adjectives (good/bad/far)",
+              "chapterId": "ch09",
+              "beatId": "examples",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterId": "ch10",
+          "title": "The Hidden Island (Ch. 2) & Cairo Tour",
+          "skills": [
+            {
+              "skillId": "eng-p2-u5-s3",
+              "title": "Differentiate verifiable Facts from Opinions",
+              "chapterId": "ch10",
+              "beatId": "lab",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            {
+              "skillId": "eng-p2-u5-s4",
+              "title": "Recall Cairo landmarks & Ch. 2 teamwork values",
+              "chapterId": "ch10",
+              "beatId": "skills",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "u06",
+      "title": "Unit 6: Young Innovators",
+      "chapters": [
+        {
+          "chapterId": "ch11",
+          "title": "Young Inventors & If Conditionals",
+          "skills": [
+            {
+              "skillId": "eng-p2-u6-s1",
+              "title": "Apply First Conditional (real future possibilities)",
+              "chapterId": "ch11",
+              "beatId": "grammar",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            {
+              "skillId": "eng-p2-u6-s2",
+              "title": "Apply Second Conditional (unreal/imaginary wishes)",
+              "chapterId": "ch11",
+              "beatId": "examples",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterId": "ch12",
+          "title": "The Hidden Island (Ch. 3) & Zewail Biography",
+          "skills": [
+            {
+              "skillId": "eng-p2-u6-s3",
+              "title": "Summarize Dr. Ahmed Zewail's scientific achievements",
+              "chapterId": "ch12",
+              "beatId": "skills",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            {
+              "skillId": "eng-p2-u6-s4",
+              "title": "Structure an inventor biography & leadership theme",
+              "chapterId": "ch12",
+              "beatId": "lab",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

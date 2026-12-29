@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-book-slug="english-prep2-t1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 3: Digital Footprint & Passive Voice</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1412'/%3E%3Cpath d='M16 18h14c6 0 10 4 10 10v20H24c-4 0-8-3-8-8V18z' fill='none' stroke='%2334d399' stroke-width='4'/%3E%3Cpath d='M48 18H34c-4 0-6 3-6 7v23h12c4 0 8-3 8-8V18z' fill='none' stroke='%23fbbf24' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/voice-picker.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/study-kit.js"></script>
+<script src="../lib/student-card.js"></script>
+<script src="../lib/noor-bridge.js"></script>
+<script src="audio/en/timings.js"></script>
+<script>window.TIMINGS_EN = window.TIMINGS;</script>
+<script src="audio/en-m/timings.js"></script>
+<script>window.TIMINGS_ENM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'en-m') ? window.TIMINGS_ENM : window.TIMINGS_EN;</script>
+<script>
+'use strict';
+const CHAPTER = { number: 3, title: "Digital Footprint & Passive Voice", minutes: 9, language: 'en', next: '../ch04/' };
+const EC = { main: "#38bdf8", acc: '#fbbf24', sec: '#38bdf8', pink: '#f472b6', vio: '#a78bfa', bad: '#fb7185' };
+
+const et = (p, str, x, y, t0, { size = 28, fill = COL.chalk, anchor = 'middle', weight = 700, dur = 0.42 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
+  if (t0 !== null) show(e, t0, dur);
+  return e;
+};
+const en_card = (p, x, y, w, h, colr, t0, { fill = '#132622', rx = 20, sw = 2.6 } = {}) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx, fill, stroke: colr, 'stroke-width': sw }, g);
+  if (t0 !== null) show(g, t0, 0.42);
+  return g;
+};
+const epill = (p, label, x, y, w, colr, t0, size = 19) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -19, width: w, height: 38, rx: 19, fill: colr, 'fill-opacity': 0.18, stroke: colr, 'stroke-width': 2 }, g);
+  T(g, label, { x: 0, y: 7, size, fill: colr, weight: 800, anchor: 'middle' });
+  if (t0 !== null) show(g, t0, 0.38);
+  return g;
+};
+const ewrap = (s, n) => {
+  const w = String(s || '').split(' ');
+  const out = []; let cur = '';
+  for (const x of w) {
+    if ((cur + ' ' + x).trim().length <= n) cur = (cur + ' ' + x).trim();
+    else { if (cur) out.push(cur); cur = x; }
+  }
+  if (cur) out.push(cur);
+  return out;
+};
+const ebox = (p, x, y, w, h, tag, head, body, colr, t0) => {
+  const g = en_card(p, x, y, w, h, colr, t0);
+  const tw = Math.min(260, Math.max(130, tag.length * 11 + 36));
+  mk('rect', { x: -w / 2 + 20, y: -h / 2 + 16, width: tw, height: 30, rx: 15, fill: colr, 'fill-opacity': 0.2, stroke: colr, 'stroke-width': 1.6 }, g);
+  T(g, tag, { x: -w / 2 + 20 + tw / 2, y: -h / 2 + 37, size: 16, fill: colr, weight: 800, anchor: 'middle' });
+  T(g, head, { x: -w / 2 + 24, y: -h / 2 + 80, size: 24, fill: COL.chalk, weight: 800, anchor: 'start' });
+  const lines = ewrap(body, Math.floor((w - 52) / 10.5));
+  lines.slice(0, 2).forEach((ln, i) => T(g, ln, { x: -w / 2 + 24, y: -h / 2 + 114 + i * 26, size: 19, fill: COL.dim, weight: 600, anchor: 'start' }));
+  return g;
+};
+
+BOOK_STUDY.configure({
+  slug: 'english-prep2-t1',
+  labTag: "🧪 Active ↔ Passive Lab",
+  tabLabels: { terms: 'Vocabulary', laws: 'Grammar Rules', comparisons: 'Compare', why: 'Exam Tips' },
+});
+
+BOOK_STUDY.register({
+  title: "Lesson 3 Summary: Digital Footprint & Passive Voice",
+  subtitle: "Unit 2 · Lesson 1 — Prefixes, Vocabulary & Passive Grammar",
+  terms: [["footprint", "بصمة رقمية", "The trail of data you leave behind every time you go online."], ["privacy", "خصوصية", "Keeping your personal information safe from strangers."], ["secure", "آمن", "Protected against danger, theft, or cyber threats."], ["private", "خاص", "Personal and not meant to be shared with everyone."], ["trusted", "موثوق", "Someone or something believed to be honest and safe."]],
+  laws: [["Present Simple Passive", "Object + am / is / are + P.P.", "People share photos → Photos are shared online."], ["Modal Passive", "Object + should / must / can + be + P.P.", "You should protect passwords → Passwords should be protected."], ["Negative Passive", "am/is/are + not + P.P. | should not be + P.P.", "Personal photos should not be shared without permission."]],
+  comparisons: [{"title": "Active Voice vs. Passive Voice", "headers": ["Form", "Formula", "Example"], "rows": [["Active", "Subject + Verb + Object", "Users change passwords often."], ["Passive", "Object + is/are/modal be + P.P.", "Passwords should be changed often by users."]]}],
+  whyList: [["Why do we use the passive voice?", "When the action or object is more important than who does it."], ["Why can't we write 'should changed'?", "After a modal verb in passive, you must add 'be' + P.P. ('should be changed')."], ["What does a 'digital footprint' include?", "Every post, comment, photo, search, and account setting online."], ["What prefix makes 'comfortable' opposite?", "'un-' → uncomfortable (something that feels unsafe online)."]],
+});
+
+const LAB_ITEMS = [{"label": "Videos Upload", "meta": "Active: People upload videos online.", "out": "Passive: Videos are uploaded online (by people).", "note": "Rule: Object + are + P.P. (Present Simple Passive)."}, {"label": "Privacy Tip", "meta": "Active: You should protect your privacy.", "out": "Passive: Your privacy should be protected.", "note": "Rule: Object + should + be + P.P. (Modal Passive)."}, {"label": "No Sharing", "meta": "Active: Don't share photos without permission.", "out": "Passive: Personal photos should not be shared.", "note": "Rule: should + not + be + P.P."}, {"label": "Strong Passwords", "meta": "Active: We use strong passwords.", "out": "Passive: Strong passwords are used to protect data.", "note": "Rule: Plural object 'passwords' takes 'are + used'."}];
+const labState = { idx: 0, g: null };
+function renderLab(s) {
+  const g = labState.g;
+  if (!g) return;
+  g.replaceChildren();
+  const it = LAB_ITEMS[s.idx] || LAB_ITEMS[0];
+  const box = en_card(g, 800, 350, 1200, 330, EC.main, null);
+  epill(box, it.label, 0, -110, 300, EC.main, null, 20);
+  T(box, it.meta, { x: 0, y: -42, size: 26, fill: EC.acc, anchor: 'middle', weight: 700 });
+  const lines = ewrap(it.out, 58);
+  lines.slice(0, 2).forEach((ln, i) => T(box, ln, { x: 0, y: 24 + i * 40, size: 32, fill: COL.chalk, anchor: 'middle', weight: 800 }));
+  T(box, it.note, { x: 0, y: 120, size: 21, fill: EC.sec, anchor: 'middle', weight: 600 });
+}
+
+const BEATS = [
+  ['intro', "Digital Footprint & Passive Voice", (m) => {
+    const p = panel(0);
+    epill(p, "Unit 2 · Lesson 3", 800, 215, 290, EC.main, 0.1, 20);
+    const tl = ewrap("Digital Footprint & Passive Voice", 32);
+    tl.forEach((ln, i) => et(p, ln, 800, 315 + i * 64, 0.2, { size: 50, fill: COL.chalk, weight: 800 }));
+    et(p, "Present Simple & Modal Passive", 800, 465, 0.35, { size: 28, fill: EC.acc });
+    et(p, "Every click leaves a trace — master Present Simple Passive & Modal Passive", 800, 535, m('sub'), { size: 24, fill: COL.dim, weight: 600 });
+  }],
+
+  ['hook', 'Big Idea', (m) => {
+    const p = panel(0);
+    et(p, "What Is Your Digital Footprint?", 800, 120, 0.1, { size: 38, fill: EC.main, weight: 800 });
+    const g = en_card(p, 800, 360, 1180, 280, EC.main, 0.2);
+    T(g, "Posts  +  Likes  +  Comments  +  Searches", { x: 0, y: -38, size: 32, fill: COL.chalk, anchor: 'middle', weight: 800 });
+    show(T(g, "= Your permanent online trail (footprint)!", { x: 0, y: 54, size: 36, fill: EC.acc, anchor: 'middle', weight: 800, o: 0 }), m('hit'), 0.5);
+    epill(p, 'Read  ·  Understand  ·  Apply', 800, 595, 420, EC.sec, m('hit') + 0.25, 21);
+  }],
+
+  ['vocab', 'Key Vocabulary', (m) => {
+    const p = panel(0);
+    et(p, 'Key Vocabulary (EN / AR)', 800, 82, 0.1, { size: 36, fill: EC.sec, weight: 800 });
+    const items = [["footprint", "بصمة رقمية", "The trail of data you leave behind every time you go online."], ["privacy", "خصوصية", "Keeping your personal information safe from strangers."], ["secure", "آمن", "Protected against danger, theft, or cyber threats."], ["private", "خاص", "Personal and not meant to be shared with everyone."], ["trusted", "موثوق", "Someone or something believed to be honest and safe."]];
+    items.forEach((v, i) => {
+      const col = i < 3 ? 430 : 1170;
+      const row = i < 3 ? (215 + i * 165) : (295 + (i - 3) * 165);
+      ebox(p, col, row, 680, 140, v[1], v[0], v[2], EC.main, m('v' + (i + 1)));
+    });
+  }],
+
+  ['grammar', 'Language in Use', (m) => {
+    const p = panel(0);
+    et(p, "Present Simple & Modal Passive", 800, 92, 0.1, { size: 38, fill: EC.acc, weight: 800 });
+    const laws = [["Present Simple Passive", "Object + am / is / are + P.P.", "People share photos → Photos are shared online."], ["Modal Passive", "Object + should / must / can + be + P.P.", "You should protect passwords → Passwords should be protected."], ["Negative Passive", "am/is/are + not + P.P. | should not be + P.P.", "Personal photos should not be shared without permission."]];
+    laws.forEach((lw, i) => {
+      ebox(p, 800, 230 + i * 172, 1180, 148, 'RULE ' + (i + 1), lw[0] + '  →  ' + lw[1], lw[2], i === 1 ? EC.sec : EC.acc, m('r' + (i + 1)));
+    });
+  }],
+
+  ['examples', 'Worked Examples', (m) => {
+    const p = panel(0);
+    et(p, 'Examples in Context', 800, 92, 0.1, { size: 38, fill: EC.main, weight: 800 });
+    const ex = [["ACTIVE → PASSIVE", "A digital trail is created by people.", "Focus shifts from 'people' to 'digital trail'."], ["SYSTEM RULE", "Important data is saved by the system.", "Singular 'data' takes 'is saved' here."], ["SAFETY ADVICE", "Online profiles should be designed carefully.", "Modal 'should' + 'be' + past participle."]];
+    ex.forEach((e, i) => {
+      ebox(p, 800, 232 + i * 172, 1180, 148, e[0], e[1], e[2], [EC.main, EC.sec, EC.acc][i % 3], m('e' + (i + 1)));
+    });
+  }],
+
+  ['check1', 'Quick Check', () => {
+    const p = panel(0);
+    et(p, 'Quick Check — Choose the Best Answer', 800, 170, 0.1, { size: 38, fill: EC.sec, weight: 800 });
+    const g = en_card(p, 800, 325, 960, 160, EC.sec, 0.2);
+    const pl = ewrap("Personal photos ............ without permission.", 46);
+    pl.forEach((ln, i) => T(g, ln, { x: 0, y: (pl.length === 1 ? 10 : -14 + i * 42), size: 32, fill: COL.chalk, anchor: 'middle', weight: 800 }));
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'ch03-q1',
+      prompt: ["Personal photos ............ without permission."],
+      build: choice([["have not shared"], ["should not share"], ["should not be shared"], ["not shared"]], 2, "Correct! Modal passive negative is 'should not be + past participle'.", ["Wrong tense/voice.", "Missing 'be' makes it active.", null, "Missing auxiliary verb."]),
+    }], done, 'Quick Check'),
+  }],
+
+  ['skills', 'Story & Skills', (m) => {
+    const p = panel(0);
+    et(p, "Word Building: Negative Prefixes", 800, 96, 0.1, { size: 36, fill: EC.pink, weight: 800 });
+    const sc = [["UN-", "Opposite Meaning", "un + safe = unsafe · un + comfortable = uncomfortable."], ["IN- / IM-", "Opposite Meaning", "in + secure = insecure · im + possible = impossible."], ["DIS-", "Opposite Meaning", "dis + agree = disagree · dis + appear = disappear."]];
+    sc.forEach((c, i) => {
+      const g = en_card(p, 320 + i * 480, 375, 430, 320, [EC.main, EC.sec, EC.acc][i % 3], m('s' + (i + 1)));
+      epill(g, c[0], 0, -108, 280, [EC.main, EC.sec, EC.acc][i % 3], null, 17);
+      T(g, c[1], { x: 0, y: -32, size: 26, fill: COL.chalk, anchor: 'middle', weight: 800 });
+      ewrap(c[2], 28).slice(0, 3).forEach((ln, li) => T(g, ln, { x: 0, y: 28 + li * 30, size: 20, fill: COL.dim, anchor: 'middle', weight: 600 }));
+    });
+  }],
+
+  ['lab', "Active ↔ Passive Transformer", () => {
+    const p = panel(0);
+    et(p, "Active ↔ Passive Transformer", 800, 86, 0.1, { size: 36, fill: EC.main, weight: 800 });
+    et(p, "Select a sentence to transform it step by step into Passive Voice.", 800, 132, 0.2, { size: 22, fill: COL.dim });
+    labState.g = G(p, {});
+    labState.idx = 0;
+    renderLab(labState);
+  }, {
+    ask: BOOK_STUDY.labAsk({
+      title: "Active ↔ Passive Transformer",
+      prompt: "Select a sentence to transform it step by step into Passive Voice.",
+      initial: { idx: 0 },
+      controls: [
+        { type: 'pills', key: 'idx', label: 'Case:', options: LAB_ITEMS.map((it, i) => [i, it.label, EC.main]) },
+      ],
+      readout: s => (LAB_ITEMS[s.idx] || LAB_ITEMS[0]).out,
+      onChange: s => { labState.idx = s.idx; renderLab(s); },
+      onLock: () => { labState.g = null; },
+    }),
+  }],
+
+  ['why_apply', 'Exam Tips', (m) => {
+    const p = panel(0);
+    et(p, 'Key Exam Tips & Common Traps', 800, 86, 0.1, { size: 36, fill: EC.acc, weight: 800 });
+    const wh = [["Why do we use the passive voice?", "When the action or object is more important than who does it."], ["Why can't we write 'should changed'?", "After a modal verb in passive, you must add 'be' + P.P. ('should be changed')."], ["What does a 'digital footprint' include?", "Every post, comment, photo, search, and account setting online."], ["What prefix makes 'comfortable' opposite?", "'un-' → uncomfortable (something that feels unsafe online)."]];
+    wh.forEach((w, i) => {
+      const col = i % 2 === 0 ? 430 : 1170;
+      const row = i < 2 ? 275 : 495;
+      ebox(p, col, row, 690, 185, 'TIP ' + (i + 1), w[0].slice(0, 44), w[1], i % 2 === 0 ? EC.sec : EC.acc, m('t' + (i + 1)));
+    });
+  }],
+
+  ['final1', 'Lesson Practice Quiz', () => {
+    const p = panel(0);
+    et(p, "Final Practice — Lesson 3", 800, 180, 0.1, { size: 42, fill: EC.main, weight: 800 });
+    et(p, '6 Balanced Questions · Shuffled Options', 800, 260, 0.2, { size: 28, fill: COL.dim });
+  }, {
+    ask: done => quiz(BAND, [
+
+      {
+        id: 'ch03-f1',
+        prompt: ["Passwords ............ by users often."],
+        build: choice([["should be changed"], ["should change"], ["are changing"], ["change"]], 0, "Passive after 'should' requires 'be + P.P.' (should be changed).", [null, "Review the lesson rule and try again!", "Review the lesson rule and try again!", "Review the lesson rule and try again!"]),
+      },
+      {
+        id: 'ch03-f2',
+        prompt: ["Important data ............ by the system every hour."],
+        build: choice([["save"], ["are saving"], ["be saved"], ["is saved"]], 3, "Present simple passive with singular 'data' → is saved.", ["Review the lesson rule and try again!", "Review the lesson rule and try again!", "Review the lesson rule and try again!", null]),
+      },
+      {
+        id: 'ch03-f3',
+        prompt: ["Online profiles ............ carefully."],
+        build: choice([["should design"], ["should be designed"], ["are design"], ["designed"]], 1, "Use modal passive: should + be + P.P.", ["Review the lesson rule and try again!", null, "Review the lesson rule and try again!", "Review the lesson rule and try again!"]),
+      },
+      {
+        id: 'ch03-f4',
+        prompt: ["Which word means 'believed to be honest and safe'?"],
+        build: choice([["clue"], ["trace"], ["trusted"], ["update"]], 2, "A trusted adult or website is honest and reliable.", ["Review the lesson rule and try again!", "Review the lesson rule and try again!", null, "Review the lesson rule and try again!"]),
+      },
+      {
+        id: 'ch03-f5',
+        prompt: ["What is the opposite of 'comfortable' using a prefix?"],
+        build: choice([["uncomfortable"], ["imcomfortable"], ["discomfortable"], ["recomfortable"]], 0, "The prefix 'un-' forms the antonym 'uncomfortable'.", [null, "Review the lesson rule and try again!", "Review the lesson rule and try again!", "Review the lesson rule and try again!"]),
+      },
+      {
+        id: 'ch03-f6',
+        prompt: ["A word that means 'personal and not shared with everyone' is ............ ."],
+        build: choice([["public"], ["noisy"], ["empty"], ["private"]], 3, "Private information must stay protected from strangers.", ["Review the lesson rule and try again!", "Review the lesson rule and try again!", "Review the lesson rule and try again!", null]),
+      }
+    ], done, 'Practice Quiz'),
+  }],
+
+  ['finish', 'Lesson Complete', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+if (window.VOICE_PICK) window.VOICE_PICK.apply(CHAPTER);
+boot();
+</script>
+</body>
+</html>

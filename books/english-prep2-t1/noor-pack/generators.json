@@ -1,0 +1,130 @@
+{
+  "bookSlug": "english-prep2-t1",
+  "generators": [
+    {
+      "generatorId": "gen-en-study-mins",
+      "skillId": "eng-p2-u1-s2",
+      "difficulty": "L2",
+      "templateAr": "إذا خصص طالب جيل ألفا {days} أيام أسبوعياً للتدريب على اللغة الإنجليزية لمدة {mins} دقيقة يومياً، فكم دقيقة يتدرب في الأسبوع؟",
+      "variables": {
+        "days": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "mins": [
+          20,
+          30,
+          45
+        ]
+      },
+      "formula": "days * mins",
+      "unit": "min/week",
+      "stepsAr": "نضرب عدد الأيام × عدد الدقائق اليومية: {days} × {mins}."
+    },
+    {
+      "generatorId": "gen-en-pass-entropy",
+      "skillId": "eng-p2-u2-s3",
+      "difficulty": "L2",
+      "templateAr": "تحتوي كلمة المرور القوية على {letters} حرفاً و{digits} أرقام و{syms} رموز؛ كم إجمالي خاناتها؟",
+      "variables": {
+        "letters": [
+          6,
+          8,
+          10
+        ],
+        "digits": [
+          2,
+          4
+        ],
+        "syms": [
+          2,
+          3
+        ]
+      },
+      "formula": "letters + digits + syms",
+      "unit": "chars",
+      "stepsAr": "نجمع كل الخانات معاً: {letters} + {digits} + {syms}."
+    },
+    {
+      "generatorId": "gen-en-para-words",
+      "skillId": "eng-p2-u3-s4",
+      "difficulty": "L1",
+      "templateAr": "في فقرة عن تحدٍ شخصي مكوّنة من {sents} جمل، إذا كان متوسط طول كل جملة {w} كلمات، فكم كلمة في الفقرة؟",
+      "variables": {
+        "sents": [
+          5,
+          6,
+          8
+        ],
+        "w": [
+          10,
+          12,
+          14
+        ]
+      },
+      "formula": "sents * w",
+      "unit": "words",
+      "stepsAr": "إجمالي الكلمات = عدد الجمل × متوسط الكلمات = {sents} × {w}."
+    },
+    {
+      "generatorId": "gen-en-email-score",
+      "skillId": "eng-p2-u4-s4",
+      "difficulty": "L2",
+      "templateAr": "إذا أعطاك المعلم {pts} درجات لكل جزء من أجزاء الإيميل الأربعة (Subject / Greeting / Body / Closing)، فما إجمالي درجتك؟",
+      "variables": {
+        "pts": [
+          2,
+          3,
+          5
+        ]
+      },
+      "formula": "4 * pts",
+      "unit": "marks",
+      "stepsAr": "عدد أجزاء الإيميل 4، فنضرب 4 × {pts}."
+    },
+    {
+      "generatorId": "gen-en-trip-budget",
+      "skillId": "eng-p2-u5-s4",
+      "difficulty": "L3",
+      "templateAr": "رحلة لأربعة أصدقاء إلى المتحف المصري الكبير؛ إذا كانت التذكرة {ticket} جنيهاً وهدية تذكارية {souv} جنيهاً لكل طالب، فما التكلفة الكلية للمجموعة؟",
+      "variables": {
+        "ticket": [
+          50,
+          75,
+          100
+        ],
+        "souv": [
+          40,
+          60,
+          80
+        ]
+      },
+      "formula": "4 * (ticket + souv)",
+      "unit": "EGP",
+      "stepsAr": "نجمع التذكرة والتذكار ثم نضرب في 4 أصدقاء: 4 × ({ticket} + {souv})."
+    },
+    {
+      "generatorId": "gen-en-zewail-years",
+      "skillId": "eng-p2-u6-s3",
+      "difficulty": "L2",
+      "templateAr": "وُلد د. أحمد زويل عام 1946 وفاز بجائزة نوبل عام 1999؛ إذا استمر بحثه في كالتك {yrs} سنة وتكوّن من {phases} مراحل سنوية، فكم مشروعاً علمياً أنجز؟",
+      "variables": {
+        "yrs": [
+          10,
+          15,
+          20
+        ],
+        "phases": [
+          2,
+          3,
+          4
+        ]
+      },
+      "formula": "yrs * phases",
+      "unit": "projects",
+      "stepsAr": "نضرب عدد السنوات × عدد المراحل السنوية: {yrs} × {phases}."
+    }
+  ]
+}

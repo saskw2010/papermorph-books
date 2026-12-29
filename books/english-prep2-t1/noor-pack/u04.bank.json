@@ -1,0 +1,209 @@
+{
+  "unitId": "u04",
+  "questions": [
+    {
+      "id": "e-u04-01",
+      "skillId": "eng-p2-u4-s1",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 25,
+      "status": "Reviewed",
+      "stem": "Omar didn't study, ............ he failed.",
+      "options": [
+        "because",
+        "so",
+        "although",
+        "but"
+      ],
+      "answerIndex": 1,
+      "remediation": "Result → so."
+    },
+    {
+      "id": "e-u04-02",
+      "skillId": "eng-p2-u4-s2",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 25,
+      "status": "Reviewed",
+      "stem": "I was nervous ............ it was my first time.",
+      "options": [
+        "but",
+        "so",
+        "because",
+        "although"
+      ],
+      "answerIndex": 2,
+      "remediation": "Cause → because."
+    },
+    {
+      "id": "e-u04-03",
+      "skillId": "eng-p2-u4-s3",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 25,
+      "status": "Reviewed",
+      "stem": "Choose the CORRECT sentence:",
+      "options": [
+        "Although tired, but he ran.",
+        "Because tired, so he slept.",
+        "He ran because, tired.",
+        "Although he was tired, he ran."
+      ],
+      "answerIndex": 3,
+      "remediation": "No double connectors."
+    },
+    {
+      "id": "e-u04-04",
+      "skillId": "eng-p2-u4-s4",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 25,
+      "status": "Reviewed",
+      "stem": "Rahma smiled ............ she felt unwell.",
+      "options": [
+        "although",
+        "so",
+        "and",
+        "because"
+      ],
+      "answerIndex": 0,
+      "remediation": "Contrast → although."
+    },
+    {
+      "id": "e-u04-05",
+      "skillId": "eng-p2-u4-s1",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "A place showing paintings is a:",
+      "options": [
+        "lagoon",
+        "gallery",
+        "highway",
+        "border"
+      ],
+      "answerIndex": 1,
+      "remediation": "Art gallery."
+    },
+    {
+      "id": "e-u04-06",
+      "skillId": "eng-p2-u4-s2",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "I failed once, ............ I kept trying.",
+      "options": [
+        "because",
+        "so",
+        "but",
+        "if"
+      ],
+      "answerIndex": 2,
+      "remediation": "Mid-sentence contrast → but."
+    },
+    {
+      "id": "e-u04-07",
+      "skillId": "eng-p2-u4-s3",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "Which friend sketched the sea scenery?",
+      "options": [
+        "Hany",
+        "Sami",
+        "Faris",
+        "Malik"
+      ],
+      "answerIndex": 3,
+      "remediation": "Malik loved drawing."
+    },
+    {
+      "id": "e-u04-08",
+      "skillId": "eng-p2-u4-s4",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "status": "Reviewed",
+      "stem": "Material used for pottery & sculptures:",
+      "options": [
+        "clay",
+        "foil",
+        "glass",
+        "wire"
+      ],
+      "answerIndex": 0,
+      "remediation": "Soft clay."
+    },
+    {
+      "id": "e-u04-09",
+      "skillId": "eng-p2-u4-s1",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "status": "Reviewed",
+      "stem": "Friendly email closing fits best:",
+      "options": [
+        "Section End.",
+        "Yours, Karim",
+        "Memorandum.",
+        "Official Notice."
+      ],
+      "answerIndex": 1,
+      "remediation": "Warm sign-off."
+    },
+    {
+      "id": "e-u04-10",
+      "skillId": "eng-p2-u4-s2",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "status": "Reviewed",
+      "stem": "Friends' rule: 'No one is the ............ .'",
+      "options": [
+        "artist",
+        "writer",
+        "boss",
+        "sailor"
+      ],
+      "answerIndex": 2,
+      "remediation": "Shared teamwork."
+    },
+    {
+      "id": "e-u04-11",
+      "skillId": "eng-p2-u4-s3",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "status": "Reviewed",
+      "stem": "Tool showing north/south/east/west:",
+      "options": [
+        "mouse",
+        "ruler",
+        "eraser",
+        "compass"
+      ],
+      "answerIndex": 3,
+      "remediation": "Navigation compass."
+    },
+    {
+      "id": "e-u04-12",
+      "skillId": "eng-p2-u4-s4",
+      "difficulty": "L4",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "'Allowing visitors to participate directly':",
+      "options": [
+        "interactive",
+        "lonely",
+        "hidden",
+        "plain"
+      ],
+      "answerIndex": 0,
+      "remediation": "Interactive exhibit."
+    }
+  ]
+}
