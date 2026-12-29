@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-book-slug="ict-prep2-t1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 2: Advanced Cyber Threats</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090f1a'/%3E%3Cpath d='M32 10l18 8v14c0 12-8 20-18 24-10-4-18-12-18-24V18z' fill='none' stroke='%2322d3ee' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/voice-picker.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/study-kit.js"></script>
+<script src="../lib/student-card.js"></script>
+<script src="../lib/noor-bridge.js"></script>
+<script src="audio/en/timings.js"></script>
+<script>window.TIMINGS_EN = window.TIMINGS;</script>
+<script src="audio/en-m/timings.js"></script>
+<script>window.TIMINGS_ENM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'en-m') ? window.TIMINGS_ENM : window.TIMINGS_EN;</script>
+<script>
+'use strict';
+const CHAPTER = { number: 2, title: 'Advanced Cyber Threats', minutes: 8, language: 'en', next: '../ch03/' };
+const CC = { cy: '#22d3ee', warn: '#fbbf24', bad: '#fb7185', ok: '#10b981', ai: '#a78bfa' };
+
+const ct = (p, str, x, y, t0, { size = 28, fill = COL.chalk, anchor = 'middle', weight = 700, dur = 0.45 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
+  if (t0 !== null) show(e, t0, dur);
+  return e;
+};
+const ic_card = (p, x, y, w, h, col, t0, { fill = '#132035', rx = 20, sw = 2.6 } = {}) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx, fill, stroke: col, 'stroke-width': sw }, g);
+  if (t0 !== null) show(g, t0, 0.45);
+  return g;
+};
+const pill = (p, label, x, y, w, col, t0, size = 19) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -19, width: w, height: 38, rx: 19, fill: col, 'fill-opacity': 0.18, stroke: col, 'stroke-width': 2 }, g);
+  T(g, label, { x: 0, y: 7, size, fill: col, weight: 800, anchor: 'middle' });
+  if (t0 !== null) show(g, t0, 0.4);
+  return g;
+};
+const tipCard = (p, x, y, w, h, tag, q, a, col, t0) => {
+  const g = ic_card(p, x, y, w, h, col, t0);
+  mk('rect', { x: -w / 2 + 18, y: -h / 2 + 16, width: 155, height: 30, rx: 15, fill: col, 'fill-opacity': 0.2, stroke: col, 'stroke-width': 1.6 }, g);
+  T(g, tag, { x: -w / 2 + 95, y: -h / 2 + 37, size: 16, fill: col, weight: 800, anchor: 'middle' });
+  T(g, q, { x: -w / 2 + 24, y: -h / 2 + 84, size: 24, fill: COL.chalk, weight: 700, anchor: 'start' });
+  T(g, a, { x: -w / 2 + 24, y: -h / 2 + 126, size: 19, fill: COL.dim, weight: 600, anchor: 'start' });
+  return g;
+};
+
+BOOK_STUDY.configure({
+  slug: 'ict-prep2-t1',
+  labTag: '🛡️ Cyber Shield Lab',
+  tabLabels: { terms: 'Key Terms', laws: 'Core Rules', comparisons: 'Comparisons', why: 'Exam Tips' },
+});
+
+BOOK_STUDY.register({
+  title: 'Lesson 2 Summary: Advanced Cyber Threats',
+  subtitle: 'Unit 1: AI & Protecting Our Digital Data — Quick Revision Sheet',
+  terms: [
+    ['Ransomware', 'برامج الفدية', 'Malware that encrypts files or locks devices and demands money to restore access.'],
+    ['Social Engineering', 'الهندسة الاجتماعية', 'Hacking human minds by manipulating trust to reveal passwords or click malicious links.'],
+    ['Phishing', 'التصيد الاحتيالي', 'Fake emails, SMS, or websites pretending to be trusted banks or platforms.'],
+    ['DDoS Attack', 'هجوم حجب الخدمة الموزع', 'Flooding a server with traffic from many infected devices (botnet) to crash it.'],
+    ['Botnet', 'شبكة الروبوتات الضارة', 'A network of hacked computers remotely controlled by an attacker.'],
+  ],
+  laws: [
+    ['Anti-Ransomware Rule', 'Offline Backups + Updates + Don\'t Click Unknown Links', 'Never rely on paying a ransom to recover data.'],
+    ['DoS vs DDoS', 'DoS = 1 source  |  DDoS = Many devices (Botnet)', 'Distributed means traffic arrives from worldwide zombies.'],
+  ],
+  comparisons: [
+    {
+      title: 'Three Major Advanced Cyber Threats',
+      headers: ['Threat', 'Target', 'Best Defense'],
+      rows: [
+        ['Ransomware', 'Files & device access', 'Regular offline backups + antivirus'],
+        ['Social Engineering', 'Human trust & behavior', 'Verify sender + 2FA + awareness'],
+        ['DDoS', 'Server availability', 'Firewalls + rate limiting + cloud shield'],
+      ],
+    },
+  ],
+  whyList: [
+    ['Why is social engineering "hacking minds"?', 'It exploits human psychology rather than software code errors.'],
+    ['Why should you never pay ransomware?', 'Hackers may keep your files locked and target you again.'],
+    ['How do botnets power DDoS?', 'Thousands of infected devices overwhelm a server simultaneously.'],
+    ['Why is 2FA effective against phishing?', 'A stolen password alone cannot access your account without the second code.'],
+  ],
+});
+
+const cyberState = { attack: 'ransom', shield: 'backup', g: null };
+function renderCyber(s) {
+  const g = cyberState.g;
+  if (!g) return;
+  g.replaceChildren();
+  const ideal = { ransom: 'backup', phish: '2fa', ddos: 'firewall' };
+  const attackLbl = { ransom: 'Ransomware Attack (File Encryption)', phish: 'Spear Phishing (Fake Bank Email)', ddos: 'DDoS Flood (50,000 Botnet Devices)' };
+  const shieldLbl = { backup: 'Offline Backups', '2fa': 'Verify Sender + 2FA', firewall: 'Firewall + Cloud Filtering' };
+  const blocked = ideal[s.attack] === s.shield;
+  const box = ic_card(g, 800, 355, 1140, 340, blocked ? CC.ok : CC.bad, null);
+  T(box, attackLbl[s.attack], { x: 0, y: -96, size: 28, fill: CC.warn, anchor: 'middle', weight: 800 });
+  T(box, `Active Defense: ${shieldLbl[s.shield]}`, { x: 0, y: -20, size: 28, fill: CC.cy, anchor: 'middle', weight: 700 });
+  T(box, blocked ? 'BLOCKED — System Protected!' : 'BREACHED — Choose the Matching Defense!', {
+    x: 0, y: 78, size: 36, fill: blocked ? CC.ok : CC.bad, anchor: 'middle', weight: 800,
+  });
+}
+
+const BEATS = [
+  ['intro', 'Advanced Cyber Threats', (m) => {
+    const p = panel(0);
+    pill(p, 'Unit 1 · Lesson 2', 800, 225, 250, CC.bad, 0.1, 20);
+    ct(p, 'Advanced Cyber Threats', 800, 335, 0.2, { size: 58, fill: COL.chalk, weight: 800 });
+    ct(p, 'Ransomware  ·  Social Engineering  ·  DDoS Attacks', 800, 412, 0.35, { size: 27, fill: CC.warn });
+    ct(p, 'Planned attacks targeting both software and human behavior', 800, 505, m('sub'), { size: 26, fill: COL.dim, weight: 600 });
+  }],
+
+  ['hook', 'Professional Burglar Analogy', (m) => {
+    const p = panel(0);
+    ct(p, 'Simple Virus vs Advanced Cyber Threat', 800, 100, 0.1, { size: 36, fill: CC.warn });
+    const g = ic_card(p, 800, 360, 1140, 290, CC.bad, 0.2);
+    T(g, 'Studies habits · Checks windows · Pretends to be a repair worker', { x: 0, y: -42, size: 30, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    show(T(g, '⇒  Exploits technical flaws AND human trust', { x: 0, y: 52, size: 36, fill: CC.bad, anchor: 'middle', weight: 800, o: 0 }), m('hit'), 0.55);
+  }],
+
+  ['ransomware', 'Ransomware', (m) => {
+    const p = panel(0);
+    ct(p, '1. Ransomware — Digital Hostage Attack', 800, 96, 0.1, { size: 38, fill: CC.bad });
+    tipCard(p, 800, 240, 1160, 140, 'ANALOGY', 'Locked Out of Your Home', 'Demands a sum of money before giving back the key.', CC.warn, m('r1'));
+    tipCard(p, 800, 412, 1160, 140, 'ACTION', 'Encrypts Files or Locks Device', 'Makes your files unreadable until ransom is paid.', CC.bad, m('r2'));
+    tipCard(p, 800, 584, 1160, 140, 'SPREADS VIA', 'Suspicious Links & Untrusted Downloads', 'Arrives through malicious emails, ads, or cracked software.', CC.cy, m('r3'));
+  }],
+
+  ['social_eng', 'Social Engineering', (m) => {
+    const p = panel(0);
+    ct(p, '2. Social Engineering — "Hacking Minds"', 800, 96, 0.1, { size: 38, fill: CC.ai });
+    tipCard(p, 800, 240, 1160, 140, 'PHISHING', 'Fake Emails & Login Pages', 'Copies banks or apps to trick users into typing passwords.', CC.warn, m('s1'));
+    tipCard(p, 800, 412, 1160, 140, 'PRETEXTING', 'Invented Convincing Story', 'Pretends to be IT support asking for your verification code.', CC.ai, m('s2'));
+    tipCard(p, 800, 584, 1160, 140, 'BAITING', 'Irresistible Free Offer', 'Promises free games/prizes or leaves an infected USB drive.', CC.bad, m('s3'));
+  }],
+
+  ['q1', 'Quick Check 1', () => {
+    const p = panel(0);
+    ct(p, 'Quick Check — Name the Attack', 800, 160, 0.1, { size: 38, fill: CC.bad });
+    const g = ic_card(p, 800, 330, 820, 160, CC.bad, 0.2);
+    T(g, 'Files encrypted + ransom message shown', { x: 0, y: 12, size: 34, fill: COL.chalk, anchor: 'middle', weight: 800 });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'ict2-q1',
+      prompt: ['Which cyber threat encrypts your files and demands money to unlock them?'],
+      build: choice([['Firewall'], ['DDoS'], ['Ransomware'], ['Backup']], 2,
+        'Correct! Ransomware encrypts data and demands a ransom.', ['Firewalls protect networks.', 'DDoS floods servers with traffic.', null, 'Backups protect your data.']),
+    }], done, 'Quick Check'),
+  }],
+
+  ['ddos', 'DDoS Attacks', (m) => {
+    const p = panel(0);
+    ct(p, '3. Distributed Denial-of-Service (DDoS)', 800, 96, 0.1, { size: 38, fill: CC.cy });
+    tipCard(p, 800, 240, 1160, 140, 'STEP 1', 'Botnet Army', 'Thousands of infected devices controlled remotely by hackers.', CC.bad, m('d1'));
+    tipCard(p, 800, 412, 1160, 140, 'STEP 2', 'Traffic Flood', 'Sends millions of fake requests to one server at once.', CC.warn, m('d2'));
+    tipCard(p, 800, 584, 1160, 140, 'STEP 3', 'Service Shutdown', 'Overwhelms bandwidth so real users cannot access the site.', CC.cy, m('d3'));
+  }],
+
+  ['defense', 'Defense Plan', (m) => {
+    const p = panel(0);
+    ct(p, 'Smart Defense Against Each Threat', 800, 96, 0.1, { size: 38, fill: CC.ok });
+    tipCard(p, 800, 240, 1160, 140, 'RANSOMWARE', 'Offline Backups & Updates', 'Restore clean files safely without paying hackers.', CC.ok, m('f1'));
+    tipCard(p, 800, 412, 1160, 140, 'PHISHING', 'Verify Senders & Enable 2FA', 'A stolen password alone cannot enter with 2FA active.', CC.cy, m('f2'));
+    tipCard(p, 800, 584, 1160, 140, 'DDoS', 'Firewalls, Rate Limiting & Cloud Filtering', 'Stops fake botnet requests before they hit your server.', CC.warn, m('f3'));
+  }],
+
+  ['q2', 'Quick Check 2: Matching', () => {
+    const p = panel(0);
+    ct(p, 'Match Each Threat to Its Best Countermeasure', 800, 140, 0.1, { size: 38, fill: CC.ok });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'ict2-q2',
+      prompt: ['Match each attack with its strongest defense:'],
+      build: grid(
+        [{ key: 'a', label: 'Offline Backups' }, { key: 'b', label: '2FA & URL Check' }, { key: 'c', label: 'Firewall & Filtering' }],
+        [
+          { parts: ['Ransomware file encryption'], ans: ['a'], why: 'Clean offline backups restore data safely.' },
+          { parts: ['Phishing fake login email'], ans: ['b'], why: '2FA blocks access even if a password leaks.' },
+          { parts: ['Botnet DDoS traffic flood'], ans: ['c'], why: 'Firewalls filter out malicious bulk traffic.' },
+        ],
+        'Excellent defense plan!'
+      ),
+    }], done, 'Quick Match'),
+  }],
+
+  ['why_apply', 'Exam Tips', (m) => {
+    const p = panel(0);
+    ct(p, '4 Key Exam Traps — Cyber Threats', 800, 90, 0.1, { size: 36, fill: CC.warn });
+    tipCard(p, 440, 285, 620, 180, 'TRAP 1', 'Hacking Minds', 'Social engineering tricks users, not hardware.', CC.ai, m('t1'));
+    tipCard(p, 1160, 285, 620, 180, 'TRAP 2', 'Never Pay Ransom', 'Paying never guarantees file recovery.', CC.bad, m('t2'));
+    tipCard(p, 440, 515, 620, 180, 'TRAP 3', 'DoS vs DDoS', 'DDoS uses a distributed botnet army.', CC.cy, m('t3'));
+    tipCard(p, 1160, 515, 620, 180, 'HABIT', 'Stay Updated', 'Update OS & antivirus + check every URL.', CC.ok, m('t4'));
+  }],
+
+  ['lab', 'Cyber Shield Lab', () => {
+    const p = panel(0);
+    ct(p, 'Interactive Cyber Shield Lab', 800, 82, 0.1, { size: 34, fill: CC.ok });
+    cyberState.g = G(p);
+    renderCyber(cyberState);
+  }, {
+    ask: BOOK_STUDY.labAsk({
+      title: 'Cyber Shield Lab',
+      prompt: 'Match each incoming cyber attack with the defense that blocks it.',
+      initial: { attack: 'ransom', shield: 'backup' },
+      controls: [
+        { type: 'choice', key: 'attack', label: 'Attack:', options: [{ value: 'ransom', label: 'Ransomware' }, { value: 'phish', label: 'Phishing' }, { value: 'ddos', label: 'DDoS' }] },
+        { type: 'choice', key: 'shield', label: 'Defense:', options: [{ value: 'backup', label: 'Backups' }, { value: '2fa', label: '2FA' }, { value: 'firewall', label: 'Firewall' }] },
+      ],
+      readout: s => ({ ransom: 'backup', phish: '2fa', ddos: 'firewall' }[s.attack] === s.shield ? 'BLOCKED' : 'VULNERABLE'),
+      onChange: s => { Object.assign(cyberState, s); renderCyber(cyberState); },
+      onLock: () => { cyberState.g = null; },
+    }),
+  }],
+
+  ['wrap', 'Lesson Recap', (m) => {
+    const p = panel(0);
+    ct(p, 'Lesson 2 — Key Takeaways', 800, 92, 0.1, { size: 36, fill: CC.ok });
+    [
+      ['w1', '1', 'Ransomware encrypts files and demands payment', CC.bad, 215],
+      ['w2', '2', 'Social engineering manipulates human trust (Phishing, Pretexting, Baiting)', CC.ai, 345],
+      ['w3', '3', 'DDoS floods servers with fake requests from botnets', CC.cy, 475],
+      ['w4', '4', 'Defend with offline backups, 2FA, updates & firewalls', CC.ok, 605],
+    ].forEach(([k, num, txt, col, y]) => {
+      const g = ic_card(p, 800, y, 1220, 96, col, m(k));
+      mk('circle', { cx: -545, cy: 0, r: 26, fill: col, 'fill-opacity': 0.22, stroke: col, 'stroke-width': 2.2 }, g);
+      T(g, num, { x: -545, y: 9, size: 25, fill: col, weight: 800, anchor: 'middle' });
+      T(g, txt, { x: -490, y: 9, size: 24, fill: COL.chalk, weight: 700, anchor: 'start' });
+    });
+  }],
+
+  /* Balanced right indices: 1, 3, 0, 2, 1, 3 */
+  ['final1', 'Lesson 2 Assessment', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      { id: 'ict2-f1', prompt: ['"Hacking human minds rather than hardware" describes:'],
+        build: choice([['Offline backup'], ['Social engineering'], ['CSS styling'], ['Smart grid']], 1,
+          'Correct! Social engineering exploits trust and psychology.', ['Protective measure.', null, 'Web formatting.', 'Energy system.']) },
+      { id: 'ict2-f2', prompt: ['A network of infected devices used in a DDoS attack is called a:'],
+        build: choice([['Firewall'], ['Browser'], ['Router'], ['Botnet']], 3,
+          'Exact! Hackers control botnets remotely.', ['Blocks attacks.', 'Displays web pages.', 'Directs traffic.', null]) },
+      { id: 'ict2-f3', prompt: ['What is the safest recovery plan against ransomware?'],
+        build: choice([['Restore from clean offline backups'], ['Pay the ransom twice'], ['Click more links'], ['Disable antivirus']], 0,
+          'Right! Offline backups defeat ransomware.', [null, 'Never guaranteed.', 'Worsens infection.', 'Removes protection.']) },
+      { id: 'ict2-f4', prompt: ['Sending a fake email from a "bank" asking for your password is called:'],
+        build: choice([['DDoS'], ['Encryption'], ['Phishing'], ['Debugging']], 2,
+          'Correct! Phishing impersonates trusted brands.', ['Traffic flood.', 'Scrambling data.', null, 'Fixing code.']) },
+      { id: 'ict2-f5', prompt: ['What makes a DDoS attack different from a basic DoS attack?'],
+        build: choice([['It uses paper mail'], ['It comes from many infected devices'], ['It makes websites faster'], ['It edits photos']], 1,
+          'Yes! Distributed = multiple worldwide sources.', ['Digital attack.', null, 'It crashes websites.', 'Unrelated.']) },
+      { id: 'ict2-f6', prompt: ['Which action stops a stolen password from opening your account?'],
+        build: choice([['Sharing it publicly'], ['Using 123456'], ['Reusing passwords'], ['Enabling two-factor authentication (2FA)']], 3,
+          'Awesome! 2FA adds a crucial second verification layer.', ['Insecure.', 'Weak.', 'Risky.', null]) },
+    ], done, 'Lesson 2 Quiz'),
+  }],
+
+  ['finish', 'End of Lesson 2', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+if (window.VOICE_PICK) window.VOICE_PICK.apply(CHAPTER);
+boot();
+</script>
+</body>
+</html>

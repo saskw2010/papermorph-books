@@ -1,0 +1,18 @@
+{
+  "voice": "en-US-JennyNeural",
+  "rate": "-2%",
+  "beats": {
+    "intro": "Unit Two, Lesson Six. Web Page Format with CSS. [[sub]]Separate your page content from its design using Cascading Style Sheets created by W3C.",
+    "hook": "Before CSS, web designers had to repeat font tags and colors inside every single HTML page! [[hit]]W3C created Cascading Style Sheets, or CSS, so one external file can style hundreds of pages at once.",
+    "syntax": "Every CSS rule follows one clean pattern. [[s1]]First comes the selector, such as h1 or p, choosing which HTML element to style. [[s2]]Inside curly braces sit declarations made of a property and a value, separated by a colon and ending with a semicolon. [[s3]]For example: h1 { color: cyan; font-size: 32px; }.",
+    "methods": "You can attach CSS in three ways. [[m1]]Inline CSS writes style directly inside one HTML tag. [[m2]]Internal CSS places rules inside a style tag in the head section for one page. [[m3]]External CSS links a separate dot css file to many HTML pages—the cleanest and fastest method!",
+    "q1": "Quick check one. Which CSS attachment method lets one single file format an entire multi-page website?",
+    "benefits": "Look at the big benefits of External CSS. [[b1]]Time-saving and easy edits: change one line in style.css and every linked page updates automatically! [[b2]]Faster loading: browsers download the CSS file once and reuse the cached copy. [[b3]]Clean separation between HTML structure and visual appearance.",
+    "q2": "Quick check two. Match each part of the CSS rule to its name.",
+    "why_apply": "Watch these four exam tips for CSS. [[t1]]CSS stands for Cascading Style Sheets and was created by W3C. [[t2]]Always put a colon between property and value, and a semicolon at the end. [[t3]]External CSS uses the link tag inside head: link rel stylesheet href style.css. [[t4]]HTML handles content; CSS handles colors, fonts, and layout.",
+    "lab": "Play inside the Live CSS Rule Styler Lab! Change the text color, font size, and background theme to watch the selector { property: value; } rule update a live card immediately.",
+    "wrap": "Let us recap Lesson Six in four points. [[w1]]CSS formats HTML pages and was created by W3C. [[w2]]Rule syntax: selector { property: value; }. [[w3]]Three ways: Inline, Internal, and External (best!). [[w4]]External CSS saves time, speeds loading, and separates design from content.",
+    "final1": "Time for your six-question quiz on CSS Web Page Formatting!",
+    "finish": "Awesome! Continue to Lesson Seven: My Digital Project for My School."
+  }
+}

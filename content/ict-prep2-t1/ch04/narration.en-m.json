@@ -1,0 +1,18 @@
+{
+    "voice":  "en-US-GuyNeural",
+    "rate":  "-2%",
+    "beats":  {
+                  "intro":  "Unit One, Lesson Four. Big Data and Its Relationship to Artificial Intelligence. [[sub]]See the five-stage processing pipeline that turns raw Big Data into smart AI predictions.",
+                  "hook":  "Artificial Intelligence and Big Data are partners! [[hit]]AI needs Big Data to learn and improve, while Big Data needs AI to uncover patterns hidden inside billions of records.",
+                  "pipeline":  "Processing Big Data follows five ordered stages. [[p1]]Stage One: Collection from IoT, web, and sensors. [[p2]]Stage Two: Storage in large servers or cloud databases. [[p3]]Stage Three: Cleaning to remove duplicates and errors. [[p4]]Stage Four: Analysis using AI and machine learning. [[p5]]Stage Five: Information Extraction for strategic decisions.",
+                  "uses":  "Where do we see Big Data and AI working together? [[u1]]Machine Learning and Deep Learning train models for weather and medical predictions. [[u2]]Network monitoring detects cyber threats in real time. [[u3]]E-commerce recommends products tailored to your interests.",
+                  "q1":  "Quick check one. Which processing stage removes errors, duplicates, and incorrect entries before analysis?",
+                  "ai_loop":  "The larger, cleaner, and more diverse your data is, the smarter your AI model becomes! [[a1]]Dirty data leads to wrong predictions. [[a2]]Clean data fuels accurate decisions in healthcare, banking, traffic, and education.",
+                  "q2":  "Quick check two. Put each Big Data processing stage in its right role.",
+                  "why_apply":  "Remember four high-yield exam points for Lesson Four. [[t1]]Always follow the exact order: Collection, Storage, Cleaning, Analysis, Extraction. [[t2]]Cleaning happens BEFORE Analysis—never after! [[t3]]Cloud systems solve massive storage demands. [[t4]]Machine learning improves automatically as clean training data grows.",
+                  "lab":  "Explore the AI Data Pipeline Lab! Step through all five stages—Collection to Extraction—and toggle Data Cleaning to see how accuracy changes.",
+                  "wrap":  "Let us recap Lesson Four in four takeaways. [[w1]]AI depends on Big Data to learn; Big Data depends on AI for analysis. [[w2]]The 5 stages are Collection, Storage, Cleaning, Analysis, and Extraction. [[w3]]Dirty data damages AI accuracy—always clean first. [[w4]]Uses include ML predictions, cybersecurity monitoring, and e-commerce.",
+                  "final1":  "Time for your six-question quiz on Big Data and Artificial Intelligence!",
+                  "finish":  "Congratulations! You completed Unit One of Computer and ICT. Move on to Unit Two, Lesson Five: Website Interface Design Principles."
+              }
+}

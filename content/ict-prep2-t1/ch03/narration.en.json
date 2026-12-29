@@ -1,0 +1,18 @@
+{
+  "voice": "en-US-JennyNeural",
+  "rate": "-2%",
+  "beats": {
+    "intro": "Unit One, Lesson Three. Big Data. [[sub]]Explore massive, fast, and varied datasets that traditional spreadsheets like Excel can no longer handle.",
+    "hook": "Every single second, smartwatches count heartbeats, YouTube tracks video views, banks log card payments, and phones send GPS pings. [[hit]]Together they create Big Data—datasets too huge and complex for traditional tools like Excel.",
+    "sources": "Where does Big Data come from? [[s1]]IoT devices such as smart watches and smart fridges. [[s2]]Social media posts, comments, likes, and videos—though note they may be unreliable! [[s3]]Financial records, digital content, smart phones, and government databases.",
+    "five_vs": "Big Data is described by five characteristics—the Five Vs! [[v1]]Volume: enormous size measured in terabytes and petabytes. [[v2]]Velocity: generated and processed at blazing speed. [[v3]]Variety: mixed formats—numbers, text, images, and video. [[v4]]Veracity: trustworthiness and accuracy. [[v5]]Value: turning raw data into smart decisions.",
+    "q1": "Quick check one. Which V of Big Data measures how trustworthy and accurate the data is?",
+    "types": "Big Data comes in three main types. [[t1]]Structured data sits neatly in rows and columns, like Excel sheets and bank tables. [[t2]]Unstructured data has no fixed table, like photos, videos, and social posts. [[t3]]Semi-structured data mixes tags with flexible fields, like JSON, XML, and emails.",
+    "q2": "Quick check two. Classify each example as Structured, Unstructured, or Semi-Structured data.",
+    "why_apply": "Watch these four exam tips for Big Data. [[e1]]Excel works for small tables, not petabytes of fast Big Data. [[e2]]Social media data is huge but may contain rumors, so always check Veracity. [[e3]]Emails and JSON files are Semi-Structured because they carry headers or tags around free text. [[e4]]Without Value, huge data gives no useful decisions.",
+    "lab": "Step into the Big Data 5 Vs & Classifier Lab! Switch between data samples to inspect their type and check which of the Five Vs matter most.",
+    "wrap": "Let us recap Lesson Three in four takeaways. [[w1]]Big Data exceeds traditional software like Excel. [[w2]]Major sources include IoT, social media, finance, and government data. [[w3]]The 5 Vs are Volume, Velocity, Variety, Veracity, and Value. [[w4]]Types are Structured, Unstructured, and Semi-Structured.",
+    "final1": "Time for your six-question quiz on Big Data. Good luck!",
+    "finish": "Well done! You finished Lesson Three. Continue to Lesson Four: Big Data and Artificial Intelligence."
+  }
+}

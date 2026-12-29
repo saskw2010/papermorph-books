@@ -1,0 +1,19 @@
+{
+    "voice":  "en-US-GuyNeural",
+    "rate":  "-2%",
+    "beats":  {
+                  "intro":  "Unit One, Lesson Two. Advanced Cyber Threats. [[sub]]Learn how hackers target both software and human behavior, and how to defend against ransomware, social engineering, and DDoS attacks.",
+                  "hook":  "Imagine a burglar who does not just kick down your front door. Instead, they watch when you leave, check the back window, or pretend to be a repair worker. [[hit]]Advanced cyber threats work the exact same way—carefully planned attacks that exploit software bugs and human trust.",
+                  "ransomware":  "First: Ransomware. [[r1]]Think of someone locking your house and demanding money before giving back the key. [[r2]]Ransomware encrypts your files or locks your device until you pay a ransom. [[r3]]It spreads through suspicious emails, malicious links, and downloads from untrusted sites.",
+                  "social_eng":  "Second: Social Engineering is hacking minds, not just computers! [[s1]]Phishing uses fake emails or websites to steal passwords. [[s2]]Pretexting invents a believable story, like pretending to be IT support. [[s3]]Baiting tempts victims with free prizes or infected USB drives.",
+                  "q1":  "Quick check one. Which threat encrypts your files and demands money to unlock them?",
+                  "ddos":  "Third: Distributed Denial-of-Service, or DDoS attacks. [[d1]]Attackers control a huge army of infected devices called a Botnet. [[d2]]They flood one website with millions of fake requests at the same time. [[d3]]Real users cannot enter the site because the server becomes completely overwhelmed.",
+                  "defense":  "How do we fight back? [[f1]]Keep offline backups so ransomware loses its power. [[f2]]Verify senders and enable two-factor authentication against social engineering. [[f3]]Use firewalls, rate limiting, and cloud filtering to block DDoS traffic.",
+                  "q2":  "Quick check two. Match each cyber threat with its smartest defense.",
+                  "why_apply":  "Watch out for these four exam points in Lesson Two. [[t1]]Social engineering targets human trust—not hardware bugs. [[t2]]Paying a ransomware ransom never guarantees you get your files back. [[t3]]A single computer is DoS; thousands of infected devices in a botnet make it DDoS. [[t4]]Always check URLs and keep your antivirus and operating system updated.",
+                  "lab":  "Test your skills in the Cyber Shield Lab! Pick an attack scenario—Ransomware, Phishing, or DDoS—and activate the right defense to see if the server stays safe.",
+                  "wrap":  "Let us review Lesson Two in four points. [[w1]]Ransomware encrypts files and demands payment. [[w2]]Social engineering tricks people into sharing secrets. [[w3]]DDoS floods servers using infected botnets. [[w4]]Backups, verification, updates, and firewalls keep you protected.",
+                  "final1":  "Time for your six-question quiz on Advanced Cyber Threats. Stay alert!",
+                  "finish":  "Great job! You mastered Lesson Two. Continue to Lesson Three: Big Data."
+              }
+}

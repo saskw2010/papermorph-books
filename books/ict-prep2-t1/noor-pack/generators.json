@@ -1,0 +1,44 @@
+{
+  "generators": [
+    {
+      "generatorId": "gen-ict-data-size",
+      "skillId": "ict-p2-u1-s5",
+      "difficulty": "L2",
+      "templateAr": "إذا أنتج مستشعر {sensors} قراءة في الثانية بحجم {kb} كيلوبايت لكل قراءة، فكم كيلوبايت تُنتج في الدقيقة؟",
+      "variables": { "sensors": [5, 10, 20, 50], "kb": [2, 4, 8] },
+      "formula": "sensors * kb * 60",
+      "unit": "KB/min",
+      "stepsAr": "نضرب عدد القراءات × حجم القراءة × 60 ثانية: {sensors} × {kb} × 60."
+    },
+    {
+      "generatorId": "gen-ict-clean-ratio",
+      "skillId": "ict-p2-u1-s7",
+      "difficulty": "L2",
+      "templateAr": "تم جمع {total} سجل بيانات، وبعد التنظيف تم حذف {dup} سجل مكرر؛ كم سجلاً نظيفاً يدخل مرحلة التحليل؟",
+      "variables": { "total": [1000, 2500, 5000], "dup": [120, 250, 400] },
+      "formula": "total - dup",
+      "unit": "record",
+      "stepsAr": "عدد السجلات النظيفة = الإجمالي − المكرر = {total} − {dup}."
+    },
+    {
+      "generatorId": "gen-ict-css-cache",
+      "skillId": "ict-p2-u2-s4",
+      "difficulty": "L3",
+      "templateAr": "إذا كان لديك {pages} صفحة HTML مرتبطة بملف CSS خارجي واحد حجمه {kb} KB، فكم كيلوبايت يوفر التخزين المؤقت مقارنة بتكراره في كل صفحة؟",
+      "variables": { "pages": [10, 20, 50], "kb": [5, 10, 20] },
+      "formula": "(pages - 1) * kb",
+      "unit": "KB",
+      "stepsAr": "المتصفح يحمّل الملف مرة واحدة فقط، فيوفر ({pages} − 1) × {kb}."
+    },
+    {
+      "generatorId": "gen-ict-prompt-score",
+      "skillId": "ict-p2-u2-s7",
+      "difficulty": "L1",
+      "templateAr": "إذا احتوى أمر الـ Prompt على {parts} عناصر واضحة (اسم، فئة عمرية، أسلوب، أقسام) وكل عنصر يمنح {pts} نقطة، فما تقييم وضوح الأمر؟",
+      "variables": { "parts": [2, 3, 4], "pts": [25] },
+      "formula": "parts * pts",
+      "unit": "score",
+      "stepsAr": "نحسب النتيجة بضرب {parts} × {pts}."
+    }
+  ]
+}

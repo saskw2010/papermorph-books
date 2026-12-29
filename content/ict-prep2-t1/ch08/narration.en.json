@@ -1,0 +1,18 @@
+{
+  "voice": "en-US-JennyNeural",
+  "rate": "-2%",
+  "beats": {
+    "intro": "Unit Two, Lesson Eight. Creating Your Website with Artificial Intelligence. [[sub]]Turn simple text prompts into complete, mobile-ready websites in minutes using tools like Wegic AI and Jimdo Dolphin.",
+    "hook": "Not long ago, building a website meant writing hundreds of lines of HTML, CSS, and JavaScript from scratch. [[hit]]Today, AI website builders let you describe your idea in plain English—and generate a real, attractive site in minutes without writing complex code!",
+    "why_site": "Why should students build their own website? [[y1]]Connect with the world and share ideas with like-minded people. [[y2]]Showcase hobbies, talents, and school projects proudly. [[y3]]Build essential future digital skills for study and career.",
+    "tools": "Two AI website platforms highlighted in your curriculum and weekly evaluations: [[a1]]Wegic dot ai turns simple text commands called Prompts into clean, creative designs—for example, a reading club site named School Read Club! [[a2]]Jimdo Dolphin is an easy AI website generator that also works smoothly on mobile phones.",
+    "q1": "Quick check one. What is the text command called that you write to an AI tool to generate or edit a website?",
+    "sections": "Once AI generates your site, you can customize colors, edit sections, and add key pages anytime! [[s1]]Choosing colors and layout early gives your website a unified identity. [[s2]]The About Us page displays pictures of your club's activities and mission. [[s3]]The Contact section holds email, phone number, and social media links—NOT the designer's personal name!",
+    "q2": "Quick check two. Match each AI website item with its exact role.",
+    "why_apply": "Watch these four high-yield points straight from MOE Weeks 14 and 15! [[t1]]You do NOT need to be a programming expert to build a site with AI. [[t2]]AI CAN edit and modify your website after creating it. [[t3]]Email, phone, and social media are contact info; designer's name is NOT. [[t4]]Clear prompts name the topic, audience, and style—like School Read Club for 13-year-old students.",
+    "lab": "Try the AI Prompt-to-Site Studio Lab! Pick your site theme, audience, and sections to craft a real Wegic AI prompt and preview the generated website blueprint.",
+    "wrap": "Let us recap Lesson Eight in four takeaways. [[w1]]A Prompt is the text command guiding AI website builders. [[w2]]Wegic.ai and Jimdo Dolphin create sites without complex code. [[w3]]AI lets you add custom sections and edit your site anytime. [[w4]]About Us shows activities; Contact holds email, phone, and social links.",
+    "final1": "Time for your six-question quiz—featuring official Week 14 and Week 15 questions!",
+    "finish": "Congratulations! You completed all 8 lessons of Grade 8 Computer and ICT Term 1. Open Assessments or Exam-Night Stickers to review for full marks!"
+  }
+}

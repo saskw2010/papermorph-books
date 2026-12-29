@@ -1,0 +1,18 @@
+{
+  "voice": "en-US-JennyNeural",
+  "rate": "-2%",
+  "beats": {
+    "intro": "Unit One, Lesson One. Intelligent Systems and Their Impact on Climate Change. [[sub]]Discover how the Internet of Things, Artificial Intelligence, and Robotics unite to protect our planet.",
+    "hook": "Picture a smart cleaning robot in your living room. It maps every wall, avoids chairs, connects to Wi-Fi, and docks itself when the battery runs low. [[hit]]That single robot combines three technologies: IoT to connect, AI to think, and Robotics to move. Together, they form an interconnected intelligent system!",
+    "trio": "Every interconnected intelligent system stands on three pillars. [[p1]]First, the Internet of Things connects physical sensors and devices online so they exchange live data. [[p2]]Second, Artificial Intelligence analyzes that data and makes human-like decisions. [[p3]]Third, Robotics performs physical actions in the real world without constant human help.",
+    "smart_home": "In a smart home, those three pillars work silently every day. [[s1]]IoT temperature and lighting sensors track your room in real time. [[s2]]AI learns that you return from school at two p.m. and switches on the air conditioning early. [[s3]]Automated actuators adjust blinds and save electricity automatically.",
+    "q1": "Quick check one. Which technology enables machines to analyze data and make smart decisions like a human?",
+    "climate": "Now look at the planet. Interconnected intelligent systems tackle climate change across four major fronts. [[c1]]Air pollution: smart sensors monitor harmful gases and trigger green traffic routing. [[c2]]Drought and water waste: smart irrigation waters crops only when soil sensors detect dryness. [[c3]]Energy waste: smart grids balance solar and wind power automatically. [[c4]]Forest and ocean monitoring: drones and robots spot wildfires and plastic waste early.",
+    "q2": "Quick check two. Match each environmental problem with the intelligent system solution that solves it.",
+    "why_apply": "Watch out for four common exam points in Lesson One. [[t1]]Do not mix up IoT and AI: IoT connects and gathers data, while AI thinks and decides. [[t2]]Smart irrigation cuts water waste by reading soil moisture instead of using fixed timers. [[t3]]A cleaning robot alone is robotics, but once it connects online and learns maps, it becomes an interconnected system. [[t4]]Always remember the three goals: lower emissions, save water, and protect ecosystems.",
+    "lab": "Your turn inside the Smart Eco-System Lab! Switch between Air Pollution, Drought, and Clean Energy scenarios, and toggle IoT, AI, and Robotics to see how all three pillars work together.",
+    "wrap": "Let us recap Lesson One in four key takeaways. [[w1]]IoT connects devices and collects real-time sensor data. [[w2]]AI analyzes data and makes intelligent decisions. [[w3]]Robotics executes physical tasks safely and accurately. [[w4]]Combining all three helps fight air pollution, drought, and energy waste.",
+    "final1": "Time for your six-question check on Intelligent Systems and Climate Change. Read every option carefully!",
+    "finish": "Awesome work! You completed Lesson One of Computer and ICT. Continue to Lesson Two: Advanced Cyber Threats."
+  }
+}

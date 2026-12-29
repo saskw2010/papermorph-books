@@ -1,0 +1,18 @@
+{
+    "voice":  "en-US-GuyNeural",
+    "rate":  "-2%",
+    "beats":  {
+                  "intro":  "Unit Two, Lesson Five. Principles of Designing Professional and Attractive Website Interfaces. [[sub]]Master User Experience, User Interface design, and the rules that make visitors love your website.",
+                  "hook":  "Imagine searching for a book inside a huge library. [[hit]]When shelves are neat and labeled, you feel happy and find it fast. When books are scattered randomly, you feel frustrated and leave! Websites work the exact same way.",
+                  "ux_ui":  "Two concepts shape every great website. [[u1]]User Experience, or UX, focuses on how a site works, how easy it is to use, and how visitors feel while navigating. [[u2]]User Interface, or UI, focuses on how the site looks—colors, fonts, buttons, icons, and visual layout.",
+                  "principles":  "Four golden principles guide professional interface design. [[p1]]Simplicity and clarity: avoid clutter and keep navigation menus easy to scan. [[p2]]Visual hierarchy: make titles bigger than body text so the eye knows where to start. [[p3]]Consistency: reuse matching colors, fonts, and button styles on every page. [[p4]]Color harmony and readability: maintain strong contrast between text and background.",
+                  "q1":  "Quick check one. Which design concept focuses on how easy and enjoyable a website feels to use?",
+                  "mobile":  "Good design also respects every reader and screen! [[m1]]Responsive layouts adapt smoothly to phones, tablets, and desktops. [[m2]]Accessibility ensures readable font sizes, alt text on images, and clear labels for all users.",
+                  "q2":  "Quick check two. Match each design principle with its real effect on a web page.",
+                  "why_apply":  "Watch these four exam tips for Lesson Five. [[t1]]UX is the feeling and ease of use; UI is the visual look and buttons. [[t2]]Good contrast keeps text effortless to read—never put light gray on white. [[t3]]Consistency builds trust across all linked pages. [[t4]]If a website is hard to use, visitors leave and may never return.",
+                  "lab":  "Try the UX/UI Principles Inspector Lab! Toggle Contrast, Hierarchy, and Consistency to compare a cluttered page against a clean, professional layout.",
+                  "wrap":  "Let us recap Lesson Five in four points. [[w1]]UX covers ease of use and user satisfaction. [[w2]]UI covers visual beauty, colors, fonts, and buttons. [[w3]]Key principles: simplicity, hierarchy, consistency, and contrast. [[w4]]Always design for readability and mobile screens.",
+                  "final1":  "Time for your six-question quiz on Website Interface Design Principles!",
+                  "finish":  "Great work! Continue to Lesson Six: Web Page Format with CSS."
+              }
+}

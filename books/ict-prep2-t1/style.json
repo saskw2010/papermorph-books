@@ -1,0 +1,27 @@
+{
+  "slug": "ict-prep2-t1",
+  "title": "Computer & ICT — Grade 8 (Term 1)",
+  "titleAr": "الكمبيوتر وتكنولوجيا المعلومات والاتصالات — الصف الثاني الإعدادي (الترم الأول)",
+  "language": "en",
+  "dir": "ltr",
+  "tier": "lessons",
+  "units": 2,
+  "chapters": 8,
+  "palette": {
+    "page": "#090f1a",
+    "board": "#0e1726",
+    "panel": "#152238",
+    "edge": "#243b5c",
+    "chalk": "#f0f6fc",
+    "dim": "#9fb4d1",
+    "quiz": "#22d3ee",
+    "task": "#fbbf24",
+    "good": "#10b981",
+    "bad": "#fb7185"
+  },
+  "voices": {
+    "en": "en-US-JennyNeural",
+    "en-m": "en-US-GuyNeural"
+  },
+  "standard": "noor-edu-studio v1.2.0"
+}

@@ -1,0 +1,84 @@
+{
+  "bookSlug": "ict-prep2-t1",
+  "subject": "Computer & ICT",
+  "grade": "Grade 8 — Term 1",
+  "version": "1.0.0",
+  "units": [
+    {
+      "unitId": "u01",
+      "title": "Unit 1: Artificial Intelligence and Protecting Our Digital Data",
+      "chapters": [
+        {
+          "chapterId": "ch01",
+          "title": "Intelligent Systems and Their Impact on Climate Change",
+          "skills": [
+            { "skillId": "ict-p2-u1-s1", "title": "Differentiate IoT, AI, and Robotics pillars", "chapterId": "ch01", "beatId": "trio", "difficultyRange": ["L1", "L2", "L3", "L4"] },
+            { "skillId": "ict-p2-u1-s2", "title": "Apply intelligent systems to climate challenges", "chapterId": "ch01", "beatId": "climate", "difficultyRange": ["L1", "L2", "L3", "L4"] }
+          ]
+        },
+        {
+          "chapterId": "ch02",
+          "title": "Advanced Cyber Threats",
+          "skills": [
+            { "skillId": "ict-p2-u1-s3", "title": "Identify ransomware, social engineering, and DDoS attacks", "chapterId": "ch02", "beatId": "social_eng", "difficultyRange": ["L1", "L2", "L3", "L4"] },
+            { "skillId": "ict-p2-u1-s4", "title": "Select matching defenses (backups, 2FA, firewalls)", "chapterId": "ch02", "beatId": "defense", "difficultyRange": ["L1", "L2", "L3", "L4"] }
+          ]
+        },
+        {
+          "chapterId": "ch03",
+          "title": "Big Data",
+          "skills": [
+            { "skillId": "ict-p2-u1-s5", "title": "Explain the 5 Vs and sources of Big Data", "chapterId": "ch03", "beatId": "five_vs", "difficultyRange": ["L1", "L2", "L3", "L4"] },
+            { "skillId": "ict-p2-u1-s6", "title": "Classify Structured, Unstructured, and Semi-Structured data", "chapterId": "ch03", "beatId": "types", "difficultyRange": ["L1", "L2", "L3", "L4"] }
+          ]
+        },
+        {
+          "chapterId": "ch04",
+          "title": "Big Data and Its Relationship to Artificial Intelligence",
+          "skills": [
+            { "skillId": "ict-p2-u1-s7", "title": "Order the 5 Big Data processing stages", "chapterId": "ch04", "beatId": "pipeline", "difficultyRange": ["L1", "L2", "L3", "L4"] },
+            { "skillId": "ict-p2-u1-s8", "title": "Connect clean data quality to AI/ML applications", "chapterId": "ch04", "beatId": "uses", "difficultyRange": ["L1", "L2", "L3", "L4"] }
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "u02",
+      "title": "Unit 2: Website Design and Creation",
+      "chapters": [
+        {
+          "chapterId": "ch05",
+          "title": "Principles of Designing Website Interfaces",
+          "skills": [
+            { "skillId": "ict-p2-u2-s1", "title": "Distinguish UX vs UI design concepts", "chapterId": "ch05", "beatId": "ux_ui", "difficultyRange": ["L1", "L2", "L3", "L4"] },
+            { "skillId": "ict-p2-u2-s2", "title": "Apply simplicity, hierarchy, consistency, and contrast", "chapterId": "ch05", "beatId": "principles", "difficultyRange": ["L1", "L2", "L3", "L4"] }
+          ]
+        },
+        {
+          "chapterId": "ch06",
+          "title": "Web Page Format (CSS)",
+          "skills": [
+            { "skillId": "ict-p2-u2-s3", "title": "Write valid CSS rule syntax", "chapterId": "ch06", "beatId": "syntax", "difficultyRange": ["L1", "L2", "L3", "L4"] },
+            { "skillId": "ict-p2-u2-s4", "title": "Choose Inline, Internal, or External CSS appropriately", "chapterId": "ch06", "beatId": "methods", "difficultyRange": ["L1", "L2", "L3", "L4"] }
+          ]
+        },
+        {
+          "chapterId": "ch07",
+          "title": "My Digital Project for My School",
+          "skills": [
+            { "skillId": "ict-p2-u2-s5", "title": "Organize School.htm, Student.htm, and Style.css files", "chapterId": "ch07", "beatId": "files", "difficultyRange": ["L1", "L2", "L3", "L4"] },
+            { "skillId": "ict-p2-u2-s6", "title": "Use semantic HTML tags (head, title, header, section, footer)", "chapterId": "ch07", "beatId": "structure", "difficultyRange": ["L1", "L2", "L3", "L4"] }
+          ]
+        },
+        {
+          "chapterId": "ch08",
+          "title": "Creating Your Website with AI",
+          "skills": [
+            { "skillId": "ict-p2-u2-s7", "title": "Craft prompts for Wegic.ai and Jimdo Dolphin", "chapterId": "ch08", "beatId": "tools", "difficultyRange": ["L1", "L2", "L3", "L4"] },
+            { "skillId": "ict-p2-u2-s8", "title": "Customize About Us, Contact, and post-generation edits", "chapterId": "ch08", "beatId": "sections", "difficultyRange": ["L1", "L2", "L3", "L4"] }
+          ]
+        }
+      ]
+    }
+  ]
+}

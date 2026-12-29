@@ -1,0 +1,18 @@
+{
+    "voice":  "en-US-GuyNeural",
+    "rate":  "-2%",
+    "beats":  {
+                  "intro":  "Unit Two, Lesson Seven. My Digital Project for My School. [[sub]]Build a real two-page school website using semantic HTML5 and one shared external CSS file.",
+                  "hook":  "How do real developers organize a multi-page website? [[hit]]Inside one folder called project, we place School dot htm, Student dot htm, and one shared Style dot css file that gives both pages the exact same polished theme!",
+                  "structure":  "Every HTML page follows a clear semantic skeleton. [[s1]]html wraps the entire document, while head holds metadata like title and the link to style dot css. [[s2]]Inside body, header holds the school name, section groups basic info and activities, and footer displays copyright details. [[s3]]Using img src inserts the school photo right inside the page.",
+                  "files":  "Let us check the three files inside your project folder. [[f1]]School dot htm displays the school name, address, phone, email, and activities. [[f2]]Student dot htm displays student data and interests. [[f3]]Style dot css formats both pages from one place!",
+                  "q1":  "Quick check one. Which file inside the project folder stores the shared formatting rules for both HTML pages?",
+                  "tags":  "Key HTML tags to remember for your exam: [[t1]]head holds browser instructions that do not appear inside the page body. [[t2]]title sets the text shown on the browser tab. [[t3]]div class container wraps the layout neatly inside centered boundaries.",
+                  "q2":  "Quick check two. Match each HTML tag to its exact job in the school project.",
+                  "why_apply":  "Watch these four exam tips for Lesson Seven. [[e1]]Put the link stylesheet tag inside head—never inside footer! [[e2]]Both School.htm and Student.htm link to the exact same style.css file. [[e3]]Use semantic tags like header, section, and footer for cleaner structure. [[e4]]Store images in the same folder or verify the exact filename in img src.",
+                  "lab":  "Step into the School Project Builder Lab! Inspect School.htm, Student.htm, and Style.css inside the project folder and preview how each file connects.",
+                  "wrap":  "Let us recap Lesson Seven in four takeaways. [[w1]]Organize files inside one folder named project. [[w2]]Create School.htm, Student.htm, and shared Style.css. [[w3]]Use semantic tags: header, section, and footer. [[w4]]Connect pages to CSS using link rel stylesheet inside head.",
+                  "final1":  "Time for your six-question quiz on My Digital Project for My School!",
+                  "finish":  "Well done! Move on to the final lesson, Lesson Eight: Creating Your Website with Artificial Intelligence."
+              }
+}
