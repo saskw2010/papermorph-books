@@ -76,6 +76,14 @@ h1, .kicker, .lede, .btn, .chalk span, .top strong, .prog, .meta {
   text-decoration: none; white-space: nowrap; margin-inline-start: 6px;
 }
 .top-stick:hover { background: rgba(167, 139, 250, .25); }
+.top-map {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 12px; border-radius: 999px;
+  background: rgba(52, 211, 153, .14); border: 1.5px solid var(--good); color: #a7f3d0;
+  font: 700 14px/1.3 "Segoe UI", "Tahoma", "Cairo", system-ui, sans-serif;
+  text-decoration: none; white-space: nowrap; margin-inline-start: 6px;
+}
+.top-map:hover { background: rgba(52, 211, 153, .25); }
 .companion-strip {
   max-width: 960px; margin: 28px auto 48px; padding: 20px 22px;
   background: var(--panel); border: 1.5px solid var(--edge); border-radius: 18px;
@@ -90,11 +98,13 @@ h1, .kicker, .lede, .btn, .chalk span, .top strong, .prog, .meta {
 .comp-card:hover { transform: translateY(-2px); border-color: var(--quiz); }
 .comp-card.assess:hover { border-color: var(--task); }
 .comp-card.stick:hover { border-color: #a78bfa; }
+.comp-card.map:hover { border-color: var(--good); }
 .comp-card b { font-size: 18px; display: block; }
 .comp-card p { margin: 0; color: var(--dim); font-size: 14px; line-height: 1.65; }
 .comp-card .comp-cta { font-weight: 800; font-size: 14px; color: var(--quiz); }
 .comp-card.assess .comp-cta { color: #fcd34d; }
 .comp-card.stick .comp-cta { color: #c4b5fd; }
+.comp-card.map .comp-cta { color: #6ee7b7; }
 @media (max-width: 600px) {
   #cover { padding: 36px 18px 48px; }
   #cover h1 { font-size: clamp(32px, 9.5vw, 46px); margin-bottom: 14px; }
@@ -103,7 +113,7 @@ h1, .kicker, .lede, .btn, .chalk span, .top strong, .prog, .meta {
   #contents header.top { padding: 10px 14px; gap: 8px 10px; flex-wrap: wrap; }
   #contents .home { flex: 1 1 auto; min-width: 0; }
   #contents .home strong { font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .top-voice, .top-shelf, .top-comp, .top-stick { margin-inline-start: 0; font-size: 13px; padding: 5px 10px; }
+  .top-voice, .top-shelf, .top-comp, .top-stick, .top-map { margin-inline-start: 0; font-size: 13px; padding: 5px 10px; }
   #contents .prog { width: 100%; font-size: 13.5px; margin-inline-start: 0; }
   .unit { padding: 20px 12px 0; }
   .unit::before { inset: 0 12px auto; }
@@ -126,6 +136,7 @@ h1, .kicker, .lede, .btn, .chalk span, .top strong, .prog, .meta {
   <p class="lede">شرح بصري حي بالصوتين (سلمى وحامد)، مختبر خط الأعداد والجذور، ملخص قابل للطباعة، واختبارات بخلط عشوائي ذكي لكل سؤال.</p>
   <div class="acts">
     <a class="btn go" href="#contents" data-t="open">افتح الكتاب<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5 11.5 8 6 13.5 4.6 12.1 8.7 8 4.6 3.9z"/></svg></a>
+    <a class="btn quiet" href="mindmaps/">🧠 الخرائط الذهنية</a>
     <a class="btn quiet" href="assessments/">📋 التقييمات والامتحانات</a>
     <a class="btn quiet" href="stickers/">✨ استيكرات ليلة الامتحان</a>
     <a class="btn quiet" href="../">← المكتبة</a>
@@ -137,6 +148,7 @@ h1, .kicker, .lede, .btn, .chalk span, .top strong, .prog, .meta {
 <main id="contents">
   <header class="top">
     <a class="home" href="#book" aria-label="العودة إلى الغلاف" data-t-label="toCover"><svg class="mascot" id="guideSmall" width="52" height="36" aria-hidden="true"></svg><strong>الرياضيات — الصف الثاني الإعدادي</strong></a>
+    <a class="top-map" href="mindmaps/">🧠 خرائط ذهنية</a>
     <a class="top-comp" href="assessments/">📋 التقييمات</a>
     <a class="top-stick" href="stickers/">✨ الاستيكرات</a>
     <a class="top-shelf" href="../">📚 المكتبة</a>
@@ -144,6 +156,13 @@ h1, .kicker, .lede, .btn, .chalk span, .top strong, .prog, .meta {
   </header>
   <div id="units"></div>
   <section class="companion-strip" aria-label="مراكز المراجعة والتقييمات المرافقة">
+    <a class="comp-card map" href="mindmaps/">
+      <div>
+        <b>🧠 الخرائط الذهنية التفاعلية (المنهج + 4 وحدات)</b>
+        <p>خريطة المنهج الكاملة وخريطة تفصيلية لكل وحدة (الأعداد، التحليل، الهندسة، الإحصاء) مع وضع التسميع الذاتي والبحث وعرض الشجرة والطباعة وتصدير PNG/SVG.</p>
+      </div>
+      <span class="comp-cta">افتح الخرائط الذهنية ←</span>
+    </a>
     <a class="comp-card assess" href="assessments/">
       <div>
         <b>📋 مركز التقييمات والامتحانات (أ / ب / ج)</b>
