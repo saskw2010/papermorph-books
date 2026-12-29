@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-book-slug="math-prep2-t1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الرياضيات — الصف الثاني الإعدادي (الترم الأول)</title>
+<meta name="description" content="كتاب تفاعلي متحرك ومسموع لمنهج الرياضيات للصف الثاني الإعدادي الترم الأول مع رسوم حية ومختبرات واختبارات متوازنة ومخلوطة عشوائياً.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101726'/%3E%3Cpath d='M12 36l8 12 12-30h20' fill='none' stroke='%2338bdf8' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ctext x='41' y='48' fill='%23f59e0b' font-size='22' font-family='serif' font-weight='bold'%3E%CF%80%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="lib/units.css">
+<link rel="stylesheet" href="lib/contents.css">
+<link rel="stylesheet" href="lib/student-card.css">
+<script src="lib/units.js"></script>
+<script src="lib/contents.js"></script>
+<script src="lib/voice-picker.js"></script>
+<script src="lib/student-card.js"></script>
+<script src="unit-art.js"></script>
+<link rel="expect" href="#ch01" blocking="render">
+<style>
+:root {
+  --page: #0b111d;
+  --board: #101726;
+  --panel: #172136;
+  --edge: #2a3c5c;
+  --chalk: #f4f6fb;
+  --dim: #a8b7cf;
+  --faint: #677b9c;
+  --task: #f59e0b;
+  --quiz: #38bdf8;
+  --good: #34d399;
+  --top-bg: rgba(16, 23, 38, .92);
+  --top-line: #22324d;
+  --lift: rgba(0, 0, 0, .45);
+  color-scheme: dark;
+}
+html, body {
+  font-family: "Segoe UI", "Tahoma", "Cairo", "Noto Sans Arabic", system-ui, sans-serif;
+}
+h1, .kicker, .lede, .btn, .chalk span, .top strong, .prog, .meta {
+  letter-spacing: 0 !important;
+  font-family: "Segoe UI", "Tahoma", "Cairo", "Noto Sans Arabic", system-ui, sans-serif;
+}
+#cover h1 { line-height: 1.24; margin-bottom: 20px; }
+#cover .kicker { margin-top: 8px; }
+.voice-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 18px; border-radius: 999px;
+  background: #172136; border: 1.5px solid #35527d; color: var(--chalk);
+  font: 600 17px/1.3 "Segoe UI", "Tahoma", "Cairo", system-ui, sans-serif;
+  letter-spacing: 0 !important; cursor: pointer; white-space: nowrap;
+  transition: background-color .2s, border-color .2s, transform .15s;
+}
+.voice-btn:hover { background: #20304f; border-color: var(--quiz); transform: translateY(-1px); }
+.voice-btn[data-voice="ar-m"] { border-color: var(--good); }
+.top-voice { margin-inline-start: 14px; font-size: 15px; padding: 6px 14px; }
+.top-shelf {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 12px; border-radius: 999px;
+  background: rgba(56, 189, 248, .14); border: 1.5px solid var(--quiz); color: #bae6fd;
+  font: 700 14px/1.3 "Segoe UI", "Tahoma", "Cairo", system-ui, sans-serif;
+  text-decoration: none; white-space: nowrap; margin-inline-start: 8px;
+}
+.top-shelf:hover { background: rgba(56, 189, 248, .25); }
+.roadmap-note {
+  max-width: 960px; margin: 28px auto 48px; padding: 20px 22px;
+  background: var(--panel); border: 1.5px solid var(--edge); border-radius: 18px;
+}
+.roadmap-note h3 { margin: 0 0 12px; font-size: 19px; color: var(--quiz); }
+.rm-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px;
+}
+.rm-card {
+  background: rgba(11, 17, 29, .55); border: 1px solid #24344f; border-radius: 12px; padding: 12px 14px;
+}
+.rm-card b { display: block; color: var(--chalk); font-size: 15px; margin-bottom: 6px; }
+.rm-card ul { margin: 0; padding-inline-start: 18px; color: var(--dim); font-size: 13.5px; line-height: 1.75; }
+.rm-tag {
+  display: inline-block; margin-top: 8px; padding: 2px 9px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 700; background: rgba(245, 158, 11, .16); color: #fcd34d;
+}
+@media (max-width: 600px) {
+  #cover { padding: 36px 18px 48px; }
+  #cover h1 { font-size: clamp(32px, 9.5vw, 46px); margin-bottom: 14px; }
+  #cover .acts { flex-direction: column; width: 100%; max-width: 320px; gap: 10px; }
+  #cover .acts .btn, #cover .acts .voice-btn, #cover .acts .sc-btn { width: 100%; justify-content: center; font-size: 16px; padding: 11px 18px; }
+  #contents header.top { padding: 10px 14px; gap: 8px 10px; flex-wrap: wrap; }
+  #contents .home { flex: 1 1 auto; min-width: 0; }
+  #contents .home strong { font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .top-voice, .top-shelf { margin-inline-start: 0; font-size: 13px; padding: 5px 10px; }
+  #contents .prog { width: 100%; font-size: 13.5px; margin-inline-start: 0; }
+  .unit { padding: 20px 12px 0; }
+  .unit::before { inset: 0 12px auto; }
+  .unit h2 { font-size: 22px; padding-top: 96px; }
+  .roadmap-note { margin: 20px 12px 36px; padding: 16px; }
+}
+</style>
+</head>
+<body>
+<section id="cover">
+  <div class="chalk" aria-hidden="true">
+    <span style="left:7%;top:13%;--d:1.6">N ⊂ Z ⊂ Q ⊂ R</span>
+    <span style="right:8%;top:17%;--d:1.9">φ ≈ 1.618</span>
+    <span style="left:5%;bottom:20%;--d:2.2">a² + b² = c²</span>
+    <span style="right:6%;bottom:15%;--d:2.5">π ≈ 3.14159</span>
+  </div>
+  <svg class="mascot draw" id="guide" width="210" height="147" aria-hidden="true"></svg>
+  <h1>الرياضيات<br>الصف الثاني الإعدادي</h1>
+  <p class="kicker">كتاب تفاعلي متحرك ومسموع — الترم الأول</p>
+  <p class="lede">شرح بصري حي بالصوتين (سلمى وحامد)، مختبر خط الأعداد والجذور، ملخص قابل للطباعة، واختبارات بخلط عشوائي ذكي لكل سؤال.</p>
+  <div class="acts">
+    <a class="btn go" href="#contents" data-t="open">افتح الكتاب<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5 11.5 8 6 13.5 4.6 12.1 8.7 8 4.6 3.9z"/></svg></a>
+    <a class="btn quiet" href="../">← العودة للمكتبة</a>
+    <a class="btn quiet" id="resume" hidden></a>
+  </div>
+  <p class="meta" id="meta"></p>
+</section>
+
+<main id="contents">
+  <header class="top">
+    <a class="home" href="#book" aria-label="العودة إلى الغلاف" data-t-label="toCover"><svg class="mascot" id="guideSmall" width="52" height="36" aria-hidden="true"></svg><strong>الرياضيات — الصف الثاني الإعدادي</strong></a>
+    <a class="top-shelf" href="../">📚 المكتبة</a>
+    <span class="prog" id="prog"></span>
+  </header>
+  <div id="units"></div>
+  <section class="roadmap-note" aria-label="خريطة بقية دروس المنهج">
+    <h3>🗺️ خريطة المنهج الكاملة (4 وحدات — 17 درساً)</h3>
+    <div class="rm-grid">
+      <div class="rm-card">
+        <b>الوحدة 1: الأعداد والعمليات عليها</b>
+        <ul>
+          <li>✅ 1-1 الأعداد الحقيقية (متاح الآن)</li>
+          <li>⏳ 1-2 الفترات والعمليات عليها</li>
+          <li>⏳ 1-3 العمليات على الأعداد الحقيقية</li>
+          <li>⏳ 1-4 قوانين الجذور التربيعية والتكعيبية</li>
+          <li>⏳ 1-5 قوانين الأسس في الأعداد الحقيقية</li>
+        </ul>
+      </div>
+      <div class="rm-card">
+        <b>الوحدة 2: الجبر (التحليل)</b>
+        <ul>
+          <li>⏳ 2-1 إخراج العامل المشترك الأكبر</li>
+          <li>⏳ 2-2 تحليل ثلاثية الحدود</li>
+          <li>⏳ 2-3 تحليل الحالات الخاصة</li>
+          <li>⏳ 2-4 التحليل بالتقسيم</li>
+        </ul>
+        <span class="rm-tag">قيد الإعداد بعد اعتماد الدرس 1</span>
+      </div>
+      <div class="rm-card">
+        <b>الوحدة 3: الهندسة</b>
+        <ul>
+          <li>⏳ 3-1 التطابق · 3-2 فيثاغورس وعكسها</li>
+          <li>⏳ 3-3 تطبيقات التوازي</li>
+          <li>⏳ 3-4 متوسطات المثلث</li>
+          <li>⏳ 3-5 المثلث المتساوي الساقين</li>
+          <li>⏳ 3-6 زوايا المضلعات</li>
+        </ul>
+        <span class="rm-tag">قيد الإعداد</span>
+      </div>
+      <div class="rm-card">
+        <b>الوحدة 4: الإحصاء</b>
+        <ul>
+          <li>⏳ 4-1 الجدول التكراري المتجمع الصاعد</li>
+          <li>⏳ 4-2 مقاييس النزعة المركزية</li>
+        </ul>
+        <span class="rm-tag">قيد الإعداد</span>
+      </div>
+    </div>
+  </section>
+  <p class="refs-more" id="refsMore" hidden><a href="#references"><b data-t="references">المراجع</b><span id="refsCount"></span><i data-t="viewAll">عرض الكل ←</i></a></p>
+</main>
+
+<main id="refpage" aria-labelledby="refsTitle">
+  <header class="top">
+    <a class="back" href="#contents" data-t="backToContents">← الفهرس</a>
+    <span class="rp-book" id="rpBook"></span>
+  </header>
+  <section class="refs" id="references">
+    <h1 id="refsTitle" tabindex="-1" data-t="references">المراجع</h1>
+    <p class="lead" data-t="refsLead">كل الأعمال والمصادر المشار إليها في الدروس.</p>
+    <ol id="refList"></ol>
+  </section>
+</main>
+
+<script>
+Contents.book({
+  start: { unit: 1, chapter: 1 },
+  units: [
+    ['الوحدة الأولى: الأعداد والعمليات عليها', [
+      ['الأعداد الحقيقية', 9],
+    ]],
+  ],
+  hues: ['#38bdf8', '#f59e0b', '#34d399', '#a78bfa'],
+});
+</script>
+</body>
+</html>
