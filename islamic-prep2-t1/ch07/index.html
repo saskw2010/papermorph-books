@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-book-slug="islamic-prep2-t1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدرس 7: سورة الجمعة (1–8) + الإظهار والإدغام</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1412'/%3E%3Cpath d='M36 14a18 18 0 1 0 14 28 14 14 0 1 1-14-28z' fill='%23e8b954'/%3E%3Ccircle cx='44' cy='22' r='3.5' fill='%2338bdf8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/voice-picker.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/study-kit.js"></script>
+<script src="../lib/student-card.js"></script>
+<script src="../lib/noor-bridge.js"></script>
+<script src="audio/ar/timings.js"></script>
+<script>window.TIMINGS_AR = window.TIMINGS;</script>
+<script src="audio/ar-m/timings.js"></script>
+<script>window.TIMINGS_ARM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'ar-m') ? window.TIMINGS_ARM : window.TIMINGS_AR;</script>
+<script>
+'use strict';
+const CHAPTER = { number: 7, title: "سورة الجمعة (1–8) + الإظهار والإدغام", minutes: 9, language: 'ar', next: '../ch08/' };
+const IC = { main: "#2dd4bf", acc: '#e8b954', sec: '#34d399', sky: '#38bdf8', bad: '#fb7185' };
+
+const is_t = (p, str, x, y, t0, { size = 28, fill = COL.chalk, anchor = 'middle', weight = 700, dur = 0.42 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
+  if (t0 !== null) show(e, t0, dur);
+  return e;
+};
+const is_card = (p, x, y, w, h, colr, t0, { fill = '#132622', rx = 20, sw = 2.6 } = {}) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx, fill, stroke: colr, 'stroke-width': sw }, g);
+  if (t0 !== null) show(g, t0, 0.42);
+  return g;
+};
+const is_pill = (p, label, x, y, w, colr, t0, size = 19) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -19, width: w, height: 38, rx: 19, fill: colr, 'fill-opacity': 0.18, stroke: colr, 'stroke-width': 2 }, g);
+  T(g, label, { x: 0, y: 7, size, fill: colr, weight: 800, anchor: 'middle' });
+  if (t0 !== null) show(g, t0, 0.38);
+  return g;
+};
+const is_wrap = (s, n) => {
+  const w = String(s || '').split(' ');
+  const out = []; let cur = '';
+  for (const x of w) {
+    if ((cur + ' ' + x).trim().length <= n) cur = (cur + ' ' + x).trim();
+    else { if (cur) out.push(cur); cur = x; }
+  }
+  if (cur) out.push(cur);
+  return out;
+};
+const is_box = (p, x, y, w, h, tag, head, body, colr, t0) => {
+  const g = is_card(p, x, y, w, h, colr, t0);
+  const tw = Math.min(260, Math.max(120, tag.length * 12 + 34));
+  mk('rect', { x: w / 2 - 20 - tw, y: -h / 2 + 16, width: tw, height: 30, rx: 15, fill: colr, 'fill-opacity': 0.2, stroke: colr, 'stroke-width': 1.6 }, g);
+  T(g, tag, { x: w / 2 - 20 - tw / 2, y: -h / 2 + 37, size: 16, fill: colr, weight: 800, anchor: 'middle' });
+  T(g, head, { x: w / 2 - 24, y: -h / 2 + 80, size: 24, fill: COL.chalk, weight: 800, anchor: 'end' });
+  const lines = is_wrap(body, Math.floor((w - 52) / 11));
+  lines.slice(0, 2).forEach((ln, i) => T(g, ln, { x: w / 2 - 24, y: -h / 2 + 116 + i * 28, size: 19, fill: COL.dim, weight: 600, anchor: 'end' }));
+  return g;
+};
+
+BOOK_STUDY.configure({
+  slug: 'islamic-prep2-t1',
+  labTag: "🧪 مختبر الإظهار والإدغام",
+  tabLabels: { terms: 'المفاهيم والمعاني', laws: 'الأحكام والقواعد', comparisons: 'المقارنات', why: 'علّل وتدبّر' },
+});
+
+BOOK_STUDY.register({
+  title: "ملخص الدرس 7: سورة الجمعة (1–8) + الإظهار والإدغام",
+  subtitle: "الوحدة الثانية · القرآن والتجويد — التفسير وحكما النون الساكنة الأوليان",
+  terms: [["يُسَبِّحُ", "تفسير", "ينزه الله عن كل نقص."], ["القُدُّوس", "اسم من أسماء الله", "المنزّه عن كل نقص وعيب."], ["الأُمِّيِّين", "تفسير", "العرب الذين لم يسبق لهم كتاب سماوي قبل القرآن."], ["يُزَكِّيهِم", "تفسير", "يطهر نفوسهم من الشرك والأخلاق السيئة."], ["أَسْفَاراً", "تفسير", "كتباً عظيمة ثقيلة لا ينتفع بها حاملها إن لم يعمل بها."]],
+  laws: [["الإظهار الحلقي (6 حروف)", "ء هـ ع ح غ خ", "نطق النون واضحة تماماً لبعد مخرجها عن حروف الحلق."], ["الإدغام بغنة (4 حروف)", "ي، ن، م، و  (ينمو)", "إدخال النون الساكنة أو التنوين مع غنة عند التقائهما في كلمتين."], ["الإدغام بغير غنة (حرفان)", "ل، ر", "إدغام كامل من غير غنة مثل: «مِن رَّبِّهِمْ»، «مِن لَّدُنْهُ»."]],
+  comparisons: [{"title": "الإظهار مقابل الإدغام (بغنة وبغير غنة)", "headers": ["الحكم", "الحروف", "طريقة النطق"], "rows": [["الإظهار الحلقي", "ء هـ ع ح غ خ", "نطق النون بوضوح بلا غنة زائدة"], ["الإدغام بغنة", "ي ن م و (ينمو)", "إدخال النون في الحرف مع غنة"], ["الإدغام بغير غنة", "ل ر", "إدخال النون بلا غنة"]]}],
+  whyList: [["ما سبب إظهار النون الساكنة قبل حروف الحلق؟", "لبعد مخرجها عن مخرج النون."], ["هل يحدث الإدغام في كلمة واحدة؟", "لا، يشترط أن يكون في كلمتين (وإلا أُظهر كـ «دنيا»، «بنيان»)."], ["ما المقصود بـ «الأميين» في سورة الجمعة؟", "العرب الذين لم يكن عندهم كتاب سماوي قبل القرآن."], ["ما الدرس من مَثَل «الحمار يحمل أسفاراً»؟", "التحذير من حمل العلم أو الكتاب دون العمل به."]],
+});
+
+const LAB_ITEMS = [{"label": "إظهار حلقي", "meta": "6 حروف: ء هـ ع ح غ خ", "out": "الحكم: نطق النون واضحة تماماً بلا إدخال.", "note": "السبب: بُعد مخرج الحلق عن مخرج النون."}, {"label": "إدغام بغنة", "meta": "4 حروف: ي ن م و (ينمو)", "out": "الحكم: إدخال النون + غنة مقدار حركتين.", "note": "مثال: مَن يَعْمَل، مِثقال ذرة (لا، من ماء!)."}, {"label": "إدغام بغير غنة", "meta": "حرفان: ل، ر", "out": "الحكم: إدخال كامل دون صوت الغنة.", "note": "مثال: مِن رَّبِّهِمْ، هُدًى لِّلْمُتَّقِينَ."}, {"label": "كلمة واحدة", "meta": "مثل: دُنْيا / بُنْيان", "out": "الحكم: إظهار مطلق (لا يُدغم أبداً).", "note": "القاعدة: الإدغام لا يكون إلا في كلمتين."}];
+const labState = { idx: 0, g: null };
+function renderLab(s) {
+  const g = labState.g;
+  if (!g) return;
+  g.replaceChildren();
+  const it = LAB_ITEMS[s.idx] || LAB_ITEMS[0];
+  const box = is_card(g, 800, 350, 1200, 330, IC.main, null);
+  is_pill(box, it.label, 0, -110, 300, IC.main, null, 20);
+  T(box, it.meta, { x: 0, y: -42, size: 26, fill: IC.acc, anchor: 'middle', weight: 700 });
+  is_wrap(it.out, 50).slice(0, 2).forEach((ln, i) => T(box, ln, { x: 0, y: 24 + i * 42, size: 32, fill: COL.chalk, anchor: 'middle', weight: 800 }));
+  T(box, it.note, { x: 0, y: 120, size: 21, fill: IC.sec, anchor: 'middle', weight: 600 });
+}
+
+const BEATS = [
+  ['intro', "سورة الجمعة (1–8) + الإظهار والإدغام", (m) => {
+    const p = panel(0);
+    is_pill(p, "الوحدة 2 · الدرس 7", 800, 215, 290, IC.main, 0.1, 20);
+    is_wrap("سورة الجمعة (1–8) + الإظهار والإدغام", 28).forEach((ln, i) => is_t(p, ln, 800, 315 + i * 64, 0.2, { size: 48, fill: COL.chalk, weight: 800 }));
+    is_t(p, "أحكام النون الساكنة والتنوين (1): الإظهار والإدغام", 800, 465, 0.35, { size: 28, fill: IC.acc });
+    is_t(p, "أسماء الله في فاتحة الجمعة، ومَثَل التوراة، وحكما الإظهار الحلقي والإدغام", 800, 535, m('sub'), { size: 24, fill: COL.dim, weight: 600 });
+  }],
+
+  ['hook', 'الفكرة المحورية', (m) => {
+    const p = panel(0);
+    is_t(p, "سورة الجمعة (مدنية · 11 آية · ترتيبها 62)", 800, 120, 0.1, { size: 36, fill: IC.main, weight: 800 });
+    const g = is_card(p, 800, 360, 1180, 280, IC.main, 0.2);
+    T(g, "الإظهار: (ء هـ ع ح غ خ)  |  الإدغام: (ي ر م ل و ن)", { x: 0, y: -38, size: 30, fill: COL.chalk, anchor: 'middle', weight: 800 });
+    show(T(g, "الإدغام قسمان: بغنة (ينمو) وبغير غنة (ل، ر)", { x: 0, y: 54, size: 34, fill: IC.acc, anchor: 'middle', weight: 800, o: 0 }), m('hit'), 0.5);
+    is_pill(p, 'فَهم · تدبّر · عمل', 800, 595, 340, IC.sec, m('hit') + 0.25, 21);
+  }],
+
+  ['vocab', 'المفاهيم والمعاني', (m) => {
+    const p = panel(0);
+    is_t(p, 'أهم المفاهيم والمعاني', 800, 82, 0.1, { size: 36, fill: IC.sky, weight: 800 });
+    const items = [["يُسَبِّحُ", "تفسير", "ينزه الله عن كل نقص."], ["القُدُّوس", "اسم من أسماء الله", "المنزّه عن كل نقص وعيب."], ["الأُمِّيِّين", "تفسير", "العرب الذين لم يسبق لهم كتاب سماوي قبل القرآن."], ["يُزَكِّيهِم", "تفسير", "يطهر نفوسهم من الشرك والأخلاق السيئة."], ["أَسْفَاراً", "تفسير", "كتباً عظيمة ثقيلة لا ينتفع بها حاملها إن لم يعمل بها."]];
+    items.forEach((v, i) => {
+      const col = i < 3 ? 1170 : 430;
+      const row = i < 3 ? (215 + i * 165) : (295 + (i - 3) * 165);
+      is_box(p, col, row, 680, 140, v[1], v[0], v[2], IC.main, m('v' + (i + 1)));
+    });
+  }],
+
+  ['grammar', 'الأحكام والقواعد', (m) => {
+    const p = panel(0);
+    is_t(p, "أحكام النون الساكنة والتنوين (1): الإظهار والإدغام", 800, 92, 0.1, { size: 36, fill: IC.acc, weight: 800 });
+    const laws = [["الإظهار الحلقي (6 حروف)", "ء هـ ع ح غ خ", "نطق النون واضحة تماماً لبعد مخرجها عن حروف الحلق."], ["الإدغام بغنة (4 حروف)", "ي، ن، م، و  (ينمو)", "إدخال النون الساكنة أو التنوين مع غنة عند التقائهما في كلمتين."], ["الإدغام بغير غنة (حرفان)", "ل، ر", "إدغام كامل من غير غنة مثل: «مِن رَّبِّهِمْ»، «مِن لَّدُنْهُ»."]];
+    laws.forEach((lw, i) => {
+      is_box(p, 800, 230 + i * 172, 1180, 148, 'القاعدة ' + (i + 1), lw[0] + ' ← ' + lw[1], lw[2], i === 1 ? IC.sec : IC.acc, m('r' + (i + 1)));
+    });
+  }],
+
+  ['examples', 'أمثلة ومواقف', (m) => {
+    const p = panel(0);
+    is_t(p, 'أمثلة ومواقف تطبيقية', 800, 92, 0.1, { size: 36, fill: IC.main, weight: 800 });
+    const ex = [["سنة الجمعة", "كان النبي ﷺ يقرأ الجمعة والمنافقين يوم الجمعة.", "أخرجه الإمام مسلم عن ابن عباس."], ["سبب الإظهار", "بُعد مخرج حروف الحلق الستة عن مخرج النون.", "تُجمع في: إن غاب عني حبيبي همني خبره."], ["تحذير الآيات", "مَثَل حمل التوراة دون العمل بها.", "«كمثل الحمار يحمل أسفاراً» — وجوب العمل بالعلم."]];
+    ex.forEach((e, i) => {
+      is_box(p, 800, 232 + i * 172, 1180, 148, e[0], e[1], e[2], [IC.main, IC.sec, IC.acc][i % 3], m('e' + (i + 1)));
+    });
+  }],
+
+  ['check1', 'تحقّق سريع', () => {
+    const p = panel(0);
+    is_t(p, 'تحقّق سريع — اختر الإجابة الصحيحة', 800, 170, 0.1, { size: 36, fill: IC.sky, weight: 800 });
+    const g = is_card(p, 800, 325, 980, 160, IC.sky, 0.2);
+    const pl = is_wrap("سبب إظهار النون الساكنة قبل حروف (ء هـ ع ح غ خ) هو ............ .", 44);
+    pl.forEach((ln, i) => T(g, ln, { x: 0, y: (pl.length === 1 ? 10 : -14 + i * 42), size: 32, fill: COL.chalk, anchor: 'middle', weight: 800 }));
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'ch07-q1',
+      prompt: ["سبب إظهار النون الساكنة قبل حروف (ء هـ ع ح غ خ) هو ............ ."],
+      build: choice([["قربها من مخرج النون"], ["أنها حروف شديدة"], ["بُعدها عن مخرج النون"], ["أنها حروف إدغام"]], 2, "أحسنت! بُعد مخرج حروف الحلق عن النون سبب الإظهار الحلقي.", ["لو كانت قريبة لأُدغمت.", "السبب هو المخرج لا الشدة.", null, "حروف الإدغام هي (يرملون)."]),
+    }], done, 'تحقّق سريع'),
+  }],
+
+  ['skills', 'دروس مستفادة', (m) => {
+    const p = panel(0);
+    is_t(p, "هدايات الآيات 1–8 من سورة الجمعة", 800, 96, 0.1, { size: 36, fill: IC.acc, weight: 800 });
+    const sc = [["تسبيح الكون", "الأسماء الحسنى", "الملك، القدوس، العزيز، الحكيم."], ["نعمة البعثة", "رسول يزكي ويعلم", "شكر الله على بعثة النبي ﷺ لتعليم الكتاب والحكمة."], ["حتمية الموت", "الحافز للعمل الصالح", "لقاء الموت حق لا مفر منه فيستعد المؤمن بالطاعة."]];
+    sc.forEach((c, i) => {
+      const g = is_card(p, 1280 - i * 480, 375, 430, 320, [IC.main, IC.sec, IC.acc][i % 3], m('s' + (i + 1)));
+      is_pill(g, c[0], 0, -108, 280, [IC.main, IC.sec, IC.acc][i % 3], null, 17);
+      T(g, c[1], { x: 0, y: -32, size: 26, fill: COL.chalk, anchor: 'middle', weight: 800 });
+      is_wrap(c[2], 24).slice(0, 3).forEach((ln, li) => T(g, ln, { x: 0, y: 28 + li * 30, size: 20, fill: COL.dim, anchor: 'middle', weight: 600 }));
+    });
+  }],
+
+  ['lab', "مختبر تصنيف الإظهار والإدغام", () => {
+    const p = panel(0);
+    is_t(p, "مختبر تصنيف الإظهار والإدغام", 800, 86, 0.1, { size: 36, fill: IC.main, weight: 800 });
+    is_t(p, "اضغط على كل حكم لتشاهد حروفه وطريقة نطقه ومثاله.", 800, 132, 0.2, { size: 22, fill: COL.dim });
+    labState.g = G(p, {});
+    labState.idx = 0;
+    renderLab(labState);
+  }, {
+    ask: BOOK_STUDY.labAsk({
+      title: "مختبر تصنيف الإظهار والإدغام",
+      prompt: "اضغط على كل حكم لتشاهد حروفه وطريقة نطقه ومثاله.",
+      initial: { idx: 0 },
+      controls: [
+        { type: 'pills', key: 'idx', label: 'اختر حالة:', options: LAB_ITEMS.map((it, i) => [i, it.label, IC.main]) },
+      ],
+      readout: s => (LAB_ITEMS[s.idx] || LAB_ITEMS[0]).out,
+      onChange: s => { labState.idx = s.idx; renderLab(s); },
+      onLock: () => { labState.g = null; },
+    }),
+  }],
+
+  ['why_apply', 'علّل وتدبّر', (m) => {
+    const p = panel(0);
+    is_t(p, 'أهم أسئلة علّل والتدبّر في الامتحان', 800, 86, 0.1, { size: 36, fill: IC.acc, weight: 800 });
+    const wh = [["ما سبب إظهار النون الساكنة قبل حروف الحلق؟", "لبعد مخرجها عن مخرج النون."], ["هل يحدث الإدغام في كلمة واحدة؟", "لا، يشترط أن يكون في كلمتين (وإلا أُظهر كـ «دنيا»، «بنيان»)."], ["ما المقصود بـ «الأميين» في سورة الجمعة؟", "العرب الذين لم يكن عندهم كتاب سماوي قبل القرآن."], ["ما الدرس من مَثَل «الحمار يحمل أسفاراً»؟", "التحذير من حمل العلم أو الكتاب دون العمل به."]];
+    wh.forEach((w, i) => {
+      const col = i % 2 === 0 ? 1170 : 430;
+      const row = i < 2 ? 275 : 495;
+      is_box(p, col, row, 690, 185, 'سؤال ' + (i + 1), w[0].slice(0, 42), w[1], i % 2 === 0 ? IC.sky : IC.acc, m('t' + (i + 1)));
+    });
+  }],
+
+  ['final1', 'اختبار الدرس', () => {
+    const p = panel(0);
+    is_t(p, "اختبار الدرس 7", 800, 180, 0.1, { size: 42, fill: IC.main, weight: 800 });
+    is_t(p, '6 أسئلة متوازنة ومخلوطة عشوائياً', 800, 260, 0.2, { size: 28, fill: COL.dim });
+  }, {
+    ask: done => quiz(BAND, [
+
+      {
+        id: 'ch07-f1',
+        prompt: ["المقصود بكلمة «يُسَبِّح» في مطلع سورة الجمعة:"],
+        build: choice([["يطلب المغفرة"], ["ينزهه عن كل نقص"], ["يخاف منه فقط"], ["يعرض عنه"]], 1, "التسبيح هو تنزيه الله تعالى عن كل نقص.", ["راجع الدرس وحاول مرة أخرى!", null, "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!"]),
+      },
+      {
+        id: 'ch07-f2',
+        prompt: ["من أسماء الله الحسنى الواردة في بداية سورة الجمعة:"],
+        build: choice([["الملك والقدوس"], ["الغني والمغني"], ["الرحمن فقط"], ["الصمد فقط"]], 0, "وردت: الملك، القدوس، العزيز، الحكيم.", [null, "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!"]),
+      },
+      {
+        id: 'ch07-f3',
+        prompt: ["حروف الإدغام بغير غنة هما:"],
+        build: choice([["الياء والواو"], ["النون والميم"], ["اللام والراء"], ["العين والحاء"]], 2, "اللام والراء تُدغمان بغير غنة.", ["راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", null, "راجع الدرس وحاول مرة أخرى!"]),
+      },
+      {
+        id: 'ch07-f4',
+        prompt: ["الإدغام بغنة يكون مع حروف كلمة:"],
+        build: choice([["خص ضغط"], ["قطب جد"], ["أبجد"], ["ينمو"]], 3, "الياء والنون والميم والواو.", ["راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", null]),
+      },
+      {
+        id: 'ch07-f5',
+        prompt: ["شُبّه الذين حملوا التوراة ولم يعملوا بها بـ:"],
+        build: choice([["الحمار يحمل أسفاراً"], ["الأسد الشجاع"], ["الشمس المشرقة"], ["الجبل الثابت"]], 0, "إشارة إلى عدم الانتفاع بالعلم بلا عمل.", [null, "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!"]),
+      },
+      {
+        id: 'ch07-f6',
+        prompt: ["يدل قوله تعالى ﴿فإن الموت الذي تفرون منه فإنه ملاقيكم﴾ على:"],
+        build: choice([["جواز الهروب من الطاعة"], ["حتمية لقاء الموت"], ["أن الدنيا دائمة"], ["ترك العمل الصالح"]], 1, "الموت حقيقة حتمية تدفع المسلم للعمل الصالح.", ["راجع الدرس وحاول مرة أخرى!", null, "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!"]),
+      }
+    ], done, 'اختبار الدرس'),
+  }],
+
+  ['finish', 'نهاية الدرس', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+if (window.VOICE_PICK) window.VOICE_PICK.apply(CHAPTER);
+boot();
+</script>
+</body>
+</html>

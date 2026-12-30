@@ -1,0 +1,830 @@
+/* الهوية البصرية لكتاب التربية الدينية الإسلامية — الصف الثاني الإعدادي (الترم الأول) */
+:root {
+  --page: #0a1412;
+  --board: #0f1d1a;
+  --panel: #162a25;
+  --edge: #274a40;
+  --chalk: #f7f5ee;
+  --dim: #b2c8bf;
+  --faint: #67877b;
+  --task: #e8b954;
+  --quiz: #38bdf8;
+  --good: #34d399;
+  --bad: #fb7185;
+  --on-fill: #091412;
+  --vignette: rgba(0, 0, 0, .42);
+  --rule: #214037;
+  --track: #1b362f;
+  --track-ask: #163d34;
+  --bar-edge: #214037;
+  --hover: #1e3b34;
+  --veil: #060e0c;
+  --ui: "Segoe UI", "Tahoma", "Cairo", "Noto Sans Arabic", system-ui, sans-serif;
+  --caption-chars: 52;
+  color-scheme: dark;
+}
+
+/* تحسين قراءة العربية وإلغاء التباعد بين الحروف المتصلة */
+:root .cover-k,
+:root .cover-t,
+:root .kicker,
+:root h1,
+:root h2,
+:root h3,
+:root .btn,
+:root .card,
+:root .caption,
+:root .paused-mark div {
+  letter-spacing: 0;
+  font-family: var(--ui);
+}
+
+:root .cover-t {
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+:root .card {
+  line-height: 1.5;
+}
+
+:root .caption {
+  font-size: 27px;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+/* منح نص السؤال في البطاقة السفلية عرضاً مريحاً لقراءة العربية */
+:root .card.band {
+  grid-template-columns: auto minmax(420px, 1.3fr) auto auto;
+}
+
+/* زر تبديل صوت الراوي (سلمى / شاكر) داخل شريط التحكم */
+:root .voice-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #1f313f;
+  border: 1.5px solid #3d5d73;
+  color: var(--chalk);
+  font-size: 18px;
+  font-weight: 600;
+  font-family: var(--ui);
+  letter-spacing: 0;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .2s, border-color .2s, transform .15s;
+}
+:root .voice-btn:hover {
+  background: #274052;
+  border-color: var(--quiz);
+}
+:root .voice-btn[data-voice="ar-m"] {
+  border-color: #52d197;
+}
+:root .bar-voice {
+  height: 36px;
+  margin-inline: 4px;
+  font-size: 16px;
+  padding: 0 12px;
+}
+
+/* زر فتح ملخص وقوانين الدرس داخل شريط التحكم */
+:root .study-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  margin-inline: 4px;
+  padding: 0 13px;
+  border-radius: 999px;
+  background: #1a2d3a;
+  border: 1.5px solid var(--task);
+  color: var(--chalk);
+  font-size: 15px;
+  font-weight: 700;
+  font-family: var(--ui);
+  letter-spacing: 0;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .2s, border-color .2s, transform .15s;
+}
+:root .study-btn:hover {
+  background: #243c4d;
+  border-color: #ffd18c;
+  transform: translateY(-1px);
+}
+
+/* مربعات الإدخال الرقمي في تمارين الحساب تبقى LTR للوضوح */
+:root .bline input.box {
+  direction: ltr;
+  text-align: center;
+  unicode-bidi: isolate;
+}
+
+/* بطاقة المختبر التفاعلي المدمجة أسفل المسرح */
+:root .card.band.lab-host {
+  display: block !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+:root .card.lab-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 20px;
+  background: rgba(18, 30, 39, 0.96);
+  border: 2px solid #355266;
+  border-radius: 18px;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+}
+:root .lab-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: nowrap;
+}
+:root .lab-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+:root .lab-tag {
+  background: rgba(242, 166, 90, 0.16);
+  border: 1.5px solid var(--task);
+  color: var(--task);
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 18px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+:root .lab-title {
+  color: var(--chalk);
+  font-size: 22px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+:root .lab-readout {
+  flex: 1;
+  text-align: center;
+  background: #0e1820;
+  border: 1.5px solid #2b4759;
+  border-radius: 12px;
+  padding: 5px 12px;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--good);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+:root .lab-acts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+:root .lab-acts .btn {
+  padding: 6px 14px;
+  font-size: 18px;
+  white-space: nowrap;
+}
+:root .lab-prompt {
+  font-size: 18px;
+  color: var(--dim);
+  line-height: 1.3;
+}
+:root .lab-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+:root .lab-ctrl {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #13212c;
+  border: 1.5px solid #294050;
+  border-radius: 12px;
+  padding: 6px 12px;
+}
+:root .lab-ctrl-range {
+  flex: 1;
+  min-width: 240px;
+}
+:root .lab-ctrl-label {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--chalk);
+  white-space: nowrap;
+}
+:root .lab-range {
+  flex: 1;
+  min-width: 110px;
+  accent-color: var(--quiz);
+  cursor: pointer;
+  height: 24px;
+}
+:root .lab-val {
+  min-width: 68px;
+  text-align: center;
+  background: #0d171f;
+  border: 1px solid #355266;
+  border-radius: 8px;
+  padding: 2px 8px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--quiz);
+  white-space: nowrap;
+}
+:root .lab-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+:root .lab-pill,
+:root .lab-toggle {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #1a2b38;
+  border: 1.5px solid #375469;
+  color: var(--chalk);
+  font-size: 17px;
+  font-weight: 700;
+  font-family: var(--ui);
+  letter-spacing: 0;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .15s, border-color .15s, color .15s;
+}
+:root .lab-pill:hover,
+:root .lab-toggle:hover {
+  border-color: var(--pill-col, var(--quiz));
+}
+:root .lab-pill.is-active,
+:root .lab-toggle.is-active {
+  background: var(--pill-col, var(--quiz));
+  border-color: var(--pill-col, var(--quiz));
+  color: #0e161d;
+}
+
+/* نافذة ملخص الدرس والقوانين (Modal) */
+.study-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(5, 11, 16, 0.78);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-family: var(--ui);
+}
+.study-modal {
+  width: min(980px, 95vw);
+  max-height: 90vh;
+  background: #121e27;
+  border: 2px solid #365266;
+  border-radius: 22px;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: var(--chalk);
+}
+.study-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 24px 14px;
+  background: #182733;
+  border-bottom: 1.5px solid #2b4252;
+}
+.study-modal-titles h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--chalk);
+  letter-spacing: 0;
+}
+.study-modal-titles p {
+  margin: 4px 0 0;
+  font-size: 16px;
+  color: var(--dim);
+}
+.study-modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.study-act-btn {
+  padding: 7px 14px;
+  border-radius: 10px;
+  border: 1.5px solid #3d5d73;
+  background: #203443;
+  color: var(--chalk);
+  font-size: 15px;
+  font-weight: 700;
+  font-family: var(--ui);
+  letter-spacing: 0;
+  cursor: pointer;
+}
+.study-act-btn:hover {
+  background: #294356;
+  border-color: var(--quiz);
+}
+.study-close-btn {
+  border-color: #7c4444;
+  background: #3a1f24;
+}
+.study-close-btn:hover {
+  background: #4e272e;
+  border-color: var(--bad);
+}
+.study-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 12px 24px;
+  background: #14222c;
+  border-bottom: 1.5px solid #243847;
+  overflow-x: auto;
+}
+.study-tab {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1.5px solid #2e485c;
+  background: #1a2c38;
+  color: var(--dim);
+  font-size: 16px;
+  font-weight: 700;
+  font-family: var(--ui);
+  letter-spacing: 0;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.study-tab:hover {
+  color: var(--chalk);
+  border-color: var(--quiz);
+}
+.study-tab.is-active {
+  background: var(--quiz);
+  border-color: var(--quiz);
+  color: #0e161d;
+}
+.study-modal-body {
+  padding: 20px 24px;
+  overflow-y: auto;
+  flex: 1;
+  font-size: 17px;
+  line-height: 1.55;
+}
+.study-terms-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+.study-term-card {
+  background: #182733;
+  border: 1.5px solid #2c4455;
+  border-radius: 14px;
+  padding: 12px 15px;
+}
+.study-term-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.study-term-ar {
+  font-size: 18px;
+  color: var(--task);
+}
+.study-term-en {
+  font-size: 14px;
+  color: var(--quiz);
+  font-weight: 600;
+}
+.study-term-def {
+  margin: 0;
+  font-size: 15px;
+  color: var(--chalk);
+}
+.study-laws-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.study-law-card {
+  background: #182733;
+  border-inline-start: 5px solid var(--good);
+  border-radius: 12px;
+  padding: 12px 18px;
+}
+.study-law-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--good);
+}
+.study-law-formula {
+  margin: 6px 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #0e1820;
+  color: var(--chalk);
+  font-size: 18px;
+  font-weight: 700;
+}
+.study-law-note {
+  font-size: 15px;
+  color: var(--dim);
+}
+.study-comp-sec {
+  margin-bottom: 18px;
+}
+.study-comp-title {
+  margin: 0 0 8px;
+  font-size: 19px;
+  color: var(--task);
+  letter-spacing: 0;
+}
+.study-table-wrap {
+  overflow-x: auto;
+}
+.study-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #182733;
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: 15.5px;
+}
+.study-table th,
+.study-table td {
+  padding: 10px 12px;
+  border: 1px solid #2b4252;
+  text-align: right;
+}
+.study-table th {
+  background: #203443;
+  color: var(--quiz);
+  font-weight: 700;
+}
+.study-td-key {
+  color: var(--task);
+  font-weight: 700;
+}
+.study-why-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.study-why-item {
+  background: #182733;
+  border: 1.5px solid #2b4252;
+  border-radius: 14px;
+  padding: 12px 16px;
+}
+.study-why-q {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  color: var(--solid, var(--task));
+  font-size: 17.5px;
+  margin-bottom: 6px;
+}
+.study-why-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--task);
+  color: #0e161d;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.study-why-a {
+  font-size: 16px;
+  color: var(--chalk);
+}
+.study-modal-foot {
+  padding: 10px 24px;
+  background: #0f1a22;
+  border-top: 1px solid #233746;
+  font-size: 14px;
+  color: var(--dim);
+  text-align: center;
+}
+.study-empty {
+  color: var(--dim);
+  text-align: center;
+  padding: 30px 0;
+}
+
+@media print {
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    overflow: visible !important;
+  }
+  #frame {
+    display: none !important;
+  }
+  .study-modal-backdrop {
+    position: static !important;
+    background: #fff !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+  .study-modal {
+    width: 100% !important;
+    max-height: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .study-modal-head,
+  .study-modal-body,
+  .study-term-card,
+  .study-law-card,
+  .study-why-item,
+  .study-table th,
+  .study-table td,
+  .study-law-formula {
+    background: #fff !important;
+    color: #000 !important;
+    border-color: #999 !important;
+  }
+  .study-modal-actions,
+  .study-tabs,
+  .study-modal-foot,
+  .mobile-rotate-hint,
+  .lab-card-mobile {
+    display: none !important;
+  }
+}
+
+/* ---------- تحسينات التجاوب الكامل للموبايل (Portrait & Small Screens) ---------- */
+.mobile-rotate-hint {
+  display: none;
+}
+
+@media (max-width: 760px) and (orientation: portrait) {
+  .mobile-rotate-hint {
+    position: fixed;
+    top: max(8px, env(safe-area-inset-top, 8px));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 8500;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 8px 5px 12px;
+    border-radius: 999px;
+    background: rgba(18, 30, 39, 0.94);
+    border: 1.5px solid #3d5d73;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    font-family: var(--ui);
+    white-space: nowrap;
+  }
+  .mobile-rotate-go {
+    background: transparent;
+    border: 0;
+    color: var(--chalk);
+    font-size: 13px;
+    font-weight: 700;
+    font-family: var(--ui);
+    letter-spacing: 0;
+    padding: 2px 4px;
+    cursor: pointer;
+  }
+  .mobile-rotate-x {
+    background: rgba(255, 255, 255, 0.08);
+    border: 0;
+    color: var(--dim);
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    cursor: pointer;
+  }
+  :root.full .mobile-rotate-hint,
+  body.mobile-lab-open .mobile-rotate-hint {
+    display: none;
+  }
+  #frame {
+    top: 38% !important;
+  }
+  body.mobile-lab-open #frame {
+    top: 24% !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .m-hide {
+    display: none !important;
+  }
+  :root #bar {
+    padding: 6px 8px !important;
+    gap: 5px !important;
+  }
+  :root #bar .icon {
+    width: 34px !important;
+    height: 36px !important;
+  }
+  :root #bar .icon.speed {
+    width: 34px !important;
+    font-size: 12px !important;
+  }
+  :root #bar .segs {
+    flex: 1 0 100% !important;
+    order: 10 !important;
+    height: 20px !important;
+    margin: 2px 0 0 !important;
+  }
+  :root .bar-study,
+  :root .bar-voice {
+    height: 34px !important;
+    padding: 0 9px !important;
+    margin-inline: 1px !important;
+    font-size: 13px !important;
+    gap: 4px !important;
+  }
+  :root .caption {
+    font-size: 30px;
+    max-width: calc(var(--sw, 1600px) - 40px);
+  }
+  /* نافذة ملخص وقوانين كـ Bottom Sheet بملء شاشة الموبايل */
+  .study-modal-backdrop {
+    padding: 0;
+    align-items: flex-end;
+  }
+  .study-modal {
+    width: 100vw;
+    max-width: 100vw;
+    height: 92dvh;
+    max-height: 92dvh;
+    border-radius: 20px 20px 0 0;
+    border-bottom: 0;
+  }
+  .study-modal-head {
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 16px 12px;
+  }
+  .study-modal-titles h2 {
+    font-size: 19px;
+  }
+  .study-modal-titles p {
+    font-size: 13.5px;
+  }
+  .study-modal-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+  .study-act-btn {
+    font-size: 14px;
+    padding: 7px 12px;
+  }
+  .study-tabs {
+    padding: 10px 12px;
+    gap: 6px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .study-tab {
+    font-size: 14px;
+    padding: 8px 13px;
+    min-height: 38px;
+  }
+  .study-modal-body {
+    padding: 14px 14px calc(18px + env(safe-area-inset-bottom, 0px));
+    font-size: 15px;
+  }
+  .study-terms-grid {
+    grid-template-columns: 1fr;
+  }
+  .study-table {
+    font-size: 14px;
+  }
+  .study-table th,
+  .study-table td {
+    padding: 8px 9px;
+  }
+  .study-modal-foot {
+    display: none;
+  }
+}
+
+/* شريط المختبر التفاعلي الأصلي على الموبايل الطولي (غير مصغّر) */
+:root .card.lab-card-mobile {
+  position: fixed !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  top: auto !important;
+  width: 100% !important;
+  max-width: 100vw !important;
+  max-height: 48dvh !important;
+  overflow-y: auto !important;
+  z-index: 9000 !important;
+  border-radius: 20px 20px 0 0 !important;
+  border: 0 !important;
+  border-top: 2px solid #3d5d73 !important;
+  padding: 12px 14px calc(14px + env(safe-area-inset-bottom, 0px)) !important;
+  background: rgba(15, 26, 35, 0.98) !important;
+  box-shadow: 0 -14px 40px rgba(0, 0, 0, 0.55) !important;
+  gap: 8px !important;
+  font-family: var(--ui) !important;
+  direction: rtl !important;
+}
+:root .lab-card-mobile .lab-top {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+:root .lab-card-mobile .lab-title-wrap {
+  flex: 1 1 auto;
+  gap: 6px;
+}
+:root .lab-card-mobile .lab-tag {
+  font-size: 12px;
+  padding: 2px 8px;
+}
+:root .lab-card-mobile .lab-title {
+  font-size: 15px;
+  white-space: normal;
+}
+:root .lab-card-mobile .lab-readout {
+  order: 3;
+  flex: 1 0 100%;
+  font-size: 13.5px;
+  padding: 6px 10px;
+  white-space: normal;
+}
+:root .lab-card-mobile .lab-acts {
+  width: 100%;
+  justify-content: space-between;
+  order: 4;
+}
+:root .lab-card-mobile .lab-acts .btn {
+  font-size: 14px;
+  padding: 8px 14px;
+  min-height: 38px;
+}
+:root .lab-card-mobile .lab-prompt {
+  font-size: 13px;
+  line-height: 1.4;
+}
+:root .lab-card-mobile .lab-controls {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+:root .lab-card-mobile .lab-ctrl {
+  flex-wrap: wrap;
+  min-width: 0;
+  width: 100%;
+  padding: 7px 10px;
+}
+:root .lab-card-mobile .lab-ctrl-label {
+  font-size: 13.5px;
+}
+:root .lab-card-mobile .lab-range {
+  min-width: 120px;
+  height: 30px;
+}
+:root .lab-card-mobile .lab-val {
+  font-size: 13.5px;
+  min-width: 56px;
+}
+:root .lab-card-mobile .lab-pills {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+:root .lab-card-mobile .lab-pill,
+:root .lab-card-mobile .lab-toggle {
+  font-size: 14px;
+  padding: 7px 12px;
+  min-height: 38px;
+}

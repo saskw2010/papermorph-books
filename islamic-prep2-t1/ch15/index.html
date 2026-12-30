@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-book-slug="islamic-prep2-t1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدرس 15: المسلم متسامح مع الآخر</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1412'/%3E%3Cpath d='M36 14a18 18 0 1 0 14 28 14 14 0 1 1-14-28z' fill='%23e8b954'/%3E%3Ccircle cx='44' cy='22' r='3.5' fill='%2338bdf8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/voice-picker.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/study-kit.js"></script>
+<script src="../lib/student-card.js"></script>
+<script src="../lib/noor-bridge.js"></script>
+<script src="audio/ar/timings.js"></script>
+<script>window.TIMINGS_AR = window.TIMINGS;</script>
+<script src="audio/ar-m/timings.js"></script>
+<script>window.TIMINGS_ARM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'ar-m') ? window.TIMINGS_ARM : window.TIMINGS_AR;</script>
+<script>
+'use strict';
+const CHAPTER = { number: 15, title: "المسلم متسامح مع الآخر", minutes: 9, language: 'ar', next: null };
+const IC = { main: "#f59e0b", acc: '#e8b954', sec: '#34d399', sky: '#38bdf8', bad: '#fb7185' };
+
+const is_t = (p, str, x, y, t0, { size = 28, fill = COL.chalk, anchor = 'middle', weight = 700, dur = 0.42 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
+  if (t0 !== null) show(e, t0, dur);
+  return e;
+};
+const is_card = (p, x, y, w, h, colr, t0, { fill = '#132622', rx = 20, sw = 2.6 } = {}) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx, fill, stroke: colr, 'stroke-width': sw }, g);
+  if (t0 !== null) show(g, t0, 0.42);
+  return g;
+};
+const is_pill = (p, label, x, y, w, colr, t0, size = 19) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -19, width: w, height: 38, rx: 19, fill: colr, 'fill-opacity': 0.18, stroke: colr, 'stroke-width': 2 }, g);
+  T(g, label, { x: 0, y: 7, size, fill: colr, weight: 800, anchor: 'middle' });
+  if (t0 !== null) show(g, t0, 0.38);
+  return g;
+};
+const is_wrap = (s, n) => {
+  const w = String(s || '').split(' ');
+  const out = []; let cur = '';
+  for (const x of w) {
+    if ((cur + ' ' + x).trim().length <= n) cur = (cur + ' ' + x).trim();
+    else { if (cur) out.push(cur); cur = x; }
+  }
+  if (cur) out.push(cur);
+  return out;
+};
+const is_box = (p, x, y, w, h, tag, head, body, colr, t0) => {
+  const g = is_card(p, x, y, w, h, colr, t0);
+  const tw = Math.min(260, Math.max(120, tag.length * 12 + 34));
+  mk('rect', { x: w / 2 - 20 - tw, y: -h / 2 + 16, width: tw, height: 30, rx: 15, fill: colr, 'fill-opacity': 0.2, stroke: colr, 'stroke-width': 1.6 }, g);
+  T(g, tag, { x: w / 2 - 20 - tw / 2, y: -h / 2 + 37, size: 16, fill: colr, weight: 800, anchor: 'middle' });
+  T(g, head, { x: w / 2 - 24, y: -h / 2 + 80, size: 24, fill: COL.chalk, weight: 800, anchor: 'end' });
+  const lines = is_wrap(body, Math.floor((w - 52) / 11));
+  lines.slice(0, 2).forEach((ln, i) => T(g, ln, { x: w / 2 - 24, y: -h / 2 + 116 + i * 28, size: 19, fill: COL.dim, weight: 600, anchor: 'end' }));
+  return g;
+};
+
+BOOK_STUDY.configure({
+  slug: 'islamic-prep2-t1',
+  labTag: "🧪 مختبر التسامح والرفق",
+  tabLabels: { terms: 'المفاهيم والمعاني', laws: 'الأحكام والقواعد', comparisons: 'المقارنات', why: 'علّل وتدبّر' },
+});
+
+BOOK_STUDY.register({
+  title: "ملخص الدرس 15: المسلم متسامح مع الآخر",
+  subtitle: "الوحدة الثالثة · القيم والأخلاق — العفو والرحمة مع جميع البشر",
+  terms: [["التسامح", "خلق رفيع", "غفران الزلات والتجاوز عن الهفوات واللين مع جميع الناس."], ["قوة الأقوياء", "حقيقة التسامح", "القدرة على ضبط النفس وترك الحقد لا الضعف ولا التخاذل."], ["الرفق واللين", "من صفات المسلم", "حسن التعامل حتى مع من يختلف معنا في الرأي أو الدين."], ["الهفوة", "معنى", "الزلة أو الخطأ غير المقصود الذي يُستحب التجاوز عنه."], ["التخاذل", "نقيض القوة", "الضعف والجبن وترك الحق — ولا يعنيه التسامح أبداً!"]],
+  laws: [["شامل للجميع", "مع المسلم وغير المسلم", "التسامح خلق إنساني واسع لا يقتصر على الأقارب أو الأصدقاء."], ["مواقف النبي ﷺ", "الطائف · فتح مكة · الأعرابي", "دعا لأهل الطائف بالهداية وعفا عن أهل مكة يوم الفتح."], ["الفرق بين التسامح والضعف", "التسامح ضبط نفس · الضعف تخاذل", "المتسامح قوي يملك حقه ويعفو اختياراً وحكمة."]],
+  comparisons: [{"title": "التسامح الحقيقي مقابل الضعف والتخاذل", "headers": ["المعيار", "التسامح", "الضعف والتخاذل"], "rows": [["الدافع", "قوة ضبط النفس والحكمة", "العجز والخوف والتنازل عن الحق"], ["النتيجة", "عزة ومودة واحترام", "إهانة الكرامة وضياع الحقوق"]]}],
+  whyList: [["ما معنى التسامح؟", "غفران الزلات والتجاوز عن الهفوات والتعامل بلين ورحمة مع الجميع."], ["هل التسامح يعني الضعف؟", "لا، بل هو صفة الأقوياء الذين يملكون أنفسهم عند الغضب."], ["مع من يكون التسامح؟", "مع جميع الناس، المسلمين وغير المسلمين، والأقارب والمختلفين."], ["اذكر موقفاً من السيرة يدل على التسامح.", "عفو النبي ﷺ عن أهل مكة يوم الفتح ودعاؤه لأهل الطائف بالهداية."]],
+});
+
+const LAB_ITEMS = [{"label": "يوم الطائف", "meta": "إيذاء ورجم بالحجارة", "out": "رد الفعل: «اللهم اهد قومي فإنهم لا يعلمون».", "note": "القيمة: الصبر والعفو والرجاء في الهداية."}, {"label": "فتح مكة (8 هـ)", "meta": "القدرة التامة على العقاب", "out": "رد الفعل: «اذهبوا فأنتم الطلقاء».", "note": "القيمة: قمة العفو عند المقدرة."}, {"label": "الأعرابي الغليظ", "meta": "جذب الرداء بعنف", "out": "رد الفعل: تبسم ولم ينتقم.", "note": "القيمة: الحلم ووسع الصدر."}, {"label": "خلاف مدرسي", "meta": "هفوة غير مقصودة", "out": "رد الفعل: قبول الاعتذار ونصيحة لطيفة.", "note": "القيمة: قوة النفس وحفظ المودة."}];
+const labState = { idx: 0, g: null };
+function renderLab(s) {
+  const g = labState.g;
+  if (!g) return;
+  g.replaceChildren();
+  const it = LAB_ITEMS[s.idx] || LAB_ITEMS[0];
+  const box = is_card(g, 800, 350, 1200, 330, IC.main, null);
+  is_pill(box, it.label, 0, -110, 300, IC.main, null, 20);
+  T(box, it.meta, { x: 0, y: -42, size: 26, fill: IC.acc, anchor: 'middle', weight: 700 });
+  is_wrap(it.out, 50).slice(0, 2).forEach((ln, i) => T(box, ln, { x: 0, y: 24 + i * 42, size: 32, fill: COL.chalk, anchor: 'middle', weight: 800 }));
+  T(box, it.note, { x: 0, y: 120, size: 21, fill: IC.sec, anchor: 'middle', weight: 600 });
+}
+
+const BEATS = [
+  ['intro', "المسلم متسامح مع الآخر", (m) => {
+    const p = panel(0);
+    is_pill(p, "الوحدة 3 · الدرس 15", 800, 215, 290, IC.main, 0.1, 20);
+    is_wrap("المسلم متسامح مع الآخر", 28).forEach((ln, i) => is_t(p, ln, 800, 315 + i * 64, 0.2, { size: 48, fill: COL.chalk, weight: 800 }));
+    is_t(p, "مظاهر التسامح في السيرة النبوية", 800, 465, 0.35, { size: 28, fill: IC.acc });
+    is_t(p, "التسامح صفة الأقوياء لا ضعفاً، ويشمل التعامل مع المسلم وغير المسلم", 800, 535, m('sub'), { size: 24, fill: COL.dim, weight: 600 });
+  }],
+
+  ['hook', 'الفكرة المحورية', (m) => {
+    const p = panel(0);
+    is_t(p, "التسامح قوة وحكمة تجمع بين الرحمة وعزة النفس", 800, 120, 0.1, { size: 36, fill: IC.main, weight: 800 });
+    const g = is_card(p, 800, 360, 1180, 280, IC.main, 0.2);
+    T(g, "التسامح = عفو + لين + رحمة  (وليس ضعفاً ولا تنازلاً عن الحق)", { x: 0, y: -38, size: 30, fill: COL.chalk, anchor: 'middle', weight: 800 });
+    show(T(g, "«اذهبوا فأنتم الطلقاء» — أعظم درس إنساني في العفو", { x: 0, y: 54, size: 34, fill: IC.acc, anchor: 'middle', weight: 800, o: 0 }), m('hit'), 0.5);
+    is_pill(p, 'فَهم · تدبّر · عمل', 800, 595, 340, IC.sec, m('hit') + 0.25, 21);
+  }],
+
+  ['vocab', 'المفاهيم والمعاني', (m) => {
+    const p = panel(0);
+    is_t(p, 'أهم المفاهيم والمعاني', 800, 82, 0.1, { size: 36, fill: IC.sky, weight: 800 });
+    const items = [["التسامح", "خلق رفيع", "غفران الزلات والتجاوز عن الهفوات واللين مع جميع الناس."], ["قوة الأقوياء", "حقيقة التسامح", "القدرة على ضبط النفس وترك الحقد لا الضعف ولا التخاذل."], ["الرفق واللين", "من صفات المسلم", "حسن التعامل حتى مع من يختلف معنا في الرأي أو الدين."], ["الهفوة", "معنى", "الزلة أو الخطأ غير المقصود الذي يُستحب التجاوز عنه."], ["التخاذل", "نقيض القوة", "الضعف والجبن وترك الحق — ولا يعنيه التسامح أبداً!"]];
+    items.forEach((v, i) => {
+      const col = i < 3 ? 1170 : 430;
+      const row = i < 3 ? (215 + i * 165) : (295 + (i - 3) * 165);
+      is_box(p, col, row, 680, 140, v[1], v[0], v[2], IC.main, m('v' + (i + 1)));
+    });
+  }],
+
+  ['grammar', 'الأحكام والقواعد', (m) => {
+    const p = panel(0);
+    is_t(p, "مظاهر التسامح في السيرة النبوية", 800, 92, 0.1, { size: 36, fill: IC.acc, weight: 800 });
+    const laws = [["شامل للجميع", "مع المسلم وغير المسلم", "التسامح خلق إنساني واسع لا يقتصر على الأقارب أو الأصدقاء."], ["مواقف النبي ﷺ", "الطائف · فتح مكة · الأعرابي", "دعا لأهل الطائف بالهداية وعفا عن أهل مكة يوم الفتح."], ["الفرق بين التسامح والضعف", "التسامح ضبط نفس · الضعف تخاذل", "المتسامح قوي يملك حقه ويعفو اختياراً وحكمة."]];
+    laws.forEach((lw, i) => {
+      is_box(p, 800, 230 + i * 172, 1180, 148, 'القاعدة ' + (i + 1), lw[0] + ' ← ' + lw[1], lw[2], i === 1 ? IC.sec : IC.acc, m('r' + (i + 1)));
+    });
+  }],
+
+  ['examples', 'أمثلة ومواقف', (m) => {
+    const p = panel(0);
+    is_t(p, 'أمثلة ومواقف تطبيقية', 800, 92, 0.1, { size: 36, fill: IC.main, weight: 800 });
+    const ex = [["موقف الأعرابي", "جذب النبي ﷺ من ردائه بعنف.", "لم يقابله إلا بابتسامة ودعوة صادقة بالهداية."], ["في الطائف", "أوذي وطُرد ورُمي بالحجارة.", "قال: «اللهم اهد قومي فإنهم لا يعلمون»."], ["الأثر المجتمعي", "يذيب الأحقاد ويبني السلم الاجتماعي.", "مجتمع مترابط يعمّه الأمان والتعاون."]];
+    ex.forEach((e, i) => {
+      is_box(p, 800, 232 + i * 172, 1180, 148, e[0], e[1], e[2], [IC.main, IC.sec, IC.acc][i % 3], m('e' + (i + 1)));
+    });
+  }],
+
+  ['check1', 'تحقّق سريع', () => {
+    const p = panel(0);
+    is_t(p, 'تحقّق سريع — اختر الإجابة الصحيحة', 800, 170, 0.1, { size: 36, fill: IC.sky, weight: 800 });
+    const g = is_card(p, 800, 325, 980, 160, IC.sky, 0.2);
+    const pl = is_wrap("التسامح الحقيقي لا يعني ............ .", 44);
+    pl.forEach((ln, i) => T(g, ln, { x: 0, y: (pl.length === 1 ? 10 : -14 + i * 42), size: 32, fill: COL.chalk, anchor: 'middle', weight: 800 }));
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'ch15-q1',
+      prompt: ["التسامح الحقيقي لا يعني ............ ."],
+      build: choice([["العفو"], ["الرفق"], ["اللين مع الناس"], ["التخاذل والضعف"]], 3, "أحسنت! التسامح قوة وضبط نفس وليس تخاذلاً ولا إهانة للكرامة.", ["العفو من معاني التسامح.", "الرفق من ثمار التسامح.", "اللين من مظاهره.", null]),
+    }], done, 'تحقّق سريع'),
+  }],
+
+  ['skills', 'دروس مستفادة', (m) => {
+    const p = panel(0);
+    is_t(p, "كيف أختار التسامح في حياتي؟", 800, 96, 0.1, { size: 36, fill: IC.acc, weight: 800 });
+    const sc = [["في المدرسة", "اقبل اعتذار زميلك", "تجاوز عن الهفوة الصغيرة لتحافظ على الصداقة."], ["في الأسرة", "اللين مع الإخوة", "الهدوء عند الخطأ يصنع بيتاً دافئاً."], ["مع المختلفين", "الرحمة والاحترام", "نحاور بالحسنى دون إساءة أو تعصب."]];
+    sc.forEach((c, i) => {
+      const g = is_card(p, 1280 - i * 480, 375, 430, 320, [IC.main, IC.sec, IC.acc][i % 3], m('s' + (i + 1)));
+      is_pill(g, c[0], 0, -108, 280, [IC.main, IC.sec, IC.acc][i % 3], null, 17);
+      T(g, c[1], { x: 0, y: -32, size: 26, fill: COL.chalk, anchor: 'middle', weight: 800 });
+      is_wrap(c[2], 24).slice(0, 3).forEach((ln, li) => T(g, ln, { x: 0, y: 28 + li * 30, size: 20, fill: COL.dim, anchor: 'middle', weight: 600 }));
+    });
+  }],
+
+  ['lab', "مختبر مواقف التسامح والرفق", () => {
+    const p = panel(0);
+    is_t(p, "مختبر مواقف التسامح والرفق", 800, 86, 0.1, { size: 36, fill: IC.main, weight: 800 });
+    is_t(p, "اضغط على الموقف لتشاهد رد الفعل النبوي وأثره.", 800, 132, 0.2, { size: 22, fill: COL.dim });
+    labState.g = G(p, {});
+    labState.idx = 0;
+    renderLab(labState);
+  }, {
+    ask: BOOK_STUDY.labAsk({
+      title: "مختبر مواقف التسامح والرفق",
+      prompt: "اضغط على الموقف لتشاهد رد الفعل النبوي وأثره.",
+      initial: { idx: 0 },
+      controls: [
+        { type: 'pills', key: 'idx', label: 'اختر حالة:', options: LAB_ITEMS.map((it, i) => [i, it.label, IC.main]) },
+      ],
+      readout: s => (LAB_ITEMS[s.idx] || LAB_ITEMS[0]).out,
+      onChange: s => { labState.idx = s.idx; renderLab(s); },
+      onLock: () => { labState.g = null; },
+    }),
+  }],
+
+  ['why_apply', 'علّل وتدبّر', (m) => {
+    const p = panel(0);
+    is_t(p, 'أهم أسئلة علّل والتدبّر في الامتحان', 800, 86, 0.1, { size: 36, fill: IC.acc, weight: 800 });
+    const wh = [["ما معنى التسامح؟", "غفران الزلات والتجاوز عن الهفوات والتعامل بلين ورحمة مع الجميع."], ["هل التسامح يعني الضعف؟", "لا، بل هو صفة الأقوياء الذين يملكون أنفسهم عند الغضب."], ["مع من يكون التسامح؟", "مع جميع الناس، المسلمين وغير المسلمين، والأقارب والمختلفين."], ["اذكر موقفاً من السيرة يدل على التسامح.", "عفو النبي ﷺ عن أهل مكة يوم الفتح ودعاؤه لأهل الطائف بالهداية."]];
+    wh.forEach((w, i) => {
+      const col = i % 2 === 0 ? 1170 : 430;
+      const row = i < 2 ? 275 : 495;
+      is_box(p, col, row, 690, 185, 'سؤال ' + (i + 1), w[0].slice(0, 42), w[1], i % 2 === 0 ? IC.sky : IC.acc, m('t' + (i + 1)));
+    });
+  }],
+
+  ['final1', 'اختبار الدرس', () => {
+    const p = panel(0);
+    is_t(p, "اختبار الدرس 15", 800, 180, 0.1, { size: 42, fill: IC.main, weight: 800 });
+    is_t(p, '6 أسئلة متوازنة ومخلوطة عشوائياً', 800, 260, 0.2, { size: 28, fill: COL.dim });
+  }, {
+    ask: done => quiz(BAND, [
+
+      {
+        id: 'ch15-f1',
+        prompt: ["التسامح في الإسلام مطلوب مع:"],
+        build: choice([["الأقارب فقط"], ["الأصدقاء فقط"], ["المسلمين فقط"], ["الجميع (مسلمين وغير مسلمين)"]], 3, "خلق إنساني شامل للجميع.", ["راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", null]),
+      },
+      {
+        id: 'ch15-f2',
+        prompt: ["من مظاهر التسامح في سيرة النبي ﷺ:"],
+        build: choice([["عفوه عن أهل مكة"], ["انتقامه منهم"], ["طردهم من بيوتهم"], ["منع الطعام عنهم"]], 0, "قال: «اذهبوا فأنتم الطلقاء».", [null, "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!"]),
+      },
+      {
+        id: 'ch15-f3',
+        prompt: ["التسامح يُعد صفةً لـ:"],
+        build: choice([["الضعفاء"], ["الأقوياء الذين يملكون أنفسهم"], ["المتكبرين"], ["الأنانيين"]], 1, "يجمع بين الحكمة والرحمة وعزة النفس.", ["راجع الدرس وحاول مرة أخرى!", null, "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!"]),
+      },
+      {
+        id: 'ch15-f4',
+        prompt: ["في الطائف عندما أُوذي النبي ﷺ قال:"],
+        build: choice([["يا رب عاقبهم اليوم"], ["لن أعود للناس"], ["اللهم اهد قومي فإنهم لا يعلمون"], ["غضبت منهم للأبد"]], 2, "مثال خالد للرحمة والحلم.", ["راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", null, "راجع الدرس وحاول مرة أخرى!"]),
+      },
+      {
+        id: 'ch15-f5',
+        prompt: ["من صفات المسلم في تعامله مع هفوات الآخرين أنه:"],
+        build: choice([["متسامح"], ["عنيد"], ["غاضب دائماً"], ["أناني"]], 0, "يتجاوز عن الهفوات بلين ورحمة.", [null, "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!"]),
+      },
+      {
+        id: 'ch15-f6',
+        prompt: ["أثر التسامح على المجتمع هو:"],
+        build: choice([["نشر الأحقاد"], ["زيادة العنف"], ["ضعف التعاون"], ["تحقيق الألفة والسلم الاجتماعي"]], 3, "يذيب الخلافات ويبني مجتمعاً متماسكاً.", ["راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", null]),
+      }
+    ], done, 'اختبار الدرس'),
+  }],
+
+  ['finish', 'نهاية الدرس', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+if (window.VOICE_PICK) window.VOICE_PICK.apply(CHAPTER);
+boot();
+</script>
+</body>
+</html>
