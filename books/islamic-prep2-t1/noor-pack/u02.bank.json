@@ -1,0 +1,515 @@
+{
+  "unitId": "u02",
+  "questions": [
+    {
+      "id": "isl-u02-01",
+      "skillId": "isl-p2-u2-c6-s1",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 25,
+      "status": "Reviewed",
+      "stem": "الإيمان بالقضاء والقدر يعني الاعتقاد بأن كل ما يقع يتم بـ:",
+      "options": [
+        "علم الله وتقديره وإرادته",
+        "الحظ والصدفة",
+        "إرادة البشر فقط",
+        "الطبيعة وحدها"
+      ],
+      "answerIndex": 0,
+      "remediation": "لا يقع شيء في الكون إلا بعلم الله ومشيئته."
+    },
+    {
+      "id": "isl-u02-02",
+      "skillId": "isl-p2-u2-c6-s1",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "العلاقة بين الأسباب والنتائج في الإيمان بالقدر هي أن:",
+      "options": [
+        "النتائج بلا أسباب",
+        "النتائج مرتبطة بالسعي ومشيئة الله",
+        "السعي وحده بلا إرادة الله",
+        "السعي لا قيمة له"
+      ],
+      "answerIndex": 1,
+      "remediation": "الجمع بين الأخذ بالأسباب ومشيئة الله هو الفهم المتوازن."
+    },
+    {
+      "id": "isl-u02-03",
+      "skillId": "isl-p2-u2-c6-s1",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "status": "Reviewed",
+      "stem": "يعد الإيمان بالقضاء والقدر ركناً من أركان:",
+      "options": [
+        "الصلاة",
+        "الوضوء",
+        "الإيمان",
+        "الحج"
+      ],
+      "answerIndex": 2,
+      "remediation": "هو الركن السادس من أركان الإيمان."
+    },
+    {
+      "id": "isl-u02-04",
+      "skillId": "isl-p2-u2-c6-s2",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 25,
+      "status": "Reviewed",
+      "stem": "تبرير الكسل بقول (أنا مجبور على أفعالي) يُعد:",
+      "options": [
+        "ورعاً صحيحاً",
+        "علماً شرعياً",
+        "دليلاً على التوكل",
+        "انحرافاً عن الفهم الصحيح"
+      ],
+      "answerIndex": 3,
+      "remediation": "الإنسان يملك حرية إرادة واختيار ويحاسب على تقصيره."
+    },
+    {
+      "id": "isl-u02-05",
+      "skillId": "isl-p2-u2-c6-s2",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "status": "Reviewed",
+      "stem": "إذا فاته شيء أو أصابه مكروه يقول المؤمن:",
+      "options": [
+        "قدّر الله وما شاء فعل",
+        "لا فائدة من العمل",
+        "لماذا حدث لي هذا",
+        "يا حسرتي ضاع كل شيء"
+      ],
+      "answerIndex": 0,
+      "remediation": "ثم ينهض مجدداً لبذل الأسباب."
+    },
+    {
+      "id": "isl-u02-06",
+      "skillId": "isl-p2-u2-c6-s2",
+      "difficulty": "L4",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "المؤمن المتوازن في القدر يعيش:",
+      "options": [
+        "كسولاً خائفاً",
+        "نشيطاً في دنياه متوكلاً في قلبه",
+        "ساخطاً في الشدة",
+        "مغروراً في الرخاء"
+      ],
+      "answerIndex": 1,
+      "remediation": "يجمع بين النشاط العملي وسكينة القلب."
+    },
+    {
+      "id": "isl-u02-07",
+      "skillId": "isl-p2-u2-c7-s1",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 25,
+      "status": "Reviewed",
+      "stem": "المقصود بكلمة «يُسَبِّح» في مطلع سورة الجمعة:",
+      "options": [
+        "يطلب المغفرة",
+        "يخاف منه فقط",
+        "ينزهه عن كل نقص",
+        "يعرض عنه"
+      ],
+      "answerIndex": 2,
+      "remediation": "التسبيح هو تنزيه الله تعالى عن كل نقص."
+    },
+    {
+      "id": "isl-u02-08",
+      "skillId": "isl-p2-u2-c7-s1",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "من أسماء الله الحسنى الواردة في بداية سورة الجمعة:",
+      "options": [
+        "الصمد فقط",
+        "الغني والمغني",
+        "الرحمن فقط",
+        "الملك والقدوس"
+      ],
+      "answerIndex": 3,
+      "remediation": "وردت: الملك، القدوس، العزيز، الحكيم."
+    },
+    {
+      "id": "isl-u02-09",
+      "skillId": "isl-p2-u2-c7-s1",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "status": "Reviewed",
+      "stem": "حروف الإدغام بغير غنة هما:",
+      "options": [
+        "اللام والراء",
+        "النون والميم",
+        "الياء والواو",
+        "العين والحاء"
+      ],
+      "answerIndex": 0,
+      "remediation": "اللام والراء تُدغمان بغير غنة."
+    },
+    {
+      "id": "isl-u02-10",
+      "skillId": "isl-p2-u2-c7-s2",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 25,
+      "status": "Reviewed",
+      "stem": "الإدغام بغنة يكون مع حروف كلمة:",
+      "options": [
+        "خص ضغط",
+        "ينمو",
+        "أبجد",
+        "قطب جد"
+      ],
+      "answerIndex": 1,
+      "remediation": "الياء والنون والميم والواو."
+    },
+    {
+      "id": "isl-u02-11",
+      "skillId": "isl-p2-u2-c7-s2",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "status": "Reviewed",
+      "stem": "شُبّه الذين حملوا التوراة ولم يعملوا بها بـ:",
+      "options": [
+        "الشمس المشرقة",
+        "الأسد الشجاع",
+        "الحمار يحمل أسفاراً",
+        "الجبل الثابت"
+      ],
+      "answerIndex": 2,
+      "remediation": "إشارة إلى عدم الانتفاع بالعلم بلا عمل."
+    },
+    {
+      "id": "isl-u02-12",
+      "skillId": "isl-p2-u2-c7-s2",
+      "difficulty": "L4",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "يدل قوله تعالى ﴿فإن الموت الذي تفرون منه فإنه ملاقيكم﴾ على:",
+      "options": [
+        "جواز الهروب من الطاعة",
+        "ترك العمل الصالح",
+        "أن الدنيا دائمة",
+        "حتمية لقاء الموت"
+      ],
+      "answerIndex": 3,
+      "remediation": "الموت حقيقة حتمية تدفع المسلم للعمل الصالح."
+    },
+    {
+      "id": "isl-u02-13",
+      "skillId": "isl-p2-u2-c8-s1",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 25,
+      "status": "Reviewed",
+      "stem": "الحكمة الأساسية من صلاة الكسوف والخسوف:",
+      "options": [
+        "التوبة والرجوع إلى الله",
+        "طلب الغيث",
+        "إحياء ليلة العيد",
+        "وداع رمضان"
+      ],
+      "answerIndex": 0,
+      "remediation": "لإشعار المؤمن بعظمة الله ودعوته للتوبة."
+    },
+    {
+      "id": "isl-u02-14",
+      "skillId": "isl-p2-u2-c8-s1",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "صلاة تُؤدى ركعتين في كل ركعة ركوعان هي:",
+      "options": [
+        "التراويح",
+        "الكسوف والخسوف",
+        "الاستخارة",
+        "الفجر"
+      ],
+      "answerIndex": 1,
+      "remediation": "ركعتان بأربع ركوعات وقراءات طويلة."
+    },
+    {
+      "id": "isl-u02-15",
+      "skillId": "isl-p2-u2-c8-s1",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "status": "Reviewed",
+      "stem": "ما هي صلاة التراويح؟",
+      "options": [
+        "صلاة عند الكسوف",
+        "صلاة نهارية في شعبان",
+        "صلاة ليلية تُؤدى في ليالي رمضان",
+        "صلاة عند الجفاف"
+      ],
+      "answerIndex": 2,
+      "remediation": "التراويح سنة مؤكدة في ليالي رمضان."
+    },
+    {
+      "id": "isl-u02-16",
+      "skillId": "isl-p2-u2-c8-s2",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 25,
+      "status": "Reviewed",
+      "stem": "الغرض من صلاة الاستخارة هو:",
+      "options": [
+        "طلب المطر",
+        "إحياء رمضان",
+        "التنبيه عند الخسوف",
+        "طلب التوفيق لما فيه الخير عند الاختيار"
+      ],
+      "answerIndex": 3,
+      "remediation": "كان النبي ﷺ يعلمها أصحابه كالسورة من القرآن."
+    },
+    {
+      "id": "isl-u02-17",
+      "skillId": "isl-p2-u2-c8-s2",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "status": "Reviewed",
+      "stem": "نقول في دعاء الاستخارة: «اللهم إني أستخيرك ............»:",
+      "options": [
+        "بعلمك وأستقدرك بقدرتك",
+        "بمالي وجاهي",
+        "بقوتي وحدي",
+        "بالحظ"
+      ],
+      "answerIndex": 0,
+      "remediation": "لأن الله يعلم ولا نعلم ويقدر ولا نقدر."
+    },
+    {
+      "id": "isl-u02-18",
+      "skillId": "isl-p2-u2-c8-s2",
+      "difficulty": "L4",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "تُصلى صلاة الاستسقاء طلباً لـ:",
+      "options": [
+        "الشمس الساطعة",
+        "نزول الغيث والمطر",
+        "النجاح بالاختبار",
+        "العلاج من المرض"
+      ],
+      "answerIndex": 1,
+      "remediation": "الاستسقاء طلب السقيا والغيث من الله."
+    },
+    {
+      "id": "isl-u02-19",
+      "skillId": "isl-p2-u2-c9-s1",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 25,
+      "status": "Reviewed",
+      "stem": "من أسس المواطنة التي أقرها ميثاق المدينة:",
+      "options": [
+        "التمييز بين السكان",
+        "فرض الإسلام بالقوة",
+        "التعاون في الدفاع عن المدينة",
+        "منع التجارة"
+      ],
+      "answerIndex": 2,
+      "remediation": "نص الميثاق على التعايش والدفاع المشترك عن الوطن."
+    },
+    {
+      "id": "isl-u02-20",
+      "skillId": "isl-p2-u2-c9-s1",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "قال النبي ﷺ بعد فتح مكة لأهلها:",
+      "options": [
+        "لا مكان لكم",
+        "لن أرحمكم",
+        "الحرب مستمرة",
+        "اذهبوا فأنتم الطلقاء"
+      ],
+      "answerIndex": 3,
+      "remediation": "أعظم موقف عفو وتسامح في التاريخ."
+    },
+    {
+      "id": "isl-u02-21",
+      "skillId": "isl-p2-u2-c9-s1",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "status": "Reviewed",
+      "stem": "المبدأ الذي يدل عليه «اللهم اهد قومي فإنهم لا يعلمون» هو:",
+      "options": [
+        "الرحمة وطلب الهداية",
+        "الانتقام",
+        "الغضب",
+        "القسوة"
+      ],
+      "answerIndex": 0,
+      "remediation": "رد الأذى بالدعاء بالهداية."
+    },
+    {
+      "id": "isl-u02-22",
+      "skillId": "isl-p2-u2-c9-s2",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 25,
+      "status": "Reviewed",
+      "stem": "وُلدت السيدة عائشة بنت أبي بكر رضي الله عنها في:",
+      "options": [
+        "المدينة المنورة",
+        "مكة المكرمة",
+        "خيبر",
+        "الطائف"
+      ],
+      "answerIndex": 1,
+      "remediation": "وُلدت في مكة في بيت أبي بكر الصديق."
+    },
+    {
+      "id": "isl-u02-23",
+      "skillId": "isl-p2-u2-c9-s2",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "status": "Reviewed",
+      "stem": "عدد الأحاديث التي روتها السيدة عائشة رضي الله عنها:",
+      "options": [
+        "1500 حديث",
+        "1000 حديث",
+        "2210 حديثاً",
+        "3000 حديث"
+      ],
+      "answerIndex": 2,
+      "remediation": "من أكثر الصحابة روايةً للحديث النبوي."
+    },
+    {
+      "id": "isl-u02-24",
+      "skillId": "isl-p2-u2-c9-s2",
+      "difficulty": "L4",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "الإمام الذي شهد بكثرة علم عائشة قائلاً «كان علم عائشة أكثر» هو:",
+      "options": [
+        "الشافعي",
+        "ابن حنبل",
+        "مالك",
+        "الزهري"
+      ],
+      "answerIndex": 3,
+      "remediation": "الإمام الزهري عالم المدينة."
+    },
+    {
+      "id": "isl-u02-25",
+      "skillId": "isl-p2-u2-c10-s1",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 25,
+      "status": "Reviewed",
+      "stem": "معنى «عفة اللسان» هو:",
+      "options": [
+        "طهارة الكلام من السوء",
+        "كثرة الكلام",
+        "الامتناع عن الحديث مطلقاً",
+        "الجدال الشديد"
+      ],
+      "answerIndex": 0,
+      "remediation": "أن يقول خيراً ويجتنب السوء والفحش."
+    },
+    {
+      "id": "isl-u02-26",
+      "skillId": "isl-p2-u2-c10-s1",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "من صفات المسلم عفيف اللسان:",
+      "options": [
+        "السب واللعن",
+        "الصدق",
+        "الغيبة",
+        "النميمة"
+      ],
+      "answerIndex": 1,
+      "remediation": "أول مظاهر عفة اللسان الصدق في كل حال."
+    },
+    {
+      "id": "isl-u02-27",
+      "skillId": "isl-p2-u2-c10-s1",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "status": "Reviewed",
+      "stem": "الكلمة الطيبة في الإسلام تُعد:",
+      "options": [
+        "مضيعة للوقت",
+        "ضعفاً",
+        "صدقة",
+        "مجرد عادة"
+      ],
+      "answerIndex": 2,
+      "remediation": "«والكلمة الطيبة صدقة»."
+    },
+    {
+      "id": "isl-u02-28",
+      "skillId": "isl-p2-u2-c10-s2",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 25,
+      "status": "Reviewed",
+      "stem": "نقل الكلام بين الناس لإشعال الفتن يُسمى:",
+      "options": [
+        "الشجاعة",
+        "الإصلاح",
+        "الصراحة",
+        "النميمة"
+      ],
+      "answerIndex": 3,
+      "remediation": "النميمة تفسد القلوب والعلاقات."
+    },
+    {
+      "id": "isl-u02-29",
+      "skillId": "isl-p2-u2-c10-s2",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "status": "Reviewed",
+      "stem": "قوله تعالى ﴿وقولوا للناس حسناً﴾ ورد في سورة:",
+      "options": [
+        "البقرة (83)",
+        "الفاتحة",
+        "الإخلاص",
+        "الفلق"
+      ],
+      "answerIndex": 0,
+      "remediation": "البقرة آية 83."
+    },
+    {
+      "id": "isl-u02-30",
+      "skillId": "isl-p2-u2-c10-s2",
+      "difficulty": "L4",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "من آثار عفة اللسان على المجتمع:",
+      "options": [
+        "انتشار الخصومات",
+        "الترابط والمودة",
+        "القطيعة",
+        "إثارة الفتن"
+      ],
+      "answerIndex": 1,
+      "remediation": "الكلام الطيب يبني الثقة والمحبة."
+    }
+  ]
+}

@@ -1,0 +1,515 @@
+{
+  "unitId": "u01",
+  "questions": [
+    {
+      "id": "isl-u01-01",
+      "skillId": "isl-p2-u1-c1-s1",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 25,
+      "status": "Reviewed",
+      "stem": "يدل اسم الله تعالى «الغني» على أنه سبحانه:",
+      "options": [
+        "يستغني عن خلقه وله الكمال المطلق",
+        "يحتاج إلى طاعة العباد",
+        "يحتاج إلى معونة الملائكة",
+        "يحتاج إلى المال والرزق"
+      ],
+      "answerIndex": 0,
+      "remediation": "الغني سبحانه له الكمال المطلق ولا يحتاج إلى أحد."
+    },
+    {
+      "id": "isl-u01-02",
+      "skillId": "isl-p2-u1-c1-s1",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "من الآثار السلوكية للإيمان باسم الله «الغني»:",
+      "options": [
+        "الخوف الدائم من الفقر",
+        "الكرم والسخاء",
+        "الإمساك عن العطاء",
+        "الاعتماد على النفس فقط"
+      ],
+      "answerIndex": 1,
+      "remediation": "المؤمن بالغني يعطي بسخاء ويثق في خلف الله."
+    },
+    {
+      "id": "isl-u01-03",
+      "skillId": "isl-p2-u1-c1-s1",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "status": "Reviewed",
+      "stem": "معنى «قحوط المطر» في الحديث الشريف:",
+      "options": [
+        "شدة السيول والفيضان",
+        "نزول البَرَد",
+        "تأخر المطر وانقطاعه",
+        "اعتدال الطقس"
+      ],
+      "answerIndex": 2,
+      "remediation": "قحوط المطر يعني تأخره وانقطاعه."
+    },
+    {
+      "id": "isl-u01-04",
+      "skillId": "isl-p2-u1-c1-s2",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 25,
+      "status": "Reviewed",
+      "stem": "مهما بلغ الإنسان من ثراء وقوة يظل:",
+      "options": [
+        "مستغنياً عن الله",
+        "غنيّاً بالذات",
+        "معصوماً من الضعف",
+        "مفتقراً إلى خالقه طرفة عين"
+      ],
+      "answerIndex": 3,
+      "remediation": "كل المخلوقات في حاجة دائمة إلى الله تعالى."
+    },
+    {
+      "id": "isl-u01-05",
+      "skillId": "isl-p2-u1-c1-s2",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "status": "Reviewed",
+      "stem": "الجمع الصحيح بين الإيمان بالله والعمل يُسمى:",
+      "options": [
+        "التوكل",
+        "التواكل",
+        "الغرور",
+        "الكسل"
+      ],
+      "answerIndex": 0,
+      "remediation": "التوكل هو الأخذ بالأسباب مع اعتماد القلب على الله."
+    },
+    {
+      "id": "isl-u01-06",
+      "skillId": "isl-p2-u1-c1-s2",
+      "difficulty": "L4",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "شاهدت الأسرة البرنامج الديني مع أحد علماء:",
+      "options": [
+        "الموسيقى",
+        "الأزهر الشريف",
+        "التجارة",
+        "الجغرافيا"
+      ],
+      "answerIndex": 1,
+      "remediation": "كان ضيف البرنامج أحد علماء الأزهر الشريف."
+    },
+    {
+      "id": "isl-u01-07",
+      "skillId": "isl-p2-u1-c2-s1",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 25,
+      "status": "Reviewed",
+      "stem": "سورة «المنافقون» سورة:",
+      "options": [
+        "مكية وبعضها مدنية",
+        "مكية",
+        "مدنية",
+        "نزلت بعد فتح مكة"
+      ],
+      "answerIndex": 2,
+      "remediation": "سورة المنافقون مدنية نزلت في غزوة بني المصطلق."
+    },
+    {
+      "id": "isl-u01-08",
+      "skillId": "isl-p2-u1-c2-s1",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "عدد آيات سورة «المنافقون»:",
+      "options": [
+        "13 آية",
+        "16 آية",
+        "22 آية",
+        "11 آية"
+      ],
+      "answerIndex": 3,
+      "remediation": "سورة المنافقون مكونة من 11 آية."
+    },
+    {
+      "id": "isl-u01-09",
+      "skillId": "isl-p2-u1-c2-s1",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "status": "Reviewed",
+      "stem": "معنى «جُنّة» في قوله تعالى (اتخذوا أيمانهم جُنّة):",
+      "options": [
+        "وقاية",
+        "دفاعاً عن الناس",
+        "صدقاً",
+        "صلحاً"
+      ],
+      "answerIndex": 0,
+      "remediation": "جُنّة أي وقاية وسترة لأنفسهم وأموالهم."
+    },
+    {
+      "id": "isl-u01-10",
+      "skillId": "isl-p2-u1-c2-s2",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 25,
+      "status": "Reviewed",
+      "stem": "التفخيم في علم التجويد يعني:",
+      "options": [
+        "مد الحرف",
+        "تسمين صوت الحرف عند النطق",
+        "ترقيق صوت الحرف",
+        "إخفاء الحرف"
+      ],
+      "answerIndex": 1,
+      "remediation": "يمتلئ الفم بصدى الحرف فيغلظ ويقوى."
+    },
+    {
+      "id": "isl-u01-11",
+      "skillId": "isl-p2-u1-c2-s2",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "status": "Reviewed",
+      "stem": "حروف التفخيم الدائم مجموعة في عبارة:",
+      "options": [
+        "يرملون",
+        "قطب جد",
+        "خص ضغط قظ",
+        "أبجد هوز"
+      ],
+      "answerIndex": 2,
+      "remediation": "سبعة حروف هي: خ، ص، ض، غ، ط، ق، ظ."
+    },
+    {
+      "id": "isl-u01-12",
+      "skillId": "isl-p2-u1-c2-s2",
+      "difficulty": "L4",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "لام لفظ الجلالة «الله» تُرقّق إذا سُبقت بـ:",
+      "options": [
+        "فتحة",
+        "ضمة",
+        "سكون بعد فتح",
+        "كسرة"
+      ],
+      "answerIndex": 3,
+      "remediation": "مثل «بِسْمِ اللَّهِ» — تُرقق اللام بعد الكسر."
+    },
+    {
+      "id": "isl-u01-13",
+      "skillId": "isl-p2-u1-c3-s1",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 25,
+      "status": "Reviewed",
+      "stem": "يسّر الإسلام إقامة الصلاة للمسافر بـ:",
+      "options": [
+        "قصرها",
+        "زيادتها",
+        "تركها",
+        "تأخيرها لآخر الشهر"
+      ],
+      "answerIndex": 0,
+      "remediation": "القصر صدقة ورخصة من الله للمسافر."
+    },
+    {
+      "id": "isl-u01-14",
+      "skillId": "isl-p2-u1-c3-s1",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "تبدأ مسافة القصر الشرعية في السفر من:",
+      "options": [
+        "10 كم",
+        "81 كم فأكثر",
+        "30 كم",
+        "5 كم"
+      ],
+      "answerIndex": 1,
+      "remediation": "وفق الكتاب المدرسي: ⁦81⁩ كيلومتراً فأكثر."
+    },
+    {
+      "id": "isl-u01-15",
+      "skillId": "isl-p2-u1-c3-s1",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "status": "Reviewed",
+      "stem": "إذا صلّيت العصر مع الظهر في وقت الظهر فهذا يُسمى:",
+      "options": [
+        "صلاة كسوف",
+        "جمع تأخير",
+        "جمع تقديم",
+        "صلاة وتر"
+      ],
+      "answerIndex": 2,
+      "remediation": "التقديم يتم في وقت الصلاة الأولى."
+    },
+    {
+      "id": "isl-u01-16",
+      "skillId": "isl-p2-u1-c3-s2",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 25,
+      "status": "Reviewed",
+      "stem": "يباح القصر والجمع معاً في حالة:",
+      "options": [
+        "الراحة بالمنزل",
+        "اللعب",
+        "المذاكرة",
+        "السفر الطويل"
+      ],
+      "answerIndex": 3,
+      "remediation": "السفر يبيح القصر والجمع؛ أما المرض والمطر ففيهما جمع."
+    },
+    {
+      "id": "isl-u01-17",
+      "skillId": "isl-p2-u1-c3-s2",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "status": "Reviewed",
+      "stem": "إذا عجز المريض عن الصلاة قائماً وجالساً فإنه يصلي:",
+      "options": [
+        "مضطجعاً",
+        "لا يصلي أبداً",
+        "يصلي في العام القادم",
+        "يطوف فقط"
+      ],
+      "answerIndex": 0,
+      "remediation": "التدرج: قائماً ← جالساً ← مضطجعاً ← إيماءً."
+    },
+    {
+      "id": "isl-u01-18",
+      "skillId": "isl-p2-u1-c3-s2",
+      "difficulty": "L4",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "معنى «قبضه الله» في حديث ابن عمر:",
+      "options": [
+        "رزقه مالاً",
+        "توفاه الله",
+        "سافر به",
+        "أعطاه كتاباً"
+      ],
+      "answerIndex": 1,
+      "remediation": "أي توفاه الله تعالى."
+    },
+    {
+      "id": "isl-u01-19",
+      "skillId": "isl-p2-u1-c4-s1",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 25,
+      "status": "Reviewed",
+      "stem": "هاجر النبي ﷺ إلى المدينة المنورة بعد البعثة بـ:",
+      "options": [
+        "3 سنوات",
+        "10 سنوات",
+        "13 عاماً (622 م)",
+        "20 عاماً"
+      ],
+      "answerIndex": 2,
+      "remediation": "استمرت الدعوة بمكة 13 عاماً ثم كانت الهجرة عام 622 م."
+    },
+    {
+      "id": "isl-u01-20",
+      "skillId": "isl-p2-u1-c4-s1",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "أول دستور شامل نظم العلاقات في المدينة هو:",
+      "options": [
+        "غزوة بدر",
+        "صلح الحديبية",
+        "بيعة العقبة",
+        "وثيقة المدينة"
+      ],
+      "answerIndex": 3,
+      "remediation": "أسست وثيقة المدينة مبدأ المواطنة على التعاقد."
+    },
+    {
+      "id": "isl-u01-21",
+      "skillId": "isl-p2-u1-c4-s1",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "status": "Reviewed",
+      "stem": "وُلدت السيدة فاطمة الزهراء رضي الله عنها في عام:",
+      "options": [
+        "إعادة بناء الكعبة",
+        "الفيل",
+        "الحزن",
+        "الهجرة"
+      ],
+      "answerIndex": 0,
+      "remediation": "وُلدت قبل البعثة بـ 5 سنوات عام إعادة بناء الكعبة."
+    },
+    {
+      "id": "isl-u01-22",
+      "skillId": "isl-p2-u1-c4-s2",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 25,
+      "status": "Reviewed",
+      "stem": "كان مهر السيدة فاطمة الزهراء:",
+      "options": [
+        "ألف درهم",
+        "درع علي بن أبي طالب",
+        "قصرين",
+        "خاتماً ذهبياً"
+      ],
+      "answerIndex": 1,
+      "remediation": "تزوجت الإمام علياً ومهرها درعه تواضعاً وزهداً."
+    },
+    {
+      "id": "isl-u01-23",
+      "skillId": "isl-p2-u1-c4-s2",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "status": "Reviewed",
+      "stem": "من أولاد السيدة فاطمة الزهراء رضي الله عنها:",
+      "options": [
+        "خالد وعمرو",
+        "سعد وعبد الله",
+        "الحسن والحسين",
+        "زيد وجعفر"
+      ],
+      "answerIndex": 2,
+      "remediation": "أنجبت الحسن والحسين وزينب وأم كلثوم."
+    },
+    {
+      "id": "isl-u01-24",
+      "skillId": "isl-p2-u1-c4-s2",
+      "difficulty": "L4",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "توفيت السيدة فاطمة الزهراء رضي الله عنها في السنة:",
+      "options": [
+        "الثالثة للهجرة",
+        "السابعة للهجرة",
+        "العشرين للهجرة",
+        "الحادية عشرة للهجرة"
+      ],
+      "answerIndex": 3,
+      "remediation": "رحلت في السنة 11 هـ بعد وفاة النبي ﷺ."
+    },
+    {
+      "id": "isl-u01-25",
+      "skillId": "isl-p2-u1-c5-s1",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 25,
+      "status": "Reviewed",
+      "stem": "الآية التي تدل على أثر تزكية النفس في الفلاح هي:",
+      "options": [
+        "﴿قد أفلح من زكاها﴾",
+        "﴿قل هو الله أحد﴾",
+        "﴿ذروا البيع﴾",
+        "﴿تبت يدا أبي لهب﴾"
+      ],
+      "answerIndex": 0,
+      "remediation": "سورة الشمس آية 9–10."
+    },
+    {
+      "id": "isl-u01-26",
+      "skillId": "isl-p2-u1-c5-s1",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "من صفات المسلم مهذّب النفس:",
+      "options": [
+        "الحسد",
+        "الصدق",
+        "الغضب السريع",
+        "قول الزور"
+      ],
+      "answerIndex": 1,
+      "remediation": "الصدق من أبرز سمات النفس المهذبة."
+    },
+    {
+      "id": "isl-u01-27",
+      "skillId": "isl-p2-u1-c5-s1",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "status": "Reviewed",
+      "stem": "عندما يغضب المسلم المهذّب فإنه:",
+      "options": [
+        "يشتم الآخرين",
+        "ينتقم فوراً",
+        "يكظم غيظه ويعفو",
+        "يهجر أهله"
+      ],
+      "answerIndex": 2,
+      "remediation": "قال تعالى: ﴿والكاظمين الغيظ والعافين عن الناس﴾."
+    },
+    {
+      "id": "isl-u01-28",
+      "skillId": "isl-p2-u1-c5-s2",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 25,
+      "status": "Reviewed",
+      "stem": "تُسمى أمراض مثل الحسد والحقد:",
+      "options": [
+        "أمراضاً جسدية",
+        "أمراضاً موسمية",
+        "مهارات حياتية",
+        "أمراضاً باطنة للقلب"
+      ],
+      "answerIndex": 3,
+      "remediation": "يطهّر التهذيب القلب من الأمراض الباطنة."
+    },
+    {
+      "id": "isl-u01-29",
+      "skillId": "isl-p2-u1-c5-s2",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "status": "Reviewed",
+      "stem": "قال تعالى: ﴿وكونوا مع ............﴾ (التوبة 119):",
+      "options": [
+        "الصادقين",
+        "الغافلين",
+        "المتكبرين",
+        "المسرفين"
+      ],
+      "answerIndex": 0,
+      "remediation": "أمر الله بملازمة الصادقين."
+    },
+    {
+      "id": "isl-u01-30",
+      "skillId": "isl-p2-u1-c5-s2",
+      "difficulty": "L4",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "من ثمار تهذيب النفس على الفرد:",
+      "options": [
+        "القلق الدائم",
+        "الطُمأنينة الداخلية",
+        "الحقد على الناس",
+        "الانعزال التام"
+      ],
+      "answerIndex": 1,
+      "remediation": "التزكية تحقق السلام الداخلي والقوة أمام الفتن."
+    }
+  ]
+}

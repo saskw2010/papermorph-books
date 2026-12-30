@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-book-slug="islamic-prep2-t1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدرس 1: من أسماء الله تعالى «الغني»</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1412'/%3E%3Cpath d='M36 14a18 18 0 1 0 14 28 14 14 0 1 1-14-28z' fill='%23e8b954'/%3E%3Ccircle cx='44' cy='22' r='3.5' fill='%2338bdf8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/voice-picker.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/study-kit.js"></script>
+<script src="../lib/student-card.js"></script>
+<script src="../lib/noor-bridge.js"></script>
+<script src="audio/ar/timings.js"></script>
+<script>window.TIMINGS_AR = window.TIMINGS;</script>
+<script src="audio/ar-m/timings.js"></script>
+<script>window.TIMINGS_ARM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'ar-m') ? window.TIMINGS_ARM : window.TIMINGS_AR;</script>
+<script>
+'use strict';
+const CHAPTER = { number: 1, title: "من أسماء الله تعالى «الغني»", minutes: 9, language: 'ar', next: '../ch02/' };
+const IC = { main: "#38bdf8", acc: '#e8b954', sec: '#34d399', sky: '#38bdf8', bad: '#fb7185' };
+
+const is_t = (p, str, x, y, t0, { size = 28, fill = COL.chalk, anchor = 'middle', weight = 700, dur = 0.42 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
+  if (t0 !== null) show(e, t0, dur);
+  return e;
+};
+const is_card = (p, x, y, w, h, colr, t0, { fill = '#132622', rx = 20, sw = 2.6 } = {}) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx, fill, stroke: colr, 'stroke-width': sw }, g);
+  if (t0 !== null) show(g, t0, 0.42);
+  return g;
+};
+const is_pill = (p, label, x, y, w, colr, t0, size = 19) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -19, width: w, height: 38, rx: 19, fill: colr, 'fill-opacity': 0.18, stroke: colr, 'stroke-width': 2 }, g);
+  T(g, label, { x: 0, y: 7, size, fill: colr, weight: 800, anchor: 'middle' });
+  if (t0 !== null) show(g, t0, 0.38);
+  return g;
+};
+const is_wrap = (s, n) => {
+  const w = String(s || '').split(' ');
+  const out = []; let cur = '';
+  for (const x of w) {
+    if ((cur + ' ' + x).trim().length <= n) cur = (cur + ' ' + x).trim();
+    else { if (cur) out.push(cur); cur = x; }
+  }
+  if (cur) out.push(cur);
+  return out;
+};
+const is_box = (p, x, y, w, h, tag, head, body, colr, t0) => {
+  const g = is_card(p, x, y, w, h, colr, t0);
+  const tw = Math.min(260, Math.max(120, tag.length * 12 + 34));
+  mk('rect', { x: w / 2 - 20 - tw, y: -h / 2 + 16, width: tw, height: 30, rx: 15, fill: colr, 'fill-opacity': 0.2, stroke: colr, 'stroke-width': 1.6 }, g);
+  T(g, tag, { x: w / 2 - 20 - tw / 2, y: -h / 2 + 37, size: 16, fill: colr, weight: 800, anchor: 'middle' });
+  T(g, head, { x: w / 2 - 24, y: -h / 2 + 80, size: 24, fill: COL.chalk, weight: 800, anchor: 'end' });
+  const lines = is_wrap(body, Math.floor((w - 52) / 11));
+  lines.slice(0, 2).forEach((ln, i) => T(g, ln, { x: w / 2 - 24, y: -h / 2 + 116 + i * 28, size: 19, fill: COL.dim, weight: 600, anchor: 'end' }));
+  return g;
+};
+
+BOOK_STUDY.configure({
+  slug: 'islamic-prep2-t1',
+  labTag: "🧪 مختبر اسم الله الغني",
+  tabLabels: { terms: 'المفاهيم والمعاني', laws: 'الأحكام والقواعد', comparisons: 'المقارنات', why: 'علّل وتدبّر' },
+});
+
+BOOK_STUDY.register({
+  title: "ملخص الدرس 1: من أسماء الله تعالى «الغني»",
+  subtitle: "الوحدة الأولى · العقيدة — معاني، آثار إيمانية وتدبّر",
+  terms: [["الغني", "العقيدة", "المستغني بذاته عن كل شيء ولا يحتاج إلى أحد، وله الكمال المطلق."], ["قحوط المطر", "معنى حديث", "تأخر نزول المطر وانقطاعه عن الأرض."], ["الافتقار إلى الله", "شعور قلبي", "إدراك العبد حاجته الدائمة لرحمة الله ورزقه وعونه."], ["التواضع", "ثمرة إيمانية", "عدم التكبر مهما بلغ الإنسان من مال أو قوة أو جاه."], ["السخاء والكرم", "أثر سلوكي", "العطاء والبذل مع اليقين أن الله يرزق ويخلف."]],
+  laws: [["المعنى العقائدي", "الكمال المطلق + الاستغناء عن الخلق", "لا تزيده طاعة العباد شيئاً ولا تنقصه معصيتهم."], ["في قلب المؤمن", "التواضع + الرضا + التوكل", "لا يغتر بالثراء ولا يخاف الفقر مع الأخذ بالأسباب."], ["في التعامل مع الناس", "الكرم + السخاء + نصرة الضعفاء", "يعطي بسخاء ويسأل الله وحده عند الشدائد."]],
+  comparisons: [{"title": "التوكل الصحيح مقابل التواكل", "headers": ["المفهوم", "المعنى", "النتيجة"], "rows": [["التوكل", "الأخذ بالأسباب مع الاعتماد على الله", "طمأنينة ونجاح وبركة"], ["التواكل", "ترك العمل والاعتماد على الصدفة", "كسل وفشل وتقصير"]]}],
+  whyList: [["بم يذكّرنا اسم الله الغني؟", "بفقرنا الدائم إليه مهما بلغ الإنسان من ثراء أو نفوذ."], ["لماذا يغرس التواضع في القلب؟", "لأن كل ما يملكه الإنسان نعمة وهبة من الله الغني."], ["ما معنى «قحوط المطر»؟", "تأخر نزول المطر وانقطاعه."], ["لماذا لا تنفع الله طاعة العباد؟", "لأنه سبحانه مستغنٍ عن خلقه وله الكمال المطلق."]],
+});
+
+const LAB_ITEMS = [{"label": "ثروة ومال", "meta": "امتلك شاب مالاً وفيراً", "out": "الأثر: يتواضع ويشكر الله ويتصدق بسخاء.", "note": "العبرة: المال نعمة من الغني لا سبب للكبر."}, {"label": "ضائقة مالية", "meta": "تعرضت أسرة لشدة", "out": "الأثر: يدعون الله الغني ويسعون للعمل بأمل.", "note": "العبرة: لا يأس مع خالق الرزق."}, {"label": "قحوط المطر", "meta": "تأخر المطر عن الزرع", "out": "الأثر: يلجأ الناس إلى الله بالاستغفار والاستسقاء.", "note": "العبرة: الخلائق كلها فقيرة إلى الله."}, {"label": "فهم خاطئ", "meta": "ترك المذاكرة بحجة التوكل", "out": "الأثر: خطأ! هذا تواكل لا توكل.", "note": "العبرة: الغني أمرنا بالسعي والاجتهاد."}];
+const labState = { idx: 0, g: null };
+function renderLab(s) {
+  const g = labState.g;
+  if (!g) return;
+  g.replaceChildren();
+  const it = LAB_ITEMS[s.idx] || LAB_ITEMS[0];
+  const box = is_card(g, 800, 350, 1200, 330, IC.main, null);
+  is_pill(box, it.label, 0, -110, 300, IC.main, null, 20);
+  T(box, it.meta, { x: 0, y: -42, size: 26, fill: IC.acc, anchor: 'middle', weight: 700 });
+  is_wrap(it.out, 50).slice(0, 2).forEach((ln, i) => T(box, ln, { x: 0, y: 24 + i * 42, size: 32, fill: COL.chalk, anchor: 'middle', weight: 800 }));
+  T(box, it.note, { x: 0, y: 120, size: 21, fill: IC.sec, anchor: 'middle', weight: 600 });
+}
+
+const BEATS = [
+  ['intro', "من أسماء الله تعالى «الغني»", (m) => {
+    const p = panel(0);
+    is_pill(p, "الوحدة 1 · الدرس 1", 800, 215, 290, IC.main, 0.1, 20);
+    is_wrap("من أسماء الله تعالى «الغني»", 28).forEach((ln, i) => is_t(p, ln, 800, 315 + i * 64, 0.2, { size: 48, fill: COL.chalk, weight: 800 }));
+    is_t(p, "حقائق وآثار الإيمان باسم الله الغني", 800, 465, 0.35, { size: 28, fill: IC.acc });
+    is_t(p, "الكمال المطلق واستغناء الله عن الخلق وافتقارهم الدائم إليه", 800, 535, m('sub'), { size: 24, fill: COL.dim, weight: 600 });
+  }],
+
+  ['hook', 'الفكرة المحورية', (m) => {
+    const p = panel(0);
+    is_t(p, "الغني سبحانه لا يحتاج إلى أحد", 800, 120, 0.1, { size: 36, fill: IC.main, weight: 800 });
+    const g = is_card(p, 800, 360, 1180, 280, IC.main, 0.2);
+    T(g, "الله غنيّ بالذات  ←  وجميع الخلائق مفتقرة إليه", { x: 0, y: -38, size: 30, fill: COL.chalk, anchor: 'middle', weight: 800 });
+    show(T(g, "الإيمان باسم «الغني» يزرع التواضع والكرم والتوكل", { x: 0, y: 54, size: 34, fill: IC.acc, anchor: 'middle', weight: 800, o: 0 }), m('hit'), 0.5);
+    is_pill(p, 'فَهم · تدبّر · عمل', 800, 595, 340, IC.sec, m('hit') + 0.25, 21);
+  }],
+
+  ['vocab', 'المفاهيم والمعاني', (m) => {
+    const p = panel(0);
+    is_t(p, 'أهم المفاهيم والمعاني', 800, 82, 0.1, { size: 36, fill: IC.sky, weight: 800 });
+    const items = [["الغني", "العقيدة", "المستغني بذاته عن كل شيء ولا يحتاج إلى أحد، وله الكمال المطلق."], ["قحوط المطر", "معنى حديث", "تأخر نزول المطر وانقطاعه عن الأرض."], ["الافتقار إلى الله", "شعور قلبي", "إدراك العبد حاجته الدائمة لرحمة الله ورزقه وعونه."], ["التواضع", "ثمرة إيمانية", "عدم التكبر مهما بلغ الإنسان من مال أو قوة أو جاه."], ["السخاء والكرم", "أثر سلوكي", "العطاء والبذل مع اليقين أن الله يرزق ويخلف."]];
+    items.forEach((v, i) => {
+      const col = i < 3 ? 1170 : 430;
+      const row = i < 3 ? (215 + i * 165) : (295 + (i - 3) * 165);
+      is_box(p, col, row, 680, 140, v[1], v[0], v[2], IC.main, m('v' + (i + 1)));
+    });
+  }],
+
+  ['grammar', 'الأحكام والقواعد', (m) => {
+    const p = panel(0);
+    is_t(p, "حقائق وآثار الإيمان باسم الله الغني", 800, 92, 0.1, { size: 36, fill: IC.acc, weight: 800 });
+    const laws = [["المعنى العقائدي", "الكمال المطلق + الاستغناء عن الخلق", "لا تزيده طاعة العباد شيئاً ولا تنقصه معصيتهم."], ["في قلب المؤمن", "التواضع + الرضا + التوكل", "لا يغتر بالثراء ولا يخاف الفقر مع الأخذ بالأسباب."], ["في التعامل مع الناس", "الكرم + السخاء + نصرة الضعفاء", "يعطي بسخاء ويسأل الله وحده عند الشدائد."]];
+    laws.forEach((lw, i) => {
+      is_box(p, 800, 230 + i * 172, 1180, 148, 'القاعدة ' + (i + 1), lw[0] + ' ← ' + lw[1], lw[2], i === 1 ? IC.sec : IC.acc, m('r' + (i + 1)));
+    });
+  }],
+
+  ['examples', 'أمثلة ومواقف', (m) => {
+    const p = panel(0);
+    is_t(p, 'أمثلة ومواقف تطبيقية', 800, 92, 0.1, { size: 36, fill: IC.main, weight: 800 });
+    const ex = [["عند الضائقة", "يلجأ المؤمن إلى الله الغني بالدعاء مع العمل.", "لأن خزائن السماوات والأرض بيده سبحانه."], ["عند الغنى والمال", "يتواضع وينفق في وجوه الخير والصدقات.", "المال أمانة من الله الغني للعباد."], ["التحذير", "الفرق بين التوكل والتواكل.", "التوكل = سعي + اعتماد على الله؛ التواكل = كسل وترك الأسباب."]];
+    ex.forEach((e, i) => {
+      is_box(p, 800, 232 + i * 172, 1180, 148, e[0], e[1], e[2], [IC.main, IC.sec, IC.acc][i % 3], m('e' + (i + 1)));
+    });
+  }],
+
+  ['check1', 'تحقّق سريع', () => {
+    const p = panel(0);
+    is_t(p, 'تحقّق سريع — اختر الإجابة الصحيحة', 800, 170, 0.1, { size: 36, fill: IC.sky, weight: 800 });
+    const g = is_card(p, 800, 325, 980, 160, IC.sky, 0.2);
+    const pl = is_wrap("الإيمان باسم الله «الغني» يغرس في قلب المؤمن ............ .", 44);
+    pl.forEach((ln, i) => T(g, ln, { x: 0, y: (pl.length === 1 ? 10 : -14 + i * 42), size: 32, fill: COL.chalk, anchor: 'middle', weight: 800 }));
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'ch01-q1',
+      prompt: ["الإيمان باسم الله «الغني» يغرس في قلب المؤمن ............ ."],
+      build: choice([["الحرص الشديد على الدنيا"], ["التواضع"], ["البخل"], ["التواكل والكسل"]], 1, "أحسنت! إدراك فقرنا أمام غنى الله يغرس التواضع في القلب.", ["الحرص المذموم يخالف الثقة في رزق الله.", null, "الغني يشجع على الكرم لا البخل.", "الإسلام ينهى عن التواكل."]),
+    }], done, 'تحقّق سريع'),
+  }],
+
+  ['skills', 'دروس مستفادة', (m) => {
+    const p = panel(0);
+    is_t(p, "دروس حياتية من اسم الله الغني", 800, 96, 0.1, { size: 36, fill: IC.acc, weight: 800 });
+    const sc = [["قصة اليوم", "اجتماع الأسرة", "شاهدت الأسرة برنامجاً مع عالم من الأزهر عن أسماء الله الحسنى."], ["ثبات القلب", "عزة النفس", "المؤمن لا يذل نفسه للخلق لأن رازقه هو الغني الحميد."], ["موقف عملي", "العطاء يبارك المال", "كلما أنفق المسلم في الخير بارك الله له في رزقه."]];
+    sc.forEach((c, i) => {
+      const g = is_card(p, 1280 - i * 480, 375, 430, 320, [IC.main, IC.sec, IC.acc][i % 3], m('s' + (i + 1)));
+      is_pill(g, c[0], 0, -108, 280, [IC.main, IC.sec, IC.acc][i % 3], null, 17);
+      T(g, c[1], { x: 0, y: -32, size: 26, fill: COL.chalk, anchor: 'middle', weight: 800 });
+      is_wrap(c[2], 24).slice(0, 3).forEach((ln, li) => T(g, ln, { x: 0, y: 28 + li * 30, size: 20, fill: COL.dim, anchor: 'middle', weight: 600 }));
+    });
+  }],
+
+  ['lab', "مختبر آثار الإيمان باسم الله الغني", () => {
+    const p = panel(0);
+    is_t(p, "مختبر آثار الإيمان باسم الله الغني", 800, 86, 0.1, { size: 36, fill: IC.main, weight: 800 });
+    is_t(p, "اختر موقفاً حياتياً لتشاهد الأثر الصحيح لاسم الله «الغني».", 800, 132, 0.2, { size: 22, fill: COL.dim });
+    labState.g = G(p, {});
+    labState.idx = 0;
+    renderLab(labState);
+  }, {
+    ask: BOOK_STUDY.labAsk({
+      title: "مختبر آثار الإيمان باسم الله الغني",
+      prompt: "اختر موقفاً حياتياً لتشاهد الأثر الصحيح لاسم الله «الغني».",
+      initial: { idx: 0 },
+      controls: [
+        { type: 'pills', key: 'idx', label: 'اختر حالة:', options: LAB_ITEMS.map((it, i) => [i, it.label, IC.main]) },
+      ],
+      readout: s => (LAB_ITEMS[s.idx] || LAB_ITEMS[0]).out,
+      onChange: s => { labState.idx = s.idx; renderLab(s); },
+      onLock: () => { labState.g = null; },
+    }),
+  }],
+
+  ['why_apply', 'علّل وتدبّر', (m) => {
+    const p = panel(0);
+    is_t(p, 'أهم أسئلة علّل والتدبّر في الامتحان', 800, 86, 0.1, { size: 36, fill: IC.acc, weight: 800 });
+    const wh = [["بم يذكّرنا اسم الله الغني؟", "بفقرنا الدائم إليه مهما بلغ الإنسان من ثراء أو نفوذ."], ["لماذا يغرس التواضع في القلب؟", "لأن كل ما يملكه الإنسان نعمة وهبة من الله الغني."], ["ما معنى «قحوط المطر»؟", "تأخر نزول المطر وانقطاعه."], ["لماذا لا تنفع الله طاعة العباد؟", "لأنه سبحانه مستغنٍ عن خلقه وله الكمال المطلق."]];
+    wh.forEach((w, i) => {
+      const col = i % 2 === 0 ? 1170 : 430;
+      const row = i < 2 ? 275 : 495;
+      is_box(p, col, row, 690, 185, 'سؤال ' + (i + 1), w[0].slice(0, 42), w[1], i % 2 === 0 ? IC.sky : IC.acc, m('t' + (i + 1)));
+    });
+  }],
+
+  ['final1', 'اختبار الدرس', () => {
+    const p = panel(0);
+    is_t(p, "اختبار الدرس 1", 800, 180, 0.1, { size: 42, fill: IC.main, weight: 800 });
+    is_t(p, '6 أسئلة متوازنة ومخلوطة عشوائياً', 800, 260, 0.2, { size: 28, fill: COL.dim });
+  }, {
+    ask: done => quiz(BAND, [
+
+      {
+        id: 'ch01-f1',
+        prompt: ["يدل اسم الله تعالى «الغني» على أنه سبحانه:"],
+        build: choice([["يستغني عن خلقه وله الكمال المطلق"], ["يحتاج إلى طاعة العباد"], ["يحتاج إلى معونة الملائكة"], ["يحتاج إلى المال والرزق"]], 0, "الغني سبحانه له الكمال المطلق ولا يحتاج إلى أحد.", [null, "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!"]),
+      },
+      {
+        id: 'ch01-f2',
+        prompt: ["من الآثار السلوكية للإيمان باسم الله «الغني»:"],
+        build: choice([["الخوف الدائم من الفقر"], ["الإمساك عن العطاء"], ["الكرم والسخاء"], ["الاعتماد على النفس فقط"]], 2, "المؤمن بالغني يعطي بسخاء ويثق في خلف الله.", ["راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", null, "راجع الدرس وحاول مرة أخرى!"]),
+      },
+      {
+        id: 'ch01-f3',
+        prompt: ["معنى «قحوط المطر» في الحديث الشريف:"],
+        build: choice([["شدة السيول والفيضان"], ["تأخر المطر وانقطاعه"], ["نزول البَرَد"], ["اعتدال الطقس"]], 1, "قحوط المطر يعني تأخره وانقطاعه.", ["راجع الدرس وحاول مرة أخرى!", null, "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!"]),
+      },
+      {
+        id: 'ch01-f4',
+        prompt: ["مهما بلغ الإنسان من ثراء وقوة يظل:"],
+        build: choice([["مستغنياً عن الله"], ["غنيّاً بالذات"], ["معصوماً من الضعف"], ["مفتقراً إلى خالقه طرفة عين"]], 3, "كل المخلوقات في حاجة دائمة إلى الله تعالى.", ["راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", null]),
+      },
+      {
+        id: 'ch01-f5',
+        prompt: ["الجمع الصحيح بين الإيمان بالله والعمل يُسمى:"],
+        build: choice([["التوكل"], ["التواكل"], ["الغرور"], ["الكسل"]], 0, "التوكل هو الأخذ بالأسباب مع اعتماد القلب على الله.", [null, "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!"]),
+      },
+      {
+        id: 'ch01-f6',
+        prompt: ["شاهدت الأسرة البرنامج الديني مع أحد علماء:"],
+        build: choice([["الموسيقى"], ["التجارة"], ["الأزهر الشريف"], ["الجغرافيا"]], 2, "كان ضيف البرنامج أحد علماء الأزهر الشريف.", ["راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", null, "راجع الدرس وحاول مرة أخرى!"]),
+      }
+    ], done, 'اختبار الدرس'),
+  }],
+
+  ['finish', 'نهاية الدرس', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+if (window.VOICE_PICK) window.VOICE_PICK.apply(CHAPTER);
+boot();
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "slug": "islamic-prep2-t1",
+  "title": "التربية الدينية الإسلامية — الصف الثاني الإعدادي (الترم الأول)",
+  "language": "ar",
+  "dir": "rtl",
+  "tier": "lessons",
+  "units": 3,
+  "chapters": 15,
+  "palette": {
+    "page": "#0a1412",
+    "board": "#0f1d1a",
+    "panel": "#162a25",
+    "edge": "#274a40",
+    "chalk": "#f7f5ee",
+    "dim": "#b2c8bf",
+    "quiz": "#38bdf8",
+    "task": "#e8b954",
+    "good": "#34d399",
+    "bad": "#fb7185"
+  },
+  "voices": {
+    "ar": "ar-EG-SalmaNeural",
+    "ar-m": "ar-SA-HamedNeural"
+  },
+  "rate": "-4%",
+  "standard": "noor-edu-studio v1.3.0"
+}

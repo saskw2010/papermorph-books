@@ -1,0 +1,515 @@
+{
+  "unitId": "u03",
+  "questions": [
+    {
+      "id": "isl-u03-01",
+      "skillId": "isl-p2-u3-c11-s1",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 25,
+      "status": "Reviewed",
+      "stem": "جاءت جميع الرسالات السماوية والأنبياء بالدعوة إلى:",
+      "options": [
+        "التوحيد",
+        "صوم عاشوراء فقط",
+        "بناء القصور",
+        "التجارة الدولية"
+      ],
+      "answerIndex": 0,
+      "remediation": "كل نبي دعا قومه إلى عبادة الله وحده."
+    },
+    {
+      "id": "isl-u03-02",
+      "skillId": "isl-p2-u3-c11-s1",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "قوله تعالى ﴿ليس كمثله شيء﴾ ورد في سورة:",
+      "options": [
+        "الفاتحة",
+        "الشورى (11)",
+        "الإخلاص",
+        "النصر"
+      ],
+      "answerIndex": 1,
+      "remediation": "ينزّه الله عن مشابهة المخلوقين."
+    },
+    {
+      "id": "isl-u03-03",
+      "skillId": "isl-p2-u3-c11-s1",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "status": "Reviewed",
+      "stem": "من يعتقد أن هناك نافعاً أو ضاراً مستقلاً غير الله فهو:",
+      "options": [
+        "موحد كامل",
+        "صحيح الفهم",
+        "قد خالف مقتضى التوحيد",
+        "محقق للحرية"
+      ],
+      "answerIndex": 2,
+      "remediation": "الله وحده المتصرف في الكون."
+    },
+    {
+      "id": "isl-u03-04",
+      "skillId": "isl-p2-u3-c11-s2",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 25,
+      "status": "Reviewed",
+      "stem": "هل تتعارض الحرية مع العبودية لله تعالى؟",
+      "options": [
+        "نعم دائماً",
+        "أحياناً",
+        "العبودية تمنع العلم",
+        "لا، بل العبودية لله أساس الحرية"
+      ],
+      "answerIndex": 3,
+      "remediation": "تحرر القلب من كل معبود سواه."
+    },
+    {
+      "id": "isl-u03-05",
+      "skillId": "isl-p2-u3-c11-s2",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "status": "Reviewed",
+      "stem": "وردت مجموعة من الأسماء الحسنى في ختام سورة:",
+      "options": [
+        "الحشر (22–24)",
+        "الضحى",
+        "العلق",
+        "الكوثر"
+      ],
+      "answerIndex": 0,
+      "remediation": "الملك القدوس السلام المؤمن المهيمن العزيز الجبار المتكبر."
+    },
+    {
+      "id": "isl-u03-06",
+      "skillId": "isl-p2-u3-c11-s2",
+      "difficulty": "L4",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "يربي التوحيد قلب المسلم وعقله على:",
+      "options": [
+        "النفاق",
+        "الاستقامة في التعامل مع الله والناس",
+        "الخوف من البشر",
+        "الغرور"
+      ],
+      "answerIndex": 1,
+      "remediation": "لوضوح علاقته بربه وخالقه."
+    },
+    {
+      "id": "isl-u03-07",
+      "skillId": "isl-p2-u3-c12-s1",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 25,
+      "status": "Reviewed",
+      "stem": "معنى قوله تعالى ﴿فاسعوا إلى ذكر الله﴾:",
+      "options": [
+        "اركضوا بسرعة",
+        "اسعوا إلى السوق",
+        "امضوا بجد ونشاط",
+        "عودوا للبيوت"
+      ],
+      "answerIndex": 2,
+      "remediation": "السعي هنا يعني الجد والاهتمام والوقار."
+    },
+    {
+      "id": "isl-u03-08",
+      "skillId": "isl-p2-u3-c12-s1",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "نزلت الآيات 9–11 من سورة الجمعة بسبب:",
+      "options": [
+        "بداية رمضان",
+        "نوم الجميع",
+        "سقوط المطر",
+        "انفضاض الناس عند قدوم قافلة طعام"
+      ],
+      "answerIndex": 3,
+      "remediation": "لم يبق مع النبي ﷺ سوى 12 رجلاً."
+    },
+    {
+      "id": "isl-u03-09",
+      "skillId": "isl-p2-u3-c12-s1",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "status": "Reviewed",
+      "stem": "حكم التنوين في كلمة «يومئذٍ ببنيه»:",
+      "options": [
+        "إقلاب",
+        "إدغام",
+        "إظهار",
+        "إخفاء"
+      ],
+      "answerIndex": 0,
+      "remediation": "لوقوع حرف الباء بعد التنوين."
+    },
+    {
+      "id": "isl-u03-10",
+      "skillId": "isl-p2-u3-c12-s2",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 25,
+      "status": "Reviewed",
+      "stem": "في حكم الإقلاب يُنطق التنوين أو النون على هيئة:",
+      "options": [
+        "ياء",
+        "ميم مخفاة بغنة",
+        "هاء",
+        "واو"
+      ],
+      "answerIndex": 1,
+      "remediation": "يتحول صوت النون إلى ميم مخفاة بغنة."
+    },
+    {
+      "id": "isl-u03-11",
+      "skillId": "isl-p2-u3-c12-s2",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "status": "Reviewed",
+      "stem": "من أمثلة الإخفاء الحقيقي:",
+      "options": [
+        "سميع بصير",
+        "عليم حكيم",
+        "يوماً ثقيلاً",
+        "من ربهم"
+      ],
+      "answerIndex": 2,
+      "remediation": "الثاء من حروف الإخفاء الـ 15."
+    },
+    {
+      "id": "isl-u03-12",
+      "skillId": "isl-p2-u3-c12-s2",
+      "difficulty": "L4",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "عدد الرجال الذين بقوا مع النبي ﷺ في خطبة الجمعة:",
+      "options": [
+        "رجلان",
+        "100 رجل",
+        "50 رجلاً",
+        "12 رجلاً"
+      ],
+      "answerIndex": 3,
+      "remediation": "ثبتوا مع النبي ﷺ ولم ينفضّوا للقافلة."
+    },
+    {
+      "id": "isl-u03-13",
+      "skillId": "isl-p2-u3-c13-s1",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 25,
+      "status": "Reviewed",
+      "stem": "يفطر الصائم إذا:",
+      "options": [
+        "ابتلع عمداً بقايا معجون الأسنان",
+        "استعمل عطراً",
+        "تبرع بالدم",
+        "نام ظهراً"
+      ],
+      "answerIndex": 0,
+      "remediation": "تعمد ابتلاع أي شيء إلى الجوف يفسد الصوم."
+    },
+    {
+      "id": "isl-u03-14",
+      "skillId": "isl-p2-u3-c13-s1",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "يُفدي ولا يقضي من كان:",
+      "options": [
+        "مسافراً يوماً واحداً",
+        "شيخاً كبيراً لا يقدر على الصوم أبداً",
+        "مريضاً بزكام مؤقت",
+        "طالباً في المدرسة"
+      ],
+      "answerIndex": 1,
+      "remediation": "العجز الدائم يوجب الفدية (إطعام مسكين عن كل يوم)."
+    },
+    {
+      "id": "isl-u03-15",
+      "skillId": "isl-p2-u3-c13-s1",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "status": "Reviewed",
+      "stem": "الحقنة التي تُفطّر الصائم هي الحقنة:",
+      "options": [
+        "العضلية",
+        "الوريدية المسكنة",
+        "المغذية",
+        "تحت الجلد"
+      ],
+      "answerIndex": 2,
+      "remediation": "لأنها تقوم مقام الطعام والشراب."
+    },
+    {
+      "id": "isl-u03-16",
+      "skillId": "isl-p2-u3-c13-s2",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 25,
+      "status": "Reviewed",
+      "stem": "يُكره الصيام في:",
+      "options": [
+        "يوم الإثنين",
+        "يوم عرفة",
+        "يوم عاشوراء",
+        "يوم الجمعة وحده"
+      ],
+      "answerIndex": 3,
+      "remediation": "إلا أن يصوم يوماً قبله أو بعده."
+    },
+    {
+      "id": "isl-u03-17",
+      "skillId": "isl-p2-u3-c13-s2",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "status": "Reviewed",
+      "stem": "الحكمة العظيمة من فرض الصيام هي:",
+      "options": [
+        "تقوى القلوب وتهذيب النفوس",
+        "تعذيب الجسد",
+        "الشعور بالملل",
+        "الابتعاد عن العمل"
+      ],
+      "answerIndex": 0,
+      "remediation": "﴿لعلكم تتقون﴾ (البقرة 183)."
+    },
+    {
+      "id": "isl-u03-18",
+      "skillId": "isl-p2-u3-c13-s2",
+      "difficulty": "L4",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "يحرم صيام يومي:",
+      "options": [
+        "الإثنين والخميس",
+        "عيد الفطر وعيد الأضحى",
+        "الأربعاء والسبت",
+        "عاشوراء وعرفة"
+      ],
+      "answerIndex": 1,
+      "remediation": "حرّم الإسلام صيام يومي العيدين."
+    },
+    {
+      "id": "isl-u03-19",
+      "skillId": "isl-p2-u3-c14-s1",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 25,
+      "status": "Reviewed",
+      "stem": "القائد الذي انسحب بجيش مؤتة بسلام هو:",
+      "options": [
+        "أبو عبيدة",
+        "سعد بن أبي وقاص",
+        "خالد بن الوليد",
+        "عمرو بن العاص"
+      ],
+      "answerIndex": 2,
+      "remediation": "قاد الجيش بحكمة بعد استشهاد القادة الثلاثة."
+    },
+    {
+      "id": "isl-u03-20",
+      "skillId": "isl-p2-u3-c14-s1",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "عدد قادة مؤتة الذين استشهدوا:",
+      "options": [
+        "قائد واحد",
+        "قائدان",
+        "4 قادة",
+        "3 قادة"
+      ],
+      "answerIndex": 3,
+      "remediation": "زيد بن حارثة، جعفر بن أبي طالب، وعبد الله بن رواحة."
+    },
+    {
+      "id": "isl-u03-21",
+      "skillId": "isl-p2-u3-c14-s1",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "status": "Reviewed",
+      "stem": "اسم السيدة أم سلمة رضي الله عنها هو:",
+      "options": [
+        "هند بنت أبي أمية",
+        "عائشة",
+        "حفصة",
+        "صفية"
+      ],
+      "answerIndex": 0,
+      "remediation": "ولُقبت بـ «عاقلة قريش»."
+    },
+    {
+      "id": "isl-u03-22",
+      "skillId": "isl-p2-u3-c14-s2",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 25,
+      "status": "Reviewed",
+      "stem": "الموقف الذي استشار فيه النبي ﷺ أم سلمة هو:",
+      "options": [
+        "غزوة بدر",
+        "صلح الحديبية",
+        "الهجرة",
+        "بيعة العقبة"
+      ],
+      "answerIndex": 1,
+      "remediation": "أشارت عليه أن يبدأ بالحلق والنحر فاقتدى به الصحابة."
+    },
+    {
+      "id": "isl-u03-23",
+      "skillId": "isl-p2-u3-c14-s2",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "status": "Reviewed",
+      "stem": "عدد الأحاديث التي روتها أم سلمة تقريباً:",
+      "options": [
+        "100 حديث",
+        "230 حديثاً",
+        "378 حديثاً",
+        "2210 حديثاً"
+      ],
+      "answerIndex": 2,
+      "remediation": "نحو 378 حديثاً (أما 2210 فالسيدة عائشة!)."
+    },
+    {
+      "id": "isl-u03-24",
+      "skillId": "isl-p2-u3-c14-s2",
+      "difficulty": "L4",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "قال النبي ﷺ «اذهبوا فأنتم الطلقاء» في:",
+      "options": [
+        "غزوة مؤتة",
+        "غزوة خيبر",
+        "عمرة القضاء",
+        "فتح مكة"
+      ],
+      "answerIndex": 3,
+      "remediation": "فتح مكة في السنة الثامنة للهجرة."
+    },
+    {
+      "id": "isl-u03-25",
+      "skillId": "isl-p2-u3-c15-s1",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 25,
+      "status": "Reviewed",
+      "stem": "التسامح في الإسلام مطلوب مع:",
+      "options": [
+        "الجميع (مسلمين وغير مسلمين)",
+        "الأصدقاء فقط",
+        "المسلمين فقط",
+        "الأقارب فقط"
+      ],
+      "answerIndex": 0,
+      "remediation": "خلق إنساني شامل للجميع."
+    },
+    {
+      "id": "isl-u03-26",
+      "skillId": "isl-p2-u3-c15-s1",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "من مظاهر التسامح في سيرة النبي ﷺ:",
+      "options": [
+        "انتقامه منهم",
+        "عفوه عن أهل مكة",
+        "طردهم من بيوتهم",
+        "منع الطعام عنهم"
+      ],
+      "answerIndex": 1,
+      "remediation": "قال: «اذهبوا فأنتم الطلقاء»."
+    },
+    {
+      "id": "isl-u03-27",
+      "skillId": "isl-p2-u3-c15-s1",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "status": "Reviewed",
+      "stem": "التسامح يُعد صفةً لـ:",
+      "options": [
+        "الضعفاء",
+        "المتكبرين",
+        "الأقوياء الذين يملكون أنفسهم",
+        "الأنانيين"
+      ],
+      "answerIndex": 2,
+      "remediation": "يجمع بين الحكمة والرحمة وعزة النفس."
+    },
+    {
+      "id": "isl-u03-28",
+      "skillId": "isl-p2-u3-c15-s2",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 25,
+      "status": "Reviewed",
+      "stem": "في الطائف عندما أُوذي النبي ﷺ قال:",
+      "options": [
+        "يا رب عاقبهم اليوم",
+        "لن أعود للناس",
+        "غضبت منهم للأبد",
+        "اللهم اهد قومي فإنهم لا يعلمون"
+      ],
+      "answerIndex": 3,
+      "remediation": "مثال خالد للرحمة والحلم."
+    },
+    {
+      "id": "isl-u03-29",
+      "skillId": "isl-p2-u3-c15-s2",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "status": "Reviewed",
+      "stem": "من صفات المسلم في تعامله مع هفوات الآخرين أنه:",
+      "options": [
+        "متسامح",
+        "عنيد",
+        "غاضب دائماً",
+        "أناني"
+      ],
+      "answerIndex": 0,
+      "remediation": "يتجاوز عن الهفوات بلين ورحمة."
+    },
+    {
+      "id": "isl-u03-30",
+      "skillId": "isl-p2-u3-c15-s2",
+      "difficulty": "L4",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "أثر التسامح على المجتمع هو:",
+      "options": [
+        "نشر الأحقاد",
+        "تحقيق الألفة والسلم الاجتماعي",
+        "ضعف التعاون",
+        "زيادة العنف"
+      ],
+      "answerIndex": 1,
+      "remediation": "يذيب الخلافات ويبني مجتمعاً متماسكاً."
+    }
+  ]
+}

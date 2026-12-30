@@ -1,0 +1,476 @@
+{
+  "bookSlug": "islamic-prep2-t1",
+  "subject": "التربية الدينية الإسلامية",
+  "grade": "الصف الثاني الإعدادي — الترم الأول",
+  "version": "1.0.0",
+  "units": [
+    {
+      "unitId": "u01",
+      "title": "الوحدة الأولى: بناء المجتمع المسلم",
+      "chapters": [
+        {
+          "chapterId": "ch01",
+          "title": "من أسماء الله تعالى «الغني»",
+          "skills": [
+            {
+              "skillId": "isl-p2-u1-c1-s1",
+              "title": "فهم معاني ومفاهيم: من أسماء الله تعالى «الغني»",
+              "chapterId": "ch01",
+              "beatId": "vocab",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            {
+              "skillId": "isl-p2-u1-c1-s2",
+              "title": "تطبيق أحكام وقيم: من أسماء الله تعالى «الغني»",
+              "chapterId": "ch01",
+              "beatId": "grammar",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterId": "ch02",
+          "title": "سورة المنافقون + التفخيم والترقيق",
+          "skills": [
+            {
+              "skillId": "isl-p2-u1-c2-s1",
+              "title": "فهم معاني ومفاهيم: سورة المنافقون + التفخيم والترقيق",
+              "chapterId": "ch02",
+              "beatId": "vocab",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            {
+              "skillId": "isl-p2-u1-c2-s2",
+              "title": "تطبيق أحكام وقيم: سورة المنافقون + التفخيم والترقيق",
+              "chapterId": "ch02",
+              "beatId": "grammar",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterId": "ch03",
+          "title": "يُسر الإسلام في الصلاة",
+          "skills": [
+            {
+              "skillId": "isl-p2-u1-c3-s1",
+              "title": "فهم معاني ومفاهيم: يُسر الإسلام في الصلاة",
+              "chapterId": "ch03",
+              "beatId": "vocab",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            {
+              "skillId": "isl-p2-u1-c3-s2",
+              "title": "تطبيق أحكام وقيم: يُسر الإسلام في الصلاة",
+              "chapterId": "ch03",
+              "beatId": "grammar",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterId": "ch04",
+          "title": "أعمال الرسول ﷺ في المدينة + السيدة فاطمة الزهراء",
+          "skills": [
+            {
+              "skillId": "isl-p2-u1-c4-s1",
+              "title": "فهم معاني ومفاهيم: أعمال الرسول ﷺ في المدينة + السيدة فاطمة الزهراء",
+              "chapterId": "ch04",
+              "beatId": "vocab",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            {
+              "skillId": "isl-p2-u1-c4-s2",
+              "title": "تطبيق أحكام وقيم: أعمال الرسول ﷺ في المدينة + السيدة فاطمة الزهراء",
+              "chapterId": "ch04",
+              "beatId": "grammar",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterId": "ch05",
+          "title": "المسلم مهذّب النفس",
+          "skills": [
+            {
+              "skillId": "isl-p2-u1-c5-s1",
+              "title": "فهم معاني ومفاهيم: المسلم مهذّب النفس",
+              "chapterId": "ch05",
+              "beatId": "vocab",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            {
+              "skillId": "isl-p2-u1-c5-s2",
+              "title": "تطبيق أحكام وقيم: المسلم مهذّب النفس",
+              "chapterId": "ch05",
+              "beatId": "grammar",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "u02",
+      "title": "الوحدة الثانية: العفّة والسماحة",
+      "chapters": [
+        {
+          "chapterId": "ch06",
+          "title": "الإيمان بالقضاء والقدر",
+          "skills": [
+            {
+              "skillId": "isl-p2-u2-c6-s1",
+              "title": "فهم معاني ومفاهيم: الإيمان بالقضاء والقدر",
+              "chapterId": "ch06",
+              "beatId": "vocab",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            {
+              "skillId": "isl-p2-u2-c6-s2",
+              "title": "تطبيق أحكام وقيم: الإيمان بالقضاء والقدر",
+              "chapterId": "ch06",
+              "beatId": "grammar",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterId": "ch07",
+          "title": "سورة الجمعة (1–8) + الإظهار والإدغام",
+          "skills": [
+            {
+              "skillId": "isl-p2-u2-c7-s1",
+              "title": "فهم معاني ومفاهيم: سورة الجمعة (1–8) + الإظهار والإدغام",
+              "chapterId": "ch07",
+              "beatId": "vocab",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            {
+              "skillId": "isl-p2-u2-c7-s2",
+              "title": "تطبيق أحكام وقيم: سورة الجمعة (1–8) + الإظهار والإدغام",
+              "chapterId": "ch07",
+              "beatId": "grammar",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterId": "ch08",
+          "title": "الصلوات ذوات الأسباب",
+          "skills": [
+            {
+              "skillId": "isl-p2-u2-c8-s1",
+              "title": "فهم معاني ومفاهيم: الصلوات ذوات الأسباب",
+              "chapterId": "ch08",
+              "beatId": "vocab",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            {
+              "skillId": "isl-p2-u2-c8-s2",
+              "title": "تطبيق أحكام وقيم: الصلوات ذوات الأسباب",
+              "chapterId": "ch08",
+              "beatId": "grammar",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterId": "ch09",
+          "title": "المواطنة في مدينة الرسول ﷺ + السيدة عائشة",
+          "skills": [
+            {
+              "skillId": "isl-p2-u2-c9-s1",
+              "title": "فهم معاني ومفاهيم: المواطنة في مدينة الرسول ﷺ + السيدة عائشة",
+              "chapterId": "ch09",
+              "beatId": "vocab",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            {
+              "skillId": "isl-p2-u2-c9-s2",
+              "title": "تطبيق أحكام وقيم: المواطنة في مدينة الرسول ﷺ + السيدة عائشة",
+              "chapterId": "ch09",
+              "beatId": "grammar",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterId": "ch10",
+          "title": "المسلم عفيف اللسان",
+          "skills": [
+            {
+              "skillId": "isl-p2-u2-c10-s1",
+              "title": "فهم معاني ومفاهيم: المسلم عفيف اللسان",
+              "chapterId": "ch10",
+              "beatId": "vocab",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            {
+              "skillId": "isl-p2-u2-c10-s2",
+              "title": "تطبيق أحكام وقيم: المسلم عفيف اللسان",
+              "chapterId": "ch10",
+              "beatId": "grammar",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "u03",
+      "title": "الوحدة الثالثة: التوحيد",
+      "chapters": [
+        {
+          "chapterId": "ch11",
+          "title": "التوحيد أساس الحرية",
+          "skills": [
+            {
+              "skillId": "isl-p2-u3-c11-s1",
+              "title": "فهم معاني ومفاهيم: التوحيد أساس الحرية",
+              "chapterId": "ch11",
+              "beatId": "vocab",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            {
+              "skillId": "isl-p2-u3-c11-s2",
+              "title": "تطبيق أحكام وقيم: التوحيد أساس الحرية",
+              "chapterId": "ch11",
+              "beatId": "grammar",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterId": "ch12",
+          "title": "سورة الجمعة (9–11) + الإقلاب والإخفاء",
+          "skills": [
+            {
+              "skillId": "isl-p2-u3-c12-s1",
+              "title": "فهم معاني ومفاهيم: سورة الجمعة (9–11) + الإقلاب والإخفاء",
+              "chapterId": "ch12",
+              "beatId": "vocab",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            {
+              "skillId": "isl-p2-u3-c12-s2",
+              "title": "تطبيق أحكام وقيم: سورة الجمعة (9–11) + الإقلاب والإخفاء",
+              "chapterId": "ch12",
+              "beatId": "grammar",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterId": "ch13",
+          "title": "من أحكام الصيام",
+          "skills": [
+            {
+              "skillId": "isl-p2-u3-c13-s1",
+              "title": "فهم معاني ومفاهيم: من أحكام الصيام",
+              "chapterId": "ch13",
+              "beatId": "vocab",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            {
+              "skillId": "isl-p2-u3-c13-s2",
+              "title": "تطبيق أحكام وقيم: من أحكام الصيام",
+              "chapterId": "ch13",
+              "beatId": "grammar",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterId": "ch14",
+          "title": "السنتان 7–8 هـ + أم المؤمنين أم سلمة",
+          "skills": [
+            {
+              "skillId": "isl-p2-u3-c14-s1",
+              "title": "فهم معاني ومفاهيم: السنتان 7–8 هـ + أم المؤمنين أم سلمة",
+              "chapterId": "ch14",
+              "beatId": "vocab",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            {
+              "skillId": "isl-p2-u3-c14-s2",
+              "title": "تطبيق أحكام وقيم: السنتان 7–8 هـ + أم المؤمنين أم سلمة",
+              "chapterId": "ch14",
+              "beatId": "grammar",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterId": "ch15",
+          "title": "المسلم متسامح مع الآخر",
+          "skills": [
+            {
+              "skillId": "isl-p2-u3-c15-s1",
+              "title": "فهم معاني ومفاهيم: المسلم متسامح مع الآخر",
+              "chapterId": "ch15",
+              "beatId": "vocab",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            {
+              "skillId": "isl-p2-u3-c15-s2",
+              "title": "تطبيق أحكام وقيم: المسلم متسامح مع الآخر",
+              "chapterId": "ch15",
+              "beatId": "grammar",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

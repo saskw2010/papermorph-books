@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-book-slug="islamic-prep2-t1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدرس 14: السنتان 7–8 هـ + أم المؤمنين أم سلمة</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1412'/%3E%3Cpath d='M36 14a18 18 0 1 0 14 28 14 14 0 1 1-14-28z' fill='%23e8b954'/%3E%3Ccircle cx='44' cy='22' r='3.5' fill='%2338bdf8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/voice-picker.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/study-kit.js"></script>
+<script src="../lib/student-card.js"></script>
+<script src="../lib/noor-bridge.js"></script>
+<script src="audio/ar/timings.js"></script>
+<script>window.TIMINGS_AR = window.TIMINGS;</script>
+<script src="audio/ar-m/timings.js"></script>
+<script>window.TIMINGS_ARM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'ar-m') ? window.TIMINGS_ARM : window.TIMINGS_AR;</script>
+<script>
+'use strict';
+const CHAPTER = { number: 14, title: "السنتان 7–8 هـ + أم المؤمنين أم سلمة", minutes: 9, language: 'ar', next: '../ch15/' };
+const IC = { main: "#f59e0b", acc: '#e8b954', sec: '#34d399', sky: '#38bdf8', bad: '#fb7185' };
+
+const is_t = (p, str, x, y, t0, { size = 28, fill = COL.chalk, anchor = 'middle', weight = 700, dur = 0.42 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
+  if (t0 !== null) show(e, t0, dur);
+  return e;
+};
+const is_card = (p, x, y, w, h, colr, t0, { fill = '#132622', rx = 20, sw = 2.6 } = {}) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx, fill, stroke: colr, 'stroke-width': sw }, g);
+  if (t0 !== null) show(g, t0, 0.42);
+  return g;
+};
+const is_pill = (p, label, x, y, w, colr, t0, size = 19) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -19, width: w, height: 38, rx: 19, fill: colr, 'fill-opacity': 0.18, stroke: colr, 'stroke-width': 2 }, g);
+  T(g, label, { x: 0, y: 7, size, fill: colr, weight: 800, anchor: 'middle' });
+  if (t0 !== null) show(g, t0, 0.38);
+  return g;
+};
+const is_wrap = (s, n) => {
+  const w = String(s || '').split(' ');
+  const out = []; let cur = '';
+  for (const x of w) {
+    if ((cur + ' ' + x).trim().length <= n) cur = (cur + ' ' + x).trim();
+    else { if (cur) out.push(cur); cur = x; }
+  }
+  if (cur) out.push(cur);
+  return out;
+};
+const is_box = (p, x, y, w, h, tag, head, body, colr, t0) => {
+  const g = is_card(p, x, y, w, h, colr, t0);
+  const tw = Math.min(260, Math.max(120, tag.length * 12 + 34));
+  mk('rect', { x: w / 2 - 20 - tw, y: -h / 2 + 16, width: tw, height: 30, rx: 15, fill: colr, 'fill-opacity': 0.2, stroke: colr, 'stroke-width': 1.6 }, g);
+  T(g, tag, { x: w / 2 - 20 - tw / 2, y: -h / 2 + 37, size: 16, fill: colr, weight: 800, anchor: 'middle' });
+  T(g, head, { x: w / 2 - 24, y: -h / 2 + 80, size: 24, fill: COL.chalk, weight: 800, anchor: 'end' });
+  const lines = is_wrap(body, Math.floor((w - 52) / 11));
+  lines.slice(0, 2).forEach((ln, i) => T(g, ln, { x: w / 2 - 24, y: -h / 2 + 116 + i * 28, size: 19, fill: COL.dim, weight: 600, anchor: 'end' }));
+  return g;
+};
+
+BOOK_STUDY.configure({
+  slug: 'islamic-prep2-t1',
+  labTag: "🧪 مختبر السنتين 7 و8 هـ",
+  tabLabels: { terms: 'المفاهيم والمعاني', laws: 'الأحكام والقواعد', comparisons: 'المقارنات', why: 'علّل وتدبّر' },
+});
+
+BOOK_STUDY.register({
+  title: "ملخص الدرس 14: السنتان 7–8 هـ + أم المؤمنين أم سلمة",
+  subtitle: "الوحدة الثالثة · السير والشخصيات — خيبر، مؤتة، فتح مكة، وعاقلة قريش",
+  terms: [["غزوة خيبر", "7 هـ", "معركة ظهر فيها صمود المسلمين وبطولة علي بن أبي طالب رضي الله عنه."], ["عمرة القضاء", "7 هـ", "دخول المسلمين مكة 3 أيام بوقار وهيبة واحترام للمواثيق."], ["سرية مؤتة", "8 هـ", "استشهد فيها 3 قادة ونجح خالد بن الوليد في الانسحاب بالجيش بسلام."], ["أم سلمة", "هند بنت أبي أمية", "أم المؤمنين المخزومية الملقبة بـ «عاقلة قريش»؛ روت نحو 378 حديثاً."], ["اللهم أجرني في مصيبتي", "دعاء مأثور", "دعت به أم سلمة بعد وفاة زوجها أبي سلمة فأخلفها الله خيراً."]],
+  laws: [["أحداث السنة 7 هـ", "خيبر · عودة مهاجري الحبشة · عمرة القضاء", "عاد جعفر بن أبي طالب من الحبشة فاستُقبل بحفاوة كبيرة."], ["أحداث السنة 8 هـ", "مؤتة (خالد بن الوليد) · فتح مكة", "في فتح مكة قال ﷺ: «اذهبوا فأنتم الطلقاء»."], ["حكمة أم سلمة يوم الحديبية", "أشارت أن يحلق النبي ﷺ أولاً", "فاقتدى به جميع الصحابة وزال الحزن والتوتر."]],
+  comparisons: [{"title": "السنة السابعة مقابل السنة الثامنة للهجرة", "headers": ["السنة", "أهم الأحداث", "الأثر"], "rows": [["7 هـ", "خيبر، عودة الحبشة، عمرة القضاء", "قوة وهيبة واحترام المواثيق"], ["8 هـ", "سرية مؤتة، فتح مكة", "نشر العفو وارتفاع راية الإسلام"]]}],
+  whyList: [["من القائد الذي انسحب بجيش مؤتة بسلام؟", "خالد بن الوليد رضي الله عنه."], ["كم عدد قادة مؤتة الذين استشهدوا؟", "3 قادة (زيد بن حارثة، جعفر، عبد الله بن رواحة)."], ["لماذا لُقبت أم سلمة بـ «عاقلة قريش»؟", "لرجاحة عقلها وسداد رأيها وحكمتها."], ["ماذا أشارت أم سلمة على النبي ﷺ يوم الحديبية؟", "أن يخرج فيحلق وينحر أولاً ليقتدي به الصحابة."]],
+});
+
+const LAB_ITEMS = [{"label": "7 هـ — خيبر", "meta": "بطولة علي بن أبي طالب", "out": "الحدث: انتصار كبير وبداية ترسخ قوة المسلمين.", "note": "درس: الشجاعة والتوكل على الله."}, {"label": "7 هـ — عمرة القضاء", "meta": "مكة · 3 أيام", "out": "الحدث: أداء العمرة بوقار وهيبة واحترام للعهود.", "note": "درس: الوفاء بالمواثيق يرفع الهيبة."}, {"label": "8 هـ — مؤتة", "meta": "3 شهداء + خالد بن الوليد", "out": "الحدث: انسحاب عبقري حافظ على سلامة الجيش.", "note": "درس: الحكمة والتخطيط في القيادة."}, {"label": "أم سلمة (عاقلة قريش)", "meta": "هند بنت أبي أمية", "out": "الحدث: مشورة صلح الحديبية + رواية 378 حديثاً.", "note": "درس: الصبر والدعاء وحسن المشورة."}];
+const labState = { idx: 0, g: null };
+function renderLab(s) {
+  const g = labState.g;
+  if (!g) return;
+  g.replaceChildren();
+  const it = LAB_ITEMS[s.idx] || LAB_ITEMS[0];
+  const box = is_card(g, 800, 350, 1200, 330, IC.main, null);
+  is_pill(box, it.label, 0, -110, 300, IC.main, null, 20);
+  T(box, it.meta, { x: 0, y: -42, size: 26, fill: IC.acc, anchor: 'middle', weight: 700 });
+  is_wrap(it.out, 50).slice(0, 2).forEach((ln, i) => T(box, ln, { x: 0, y: 24 + i * 42, size: 32, fill: COL.chalk, anchor: 'middle', weight: 800 }));
+  T(box, it.note, { x: 0, y: 120, size: 21, fill: IC.sec, anchor: 'middle', weight: 600 });
+}
+
+const BEATS = [
+  ['intro', "السنتان 7–8 هـ + أم المؤمنين أم سلمة", (m) => {
+    const p = panel(0);
+    is_pill(p, "الوحدة 3 · الدرس 14", 800, 215, 290, IC.main, 0.1, 20);
+    is_wrap("السنتان 7–8 هـ + أم المؤمنين أم سلمة", 28).forEach((ln, i) => is_t(p, ln, 800, 315 + i * 64, 0.2, { size: 48, fill: COL.chalk, weight: 800 }));
+    is_t(p, "خط الزمن التاريخي وسيرة أم سلمة", 800, 465, 0.35, { size: 28, fill: IC.acc });
+    is_t(p, "غزوة خيبر، عمرة القضاء، مؤتة، فتح مكة، وحكمة السيدة أم سلمة يوم الحديبية", 800, 535, m('sub'), { size: 24, fill: COL.dim, weight: 600 });
+  }],
+
+  ['hook', 'الفكرة المحورية', (m) => {
+    const p = panel(0);
+    is_t(p, "من خيبر وعمرة القضاء (7 هـ) إلى فتح مكة (8 هـ)", 800, 120, 0.1, { size: 36, fill: IC.main, weight: 800 });
+    const g = is_card(p, 800, 360, 1180, 280, IC.main, 0.2);
+    T(g, "7 هـ: خيبر · عودة الحبشة · عمرة القضاء  |  8 هـ: مؤتة · فتح مكة", { x: 0, y: -38, size: 30, fill: COL.chalk, anchor: 'middle', weight: 800 });
+    show(T(g, "«عاقلة قريش» أم سلمة: حكمة صنعت حلاً عبقرياً يوم الحديبية!", { x: 0, y: 54, size: 34, fill: IC.acc, anchor: 'middle', weight: 800, o: 0 }), m('hit'), 0.5);
+    is_pill(p, 'فَهم · تدبّر · عمل', 800, 595, 340, IC.sec, m('hit') + 0.25, 21);
+  }],
+
+  ['vocab', 'المفاهيم والمعاني', (m) => {
+    const p = panel(0);
+    is_t(p, 'أهم المفاهيم والمعاني', 800, 82, 0.1, { size: 36, fill: IC.sky, weight: 800 });
+    const items = [["غزوة خيبر", "7 هـ", "معركة ظهر فيها صمود المسلمين وبطولة علي بن أبي طالب رضي الله عنه."], ["عمرة القضاء", "7 هـ", "دخول المسلمين مكة 3 أيام بوقار وهيبة واحترام للمواثيق."], ["سرية مؤتة", "8 هـ", "استشهد فيها 3 قادة ونجح خالد بن الوليد في الانسحاب بالجيش بسلام."], ["أم سلمة", "هند بنت أبي أمية", "أم المؤمنين المخزومية الملقبة بـ «عاقلة قريش»؛ روت نحو 378 حديثاً."], ["اللهم أجرني في مصيبتي", "دعاء مأثور", "دعت به أم سلمة بعد وفاة زوجها أبي سلمة فأخلفها الله خيراً."]];
+    items.forEach((v, i) => {
+      const col = i < 3 ? 1170 : 430;
+      const row = i < 3 ? (215 + i * 165) : (295 + (i - 3) * 165);
+      is_box(p, col, row, 680, 140, v[1], v[0], v[2], IC.main, m('v' + (i + 1)));
+    });
+  }],
+
+  ['grammar', 'الأحكام والقواعد', (m) => {
+    const p = panel(0);
+    is_t(p, "خط الزمن التاريخي وسيرة أم سلمة", 800, 92, 0.1, { size: 36, fill: IC.acc, weight: 800 });
+    const laws = [["أحداث السنة 7 هـ", "خيبر · عودة مهاجري الحبشة · عمرة القضاء", "عاد جعفر بن أبي طالب من الحبشة فاستُقبل بحفاوة كبيرة."], ["أحداث السنة 8 هـ", "مؤتة (خالد بن الوليد) · فتح مكة", "في فتح مكة قال ﷺ: «اذهبوا فأنتم الطلقاء»."], ["حكمة أم سلمة يوم الحديبية", "أشارت أن يحلق النبي ﷺ أولاً", "فاقتدى به جميع الصحابة وزال الحزن والتوتر."]];
+    laws.forEach((lw, i) => {
+      is_box(p, 800, 230 + i * 172, 1180, 148, 'القاعدة ' + (i + 1), lw[0] + ' ← ' + lw[1], lw[2], i === 1 ? IC.sec : IC.acc, m('r' + (i + 1)));
+    });
+  }],
+
+  ['examples', 'أمثلة ومواقف', (m) => {
+    const p = panel(0);
+    is_t(p, 'أمثلة ومواقف تطبيقية', 800, 92, 0.1, { size: 36, fill: IC.main, weight: 800 });
+    const ex = [["مؤتة", "استشهاد 3 قادة ثم تولي خالد القيادة.", "انسحب تكتيكياً بحكمة وأنقذ الجيش المسلم."], ["زواج أم سلمة", "تزوجها النبي ﷺ بعد وفاة زوجها أبي سلمة بأحد.", "فأصبحت من أمهات المؤمنين الحكيمات."], ["إرثها العلمي", "روت حوالي 378 حديثاً نبوياً.", "كانت مرجعاً في العلم والورع والفطنة."]];
+    ex.forEach((e, i) => {
+      is_box(p, 800, 232 + i * 172, 1180, 148, e[0], e[1], e[2], [IC.main, IC.sec, IC.acc][i % 3], m('e' + (i + 1)));
+    });
+  }],
+
+  ['check1', 'تحقّق سريع', () => {
+    const p = panel(0);
+    is_t(p, 'تحقّق سريع — اختر الإجابة الصحيحة', 800, 170, 0.1, { size: 36, fill: IC.sky, weight: 800 });
+    const g = is_card(p, 800, 325, 980, 160, IC.sky, 0.2);
+    const pl = is_wrap("وقعت غزوة خيبر في سنة ............ للهجرة.", 44);
+    pl.forEach((ln, i) => T(g, ln, { x: 0, y: (pl.length === 1 ? 10 : -14 + i * 42), size: 32, fill: COL.chalk, anchor: 'middle', weight: 800 }));
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'ch14-q1',
+      prompt: ["وقعت غزوة خيبر في سنة ............ للهجرة."],
+      build: choice([["5 هـ"], ["7 هـ"], ["8 هـ"], ["10 هـ"]], 1, "أحسنت! غزوة خيبر وقعت في السنة السابعة للهجرة.", ["ليست الخامسة.", null, "السنة الثامنة كانت فيها مؤتة وفتح مكة.", "ليست العاشرة."]),
+    }], done, 'تحقّق سريع'),
+  }],
+
+  ['skills', 'دروس مستفادة', (m) => {
+    const p = panel(0);
+    is_t(p, "دروس تربوية من السنتين وأم سلمة", 800, 96, 0.1, { size: 36, fill: IC.acc, weight: 800 });
+    const sc = [["احترام المواثيق", "عمرة القضاء", "مكث المسلمون 3 أيام فقط كما نص صلح الحديبية."], ["القيادة الحكيمة", "خالد بن الوليد", "الشجاعة الحقيقية قد تكون في حفظ الأرواح لا التهور."], ["المشورة الناصحة", "دور المرأة الحكيمة", "رأي أم سلمة أنقذ موقفاً حساساً يوم صلح الحديبية."]];
+    sc.forEach((c, i) => {
+      const g = is_card(p, 1280 - i * 480, 375, 430, 320, [IC.main, IC.sec, IC.acc][i % 3], m('s' + (i + 1)));
+      is_pill(g, c[0], 0, -108, 280, [IC.main, IC.sec, IC.acc][i % 3], null, 17);
+      T(g, c[1], { x: 0, y: -32, size: 26, fill: COL.chalk, anchor: 'middle', weight: 800 });
+      is_wrap(c[2], 24).slice(0, 3).forEach((ln, li) => T(g, ln, { x: 0, y: 28 + li * 30, size: 20, fill: COL.dim, anchor: 'middle', weight: 600 }));
+    });
+  }],
+
+  ['lab', "مختبر أحداث السنتين 7 و8 هـ", () => {
+    const p = panel(0);
+    is_t(p, "مختبر أحداث السنتين 7 و8 هـ", 800, 86, 0.1, { size: 36, fill: IC.main, weight: 800 });
+    is_t(p, "تنقّل بين المحطات التاريخية لتتأكد من السنوات والأسماء والدروس.", 800, 132, 0.2, { size: 22, fill: COL.dim });
+    labState.g = G(p, {});
+    labState.idx = 0;
+    renderLab(labState);
+  }, {
+    ask: BOOK_STUDY.labAsk({
+      title: "مختبر أحداث السنتين 7 و8 هـ",
+      prompt: "تنقّل بين المحطات التاريخية لتتأكد من السنوات والأسماء والدروس.",
+      initial: { idx: 0 },
+      controls: [
+        { type: 'pills', key: 'idx', label: 'اختر حالة:', options: LAB_ITEMS.map((it, i) => [i, it.label, IC.main]) },
+      ],
+      readout: s => (LAB_ITEMS[s.idx] || LAB_ITEMS[0]).out,
+      onChange: s => { labState.idx = s.idx; renderLab(s); },
+      onLock: () => { labState.g = null; },
+    }),
+  }],
+
+  ['why_apply', 'علّل وتدبّر', (m) => {
+    const p = panel(0);
+    is_t(p, 'أهم أسئلة علّل والتدبّر في الامتحان', 800, 86, 0.1, { size: 36, fill: IC.acc, weight: 800 });
+    const wh = [["من القائد الذي انسحب بجيش مؤتة بسلام؟", "خالد بن الوليد رضي الله عنه."], ["كم عدد قادة مؤتة الذين استشهدوا؟", "3 قادة (زيد بن حارثة، جعفر، عبد الله بن رواحة)."], ["لماذا لُقبت أم سلمة بـ «عاقلة قريش»؟", "لرجاحة عقلها وسداد رأيها وحكمتها."], ["ماذا أشارت أم سلمة على النبي ﷺ يوم الحديبية؟", "أن يخرج فيحلق وينحر أولاً ليقتدي به الصحابة."]];
+    wh.forEach((w, i) => {
+      const col = i % 2 === 0 ? 1170 : 430;
+      const row = i < 2 ? 275 : 495;
+      is_box(p, col, row, 690, 185, 'سؤال ' + (i + 1), w[0].slice(0, 42), w[1], i % 2 === 0 ? IC.sky : IC.acc, m('t' + (i + 1)));
+    });
+  }],
+
+  ['final1', 'اختبار الدرس', () => {
+    const p = panel(0);
+    is_t(p, "اختبار الدرس 14", 800, 180, 0.1, { size: 42, fill: IC.main, weight: 800 });
+    is_t(p, '6 أسئلة متوازنة ومخلوطة عشوائياً', 800, 260, 0.2, { size: 28, fill: COL.dim });
+  }, {
+    ask: done => quiz(BAND, [
+
+      {
+        id: 'ch14-f1',
+        prompt: ["القائد الذي انسحب بجيش مؤتة بسلام هو:"],
+        build: choice([["خالد بن الوليد"], ["سعد بن أبي وقاص"], ["أبو عبيدة"], ["عمرو بن العاص"]], 0, "قاد الجيش بحكمة بعد استشهاد القادة الثلاثة.", [null, "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!"]),
+      },
+      {
+        id: 'ch14-f2',
+        prompt: ["عدد قادة مؤتة الذين استشهدوا:"],
+        build: choice([["قائد واحد"], ["قائدان"], ["3 قادة"], ["4 قادة"]], 2, "زيد بن حارثة، جعفر بن أبي طالب، وعبد الله بن رواحة.", ["راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", null, "راجع الدرس وحاول مرة أخرى!"]),
+      },
+      {
+        id: 'ch14-f3',
+        prompt: ["اسم السيدة أم سلمة رضي الله عنها هو:"],
+        build: choice([["عائشة"], ["هند بنت أبي أمية"], ["حفصة"], ["صفية"]], 1, "ولُقبت بـ «عاقلة قريش».", ["راجع الدرس وحاول مرة أخرى!", null, "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!"]),
+      },
+      {
+        id: 'ch14-f4',
+        prompt: ["الموقف الذي استشار فيه النبي ﷺ أم سلمة هو:"],
+        build: choice([["غزوة بدر"], ["بيعة العقبة"], ["الهجرة"], ["صلح الحديبية"]], 3, "أشارت عليه أن يبدأ بالحلق والنحر فاقتدى به الصحابة.", ["راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", null]),
+      },
+      {
+        id: 'ch14-f5',
+        prompt: ["عدد الأحاديث التي روتها أم سلمة تقريباً:"],
+        build: choice([["378 حديثاً"], ["230 حديثاً"], ["100 حديث"], ["2210 حديثاً"]], 0, "نحو 378 حديثاً (أما 2210 فالسيدة عائشة!).", [null, "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!"]),
+      },
+      {
+        id: 'ch14-f6',
+        prompt: ["قال النبي ﷺ «اذهبوا فأنتم الطلقاء» في:"],
+        build: choice([["غزوة مؤتة"], ["غزوة خيبر"], ["فتح مكة"], ["عمرة القضاء"]], 2, "فتح مكة في السنة الثامنة للهجرة.", ["راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", null, "راجع الدرس وحاول مرة أخرى!"]),
+      }
+    ], done, 'اختبار الدرس'),
+  }],
+
+  ['finish', 'نهاية الدرس', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+if (window.VOICE_PICK) window.VOICE_PICK.apply(CHAPTER);
+boot();
+</script>
+</body>
+</html>

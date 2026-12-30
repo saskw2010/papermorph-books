@@ -1,0 +1,113 @@
+{
+  "bookSlug": "islamic-prep2-t1",
+  "generators": [
+    {
+      "generatorId": "gen-isl-qasr",
+      "skillId": "isl-p2-u1-c3-s2",
+      "difficulty": "L2",
+      "templateAr": "مسافر صلى {n} صلوات رباعية قصراً في سفره؛ كم مجموع ركعاتها؟",
+      "variables": {
+        "n": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "formula": "n * 2",
+      "unit": "ركعة",
+      "stepsAr": "كل صلاة رباعية تُقصر إلى ركعتين، فالمجموع = {n} × 2."
+    },
+    {
+      "generatorId": "gen-isl-ikhfa",
+      "skillId": "isl-p2-u3-c12-s2",
+      "difficulty": "L2",
+      "templateAr": "من أصل 28 حرفاً عربياً، إذا استبعدنا {iz} حروف للإظهار و{idg} للإدغام وحرفاً واحداً للإقلاب، فكم عدد حروف الإخفاء؟",
+      "variables": {
+        "iz": [
+          6
+        ],
+        "idg": [
+          6
+        ]
+      },
+      "formula": "28 - iz - idg - 1",
+      "unit": "حرف",
+      "stepsAr": "نطرح من 28 مجموع حروف الإظهار والإدغام والإقلاب: 28 − 6 − 6 − 1 = 15."
+    },
+    {
+      "generatorId": "gen-isl-fidya",
+      "skillId": "isl-p2-u3-c13-s2",
+      "difficulty": "L3",
+      "templateAr": "شيخ كبير عاجز عجزاً دائماً أفطر {days} أيام في رمضان؛ كم مسكيناً يطعم إذا كانت الفدية إطعام مسكين عن كل يوم؟",
+      "variables": {
+        "days": [
+          5,
+          10,
+          15,
+          30
+        ]
+      },
+      "formula": "days * 1",
+      "unit": "مسكين",
+      "stepsAr": "الفدية إطعام مسكين واحد عن كل يوم أفطره = {days}."
+    },
+    {
+      "generatorId": "gen-isl-aisha",
+      "skillId": "isl-p2-u2-c9-s1",
+      "difficulty": "L1",
+      "templateAr": "إذا راجع طالب يومياً {h} أحاديث من مرويات السيدة عائشة البالغة 2210 حديثاً لمدة {d} أيام، فكم حديثاً راجع؟",
+      "variables": {
+        "h": [
+          5,
+          10,
+          15
+        ],
+        "d": [
+          4,
+          7,
+          10
+        ]
+      },
+      "formula": "h * d",
+      "unit": "حديث",
+      "stepsAr": "نضرب عدد الأحاديث اليومية × عدد الأيام: {h} × {d}."
+    },
+    {
+      "generatorId": "gen-isl-hijra",
+      "skillId": "isl-p2-u1-c4-s1",
+      "difficulty": "L1",
+      "templateAr": "وقعت الهجرة النبوية عام 622 م بعد {b} عاماً من البعثة، فإذا مرت {y} سنوات بعدها، كم يكون العام الميلادي؟",
+      "variables": {
+        "b": [
+          13
+        ],
+        "y": [
+          2,
+          5,
+          7,
+          8
+        ]
+      },
+      "formula": "622 + y",
+      "unit": "م",
+      "stepsAr": "نضيف السنوات إلى عام الهجرة: 622 + {y}."
+    },
+    {
+      "generatorId": "gen-isl-kusoof",
+      "skillId": "isl-p2-u2-c8-s2",
+      "difficulty": "L2",
+      "templateAr": "في {r} ركعة من صلاة الكسوف، إذا كان في كل ركعة ركوعان، فكم عدد الركوعات الكلي؟",
+      "variables": {
+        "r": [
+          2,
+          4
+        ]
+      },
+      "formula": "r * 2",
+      "unit": "ركوع",
+      "stepsAr": "نضرب عدد الركعات × 2 ركوع لكل ركعة: {r} × 2."
+    }
+  ]
+}
