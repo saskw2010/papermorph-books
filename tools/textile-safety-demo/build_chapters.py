@@ -207,79 +207,91 @@ const is_box = (p, x, y, w, h, tag, head, body, colr, t0) => {{
 
 // رسم صناعي متحرك: درافيل وتروس متقابلة + نقطة انحشار + حاجز واقٍ + قفل LOTO + زر E-Stop
 function drawIndustrialMachine(parent, cx, cy, opts) {{
-  const {{ paused = false, guardClosed = true, showLoto = false, showEstop = true, badgeText = 'منطقة خطر: نقطة الانحشار', mode = 'run' }} = opts || {{}};
+  const {{ paused = false, guardClosed = true, showLoto = false, showEstop = true, badgeText = 'منطقة خطر: نقطة الانحشار', mode = 'run', beatDur = 0 }} = opts || {{}};
   const root = G(parent, {{ x: cx, y: cy }});
 
-  // هيكل الماكينة الفولاذي
-  mk('rect', {{ x: -340, y: -128, width: 680, height: 256, rx: 22, fill: '#101923', stroke: '#2e445c', 'stroke-width': 3 }}, root);
+  // هيكل الماكينة الفولاذي (ارتفاع مريح بدون أي تداخل نصوص)
+  mk('rect', {{ x: -350, y: -152, width: 700, height: 300, rx: 22, fill: '#101923', stroke: '#2e445c', 'stroke-width': 3 }}, root);
   // شريط تحذير صناعي سفلي
-  mk('line', {{ x1: -320, y1: 112, x2: 320, y2: 112, stroke: '#f59e0b', 'stroke-width': 6, 'stroke-dasharray': '16 10' }}, root);
+  mk('line', {{ x1: -328, y1: 132, x2: 328, y2: 132, stroke: '#f59e0b', 'stroke-width': 6, 'stroke-dasharray': '16 10' }}, root);
 
   // الدرفيل الأيسر (يدور مع عقارب الساعة)
-  const gLeft = mk('g', {{ class: 'tex-spin-cw' + (paused ? ' tex-spin-paused' : '') }}, root);
-  mk('circle', {{ cx: -115, cy: 0, r: 74, fill: '#192635', stroke: '#38bdf8', 'stroke-width': 8, 'stroke-dasharray': '18 10' }}, gLeft);
-  mk('circle', {{ cx: -115, cy: 0, r: 46, fill: '#0b1118', stroke: '#6f869c', 'stroke-width': 3 }}, gLeft);
+  const gLeft = mk('g', {{ class: 'tex-spin-cw' + (paused || beatDur > 0 ? ' tex-spin-paused' : '') }}, root);
+  mk('circle', {{ cx: -112, cy: 0, r: 68, fill: '#192635', stroke: '#38bdf8', 'stroke-width': 8, 'stroke-dasharray': '17 9' }}, gLeft);
+  mk('circle', {{ cx: -112, cy: 0, r: 42, fill: '#0b1118', stroke: '#6f869c', 'stroke-width': 3 }}, gLeft);
   for (let a = 0; a < 4; a++) {{
     const ang = a * Math.PI / 2;
-    mk('line', {{ x1: -115, y1: 0, x2: -115 + Math.cos(ang) * 44, y2: Math.sin(ang) * 44, stroke: '#38bdf8', 'stroke-width': 5, 'stroke-linecap': 'round' }}, gLeft);
+    mk('line', {{ x1: -112, y1: 0, x2: -112 + Math.cos(ang) * 40, y2: Math.sin(ang) * 40, stroke: '#38bdf8', 'stroke-width': 5, 'stroke-linecap': 'round' }}, gLeft);
   }}
-  mk('circle', {{ cx: -115, cy: 0, r: 10, fill: '#f59e0b' }}, gLeft);
+  mk('circle', {{ cx: -112, cy: 0, r: 9, fill: '#f59e0b' }}, gLeft);
 
   // الدرفيل الأيمن (يدور عكس عقارب الساعة)
-  const gRight = mk('g', {{ class: 'tex-spin-ccw' + (paused ? ' tex-spin-paused' : '') }}, root);
-  mk('circle', {{ cx: 35, cy: 0, r: 74, fill: '#192635', stroke: '#34d399', 'stroke-width': 8, 'stroke-dasharray': '18 10' }}, gRight);
-  mk('circle', {{ cx: 35, cy: 0, r: 46, fill: '#0b1118', stroke: '#6f869c', 'stroke-width': 3 }}, gRight);
+  const gRight = mk('g', {{ class: 'tex-spin-ccw' + (paused || beatDur > 0 ? ' tex-spin-paused' : '') }}, root);
+  mk('circle', {{ cx: 32, cy: 0, r: 68, fill: '#192635', stroke: '#34d399', 'stroke-width': 8, 'stroke-dasharray': '17 9' }}, gRight);
+  mk('circle', {{ cx: 32, cy: 0, r: 42, fill: '#0b1118', stroke: '#6f869c', 'stroke-width': 3 }}, gRight);
   for (let a = 0; a < 4; a++) {{
     const ang = a * Math.PI / 2;
-    mk('line', {{ x1: 35, y1: 0, x2: 35 + Math.cos(ang) * 44, y2: Math.sin(ang) * 44, stroke: '#34d399', 'stroke-width': 5, 'stroke-linecap': 'round' }}, gRight);
+    mk('line', {{ x1: 32, y1: 0, x2: 32 + Math.cos(ang) * 40, y2: Math.sin(ang) * 40, stroke: '#34d399', 'stroke-width': 5, 'stroke-linecap': 'round' }}, gRight);
   }}
-  mk('circle', {{ cx: 35, cy: 0, r: 10, fill: '#f59e0b' }}, gRight);
+  mk('circle', {{ cx: 32, cy: 0, r: 9, fill: '#f59e0b' }}, gRight);
 
   // نقطة الانحشار الوسطى المتوهجة
-  const nipG = mk('g', {{ class: paused ? '' : 'tex-nip-pulse' }}, root);
-  mk('circle', {{ cx: -40, cy: 0, r: 22, fill: '#f87171', 'fill-opacity': paused ? 0.14 : 0.34, stroke: '#f87171', 'stroke-width': 3 }}, nipG);
-  mk('circle', {{ cx: -40, cy: 0, r: 9, fill: paused ? '#94a3b8' : '#f87171' }}, nipG);
-  T(root, 'Nip Point', {{ x: -40, y: -88, size: 16, fill: '#fca5a5', anchor: 'middle', weight: 800 }});
+  const nipG = mk('g', {{ class: paused || beatDur > 0 ? '' : 'tex-nip-pulse' }}, root);
+  const nipOuter = mk('circle', {{ cx: -40, cy: 0, r: 21, fill: '#f87171', 'fill-opacity': paused ? 0.14 : 0.34, stroke: '#f87171', 'stroke-width': 3 }}, nipG);
+  mk('circle', {{ cx: -40, cy: 0, r: 8.5, fill: paused ? '#94a3b8' : '#f87171' }}, nipG);
+  T(root, 'Nip Point', {{ x: -40, y: -82, size: 15, fill: '#fca5a5', anchor: 'middle', weight: 800 }});
+
+  // تحريك حتمي متوافق مع تصدير الفيديو إطاراً بإطار (export.py)
+  if (!paused && beatDur > 0) {{
+    prog(u => {{
+      const deg = u * Math.max(360, beatDur * 95);
+      gLeft.setAttribute('transform', `rotate(${{deg}} -112 0)`);
+      gRight.setAttribute('transform', `rotate(${{-deg}} 32 0)`);
+      const pulse = 0.5 + 0.5 * Math.sin(u * beatDur * 5.2);
+      nipOuter.setAttribute('r', (19 + pulse * 6).toFixed(2));
+      nipOuter.setAttribute('fill-opacity', (0.18 + pulse * 0.36).toFixed(2));
+    }}, 0, beatDur, lin);
+  }}
 
   // الحاجز الواقي الأخضر (مغلق أو مفتوح حسب الحالة)
   if (guardClosed) {{
-    mk('rect', {{ x: -195, y: -96, width: 310, height: 18, rx: 6, fill: '#34d399', 'fill-opacity': 0.85, stroke: '#a7f3d0', 'stroke-width': 2 }}, root);
-    T(root, 'حاجز واقٍ مغلق ✓', {{ x: -40, y: -102, size: 14, fill: '#a7f3d0', anchor: 'middle', weight: 800 }});
+    mk('rect', {{ x: -195, y: -120, width: 310, height: 15, rx: 6, fill: '#34d399', 'fill-opacity': 0.88, stroke: '#a7f3d0', 'stroke-width': 2 }}, root);
+    T(root, 'حاجز واقٍ مغلق ✓', {{ x: -40, y: -126, size: 14, fill: '#a7f3d0', anchor: 'middle', weight: 800 }});
   }} else {{
-    mk('rect', {{ x: -195, y: -116, width: 310, height: 12, rx: 5, fill: '#f59e0b', 'fill-opacity': 0.75, transform: 'rotate(-10 -195 -116)' }}, root);
-    T(root, 'حاجز مفتوح للصيانة', {{ x: -40, y: -102, size: 14, fill: '#fde68a', anchor: 'middle', weight: 800 }});
+    mk('rect', {{ x: -195, y: -130, width: 310, height: 13, rx: 5, fill: '#f59e0b', 'fill-opacity': 0.8, transform: 'rotate(-8 -195 -130)' }}, root);
+    T(root, 'حاجز مفتوح للصيانة', {{ x: -40, y: -136, size: 14, fill: '#fde68a', anchor: 'middle', weight: 800 }});
   }}
 
   // لوحة زر الإيقاف الطارئ E-Stop (يمين الماكينة)
   if (showEstop) {{
-    mk('rect', {{ x: 175, y: -86, width: 130, height: 170, rx: 14, fill: '#192635', stroke: '#f59e0b', 'stroke-width': 2 }}, root);
-    mk('circle', {{ cx: 240, cy: -18, r: 34, fill: '#f59e0b', opacity: 0.25 }}, root);
-    mk('circle', {{ cx: 240, cy: -18, r: 26, fill: mode === 'estop' ? '#ef4444' : '#dc2626', stroke: '#fecaca', 'stroke-width': mode === 'estop' ? 4 : 2 }}, root);
-    T(root, 'E-Stop', {{ x: 240, y: -12, size: 14, fill: '#fff', anchor: 'middle', weight: 900 }});
-    T(root, mode === 'estop' ? 'مضغوط ✓' : 'إيقاف طارئ', {{ x: 240, y: 42, size: 15, fill: mode === 'estop' ? '#34d399' : '#fde68a', anchor: 'middle', weight: 800 }});
+    mk('rect', {{ x: 175, y: -88, width: 136, height: 168, rx: 14, fill: '#192635', stroke: '#f59e0b', 'stroke-width': 2 }}, root);
+    mk('circle', {{ cx: 243, cy: -20, r: 34, fill: '#f59e0b', opacity: 0.25 }}, root);
+    mk('circle', {{ cx: 243, cy: -20, r: 26, fill: mode === 'estop' ? '#ef4444' : '#dc2626', stroke: '#fecaca', 'stroke-width': mode === 'estop' ? 4 : 2 }}, root);
+    T(root, 'E-Stop', {{ x: 243, y: -14, size: 14, fill: '#fff', anchor: 'middle', weight: 900 }});
+    T(root, mode === 'estop' ? 'مضغوط ✓' : 'إيقاف طارئ', {{ x: 243, y: 40, size: 15, fill: mode === 'estop' ? '#34d399' : '#fde68a', anchor: 'middle', weight: 800 }});
   }}
 
   // قفل LOTO إذا كانت الحالة صيانة
   if (showLoto) {{
-    mk('path', {{ d: 'M -280 -20 V -45 A 22 22 0 0 1 -236 -45 V -20', fill: 'none', stroke: '#fde68a', 'stroke-width': 6 }}, root);
-    mk('rect', {{ x: -292, y: -22, width: 68, height: 56, rx: 10, fill: '#f59e0b', stroke: '#fff', 'stroke-width': 2 }}, root);
-    T(root, 'LOTO', {{ x: -258, y: 12, size: 16, fill: '#0b1118', anchor: 'middle', weight: 900 }});
-    T(root, 'معزول ومقفول', {{ x: -258, y: 58, size: 14, fill: '#fde68a', anchor: 'middle', weight: 800 }});
+    mk('path', {{ d: 'M -284 -20 V -45 A 22 22 0 0 1 -240 -45 V -20', fill: 'none', stroke: '#fde68a', 'stroke-width': 6 }}, root);
+    mk('rect', {{ x: -296, y: -22, width: 68, height: 56, rx: 10, fill: '#f59e0b', stroke: '#fff', 'stroke-width': 2 }}, root);
+    T(root, 'LOTO', {{ x: -262, y: 12, size: 16, fill: '#0b1118', anchor: 'middle', weight: 900 }});
+    T(root, 'معزول ومقفول', {{ x: -262, y: 58, size: 14, fill: '#fde68a', anchor: 'middle', weight: 800 }});
   }} else if (mode === 'noise') {{
-    mk('rect', {{ x: -312, y: -56, width: 96, height: 96, rx: 12, fill: '#192635', stroke: '#f87171', 'stroke-width': 2.5 }}, root);
-    T(root, '92 dB', {{ x: -264, y: -10, size: 22, fill: '#fca5a5', anchor: 'middle', weight: 900 }});
-    T(root, 'فوق الحد!', {{ x: -264, y: 20, size: 14, fill: '#fde68a', anchor: 'middle', weight: 800 }});
+    mk('rect', {{ x: -316, y: -56, width: 98, height: 96, rx: 12, fill: '#192635', stroke: '#f87171', 'stroke-width': 2.5 }}, root);
+    T(root, '92 dB', {{ x: -267, y: -10, size: 22, fill: '#fca5a5', anchor: 'middle', weight: 900 }});
+    T(root, 'فوق الحد!', {{ x: -267, y: 20, size: 14, fill: '#fde68a', anchor: 'middle', weight: 800 }});
   }} else if (mode === 'lint') {{
-    mk('rect', {{ x: -312, y: -56, width: 96, height: 96, rx: 12, fill: '#192635', stroke: '#38bdf8', 'stroke-width': 2.5 }}, root);
-    T(root, 'N95', {{ x: -264, y: -10, size: 24, fill: '#bae6fd', anchor: 'middle', weight: 900 }});
-    T(root, 'شفط وبر', {{ x: -264, y: 20, size: 14, fill: '#a7f3d0', anchor: 'middle', weight: 800 }});
+    mk('rect', {{ x: -316, y: -56, width: 98, height: 96, rx: 12, fill: '#192635', stroke: '#38bdf8', 'stroke-width': 2.5 }}, root);
+    T(root, 'N95', {{ x: -267, y: -10, size: 24, fill: '#bae6fd', anchor: 'middle', weight: 900 }});
+    T(root, 'شفط وبر', {{ x: -267, y: 20, size: 14, fill: '#a7f3d0', anchor: 'middle', weight: 800 }});
   }} else {{
-    mk('rect', {{ x: -312, y: -46, width: 96, height: 80, rx: 12, fill: '#192635', stroke: '#38bdf8', 'stroke-width': 2 }}, root);
-    T(root, 'PPE', {{ x: -264, y: -6, size: 20, fill: '#bae6fd', anchor: 'middle', weight: 900 }});
-    T(root, 'مطلوبة', {{ x: -264, y: 20, size: 14, fill: '#a7f3d0', anchor: 'middle', weight: 800 }});
+    mk('rect', {{ x: -316, y: -46, width: 98, height: 80, rx: 12, fill: '#192635', stroke: '#38bdf8', 'stroke-width': 2 }}, root);
+    T(root, 'PPE', {{ x: -267, y: -6, size: 20, fill: '#bae6fd', anchor: 'middle', weight: 900 }});
+    T(root, 'مطلوبة', {{ x: -267, y: 20, size: 14, fill: '#a7f3d0', anchor: 'middle', weight: 800 }});
   }}
 
-  T(root, badgeText, {{ x: 0, y: 92, size: 17, fill: paused ? '#a7f3d0' : '#fca5a5', anchor: 'middle', weight: 800 }});
+  T(root, badgeText, {{ x: 0, y: 108, size: 17, fill: paused ? '#a7f3d0' : '#fca5a5', anchor: 'middle', weight: 800 }});
   return root;
 }}
 
@@ -306,7 +318,7 @@ function renderLab(s) {{
   g.replaceChildren();
   const it = LAB_ITEMS[s.idx] || LAB_ITEMS[0];
   const m = it.mode;
-  drawIndustrialMachine(g, 800, 310, {{
+  drawIndustrialMachine(g, 800, 326, {{
     paused: m === 'estop' || m === 'loto',
     guardClosed: m !== 'loto',
     showLoto: m === 'loto',
@@ -314,10 +326,8 @@ function renderLab(s) {{
     mode: m,
     badgeText: m === 'loto' ? 'الحالة: طاقة معزولة ومقفولة — آمن للصيانة' : (m === 'estop' ? 'الحالة: تم إيقاف الماكينة طارئاً' : 'الحالة: الماكينة تعمل — التزم بالحاجز ومعدات الوقاية'),
   }});
-  const card = is_card(g, 800, 535, 1180, 142, m === 'estop' || m === 'loto' ? IC.sec : IC.main, null);
-  is_pill(card, it.label, 0, -48, 360, m === 'estop' || m === 'loto' ? IC.sec : IC.main, null, 18);
-  is_wrap(it.out, 66).slice(0, 2).forEach((ln, i) => T(card, ln, {{ x: 0, y: 2 + i * 30, size: 22, fill: COL.chalk, anchor: 'middle', weight: 800 }}));
-  T(card, it.note, {{ x: 0, y: 50, size: 17, fill: IC.sky, anchor: 'middle', weight: 700 }});
+  const card = is_card(g, 800, 526, 980, 62, m === 'estop' || m === 'loto' ? IC.sec : IC.main, null);
+  T(card, it.note, {{ x: 0, y: 7, size: 20, fill: IC.sky, anchor: 'middle', weight: 700 }});
 }}
 
 const BEATS = [
@@ -332,15 +342,17 @@ const BEATS = [
   ['hook', 'الفكرة المحورية: نقطة الانحشار', (m) => {{
     const p = panel(0);
     is_t(p, 'الأجزاء الدوّارة لا تمنحك ثانية للتراجع', 800, 92, 0.1, {{ size: 35, fill: IC.main, weight: 800 }});
-    drawIndustrialMachine(p, 800, 320, {{
+    const hookDur = Math.max(1, (window.TIMINGS && TIMINGS.hook ? TIMINGS.hook.dur : 10));
+    drawIndustrialMachine(p, 800, 336, {{
       paused: false,
       guardClosed: true,
       showLoto: false,
       showEstop: true,
       mode: 'run',
+      beatDur: hookDur,
       badgeText: 'الدرافيل المتقابلة تصنع نقطة انحشار خطيرة جداً!',
     }});
-    const pill = is_pill(p, 'القاعدة الذهبية: أوقف ← اعزل ← اقفل ← تحقّق', 800, 540, 580, IC.sec, m('hit'), 21);
+    const pill = is_pill(p, 'القاعدة الذهبية: أوقف ← اعزل ← اقفل ← تحقّق', 800, 558, 580, IC.sec, m('hit'), 21);
     return pill;
   }}],
 
