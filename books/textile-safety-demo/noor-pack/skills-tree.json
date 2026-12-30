@@ -1,0 +1,44 @@
+{
+  "bookSlug": "textile-safety-demo",
+  "subject": "مادة تجريبية: النسيج — السلامة المهنية",
+  "grade": "تدريب عملي لمصانع العزل والغزل والنسيج",
+  "version": "1.0.0",
+  "units": [
+    {
+      "unitId": "u01",
+      "title": "الوحدة التجريبية: السلامة المهنية في مصانع الغزل والنسيج",
+      "chapters": [
+        {
+          "chapterId": "ch01",
+          "title": "السلامة المهنية وحماية العامل أثناء تشغيل ماكينات الغزل والنسيج",
+          "skills": [
+            {
+              "skillId": "TEX-U1-S01",
+              "title": "معدات الوقاية ومخاطر الماكينات ونقاط الانحشار",
+              "chapterId": "ch01",
+              "beatId": "vocab",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            {
+              "skillId": "TEX-U1-S02",
+              "title": "إجراءات العزل LOTO والطوارئ وحرائق الوبر",
+              "chapterId": "ch01",
+              "beatId": "lab",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

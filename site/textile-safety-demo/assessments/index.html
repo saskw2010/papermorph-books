@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-book-slug="textile-safety-demo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مركز التقييمات واختبار شهادة السلامة | مادة تجريبية: النسيج</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1d1c'/%3E%3Cpath d='M38 16a18 18 0 1 0 10 30A14 14 0 1 1 38 16z' fill='%23d4af37'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lib/student-card.css">
+<style>
+  :root {
+    --bg: #0b1118;
+    --card: #121c27;
+    --panel: #192635;
+    --edge: #2e445c;
+    --ink: #f4f6fb;
+    --dim: #a8b7cf;
+    --sky: #38bdf8;
+    --gold: #f59e0b;
+    --mint: #34d399;
+    --vio: #a78bfa;
+    --bad: #fb7185;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", "Tahoma", "Cairo", "Noto Sans Arabic", system-ui, sans-serif;
+    line-height: 1.65;
+  }
+  .top {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    padding: 12px 18px;
+    background: rgba(11, 17, 29, .94);
+    border-bottom: 1px solid var(--edge);
+    backdrop-filter: blur(8px);
+  }
+  .top h1 { margin: 0; font-size: 18px; font-weight: 800; color: var(--ink); }
+  .top-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill-link {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 6px 13px; border-radius: 999px;
+    background: var(--panel); border: 1.5px solid var(--edge); color: var(--ink);
+    text-decoration: none; font-size: 13.5px; font-weight: 700; cursor: pointer;
+  }
+  .pill-link:hover { border-color: var(--sky); }
+  .pill-link.gold { border-color: var(--gold); color: #fde68a; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 14px 56px; }
+  .tabs {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px;
+  }
+  .tab-btn {
+    padding: 9px 16px; border-radius: 999px;
+    background: var(--card); border: 1.5px solid var(--edge); color: var(--dim);
+    font: 700 14px/1.3 inherit; cursor: pointer;
+  }
+  .tab-btn.active { background: var(--sky); color: #09131c; border-color: var(--sky); }
+  .box {
+    background: var(--card); border: 1.5px solid var(--edge); border-radius: 18px;
+    padding: 18px; margin-bottom: 16px;
+  }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+  select, input[type="number"], input[type="date"] {
+    background: var(--panel); color: var(--ink); border: 1.5px solid var(--edge);
+    border-radius: 10px; padding: 7px 12px; font: 600 14px/1.3 inherit;
+  }
+  .btn {
+    padding: 8px 16px; border-radius: 999px; border: 1.5px solid transparent;
+    font: 700 14px/1.3 inherit; cursor: pointer;
+  }
+  .btn.sky { background: var(--sky); color: #09131c; }
+  .btn.gold { background: var(--gold); color: #0b111d; }
+  .btn.mint { background: var(--mint); color: #091a14; }
+  .btn.ghost { background: transparent; border-color: var(--edge); color: var(--ink); }
+  .btn.ghost.active { border-color: var(--gold); color: #fde68a; background: rgba(245,158,11,.14); }
+  .q-card {
+    background: var(--panel); border: 1.5px solid var(--edge); border-radius: 14px;
+    padding: 14px 16px; margin-bottom: 12px;
+  }
+  .q-stem { font-size: 16.5px; font-weight: 700; margin: 0 0 10px; }
+  .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; }
+  .opt-btn {
+    padding: 10px 12px; border-radius: 10px; text-align: right;
+    background: var(--card); border: 1.5px solid var(--edge); color: var(--ink);
+    font: 700 15px/1.3 inherit; cursor: pointer;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--sky); }
+  .opt-btn.good { background: rgba(52,211,153,.2); border-color: var(--mint); color: #a7f3d0; }
+  .opt-btn.bad { background: rgba(251,113,133,.18); border-color: var(--bad); color: #fecdd3; }
+  .exp {
+    margin-top: 10px; padding: 9px 12px; border-radius: 10px;
+    background: rgba(56,189,248,.12); border: 1px solid rgba(56,189,248,.35);
+    color: #dbeafe; font-size: 14px;
+  }
+  details.study-sol { margin-top: 8px; }
+  details.study-sol summary { cursor: pointer; color: #fde68a; font-weight: 700; font-size: 14px; }
+  .score-bar {
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+    padding: 12px 16px; border-radius: 12px; background: rgba(52,211,153,.12);
+    border: 1.5px solid rgba(52,211,153,.4); margin-bottom: 14px; font-weight: 800;
+  }
+  .tf-arena { text-align: center; padding: 24px 16px; }
+  .tf-stmt { font-size: 22px; font-weight: 800; margin: 16px 0 22px; }
+  .tf-btns { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+  .tf-btns button { min-width: 150px; padding: 14px 26px; font-size: 18px; }
+  .plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .day-card {
+    background: var(--panel); border: 1.5px solid var(--edge); border-radius: 14px; padding: 12px 14px;
+  }
+  .day-card h4 { margin: 0 0 8px; color: var(--gold); font-size: 15px; }
+  .day-item { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; font-size: 14px; }
+  table.bp { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14.5px; }
+  table.bp th, table.bp td { border: 1px solid var(--edge); padding: 9px 12px; text-align: right; }
+  table.bp th { background: var(--panel); color: var(--sky); }
+  .print-only { display: none; }
+  @media print {
+    body { background: #fff !important; color: #000 !important; }
+    .no-print, .top, .tabs, .controls { display: none !important; }
+    .print-only { display: block !important; }
+    .box, .q-card { background: #fff !important; color: #000 !important; border-color: #999 !important; box-shadow: none !important; }
+    .opt-btn { background: #fff !important; color: #000 !important; border-color: #666 !important; }
+    .exp, details.study-sol { color: #111 !important; background: #f3f4f6 !important; border-color: #aaa !important; }
+    details.study-sol { display: block !important; }
+    details.study-sol > *:not(summary) { display: block !important; }
+  }
+  @media (max-width: 600px) {
+    .top { padding: 10px 12px; }
+    .tf-stmt { font-size: 18px; }
+    .opts { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="top no-print">
+  <h1>🦺 مركز التقييمات واختبار السلامة — مادة تجريبية: النسيج</h1>
+  <div class="top-links">
+    <a class="pill-link" href="../">🧵 فهرس النسيج</a>
+    <a class="pill-link gold" href="../stickers/">✨ الاستيكرات</a>
+    <a class="pill-link" href="../../">📚 المكتبة</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="tabs no-print" role="tablist">
+    <button class="tab-btn active" data-tab="weekly">📋 المجموعات التدريبية (أ / ب / ج)</button>
+    <button class="tab-btn" data-tab="tf">⚡ لعبة صح وخطأ</button>
+    <button class="tab-btn" data-tab="monthly">🗓️ اختبارات الوردية</button>
+    <button class="tab-btn" data-tab="final">🏆 اختبار شهادة السلامة</button>
+    <button class="tab-btn" data-tab="plan">📅 خطة التدريب</button>
+  </div>
+
+  <div id="view"></div>
+</main>
+
+<script src="assessments-data.js"></script>
+<script src="../lib/student-card.js"></script>
+<script>
+'use strict';
+(() => {
+  const DATA = window.TEX_ASSESS;
+  const VIEW = document.getElementById('view');
+  const PLAN_KEY = 'textile-safety-demo:study-plan-done';
+  let activeTab = 'weekly';
+
+  function shuffleWithAns(q) {
+    const arr = q.opts.map((text, idx) => ({ text, isRight: idx === q.ans }));
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  function renderQuizSet(container, title, questions, { mode = 'quiz', allowPrint = true, timerMin = 0 } = {}) {
+    const printHead = document.createElement('div');
+    printHead.className = 'print-only';
+    printHead.innerHTML = `<h2 style="margin:0 0 8px;">${title}</h2><p style="margin:0 0 14px;">مادة تجريبية: النسيج — السلامة المهنية في مصانع العزل والنسيج | الاسم: .......................</p>`;
+    container.append(printHead);
+
+    let score = 0, answered = 0;
+    const scoreBar = document.createElement('div');
+    scoreBar.className = 'score-bar no-print';
+    const scoreTxt = document.createElement('span');
+    const timerTxt = document.createElement('span');
+    const updateScore = () => { scoreTxt.textContent = `النتيجة: ${score} / ${questions.length}  (تم حل ${answered})`; };
+    updateScore();
+    scoreBar.append(scoreTxt, timerTxt);
+
+    if (timerMin > 0 && mode === 'quiz') {
+      let left = timerMin * 60;
+      const tick = () => {
+        const m = Math.floor(left / 60), s = left % 60;
+        timerTxt.textContent = `⏱️ الوقت المتبقي: \u2066${m}:${String(s).padStart(2, '0')}\u2069`;
+        if (left > 0) left--;
+      };
+      tick();
+      const iv = setInterval(() => {
+        if (!document.body.contains(timerTxt)) { clearInterval(iv); return; }
+        tick();
+      }, 1000);
+    }
+
+    if (mode === 'quiz') container.append(scoreBar);
+
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = `${qi + 1}) ${q.q}`;
+      card.append(stem);
+
+      const optsWrap = document.createElement('div');
+      optsWrap.className = 'opts';
+      const ordered = mode === 'quiz' ? shuffleWithAns(q) : q.opts.map((t, i) => ({ text: t, isRight: i === q.ans }));
+      let done = false;
+      const expBox = document.createElement('div');
+      expBox.className = 'exp';
+      expBox.style.display = 'none';
+      expBox.textContent = `الشرح: ${q.exp}`;
+
+      ordered.forEach((o, oi) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'opt-btn';
+        b.textContent = `${['أ', 'ب', 'ج', 'د'][oi] || oi + 1}) ${o.text}`;
+        if (mode === 'quiz') {
+          b.onclick = () => {
+            if (done) return;
+            done = true; answered++;
+            if (o.isRight) { score++; b.classList.add('good'); }
+            else {
+              b.classList.add('bad');
+              Array.from(optsWrap.children).forEach((el, k) => { if (ordered[k].isRight) el.classList.add('good'); });
+            }
+            Array.from(optsWrap.children).forEach(el => { el.disabled = true; });
+            expBox.style.display = 'block';
+            updateScore();
+          };
+        } else {
+          b.disabled = true;
+        }
+        optsWrap.append(b);
+      });
+      card.append(optsWrap);
+
+      if (mode === 'study') {
+        const det = document.createElement('details');
+        det.className = 'study-sol';
+        const sum = document.createElement('summary');
+        sum.textContent = '👀 اعرض الحل · جرّب تحلّه الأول';
+        const ansLine = document.createElement('div');
+        ansLine.className = 'exp';
+        ansLine.textContent = `الإجابة الصحيحة: ${q.opts[q.ans]} — ${q.exp}`;
+        det.append(sum, ansLine);
+        card.append(det);
+      } else {
+        card.append(expBox);
+      }
+      container.append(card);
+    });
+
+    if (allowPrint) {
+      const pKey = document.createElement('div');
+      pKey.className = 'print-only';
+      pKey.style.marginTop = '18px';
+      pKey.innerHTML = `<hr><h3>نموذج الإجابة</h3><ol>${questions.map(q => `<li><b>${q.opts[q.ans]}</b> — ${q.exp}</li>`).join('')}</ol>`;
+      container.append(pKey);
+    }
+  }
+
+  // Tab 1: Weekly Assessments (A / B / C)
+  let wIdx = 0, wForm = 'A', wMode = 'quiz';
+  function renderWeekly() {
+    VIEW.replaceChildren();
+    const box = document.createElement('div');
+    box.className = 'box';
+    const ctrl = document.createElement('div');
+    ctrl.className = 'controls no-print';
+
+    const sel = document.createElement('select');
+    DATA.weekly.forEach((w, i) => {
+      const opt = document.createElement('option');
+      opt.value = i;
+      opt.textContent = `الأسبوع ${w.week}: ${w.topic}`;
+      if (i === wIdx) opt.selected = true;
+      sel.append(opt);
+    });
+    sel.onchange = () => { wIdx = Number(sel.value); renderWeekly(); };
+    ctrl.append(sel);
+
+    ['A', 'B', 'C'].forEach(f => {
+      const b = document.createElement('button');
+      b.className = 'btn ghost' + (wForm === f ? ' active' : '');
+      b.textContent = f === 'A' ? 'المجموعة أ' : (f === 'B' ? 'المجموعة ب' : 'المجموعة ج');
+      b.onclick = () => { wForm = f; renderWeekly(); };
+      ctrl.append(b);
+    });
+
+    const mQuiz = document.createElement('button');
+    mQuiz.className = 'btn ' + (wMode === 'quiz' ? 'sky' : 'ghost');
+    mQuiz.textContent = 'وضع الاختبار التفاعلي';
+    mQuiz.onclick = () => { wMode = 'quiz'; renderWeekly(); };
+
+    const mStudy = document.createElement('button');
+    mStudy.className = 'btn ' + (wMode === 'study' ? 'gold' : 'ghost');
+    mStudy.textContent = 'وضع المذاكرة (اعرض الحل)';
+    mStudy.onclick = () => { wMode = 'study'; renderWeekly(); };
+
+    const pr = document.createElement('button');
+    pr.className = 'btn mint';
+    pr.textContent = '🖨️ طباعة / PDF بنموذج الإجابة';
+    pr.onclick = () => window.print();
+
+    ctrl.append(mQuiz, mStudy, pr);
+    box.append(ctrl);
+
+    const wk = DATA.weekly[wIdx];
+    const formLbl = wForm === 'A' ? 'المجموعة (أ)' : (wForm === 'B' ? 'المجموعة (ب)' : 'المجموعة (ج)');
+    renderQuizSet(box, `التقييم الأسبوعي ${wk.week} — ${wk.topic} (${formLbl})`, wk.forms[wForm], { mode: wMode });
+    VIEW.append(box);
+  }
+
+  // Tab 2: True / False Speed Game
+  let tfUnit = 0, tfList = [], tfPos = 0, tfScore = 0, tfStreak = 0;
+  function startTF(unit) {
+    tfUnit = unit;
+    tfList = DATA.trueFalse.filter(x => unit === 0 || x.unit === unit).slice();
+    for (let i = tfList.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = tfList[i]; tfList[i] = tfList[j]; tfList[j] = tmp;
+    }
+    tfPos = 0; tfScore = 0; tfStreak = 0;
+    renderTF();
+  }
+  function renderTF() {
+    if (!tfList.length) { startTF(0); return; }
+    VIEW.replaceChildren();
+    const box = document.createElement('div');
+    box.className = 'box';
+    const ctrl = document.createElement('div');
+    ctrl.className = 'controls';
+    [{ u: 0, lbl: 'كل الأسئلة (12)' }, { u: 1, lbl: 'وحدة السلامة' }].forEach(it => {
+      const b = document.createElement('button');
+      b.className = 'btn ghost' + (tfUnit === it.u ? ' active' : '');
+      b.textContent = it.lbl;
+      b.onclick = () => startTF(it.u);
+      ctrl.append(b);
+    });
+    box.append(ctrl);
+
+    const arena = document.createElement('div');
+    arena.className = 'tf-arena';
+    if (tfPos >= tfList.length) {
+      arena.innerHTML = `<h2>🎉 انتهت الجولة!</h2><p style="font-size:22px;font-weight:800;color:var(--mint);">نتيجتك: ${tfScore} من ${tfList.length}</p>`;
+      const retry = document.createElement('button');
+      retry.className = 'btn sky';
+      retry.textContent = '🔄 العب مرة أخرى';
+      retry.onclick = () => startTF(tfUnit);
+      arena.append(retry);
+      box.append(arena);
+      VIEW.append(box);
+      return;
+    }
+
+    const item = tfList[tfPos];
+    arena.innerHTML = `<div style="color:var(--dim);font-weight:700;">سؤال ${tfPos + 1} من ${tfList.length} · النقاط: ${tfScore} · السلسلة 🔥 ${tfStreak}</div><div class="tf-stmt">${item.s}</div>`;
+    const btns = document.createElement('div');
+    btns.className = 'tf-btns';
+    const fb = document.createElement('div');
+    fb.style.marginTop = '18px';
+    const nextBtn = document.createElement('button');
+    nextBtn.className = 'btn gold';
+    nextBtn.style.marginTop = '12px';
+    nextBtn.style.display = 'none';
+    nextBtn.textContent = 'السؤال التالي ←';
+    nextBtn.onclick = () => { tfPos++; renderTF(); };
+
+    let locked = false;
+    [[true, '✓ صح', 'mint'], [false, '✗ خطأ', 'ghost']].forEach(([val, lbl, cls]) => {
+      const b = document.createElement('button');
+      b.className = 'btn ' + cls;
+      if (!val) b.style.borderColor = 'var(--bad)';
+      b.textContent = lbl;
+      b.onclick = () => {
+        if (locked) return;
+        locked = true;
+        const ok = val === item.ok;
+        if (ok) { tfScore++; tfStreak++; fb.innerHTML = `<div class="exp" style="border-color:var(--mint);">🎉 إجابة صحيحة! ${item.exp}</div>`; }
+        else { tfStreak = 0; fb.innerHTML = `<div class="exp" style="border-color:var(--bad);color:#fecdd3;">الإجابة الصحيحة: ${item.ok ? 'صح' : 'خطأ'} — ${item.exp}</div>`; }
+        nextBtn.style.display = 'inline-block';
+      };
+      btns.append(b);
+    });
+    arena.append(btns, fb, nextBtn);
+    box.append(arena);
+    VIEW.append(box);
+  }
+
+  // Tab 3: Monthly Exams
+  let mKey = 'month1';
+  function renderMonthly() {
+    VIEW.replaceChildren();
+    const box = document.createElement('div');
+    box.className = 'box';
+    const ctrl = document.createElement('div');
+    ctrl.className = 'controls no-print';
+    [['month1', 'اختبار الشهر الأول'], ['month2', 'اختبار الشهر الثاني']].forEach(([k, lbl]) => {
+      const b = document.createElement('button');
+      b.className = 'btn ghost' + (mKey === k ? ' active' : '');
+      b.textContent = lbl;
+      b.onclick = () => { mKey = k; renderMonthly(); };
+      ctrl.append(b);
+    });
+    const pr = document.createElement('button');
+    pr.className = 'btn mint';
+    pr.textContent = '🖨️ طباعة / PDF';
+    pr.onclick = () => window.print();
+    ctrl.append(pr);
+    box.append(ctrl);
+    const ex = DATA.exams[mKey];
+    renderQuizSet(box, ex.title, ex.questions, { mode: 'quiz', timerMin: ex.minutes });
+    VIEW.append(box);
+  }
+
+  // Tab 4: Final Exam & Blueprint
+  function renderFinal() {
+    VIEW.replaceChildren();
+    const bpBox = document.createElement('div');
+    bpBox.className = 'box';
+    bpBox.innerHTML = `<h3 style="margin:0 0 8px;color:var(--gold);">📐 مواصفات الورقة الامتحانية الاسترشادية</h3><table class="bp"><thead><tr><th>القسم</th><th>الوصف</th><th>عدد المفردات</th><th>الدرجة</th></tr></thead><tbody>${DATA.blueprint.map(r => `<tr><td><b>${r.q}</b></td><td>${r.type}</td><td>${r.items}</td><td>${r.marks}</td></tr>`).join('')}</tbody></table>`;
+    VIEW.append(bpBox);
+
+    const exBox = document.createElement('div');
+    exBox.className = 'box';
+    const ctrl = document.createElement('div');
+    ctrl.className = 'controls no-print';
+    const pr = document.createElement('button');
+    pr.className = 'btn mint';
+    pr.textContent = '🖨️ طباعة الامتحان النهائي ونموذج الإجابة';
+    pr.onclick = () => window.print();
+    ctrl.append(pr);
+    exBox.append(ctrl);
+    const ex = DATA.exams.final;
+    renderQuizSet(exBox, ex.title, ex.questions, { mode: 'quiz', timerMin: ex.minutes });
+    VIEW.append(exBox);
+  }
+
+  // Tab 5: Study Plan Generator
+  let planDays = 10;
+  function readPlanDone() { try { return JSON.parse(localStorage.getItem(PLAN_KEY) || '{}') || {}; } catch { return {}; } }
+  function savePlanDone(o) { try { localStorage.setItem(PLAN_KEY, JSON.stringify(o)); } catch {} }
+  function renderPlan() {
+    VIEW.replaceChildren();
+    const box = document.createElement('div');
+    box.className = 'box';
+    const done = readPlanDone();
+    const doneCount = DATA.lessons.filter(l => done[l.ch]).length;
+    box.innerHTML = `<h3 style="margin:0 0 6px;color:var(--sky);">📅 خطة التدريب الذكية حتى ليلة الامتحان</h3><p style="margin:0 0 12px;color:var(--dim);">أنجزت <b>${doneCount} من ${DATA.lessons.length}</b> درساً (${Math.round((doneCount / DATA.lessons.length) * 100)}%)</p>`;
+
+    const ctrl = document.createElement('div');
+    ctrl.className = 'controls no-print';
+    const lbl = document.createElement('label');
+    lbl.textContent = 'عدد أيام المذاكرة المتاحة: ';
+    const inp = document.createElement('input');
+    inp.type = 'number'; inp.min = 3; inp.max = 30; inp.value = planDays;
+    const gen = document.createElement('button');
+    gen.className = 'btn sky';
+    gen.textContent = 'توليد الخطة';
+    gen.onclick = () => { planDays = Math.max(3, Math.min(30, Number(inp.value) || 10)); renderPlan(); };
+    const pr = document.createElement('button');
+    pr.className = 'btn mint';
+    pr.textContent = '🖨️ طباعة الخطة';
+    pr.onclick = () => window.print();
+    ctrl.append(lbl, inp, gen, pr);
+    box.append(ctrl);
+
+    const studyDays = Math.max(1, planDays - 2);
+    const grid = document.createElement('div');
+    grid.className = 'plan-grid';
+    const perDay = Math.ceil(DATA.lessons.length / studyDays);
+
+    for (let d = 0; d < studyDays; d++) {
+      const slice = DATA.lessons.slice(d * perDay, (d + 1) * perDay);
+      if (!slice.length) continue;
+      const dc = document.createElement('div');
+      dc.className = 'day-card';
+      dc.innerHTML = `<h4>اليوم ${d + 1}</h4>`;
+      slice.forEach(ls => {
+        const row = document.createElement('label');
+        row.className = 'day-item';
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = !!done[ls.ch];
+        cb.onchange = () => {
+          const cur = readPlanDone();
+          cur[ls.ch] = cb.checked;
+          savePlanDone(cur);
+          renderPlan();
+        };
+        const a = document.createElement('a');
+        a.href = `../${ls.ch}/`;
+        a.style.color = cb.checked ? 'var(--mint)' : 'var(--ink)';
+        a.style.textDecoration = cb.checked ? 'line-through' : 'none';
+        a.textContent = `${ls.n}. ${ls.title}`;
+        row.append(cb, a);
+        dc.append(row);
+      });
+      grid.append(dc);
+    }
+
+    const rev1 = document.createElement('div');
+    rev1.className = 'day-card';
+    rev1.innerHTML = `<h4>اليوم ${planDays - 1} — مراجعة</h4><p style="margin:0;font-size:14px;color:var(--dim);">حل التقييمات الأسبوعية (المجموعات أ/ب/ج) + لعبة صح وخطأ (12 سؤالاً).</p>`;
+    const rev2 = document.createElement('div');
+    rev2.className = 'day-card';
+    rev2.innerHTML = `<h4>اليوم ${planDays} — ليلة الامتحان</h4><p style="margin:0;font-size:14px;color:var(--dim);">تصفّح استيكرات ليلة الامتحان + حل الامتحان النهائي الشامل.</p>`;
+    grid.append(rev1, rev2);
+
+    box.append(grid);
+    VIEW.append(box);
+  }
+
+  function switchTab(t) {
+    activeTab = t;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
+    if (t === 'weekly') renderWeekly();
+    else if (t === 'tf') renderTF();
+    else if (t === 'monthly') renderMonthly();
+    else if (t === 'final') renderFinal();
+    else if (t === 'plan') renderPlan();
+  }
+
+  document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+  switchTab('weekly');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "slug": "textile-safety-demo",
+  "title": "مادة تجريبية: النسيج — السلامة المهنية وحماية العامل أثناء تشغيل ماكينات الغزل والنسيج",
+  "shortTitle": "مادة تجريبية: النسيج",
+  "language": "ar",
+  "direction": "rtl",
+  "tier": "demo-vocational",
+  "theme": {
+    "name": "Industrial Steel Navy & Safety Amber",
+    "page": "#0b1118",
+    "board": "#121c27",
+    "panel": "#192635",
+    "edge": "#2e445c",
+    "chalk": "#f4f7fb",
+    "dim": "#b4c5d6",
+    "faint": "#6f869c",
+    "task": "#f59e0b",
+    "quiz": "#38bdf8",
+    "good": "#34d399",
+    "bad": "#f87171"
+  },
+  "voices": {
+    "ar": { "name": "سلمى", "voice": "ar-EG-SalmaNeural", "rate": "-4%" },
+    "ar-m": { "name": "حامد", "voice": "ar-SA-HamedNeural", "rate": "-4%" }
+  },
+  "units": [
+    {
+      "number": 1,
+      "title": "الوحدة التجريبية: السلامة المهنية في مصانع الغزل والنسيج",
+      "chapters": ["ch01"]
+    }
+  ]
+}

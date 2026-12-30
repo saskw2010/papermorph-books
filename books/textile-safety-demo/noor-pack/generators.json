@@ -1,0 +1,47 @@
+{
+  "bookSlug": "textile-safety-demo",
+  "generators": [
+    {
+      "generatorId": "gen-tex-noise-excess",
+      "skillId": "TEX-U1-S01",
+      "difficulty": "L2",
+      "templateAr": "بلغ قياس الضوضاء داخل صالة الغزل {db} ديسيبل، والحد الآمن للعمل دون واقٍ هو {limit} ديسيبل. بمقدار كم ديسيبل تجاوزت الصالة الحد الآمن؟",
+      "variables": {
+        "db": [
+          88,
+          90,
+          92,
+          95,
+          98
+        ],
+        "limit": [
+          85
+        ]
+      },
+      "formula": "db - limit",
+      "unit": "dB",
+      "stepsAr": "نطرح الحد الآمن من القياس الفعلي: {db} − {limit}."
+    },
+    {
+      "generatorId": "gen-tex-loto-locks",
+      "skillId": "TEX-U1-S02",
+      "difficulty": "L1",
+      "templateAr": "يقوم {techs} فنيين بصيانة ماكينة نول، ولكل فني {locks} قفل شخصي مع بطاقة تحذير. كم إجمالي أقفال LOTO المثبّتة على لوحة العزل؟",
+      "variables": {
+        "techs": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "locks": [
+          1,
+          2
+        ]
+      },
+      "formula": "techs * locks",
+      "unit": "قفل",
+      "stepsAr": "نضرب عدد الفنيين × عدد الأقفال لكل فني: {techs} × {locks}."
+    }
+  ]
+}

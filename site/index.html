@@ -62,6 +62,10 @@
   .book-card.ar:hover { border-color: #fb7185; }
   .book-card.ar .icon-box { background: rgba(251, 113, 133, .15); border: 1.5px solid rgba(251, 113, 133, .45); }
   .btn.primary-ar { background: #fb7185; color: #190910; }
+  .book-card.tex { border-color: rgba(245, 158, 11, .42); background: linear-gradient(160deg, #121c27 0%, #192635 100%); }
+  .book-card.tex:hover { border-color: #f59e0b; }
+  .book-card.tex .icon-box { background: rgba(245, 158, 11, .16); border: 1.5px solid rgba(245, 158, 11, .55); }
+  .btn.primary-tex { background: #f59e0b; color: #0b1118; }
   .badge-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
   .tag {
     display: inline-block; padding: 4px 12px; border-radius: 999px;
@@ -110,7 +114,7 @@
 <body>
   <div class="wrap">
     <header class="hero">
-      <div class="pill">Papermorph Books · v2.5 · 6 Books</div>
+      <div class="pill">Papermorph Books · v2.6 · 6 Books + 1 Demo</div>
       <h1>بوابة الكتب التفاعلية<br>الصف الثاني الإعدادي — الترم الأول</h1>
       <p>دروس متحركة ومسموعة بصوتَين (سلمى وحامد)، مختبرات تفاعلية، ملخصات قابلة للطباعة، واختبارات ذكية بخلط عشوائي للاختيارات.</p>
     </header>
@@ -261,6 +265,31 @@
           <a class="btn ghost" href="./arabic-prep2-t1/mindmaps/">🧠 خرائط ذهنية</a>
           <a class="btn ghost" href="./arabic-prep2-t1/assessments/">📋 التقييمات</a>
           <a class="btn ghost" href="./arabic-prep2-t1/stickers/">✨ الاستيكرات</a>
+        </div>
+      </article>
+
+      <article class="book-card tex">
+        <div>
+          <div class="icon-box" aria-hidden="true">🧵</div>
+          <div class="badge-row">
+            <span class="tag pilot">🧪 مادة تجريبية · درس تفاعلي</span>
+            <span class="tag ready">🦺 سلامة مهنية</span>
+            <span class="tag feat">✨ 16 استيكر</span>
+            <span class="tag feat">🧠 خريطة ذهنية</span>
+          </div>
+          <h2>مادة تجريبية: النسيج</h2>
+          <p>وحدة تدريبية تفاعلية لحماية العامل أثناء تشغيل ماكينات الغزل والنسيج في مصانع العزل والنسيج: درافيل وتروس متحركة، نقاط الانحشار، الحواجز الواقية، إجراء ⁦LOTO⁩، وزر ⁦E-Stop⁩.</p>
+          <ul class="meta-list">
+            <li>• صوتان: سلمى وحامد + مختبر محاكاة تفاعلي لأرض المصنع</li>
+            <li>• 3 مجموعات تدريبية (أ/ب/ج) + 12 صح/خطأ + اختبار شهادة السلامة</li>
+            <li>• 16 بطاقة استيكر (تشمل 3 فخاخ قاتلة) + خريطة ذهنية للطباعة</li>
+          </ul>
+        </div>
+        <div class="actions">
+          <a class="btn primary-tex" href="./textile-safety-demo/">افتح مادة النسيج ←</a>
+          <a class="btn ghost" href="./textile-safety-demo/mindmaps/">🧠 خريطة ذهنية</a>
+          <a class="btn ghost" href="./textile-safety-demo/assessments/">📋 التقييمات</a>
+          <a class="btn ghost" href="./textile-safety-demo/stickers/">✨ الاستيكرات</a>
         </div>
       </article>
     </main>

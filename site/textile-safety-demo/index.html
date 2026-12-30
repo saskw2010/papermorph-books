@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-book-slug="textile-safety-demo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مادة تجريبية: النسيج — السلامة المهنية وحماية العامل</title>
+<meta name="description" content="وحدة تدريبية تفاعلية متحركة ومسموعة لتدريب العاملين في مصانع العزل والنسيج على حماية أنفسهم أثناء تشغيل ماكينات الغزل والنسيج.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1118'/%3E%3Ccircle cx='24' cy='32' r='11' fill='none' stroke='%2338bdf8' stroke-width='4' stroke-dasharray='6 3'/%3E%3Ccircle cx='40' cy='32' r='11' fill='none' stroke='%2334d399' stroke-width='4' stroke-dasharray='6 3'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23f59e0b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="lib/units.css">
+<link rel="stylesheet" href="lib/contents.css">
+<link rel="stylesheet" href="lib/student-card.css">
+<script src="lib/units.js"></script>
+<script src="lib/contents.js"></script>
+<script src="lib/voice-picker.js"></script>
+<script src="lib/student-card.js"></script>
+<script src="unit-art.js"></script>
+<link rel="expect" href="#ch01" blocking="render">
+<style>
+:root {
+  --page: #0b1118;
+  --board: #121c27;
+  --panel: #192635;
+  --edge: #2e445c;
+  --chalk: #f4f7fb;
+  --dim: #b4c5d6;
+  --faint: #6f869c;
+  --task: #f59e0b;
+  --quiz: #38bdf8;
+  --good: #34d399;
+  --top-bg: rgba(18, 28, 39, .94);
+  --top-line: #2e445c;
+  --lift: rgba(0, 0, 0, .5);
+  color-scheme: dark;
+}
+html, body {
+  font-family: "Segoe UI", "Tahoma", "Cairo", "Noto Sans Arabic", system-ui, sans-serif;
+}
+h1, .kicker, .lede, .btn, .chalk span, .top strong, .prog, .meta {
+  letter-spacing: 0 !important;
+  font-family: "Segoe UI", "Tahoma", "Cairo", "Noto Sans Arabic", system-ui, sans-serif;
+}
+#cover h1 { line-height: 1.24; margin-bottom: 18px; }
+#cover .kicker { margin-top: 8px; color: #fde68a; }
+.demo-pill {
+  display: inline-block; padding: 5px 14px; border-radius: 999px;
+  background: rgba(245, 158, 11, .16); border: 1.5px solid #f59e0b;
+  color: #fde68a; font-size: 13.5px; font-weight: 800; margin-bottom: 12px;
+}
+.voice-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 18px; border-radius: 999px;
+  background: #192635; border: 1.5px solid #3c5875; color: var(--chalk);
+  font: 600 17px/1.3 "Segoe UI", "Tahoma", "Cairo", system-ui, sans-serif;
+  letter-spacing: 0 !important; cursor: pointer; white-space: nowrap;
+  transition: background-color .2s, border-color .2s, transform .15s;
+}
+.voice-btn:hover { background: #213245; border-color: var(--task); transform: translateY(-1px); }
+.voice-btn[data-voice="ar-m"] { border-color: var(--good); }
+.top-voice { margin-inline-start: 14px; font-size: 15px; padding: 6px 14px; }
+.top-shelf, .top-comp, .top-stick, .top-map {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 12px; border-radius: 999px;
+  font: 700 14px/1.3 "Segoe UI", "Tahoma", "Cairo", system-ui, sans-serif;
+  text-decoration: none; white-space: nowrap; margin-inline-start: 6px;
+}
+.top-shelf { background: rgba(56, 189, 248, .14); border: 1.5px solid var(--quiz); color: #bae6fd; }
+.top-comp { background: rgba(245, 158, 11, .14); border: 1.5px solid var(--task); color: #fde68a; }
+.top-stick { background: rgba(52, 211, 153, .14); border: 1.5px solid var(--good); color: #a7f3d0; }
+.top-map { background: rgba(248, 113, 113, .14); border: 1.5px solid #f87171; color: #fecaca; }
+.companion-strip {
+  max-width: 960px; margin: 28px auto 48px; padding: 20px 22px;
+  background: var(--panel); border: 1.5px solid var(--edge); border-radius: 18px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px;
+}
+.comp-card {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+  background: rgba(11, 17, 24, .72); border: 1.5px solid var(--edge); border-radius: 14px;
+  padding: 16px 18px; text-decoration: none; color: var(--chalk);
+  transition: transform .18s, border-color .18s;
+}
+.comp-card:hover { transform: translateY(-2px); border-color: var(--good); }
+.comp-card.assess:hover { border-color: var(--task); }
+.comp-card.map:hover { border-color: var(--quiz); }
+.comp-card b { font-size: 18px; display: block; }
+.comp-card p { margin: 0; color: var(--dim); font-size: 14px; line-height: 1.65; }
+.comp-card .comp-cta { font-weight: 800; font-size: 14px; color: var(--good); }
+.comp-card.assess .comp-cta { color: #fde68a; }
+.comp-card.map .comp-cta { color: #7dd3fc; }
+@media (max-width: 600px) {
+  #cover { padding: 36px 18px 48px; }
+  #cover h1 { font-size: clamp(28px, 8.5vw, 42px); margin-bottom: 14px; }
+  #cover .acts { flex-direction: column; width: 100%; max-width: 320px; gap: 10px; }
+  #cover .acts .btn, #cover .acts .voice-btn, #cover .acts .sc-btn { width: 100%; justify-content: center; font-size: 16px; padding: 11px 18px; }
+  #contents header.top { padding: 10px 14px; gap: 8px 10px; flex-wrap: wrap; }
+  #contents .home { flex: 1 1 auto; min-width: 0; }
+  #contents .home strong { font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .top-voice, .top-shelf, .top-comp, .top-stick, .top-map { margin-inline-start: 0; font-size: 13px; padding: 5px 10px; }
+  #contents .prog { width: 100%; font-size: 13.5px; margin-inline-start: 0; }
+  .unit { padding: 20px 12px 0; }
+  .unit::before { inset: 0 12px auto; }
+  .unit h2 { font-size: 22px; padding-top: 96px; }
+  .companion-strip { margin: 20px 12px 36px; padding: 14px; }
+}
+</style>
+</head>
+<body>
+<section id="cover">
+  <div class="chalk" aria-hidden="true">
+    <span style="left:7%;top:13%;--d:1.6">LOTO · عزل الطاقة</span>
+    <span style="right:8%;top:17%;--d:1.9">نقاط الانحشار</span>
+    <span style="left:5%;bottom:20%;--d:2.2">E-Stop · إيقاف طارئ</span>
+    <span style="right:6%;bottom:15%;--d:2.5">PPE · وقاية شخصية</span>
+  </div>
+  <svg class="mascot draw" id="guide" width="210" height="147" aria-hidden="true"></svg>
+  <span class="demo-pill">🧪 مادة تجريبية · تدريب صناعي تفاعلي</span>
+  <h1>النسيج — السلامة المهنية<br>حماية العامل أثناء تشغيل الماكينات</h1>
+  <p class="kicker">نموذج تدريبي متحرك ومسموع لمصانع العزل والغزل والنسيج</p>
+  <p class="lede">شرح عملي بالصوتين (سلمى وحامد) لمعدات الوقاية الشخصية، نقاط الانحشار والسحب، الحواجز الواقية، إجراء العزل والقفل (LOTO)، التعامل مع حرائق الوبر والكهرباء، ومختبر محاكاة تفاعلي لأرض المصنع.</p>
+  <div class="acts">
+    <a class="btn go" href="#contents" data-t="open">افتح الوحدة التجريبية<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5 11.5 8 6 13.5 4.6 12.1 8.7 8 4.6 3.9z"/></svg></a>
+    <a class="btn quiet" href="mindmaps/">🧠 الخريطة الذهنية</a>
+    <a class="btn quiet" href="assessments/">📋 التقييمات والاختبار</a>
+    <a class="btn quiet" href="stickers/">✨ استيكرات السلامة</a>
+    <a class="btn quiet" href="../">🏠 الصفحة الرئيسية</a>
+    <a class="btn quiet" id="resume" hidden></a>
+  </div>
+  <p class="meta" id="meta"></p>
+</section>
+
+<main id="contents">
+  <header class="top">
+    <a class="home" href="#book" aria-label="العودة إلى الغلاف" data-t-label="toCover"><svg class="mascot" id="guideSmall" width="52" height="36" aria-hidden="true"></svg><strong>مادة تجريبية: النسيج</strong></a>
+    <a class="top-map" href="mindmaps/">🧠 خريطة ذهنية</a>
+    <a class="top-comp" href="assessments/">📋 التقييمات</a>
+    <a class="top-stick" href="stickers/">✨ الاستيكرات</a>
+    <a class="top-shelf" href="../">🏠 الصفحة الرئيسية</a>
+    <span class="prog" id="prog"></span>
+  </header>
+  <div id="units"></div>
+  <section class="companion-strip" aria-label="أدوات المراجعة والتدريب المرافقة">
+    <a class="comp-card map" href="mindmaps/">
+      <div>
+        <b>🧠 الخريطة الذهنية التفاعلية للسلامة</b>
+        <p>ملخص بصري مترابط لقواعد الحماية: معدات الوقاية، نقاط الانحشار، الحواجز الواقية، إجراء LOTO، وإطفاء حرائق الوبر مع وضع التسميع والطباعة.</p>
+      </div>
+      <span class="comp-cta">افتح الخريطة الذهنية ←</span>
+    </a>
+    <a class="comp-card assess" href="assessments/">
+      <div>
+        <b>📋 مركز التقييمات واختبار شهادة السلامة (أ / ب / ج)</b>
+        <p>3 مجموعات تدريبية متوازية، 12 سؤال صح وخطأ، اختبار شهادة السلامة المهنية، وخطة تدريب عملية قابلة للطباعة PDF بنموذج الإجابة.</p>
+      </div>
+      <span class="comp-cta">افتح مركز التقييمات ←</span>
+    </a>
+    <a class="comp-card stick" href="stickers/">
+      <div>
+        <b>✨ استيكرات السلامة (16 بطاقة + 3 فخاخ قاتلة)</b>
+        <p>بطاقات تذكير سريعة بأسلوب الريلز أو جدار للطباعة والتعليق في صالة الإنتاج: أبرز التنبيهات والأخطاء القاتلة أثناء تشغيل ماكينات النسيج.</p>
+      </div>
+      <span class="comp-cta">افتح الاستيكرات ←</span>
+    </a>
+  </section>
+  <p class="refs-more" id="refsMore" hidden><a href="#references"><b data-t="references">المراجع</b><span id="refsCount"></span><i data-t="viewAll">عرض الكل ←</i></a></p>
+</main>
+
+<main id="refpage" aria-labelledby="refsTitle">
+  <header class="top">
+    <a class="back" href="#contents" data-t="backToContents">← الفهرس</a>
+    <span class="rp-book" id="rpBook"></span>
+  </header>
+  <section class="refs" id="references">
+    <h1 id="refsTitle" tabindex="-1" data-t="references">المراجع</h1>
+    <p class="lead" data-t="refsLead">مبادئ عامة للسلامة والصحة المهنية في مصانع الغزل والنسيج والعزل.</p>
+    <ol id="refList"></ol>
+  </section>
+</main>
+
+<script>
+Contents.book({
+  start: { unit: 1, chapter: 1 },
+  units: [
+    ['الوحدة التجريبية: السلامة المهنية في مصانع الغزل والنسيج', [
+      ['السلامة المهنية وحماية العامل أثناء تشغيل ماكينات الغزل والنسيج', 9],
+    ]],
+  ],
+  references: [
+    ['معايير السلامة والصحة المهنية الدولية لتشغيل ماكينات الغزل والنسيج وحماية الأجزاء الدوّارة وإجراءات عزل الطاقة (LOTO) ومعدات الوقاية الشخصية (PPE).'],
+  ],
+});
+</script>
+</body>
+</html>
