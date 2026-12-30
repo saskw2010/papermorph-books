@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-book-slug="arabic-prep2-t1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدرس 9: إنسانٌ أم ظلُّ إنسان؟ (د. هانم أحمد)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23140b10'/%3E%3Cpath d='M18 46L34 18l12 28' fill='none' stroke='%23f59e0b' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='33' cy='38' r='4' fill='%23fb7185'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/voice-picker.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/study-kit.js"></script>
+<script src="../lib/student-card.js"></script>
+<script src="../lib/noor-bridge.js"></script>
+<script src="audio/ar/timings.js"></script>
+<script>window.TIMINGS_AR = window.TIMINGS;</script>
+<script src="audio/ar-m/timings.js"></script>
+<script>window.TIMINGS_ARM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'ar-m') ? window.TIMINGS_ARM : window.TIMINGS_AR;</script>
+<script>
+'use strict';
+const CHAPTER = { number: 9, title: "إنسانٌ أم ظلُّ إنسان؟ (د. هانم أحمد)", minutes: 9, language: 'ar', next: '../ch10/' };
+const IC = { main: "#fb7185", acc: '#f59e0b', sec: '#34d399', sky: '#fb7185', bad: '#f87171' };
+
+const is_t = (p, str, x, y, t0, { size = 28, fill = COL.chalk, anchor = 'middle', weight = 700, dur = 0.42 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
+  if (t0 !== null) show(e, t0, dur);
+  return e;
+};
+const is_card = (p, x, y, w, h, colr, t0, { fill = '#26141d', rx = 20, sw = 2.6 } = {}) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx, fill, stroke: colr, 'stroke-width': sw }, g);
+  if (t0 !== null) show(g, t0, 0.42);
+  return g;
+};
+const is_pill = (p, label, x, y, w, colr, t0, size = 19) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -19, width: w, height: 38, rx: 19, fill: colr, 'fill-opacity': 0.18, stroke: colr, 'stroke-width': 2 }, g);
+  T(g, label, { x: 0, y: 7, size, fill: colr, weight: 800, anchor: 'middle' });
+  if (t0 !== null) show(g, t0, 0.38);
+  return g;
+};
+const is_wrap = (s, n) => {
+  const w = String(s || '').split(' ');
+  const out = []; let cur = '';
+  for (const x of w) {
+    if ((cur + ' ' + x).trim().length <= n) cur = (cur + ' ' + x).trim();
+    else { if (cur) out.push(cur); cur = x; }
+  }
+  if (cur) out.push(cur);
+  return out;
+};
+const is_box = (p, x, y, w, h, tag, head, body, colr, t0) => {
+  const g = is_card(p, x, y, w, h, colr, t0);
+  const tw = Math.min(260, Math.max(120, tag.length * 12 + 34));
+  mk('rect', { x: w / 2 - 20 - tw, y: -h / 2 + 16, width: tw, height: 30, rx: 15, fill: colr, 'fill-opacity': 0.2, stroke: colr, 'stroke-width': 1.6 }, g);
+  T(g, tag, { x: w / 2 - 20 - tw / 2, y: -h / 2 + 37, size: 16, fill: colr, weight: 800, anchor: 'middle' });
+  T(g, head, { x: w / 2 - 24, y: -h / 2 + 80, size: 24, fill: COL.chalk, weight: 800, anchor: 'end' });
+  const lines = is_wrap(body, Math.floor((w - 52) / 11));
+  lines.slice(0, 2).forEach((ln, i) => T(g, ln, { x: w / 2 - 24, y: -h / 2 + 116 + i * 28, size: 19, fill: COL.dim, weight: 600, anchor: 'end' }));
+  return g;
+};
+
+BOOK_STUDY.configure({
+  slug: 'arabic-prep2-t1',
+  labTag: "🧪 مختبر المبادئ vs رد الفعل",
+  tabLabels: { terms: 'المفردات والمعاني', laws: 'القواعد والضوابط', comparisons: 'المقارنات', why: 'سؤال وجواب / جماليات' },
+});
+
+BOOK_STUDY.register({
+  title: "ملخص الدرس 9: إنسانٌ أم ظلُّ إنسان؟ (د. هانم أحمد)",
+  subtitle: "الوحدة الثالثة · علمٌ وقيم — الثبات على المبادئ والثقة بالنفس",
+  terms: [["مُثْقَلَة", "مفردات", "محمّلة بالهموم (المضاد: خفيفة ومرتاحة)."], ["ألَمَّ بي", "مفردات", "أصابني ونزل بي."], ["جَفَاء", "مفردات", "غلظة وإعراض في المعاملة (المضاد: مودة ولطف)."], ["متعمّدة", "مفردات", "قاصدة (المضاد: ساهية وغير قاصدة)."], ["ظلّ إنسان", "مفردات", "تابع مقلّد فاقد لشخصيته (الجمع: ظلال وأظلال)."]],
+  laws: [["المشكلة", "تغيّر الصديقة ← مقابلة السيئة بالسيئة", "ردّت الفتاة بالجفاء وإخلاف الوعود فخسرت صديقتها ونفسها."], ["تشخيص الجدة", "الخسارة الكبرى = خسارة المبادئ", "التحول من إنسان مستقل إلى «ظل إنسان تابع»."], ["الحل العملي", "العودة للمبادئ + السؤال والمساعدة", "عاتب صديقتك بلطف، اسألها عن سبب تغيّرها وساعدها."]],
+  comparisons: [{"title": "الإنسان صاحب المبدأ مقابل ظل الإنسان", "headers": ["المعيار", "صاحب المبدأ", "ظل الإنسان"], "rows": [["السلوك", "يتصرف وفق قيمه الثابتة", "يتصرف كرد فعل لأفعال غيره"], ["عند الإساءة", "يحاور ويبحث عن العذر", "يردّ بالجفاء والإساءة"], ["الثقة بالنفس", "يستقل ويقتدي بالخير دون ذوبان", "يذوب في تقليد الآخرين"]]}],
+  whyList: [["ما الخسارة الكبرى كما وضّحتها الجدة؟", "خسارة النفس والمبادئ والتحوّل إلى «ظلّ إنسان» تابع."], ["ما نصيحتا الجدة للفتاة؟", "الرجوع إلى مبادئها النبيلة، والذهاب لصديقتها لمعرفة سبب تغيّرها ومساعدتها."], ["ما الفرق بين الاقتداء بالخير والذوبان في الآخر؟", "الاقتداء يبني شخصيتك، أما الذوبان فيُفقدك ملامحك الخاصة."], ["ما مضاد «جفاء» ومضاد «مُثْقَلَة»؟", "مضاد جفاء: مودة ولطف. مضاد مثقلة: خفيفة ومرتاحة."]],
+});
+
+const LAB_ITEMS = [{"label": "إخلاف وعد", "meta": "صديق أخلف موعده فجأة", "out": "صاحب المبدأ: يسأله باطمئنان عن ظروفه قبل الحكم.", "note": "تجنّب الجفاء المتسرّع."}, {"label": "تقليد أعمى", "meta": "الجميع يفعل شيئاً خاطئاً", "out": "صاحب المبدأ: يتمسك بقيمه ولا يكون نسخة من أحد.", "note": "الشمس تنير بذاتها."}, {"label": "إساءة لفظية", "meta": "شخص غاضب تحدّث بحدة", "out": "صاحب المبدأ: يحافظ على هدوئه ولا ينزل إلى رد الفعل.", "note": "القوة في ضبط النفس."}, {"label": "قدوة صالحة", "meta": "زميل متفوق ومنضبط", "out": "صاحب المبدأ: يقلّده في الخير مع الحفاظ على شخصيته.", "note": "ثقة وتميّز."}];
+const labState = { idx: 0, g: null };
+function renderLab(s) {
+  const g = labState.g;
+  if (!g) return;
+  g.replaceChildren();
+  const it = LAB_ITEMS[s.idx] || LAB_ITEMS[0];
+  const box = is_card(g, 800, 350, 1200, 330, IC.main, null);
+  is_pill(box, it.label, 0, -110, 340, IC.main, null, 20);
+  T(box, it.meta, { x: 0, y: -42, size: 26, fill: IC.acc, anchor: 'middle', weight: 700 });
+  is_wrap(it.out, 50).slice(0, 2).forEach((ln, i) => T(box, ln, { x: 0, y: 24 + i * 42, size: 32, fill: COL.chalk, anchor: 'middle', weight: 800 }));
+  T(box, it.note, { x: 0, y: 120, size: 21, fill: IC.sec, anchor: 'middle', weight: 600 });
+}
+
+const BEATS = [
+  ['intro', "إنسانٌ أم ظلُّ إنسان؟ (د. هانم أحمد)", (m) => {
+    const p = panel(0);
+    is_pill(p, "الوحدة 3 · الدرس 9", 800, 215, 290, IC.main, 0.1, 20);
+    is_wrap("إنسانٌ أم ظلُّ إنسان؟ (د. هانم أحمد)", 28).forEach((ln, i) => is_t(p, ln, 800, 315 + i * 64, 0.2, { size: 46, fill: COL.chalk, weight: 800 }));
+    is_t(p, "قِيم النص وحكمة الجدة", 800, 470, 0.35, { size: 27, fill: IC.acc });
+    is_t(p, "حوار الفتاة وجدتها — لا تكن صدىً لغيرك، تصرّف وفق مبادئك", 800, 538, m('sub'), { size: 23, fill: COL.dim, weight: 600 });
+  }],
+
+  ['hook', 'الفكرة المحورية', (m) => {
+    const p = panel(0);
+    is_t(p, "القوة الحقيقية أن تتصرّف وفق مبادئك لا كرد فعل", 800, 120, 0.1, { size: 35, fill: IC.main, weight: 800 });
+    const g = is_card(p, 800, 360, 1200, 280, IC.main, 0.2);
+    T(g, "ثبات على المبدأ + حوار وتسامح > جفاء ورد فعل", { x: 0, y: -38, size: 29, fill: COL.chalk, anchor: 'middle', weight: 800 });
+    show(T(g, "«الشمس لا تشبه سواها ومع ذلك تنير العالم»", { x: 0, y: 54, size: 31, fill: IC.acc, anchor: 'middle', weight: 800, o: 0 }), m('hit'), 0.5);
+    is_pill(p, 'قراءة · فهم · تطبيق', 800, 595, 340, IC.sec, m('hit') + 0.25, 21);
+  }],
+
+  ['vocab', 'المفردات والمعاني', (m) => {
+    const p = panel(0);
+    is_t(p, 'أهم المفردات والمعاني', 800, 82, 0.1, { size: 36, fill: IC.sky, weight: 800 });
+    const items = [["مُثْقَلَة", "مفردات", "محمّلة بالهموم (المضاد: خفيفة ومرتاحة)."], ["ألَمَّ بي", "مفردات", "أصابني ونزل بي."], ["جَفَاء", "مفردات", "غلظة وإعراض في المعاملة (المضاد: مودة ولطف)."], ["متعمّدة", "مفردات", "قاصدة (المضاد: ساهية وغير قاصدة)."], ["ظلّ إنسان", "مفردات", "تابع مقلّد فاقد لشخصيته (الجمع: ظلال وأظلال)."]];
+    items.forEach((v, i) => {
+      const col = i < 3 ? 1170 : 430;
+      const row = i < 3 ? (215 + i * 165) : (295 + (i - 3) * 165);
+      is_box(p, col, row, 680, 140, v[1], v[0], v[2], IC.main, m('v' + (i + 1)));
+    });
+  }],
+
+  ['grammar', 'القواعد والضوابط', (m) => {
+    const p = panel(0);
+    is_t(p, "قِيم النص وحكمة الجدة", 800, 92, 0.1, { size: 35, fill: IC.acc, weight: 800 });
+    const laws = [["المشكلة", "تغيّر الصديقة ← مقابلة السيئة بالسيئة", "ردّت الفتاة بالجفاء وإخلاف الوعود فخسرت صديقتها ونفسها."], ["تشخيص الجدة", "الخسارة الكبرى = خسارة المبادئ", "التحول من إنسان مستقل إلى «ظل إنسان تابع»."], ["الحل العملي", "العودة للمبادئ + السؤال والمساعدة", "عاتب صديقتك بلطف، اسألها عن سبب تغيّرها وساعدها."]];
+    laws.forEach((lw, i) => {
+      is_box(p, 800, 230 + i * 172, 1200, 148, 'القاعدة ' + (i + 1), lw[0] + ' ← ' + lw[1], lw[2], i === 1 ? IC.sec : IC.acc, m('r' + (i + 1)));
+    });
+  }],
+
+  ['examples', 'أمثلة وتطبيقات', (m) => {
+    const p = panel(0);
+    is_t(p, 'أمثلة وتطبيقات من الكتاب', 800, 92, 0.1, { size: 36, fill: IC.main, weight: 800 });
+    const ex = [["حكمة الجدة", "«إذا أحسنوا أحسنتَ وإذا أساءوا أسأتَ»", "هذا وصف لـ «ظل الإنسان» الذي بلا شخصية مستقلة."], ["الثقة بالنفس", "قلّد غيرك في الخير ولكن لا تذب في شخصيته.", "حتى لا تفقد ملامحك الخاصة ومبادئك."], ["تشبيه الشمس", "«الشمس لا تشبه سواها، ومع ذلك تنير العالم».", "دعوة للتميّز والإبداع وعدم التقليد الأعمى."]];
+    ex.forEach((e, i) => {
+      is_box(p, 800, 232 + i * 172, 1200, 148, e[0], e[1], e[2], [IC.main, IC.sec, IC.acc][i % 3], m('e' + (i + 1)));
+    });
+  }],
+
+  ['check1', 'تحقّق سريع', () => {
+    const p = panel(0);
+    is_t(p, 'تحقّق سريع — اختر الإجابة الصحيحة', 800, 170, 0.1, { size: 36, fill: IC.sky, weight: 800 });
+    const g = is_card(p, 800, 325, 1020, 160, IC.sky, 0.2);
+    const pl = is_wrap("المقصود بتعبير «ظلّ إنسان» في نص د. هانم أحمد هو:", 44);
+    pl.forEach((ln, i) => T(g, ln, { x: 0, y: (pl.length === 1 ? 10 : -14 + i * 42), size: 31, fill: COL.chalk, anchor: 'middle', weight: 800 }));
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'ch09-q1',
+      prompt: ["المقصود بتعبير «ظلّ إنسان» في نص د. هانم أحمد هو:"],
+      build: choice([["شخص يقف في الظل"], ["تابع مقلّد فاقد لمبادئه وشخصيته"], ["شخص يحب الوحدة"], ["رسام يرسم الظلال"]], 1, "أحسنت! ظل الإنسان هو من يكون مجرد رد فعل تابع لتصرفات غيره.", ["ليس معنى حرفياً.", null, "لا علاقة له بالوحدة.", "ليس معنى فنياً."]),
+    }], done, 'تحقّق سريع'),
+  }],
+
+  ['skills', 'مهارات وفوائد', (m) => {
+    const p = panel(0);
+    is_t(p, "مهارات بناء الشخصية المتزنة", 800, 96, 0.1, { size: 36, fill: IC.acc, weight: 800 });
+    const sc = [["لا تكن صدىً", "كل عظيم بدأ بنفسه", "بدأ ذات يوم يصدّق نفسه لا صدى غيره."], ["مبادئ ثابتة", "الاختبار الحقيقي", "تظهر قوتك عندما يخطئ غيرك فتتمسك بأخلاقك."], ["التفهم واللطف", "بدل الجفاء", "قد يمرّ الصديق بظرف صعب يحتاج سؤالاً ودوداً."]];
+    sc.forEach((c, i) => {
+      const g = is_card(p, 1280 - i * 480, 375, 430, 320, [IC.main, IC.sec, IC.acc][i % 3], m('s' + (i + 1)));
+      is_pill(g, c[0], 0, -108, 280, [IC.main, IC.sec, IC.acc][i % 3], null, 17);
+      T(g, c[1], { x: 0, y: -32, size: 25, fill: COL.chalk, anchor: 'middle', weight: 800 });
+      is_wrap(c[2], 24).slice(0, 3).forEach((ln, li) => T(g, ln, { x: 0, y: 28 + li * 30, size: 20, fill: COL.dim, anchor: 'middle', weight: 600 }));
+    });
+  }],
+
+  ['lab', "مختبر المواقف: مبدأ أم رد فعل؟", () => {
+    const p = panel(0);
+    is_t(p, "مختبر المواقف: مبدأ أم رد فعل؟", 800, 86, 0.1, { size: 36, fill: IC.main, weight: 800 });
+    is_t(p, "اختر موقفاً لتشاهد كيف يتصرّف صاحب المبدأ.", 800, 132, 0.2, { size: 22, fill: COL.dim });
+    labState.g = G(p, {});
+    labState.idx = 0;
+    renderLab(labState);
+  }, {
+    ask: BOOK_STUDY.labAsk({
+      title: "مختبر المواقف: مبدأ أم رد فعل؟",
+      prompt: "اختر موقفاً لتشاهد كيف يتصرّف صاحب المبدأ.",
+      initial: { idx: 0 },
+      controls: [
+        { type: 'pills', key: 'idx', label: 'اختر حالة:', options: LAB_ITEMS.map((it, i) => [i, it.label, IC.main]) },
+      ],
+      readout: s => (LAB_ITEMS[s.idx] || LAB_ITEMS[0]).out,
+      onChange: s => { labState.idx = s.idx; renderLab(s); },
+      onLock: () => { labState.g = null; },
+    }),
+  }],
+
+  ['why_apply', 'أسئلة الامتحان', (m) => {
+    const p = panel(0);
+    is_t(p, 'أهم أسئلة الامتحان ومواطن الجمال', 800, 86, 0.1, { size: 36, fill: IC.acc, weight: 800 });
+    const wh = [["ما الخسارة الكبرى كما وضّحتها الجدة؟", "خسارة النفس والمبادئ والتحوّل إلى «ظلّ إنسان» تابع."], ["ما نصيحتا الجدة للفتاة؟", "الرجوع إلى مبادئها النبيلة، والذهاب لصديقتها لمعرفة سبب تغيّرها ومساعدتها."], ["ما الفرق بين الاقتداء بالخير والذوبان في الآخر؟", "الاقتداء يبني شخصيتك، أما الذوبان فيُفقدك ملامحك الخاصة."], ["ما مضاد «جفاء» ومضاد «مُثْقَلَة»؟", "مضاد جفاء: مودة ولطف. مضاد مثقلة: خفيفة ومرتاحة."]];
+    wh.forEach((w, i) => {
+      const col = i % 2 === 0 ? 1170 : 430;
+      const row = i < 2 ? 275 : 495;
+      is_box(p, col, row, 690, 185, 'سؤال ' + (i + 1), w[0].slice(0, 42), w[1], i % 2 === 0 ? IC.sky : IC.acc, m('t' + (i + 1)));
+    });
+  }],
+
+  ['final1', 'اختبار الدرس', () => {
+    const p = panel(0);
+    is_t(p, "اختبار الدرس 9", 800, 180, 0.1, { size: 42, fill: IC.main, weight: 800 });
+    is_t(p, '6 أسئلة متوازنة ومخلوطة عشوائياً', 800, 260, 0.2, { size: 28, fill: COL.dim });
+  }, {
+    ask: done => quiz(BAND, [
+
+      {
+        id: 'ch09-f1',
+        prompt: ["مؤلفة نص «إنسان أم ظلّ إنسان؟» هي:"],
+        build: choice([["د. هانم أحمد"], ["آمنة دهشان"], ["سميرة موسى"], ["عائشة عبد الرحمن"]], 0, "النص للدكتورة هانم أحمد.", [null, "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!"]),
+      },
+      {
+        id: 'ch09-f2',
+        prompt: ["مضاد كلمة «جفاء»:"],
+        build: choice([["غلظة"], ["قسوة"], ["مودة ولطف"], ["إعراض"]], 2, "جفاء تعني غلظة وإعراض، ومضادها مودة ولطف.", ["راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", null, "راجع الدرس وحاول مرة أخرى!"]),
+      },
+      {
+        id: 'ch09-f3',
+        prompt: ["معنى «أَلَمَّ بي» في النص:"],
+        build: choice([["فرح بي"], ["سافر عني"], ["مدحني"], ["أصابني ونزل بي"]], 3, "ألمّ بي تعني أصابني ونزل بي.", ["راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", null]),
+      },
+      {
+        id: 'ch09-f4',
+        prompt: ["نصحت الجدة حفيدتها بـ:"],
+        build: choice([["قطع علاقتها فوراً"], ["العودة لمبادئها وسؤال صديقتها ومساعدتها"], ["مقابلة الإساءة بإساءة أكبر"], ["كتمان الغضب"]], 1, "العودة للقيم النبيلة والتواصل الودود مع الصديقة.", ["راجع الدرس وحاول مرة أخرى!", null, "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!"]),
+      },
+      {
+        id: 'ch09-f5',
+        prompt: ["مفرد كلمة «مبادئ»:"],
+        build: choice([["بداية"], ["مبدئ"], ["مبدأ"], ["بادئ"]], 2, "مفرد مبادئ: مَبْدَأ.", ["راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", null, "راجع الدرس وحاول مرة أخرى!"]),
+      },
+      {
+        id: 'ch09-f6',
+        prompt: ["استشهد النص بـ «الشمس لا تشبه سواها» لبيان قيمة:"],
+        build: choice([["التنافس"], ["السفر"], ["الصمت"], ["الثقة بالنفس والتميّز"]], 3, "الدعوة للاستقلال الإيجابي وعدم الذوبان في التقليد.", ["راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", null]),
+      }
+    ], done, 'اختبار الدرس'),
+  }],
+
+  ['finish', 'نهاية الدرس', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+if (window.VOICE_PICK) window.VOICE_PICK.apply(CHAPTER);
+boot();
+</script>
+</body>
+</html>

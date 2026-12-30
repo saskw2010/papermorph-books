@@ -263,6 +263,17 @@ window.BOOK_STUDY = (() => {
     if (!activeSheet) return;
     const bar = document.getElementById('bar');
     if (!bar || bar.querySelector('.study-btn')) return;
+    if (!bar.querySelector('.bar-home')) {
+      const homeA = document.createElement('a');
+      homeA.className = 'bar-home';
+      homeA.style.cssText = 'display:inline-flex;align-items:center;gap:5px;height:36px;margin-inline:4px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.22);color:var(--chalk,#fff);font:700 15px/1 var(--ui,system-ui,sans-serif);text-decoration:none;white-space:nowrap;';
+      homeA.href = '../../';
+      homeA.style.textDecoration = 'none';
+      homeA.title = 'العودة للصفحة الرئيسية للصف الثاني الإعدادي';
+      homeA.append(document.createTextNode('🏠'));
+      homeA.append(el('span', 'm-hide', ' Portal'));
+      bar.insertBefore(homeA, bar.firstChild);
+    }
     const btn = el('button', 'study-btn bar-study');
     btn.type = 'button';
     btn.dir = 'rtl';

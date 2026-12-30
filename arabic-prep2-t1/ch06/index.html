@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-book-slug="arabic-prep2-t1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدرس 6: من أجل غدٍ + الضمائر البارزة والمستترة + الألف اللينة بالحروف</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23140b10'/%3E%3Cpath d='M18 46L34 18l12 28' fill='none' stroke='%23f59e0b' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='33' cy='38' r='4' fill='%23fb7185'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/voice-picker.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/study-kit.js"></script>
+<script src="../lib/student-card.js"></script>
+<script src="../lib/noor-bridge.js"></script>
+<script src="audio/ar/timings.js"></script>
+<script>window.TIMINGS_AR = window.TIMINGS;</script>
+<script src="audio/ar-m/timings.js"></script>
+<script>window.TIMINGS_ARM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'ar-m') ? window.TIMINGS_ARM : window.TIMINGS_AR;</script>
+<script>
+'use strict';
+const CHAPTER = { number: 6, title: "من أجل غدٍ + الضمائر البارزة والمستترة + الألف اللينة بالحروف", minutes: 9, language: 'ar', next: '../ch07/' };
+const IC = { main: "#38bdf8", acc: '#f59e0b', sec: '#34d399', sky: '#fb7185', bad: '#f87171' };
+
+const is_t = (p, str, x, y, t0, { size = 28, fill = COL.chalk, anchor = 'middle', weight = 700, dur = 0.42 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
+  if (t0 !== null) show(e, t0, dur);
+  return e;
+};
+const is_card = (p, x, y, w, h, colr, t0, { fill = '#26141d', rx = 20, sw = 2.6 } = {}) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx, fill, stroke: colr, 'stroke-width': sw }, g);
+  if (t0 !== null) show(g, t0, 0.42);
+  return g;
+};
+const is_pill = (p, label, x, y, w, colr, t0, size = 19) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -19, width: w, height: 38, rx: 19, fill: colr, 'fill-opacity': 0.18, stroke: colr, 'stroke-width': 2 }, g);
+  T(g, label, { x: 0, y: 7, size, fill: colr, weight: 800, anchor: 'middle' });
+  if (t0 !== null) show(g, t0, 0.38);
+  return g;
+};
+const is_wrap = (s, n) => {
+  const w = String(s || '').split(' ');
+  const out = []; let cur = '';
+  for (const x of w) {
+    if ((cur + ' ' + x).trim().length <= n) cur = (cur + ' ' + x).trim();
+    else { if (cur) out.push(cur); cur = x; }
+  }
+  if (cur) out.push(cur);
+  return out;
+};
+const is_box = (p, x, y, w, h, tag, head, body, colr, t0) => {
+  const g = is_card(p, x, y, w, h, colr, t0);
+  const tw = Math.min(260, Math.max(120, tag.length * 12 + 34));
+  mk('rect', { x: w / 2 - 20 - tw, y: -h / 2 + 16, width: tw, height: 30, rx: 15, fill: colr, 'fill-opacity': 0.2, stroke: colr, 'stroke-width': 1.6 }, g);
+  T(g, tag, { x: w / 2 - 20 - tw / 2, y: -h / 2 + 37, size: 16, fill: colr, weight: 800, anchor: 'middle' });
+  T(g, head, { x: w / 2 - 24, y: -h / 2 + 80, size: 24, fill: COL.chalk, weight: 800, anchor: 'end' });
+  const lines = is_wrap(body, Math.floor((w - 52) / 11));
+  lines.slice(0, 2).forEach((ln, i) => T(g, ln, { x: w / 2 - 24, y: -h / 2 + 116 + i * 28, size: 19, fill: COL.dim, weight: 600, anchor: 'end' }));
+  return g;
+};
+
+BOOK_STUDY.configure({
+  slug: 'arabic-prep2-t1',
+  labTag: "🧪 مختبر الضمائر",
+  tabLabels: { terms: 'المفردات والمعاني', laws: 'القواعد والضوابط', comparisons: 'المقارنات', why: 'سؤال وجواب / جماليات' },
+});
+
+BOOK_STUDY.register({
+  title: "ملخص الدرس 6: من أجل غدٍ + الضمائر البارزة والمستترة + الألف اللينة بالحروف",
+  subtitle: "الوحدة الثانية · قراءة ونحو وإملاء وتعبير كتابي",
+  terms: [["المستدامة", "قراءة", "الدائمة المتواصلة دون استنزاف (المضاد: المؤقتة)."], ["تعزيز", "قراءة", "تقوية ودعم (المضاد: إضعاف وتثبيط)."], ["يُعنى", "قراءة", "يهتم ويعتني (المضاد: يهمل)."], ["مَصافّ", "قراءة", "مراتب ومنازل (المفرد: مَصَفّ)."], ["تتضافر", "قراءة", "تتعاون وتجتمع (المضاد: تتفرق)."]],
+  laws: [["الضمير البارز المنفصل", "مستقل في اللفظ، مبني غالباً في محل رفع مبتدأ", "مثل: أنا حريص، أنتَ تشارك، هو يسعى."], ["الضمير البارز المتصل", "يتصل بكلمة أخرى ولا يستقل", "مثل: تعلّمْتُ (تاء الفاعل)، اجتهادكَ (كاف المخاطب)، بيئته (هاء الغائب)."], ["الضمير المستتر", "لا يظهر في اللفظ ويُقدَّر بعد الفعل", "أستفيد (أنا)، احذرْ (أنتَ)، يكدُّ (هو)، نتحلى (نحن)، تتطلب (هي)."]],
+  comparisons: [{"title": "الاقتصاد الأخضر مقابل الاقتصاد الأزرق", "headers": ["النوع", "المجال", "أبرز الأمثلة في مصر"], "rows": [["الاقتصاد الأخضر", "البيئة البرية والطاقة", "الطاقة النظيفة، السيارات الكهربائية، زراعة الأسطح"], ["الاقتصاد الأزرق", "البحار والأنهار", "حماية الشعب المرجانية بالبحر الأحمر والإنتاج السمكي"]]}],
+  whyList: [["كيف تميّز الضمير المستتر؟", "ليس له صورة في النطق أو الكتابة، ونقدّره بعد الفعل (أنا/نحن/أنتَ/هو/هي)."], ["ما الهدف من التنمية المستدامة؟", "تحقيق التقدم مع حفظ حق الأجيال القادمة في بيئة نقية وموارد متجددة."], ["اذكر مثالاً لقرية نموذجية في «حياة كريمة».", "قرية تونس بمحافظة الفيوم."], ["كيف تُكتب كلمة «إلى» في الحروف؟", "بألف لينة على صورة ياء غير منقوطة (ى) وليس «إلا»."]],
+});
+
+const LAB_ITEMS = [{"label": "أنا حريصٌ", "meta": "بارز منفصل", "out": "الضمير «أنا» ظاهر مستقل، مبني في محل رفع مبتدأ.", "note": "نوع: متكلم."}, {"label": "اجتهادُكَ", "meta": "بارز متصل", "out": "كاف المخاطب متصلة بالاسم «اجتهاد» في محل جر مضاف إليه.", "note": "لا تستقل بالنطق."}, {"label": "تعلّمْتُ", "meta": "بارز متصل", "out": "تاء الفاعل متصلة بالفعل في محل رفع فاعل.", "note": "ضمير رفع متصل."}, {"label": "لا تسهرْ طويلاً", "meta": "ضمير مستتر", "out": "الفاعل ضمير مستتر تقديره «أنتَ» بعد فعل النهي.", "note": "ليس له صورة لفظية."}];
+const labState = { idx: 0, g: null };
+function renderLab(s) {
+  const g = labState.g;
+  if (!g) return;
+  g.replaceChildren();
+  const it = LAB_ITEMS[s.idx] || LAB_ITEMS[0];
+  const box = is_card(g, 800, 350, 1200, 330, IC.main, null);
+  is_pill(box, it.label, 0, -110, 340, IC.main, null, 20);
+  T(box, it.meta, { x: 0, y: -42, size: 26, fill: IC.acc, anchor: 'middle', weight: 700 });
+  is_wrap(it.out, 50).slice(0, 2).forEach((ln, i) => T(box, ln, { x: 0, y: 24 + i * 42, size: 32, fill: COL.chalk, anchor: 'middle', weight: 800 }));
+  T(box, it.note, { x: 0, y: 120, size: 21, fill: IC.sec, anchor: 'middle', weight: 600 });
+}
+
+const BEATS = [
+  ['intro', "من أجل غدٍ + الضمائر البارزة والمستترة + الألف اللينة بالحروف", (m) => {
+    const p = panel(0);
+    is_pill(p, "الوحدة 2 · الدرس 6", 800, 215, 290, IC.main, 0.1, 20);
+    is_wrap("من أجل غدٍ + الضمائر البارزة والمستترة + الألف اللينة بالحروف", 28).forEach((ln, i) => is_t(p, ln, 800, 315 + i * 64, 0.2, { size: 46, fill: COL.chalk, weight: 800 }));
+    is_t(p, "الضمائر البارزة والمستترة + المبادرات البيئية", 800, 470, 0.35, { size: 27, fill: IC.acc });
+    is_t(p, "التنمية المستدامة والاقتصاد الأخضر والأزرق · الضمائر · الخطبة الإقناعية", 800, 538, m('sub'), { size: 23, fill: COL.dim, weight: 600 });
+  }],
+
+  ['hook', 'الفكرة المحورية', (m) => {
+    const p = panel(0);
+    is_t(p, "الضمير قسمان: بارز له صورة، ومستتر يُقدَّر بعد الفعل", 800, 120, 0.1, { size: 35, fill: IC.main, weight: 800 });
+    const g = is_card(p, 800, 360, 1200, 280, IC.main, 0.2);
+    T(g, "بارز (منفصل أو متصل)  |  مستتر (أنا / نحن / أنتَ / هو / هي)", { x: 0, y: -38, size: 29, fill: COL.chalk, anchor: 'middle', weight: 800 });
+    show(T(g, "وكل الحروف المنتهية بألف لينة مثل (إلى / على) تُرسم (ى)", { x: 0, y: 54, size: 31, fill: IC.acc, anchor: 'middle', weight: 800, o: 0 }), m('hit'), 0.5);
+    is_pill(p, 'قراءة · فهم · تطبيق', 800, 595, 340, IC.sec, m('hit') + 0.25, 21);
+  }],
+
+  ['vocab', 'المفردات والمعاني', (m) => {
+    const p = panel(0);
+    is_t(p, 'أهم المفردات والمعاني', 800, 82, 0.1, { size: 36, fill: IC.sky, weight: 800 });
+    const items = [["المستدامة", "قراءة", "الدائمة المتواصلة دون استنزاف (المضاد: المؤقتة)."], ["تعزيز", "قراءة", "تقوية ودعم (المضاد: إضعاف وتثبيط)."], ["يُعنى", "قراءة", "يهتم ويعتني (المضاد: يهمل)."], ["مَصافّ", "قراءة", "مراتب ومنازل (المفرد: مَصَفّ)."], ["تتضافر", "قراءة", "تتعاون وتجتمع (المضاد: تتفرق)."]];
+    items.forEach((v, i) => {
+      const col = i < 3 ? 1170 : 430;
+      const row = i < 3 ? (215 + i * 165) : (295 + (i - 3) * 165);
+      is_box(p, col, row, 680, 140, v[1], v[0], v[2], IC.main, m('v' + (i + 1)));
+    });
+  }],
+
+  ['grammar', 'القواعد والضوابط', (m) => {
+    const p = panel(0);
+    is_t(p, "الضمائر البارزة والمستترة + المبادرات البيئية", 800, 92, 0.1, { size: 35, fill: IC.acc, weight: 800 });
+    const laws = [["الضمير البارز المنفصل", "مستقل في اللفظ، مبني غالباً في محل رفع مبتدأ", "مثل: أنا حريص، أنتَ تشارك، هو يسعى."], ["الضمير البارز المتصل", "يتصل بكلمة أخرى ولا يستقل", "مثل: تعلّمْتُ (تاء الفاعل)، اجتهادكَ (كاف المخاطب)، بيئته (هاء الغائب)."], ["الضمير المستتر", "لا يظهر في اللفظ ويُقدَّر بعد الفعل", "أستفيد (أنا)، احذرْ (أنتَ)، يكدُّ (هو)، نتحلى (نحن)، تتطلب (هي)."]];
+    laws.forEach((lw, i) => {
+      is_box(p, 800, 230 + i * 172, 1200, 148, 'القاعدة ' + (i + 1), lw[0] + ' ← ' + lw[1], lw[2], i === 1 ? IC.sec : IC.acc, m('r' + (i + 1)));
+    });
+  }],
+
+  ['examples', 'أمثلة وتطبيقات', (m) => {
+    const p = panel(0);
+    is_t(p, 'أمثلة وتطبيقات من الكتاب', 800, 92, 0.1, { size: 36, fill: IC.main, weight: 800 });
+    const ex = [["الاقتصاد الأخضر", "الطاقة النظيفة + زراعة الأسطح + السيارات الكهربائية.", "ضمن مبادرة «اتحضر للأخضر» لتقليل التلوث."], ["الاقتصاد الأزرق", "حماية البحار والأنهار والشعب المرجانية بالبحر الأحمر.", "وتنمية الإنتاج السمكي والسياحة الآمنة."], ["مبادرة حياة كريمة", "نقل سكان المناطق غير الآمنة وتطوير قرى مثل قرية تونس بالفيوم.", "للوصول إلى مصافّ القرى النموذجية."]];
+    ex.forEach((e, i) => {
+      is_box(p, 800, 232 + i * 172, 1200, 148, e[0], e[1], e[2], [IC.main, IC.sec, IC.acc][i % 3], m('e' + (i + 1)));
+    });
+  }],
+
+  ['check1', 'تحقّق سريع', () => {
+    const p = panel(0);
+    is_t(p, 'تحقّق سريع — اختر الإجابة الصحيحة', 800, 170, 0.1, { size: 36, fill: IC.sky, weight: 800 });
+    const g = is_card(p, 800, 325, 1020, 160, IC.sky, 0.2);
+    const pl = is_wrap("تقدير الضمير المستتر في جملة «المعالي تتطلبُ مجدين»:", 44);
+    pl.forEach((ln, i) => T(g, ln, { x: 0, y: (pl.length === 1 ? 10 : -14 + i * 42), size: 31, fill: COL.chalk, anchor: 'middle', weight: 800 }));
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'ch06-q1',
+      prompt: ["تقدير الضمير المستتر في جملة «المعالي تتطلبُ مجدين»:"],
+      build: choice([["أنا"], ["أنتَ"], ["نحن"], ["هي"]], 3, "ممتاز! فاعل «تتطلب» ضمير مستتر تقديره «هي» يعود على المعالي.", ["أنا مع الفعل المضارع المبدوء بالهمزة.", "أنتَ مع الأمر أو المخاطب.", "نحن مع الفعل المبدوء بالنون.", null]),
+    }], done, 'تحقّق سريع'),
+  }],
+
+  ['skills', 'مهارات وفوائد', (m) => {
+    const p = panel(0);
+    is_t(p, "ملخص المبادرات والخطبة الإقناعية", 800, 96, 0.1, { size: 36, fill: IC.acc, weight: 800 });
+    const sc = [["الخطبة الإقناعية", "فقرتان (⁦170+⁩ كلمة)", "توضح أهمية البيئة وواجب كل فرد بإملاء وخط سليمين."], ["أدوات الربط", "لأنها · كما · لذلك · لكن", "تربط الجمل وتقوّي تسلسل الفقرة البيئية."], ["الألف في الحروف", "إلى / على / حتى / بلى", "تُرسم على صورة ياء غير منقوطة (ى)."]];
+    sc.forEach((c, i) => {
+      const g = is_card(p, 1280 - i * 480, 375, 430, 320, [IC.main, IC.sec, IC.acc][i % 3], m('s' + (i + 1)));
+      is_pill(g, c[0], 0, -108, 280, [IC.main, IC.sec, IC.acc][i % 3], null, 17);
+      T(g, c[1], { x: 0, y: -32, size: 25, fill: COL.chalk, anchor: 'middle', weight: 800 });
+      is_wrap(c[2], 24).slice(0, 3).forEach((ln, li) => T(g, ln, { x: 0, y: 28 + li * 30, size: 20, fill: COL.dim, anchor: 'middle', weight: 600 }));
+    });
+  }],
+
+  ['lab', "مختبر الضمائر (بارز ومنفصل ومتصل ومستتر)", () => {
+    const p = panel(0);
+    is_t(p, "مختبر الضمائر (بارز ومنفصل ومتصل ومستتر)", 800, 86, 0.1, { size: 36, fill: IC.main, weight: 800 });
+    is_t(p, "اختر جملة لتتعرف على نوع الضمير وإعرابه أو تقديره.", 800, 132, 0.2, { size: 22, fill: COL.dim });
+    labState.g = G(p, {});
+    labState.idx = 0;
+    renderLab(labState);
+  }, {
+    ask: BOOK_STUDY.labAsk({
+      title: "مختبر الضمائر (بارز ومنفصل ومتصل ومستتر)",
+      prompt: "اختر جملة لتتعرف على نوع الضمير وإعرابه أو تقديره.",
+      initial: { idx: 0 },
+      controls: [
+        { type: 'pills', key: 'idx', label: 'اختر حالة:', options: LAB_ITEMS.map((it, i) => [i, it.label, IC.main]) },
+      ],
+      readout: s => (LAB_ITEMS[s.idx] || LAB_ITEMS[0]).out,
+      onChange: s => { labState.idx = s.idx; renderLab(s); },
+      onLock: () => { labState.g = null; },
+    }),
+  }],
+
+  ['why_apply', 'أسئلة الامتحان', (m) => {
+    const p = panel(0);
+    is_t(p, 'أهم أسئلة الامتحان ومواطن الجمال', 800, 86, 0.1, { size: 36, fill: IC.acc, weight: 800 });
+    const wh = [["كيف تميّز الضمير المستتر؟", "ليس له صورة في النطق أو الكتابة، ونقدّره بعد الفعل (أنا/نحن/أنتَ/هو/هي)."], ["ما الهدف من التنمية المستدامة؟", "تحقيق التقدم مع حفظ حق الأجيال القادمة في بيئة نقية وموارد متجددة."], ["اذكر مثالاً لقرية نموذجية في «حياة كريمة».", "قرية تونس بمحافظة الفيوم."], ["كيف تُكتب كلمة «إلى» في الحروف؟", "بألف لينة على صورة ياء غير منقوطة (ى) وليس «إلا»."]];
+    wh.forEach((w, i) => {
+      const col = i % 2 === 0 ? 1170 : 430;
+      const row = i < 2 ? 275 : 495;
+      is_box(p, col, row, 690, 185, 'سؤال ' + (i + 1), w[0].slice(0, 42), w[1], i % 2 === 0 ? IC.sky : IC.acc, m('t' + (i + 1)));
+    });
+  }],
+
+  ['final1', 'اختبار الدرس', () => {
+    const p = panel(0);
+    is_t(p, "اختبار الدرس 6", 800, 180, 0.1, { size: 42, fill: IC.main, weight: 800 });
+    is_t(p, '6 أسئلة متوازنة ومخلوطة عشوائياً', 800, 260, 0.2, { size: 28, fill: COL.dim });
+  }, {
+    ask: done => quiz(BAND, [
+
+      {
+        id: 'ch06-f1',
+        prompt: ["الاقتصاد الذي يُعنى بحماية البحار والشعب المرجانية بالبحر الأحمر:"],
+        build: choice([["الاقتصاد الأزرق"], ["الاقتصاد الرقمي"], ["الاقتصاد التقليدي"], ["الاقتصاد الصناعي"]], 0, "الاقتصاد الأزرق يختص بالبحار والأنهار.", [null, "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!"]),
+      },
+      {
+        id: 'ch06-f2',
+        prompt: ["من القرى النموذجية التي طوّرتها مبادرة حياة كريمة:"],
+        build: choice([["قرية النوبة فقط"], ["قرية تونس بالفيوم"], ["قرية الجبل بالوادي"], ["قرية البردي بسيناء"]], 1, "ذكر الكتاب قرية تونس بمحافظة الفيوم.", ["راجع الدرس وحاول مرة أخرى!", null, "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!"]),
+      },
+      {
+        id: 'ch06-f3',
+        prompt: ["الضمير في «أنتَ تستحق حياة كريمة» نوعه:"],
+        build: choice([["بارز متصل"], ["مستتر"], ["بارز منفصل"], ["اسم إشارة"]], 2, "أنتَ ضمير بارز منفصل للمخاطب.", ["راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", null, "راجع الدرس وحاول مرة أخرى!"]),
+      },
+      {
+        id: 'ch06-f4',
+        prompt: ["مفرد كلمة «مَصافّ»:"],
+        build: choice([["صفحة"], ["صفيحة"], ["مصفوفة"], ["مَصَفّ"]], 3, "مفرد مصافّ: مَصَفّ.", ["راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", null]),
+      },
+      {
+        id: 'ch06-f5',
+        prompt: ["تقدير الضمير المستتر في «نتحلى بالصبر»:"],
+        build: choice([["أنا"], ["نحن"], ["هو"], ["هي"]], 1, "المضارع المبدوء بالنون فاعله المستتر «نحن».", ["راجع الدرس وحاول مرة أخرى!", null, "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!"]),
+      },
+      {
+        id: 'ch06-f6',
+        prompt: ["تُكتب الكلمة الصحيحة في «نسعى .... بيئة نقية»:"],
+        build: choice([["إلا"], ["إلي"], ["إلى"], ["إلاّ"]], 2, "حرف الجر يُكتب «إلى» بألف لينة غير منقوطة.", ["راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", null, "راجع الدرس وحاول مرة أخرى!"]),
+      }
+    ], done, 'اختبار الدرس'),
+  }],
+
+  ['finish', 'نهاية الدرس', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+if (window.VOICE_PICK) window.VOICE_PICK.apply(CHAPTER);
+boot();
+</script>
+</body>
+</html>

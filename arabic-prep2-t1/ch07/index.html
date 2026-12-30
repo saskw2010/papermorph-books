@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-book-slug="arabic-prep2-t1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدرس 7: مدينة الخارجة + أسلوب الشرط (أدوات الجزم)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23140b10'/%3E%3Cpath d='M18 46L34 18l12 28' fill='none' stroke='%23f59e0b' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='33' cy='38' r='4' fill='%23fb7185'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/voice-picker.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/study-kit.js"></script>
+<script src="../lib/student-card.js"></script>
+<script src="../lib/noor-bridge.js"></script>
+<script src="audio/ar/timings.js"></script>
+<script>window.TIMINGS_AR = window.TIMINGS;</script>
+<script src="audio/ar-m/timings.js"></script>
+<script>window.TIMINGS_ARM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'ar-m') ? window.TIMINGS_ARM : window.TIMINGS_AR;</script>
+<script>
+'use strict';
+const CHAPTER = { number: 7, title: "مدينة الخارجة + أسلوب الشرط (أدوات الجزم)", minutes: 9, language: 'ar', next: '../ch08/' };
+const IC = { main: "#f59e0b", acc: '#f59e0b', sec: '#34d399', sky: '#fb7185', bad: '#f87171' };
+
+const is_t = (p, str, x, y, t0, { size = 28, fill = COL.chalk, anchor = 'middle', weight = 700, dur = 0.42 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
+  if (t0 !== null) show(e, t0, dur);
+  return e;
+};
+const is_card = (p, x, y, w, h, colr, t0, { fill = '#26141d', rx = 20, sw = 2.6 } = {}) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx, fill, stroke: colr, 'stroke-width': sw }, g);
+  if (t0 !== null) show(g, t0, 0.42);
+  return g;
+};
+const is_pill = (p, label, x, y, w, colr, t0, size = 19) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -19, width: w, height: 38, rx: 19, fill: colr, 'fill-opacity': 0.18, stroke: colr, 'stroke-width': 2 }, g);
+  T(g, label, { x: 0, y: 7, size, fill: colr, weight: 800, anchor: 'middle' });
+  if (t0 !== null) show(g, t0, 0.38);
+  return g;
+};
+const is_wrap = (s, n) => {
+  const w = String(s || '').split(' ');
+  const out = []; let cur = '';
+  for (const x of w) {
+    if ((cur + ' ' + x).trim().length <= n) cur = (cur + ' ' + x).trim();
+    else { if (cur) out.push(cur); cur = x; }
+  }
+  if (cur) out.push(cur);
+  return out;
+};
+const is_box = (p, x, y, w, h, tag, head, body, colr, t0) => {
+  const g = is_card(p, x, y, w, h, colr, t0);
+  const tw = Math.min(260, Math.max(120, tag.length * 12 + 34));
+  mk('rect', { x: w / 2 - 20 - tw, y: -h / 2 + 16, width: tw, height: 30, rx: 15, fill: colr, 'fill-opacity': 0.2, stroke: colr, 'stroke-width': 1.6 }, g);
+  T(g, tag, { x: w / 2 - 20 - tw / 2, y: -h / 2 + 37, size: 16, fill: colr, weight: 800, anchor: 'middle' });
+  T(g, head, { x: w / 2 - 24, y: -h / 2 + 80, size: 24, fill: COL.chalk, weight: 800, anchor: 'end' });
+  const lines = is_wrap(body, Math.floor((w - 52) / 11));
+  lines.slice(0, 2).forEach((ln, i) => T(g, ln, { x: w / 2 - 24, y: -h / 2 + 116 + i * 28, size: 19, fill: COL.dim, weight: 600, anchor: 'end' }));
+  return g;
+};
+
+BOOK_STUDY.configure({
+  slug: 'arabic-prep2-t1',
+  labTag: "🧪 مختبر جزم أسلوب الشرط",
+  tabLabels: { terms: 'المفردات والمعاني', laws: 'القواعد والضوابط', comparisons: 'المقارنات', why: 'سؤال وجواب / جماليات' },
+});
+
+BOOK_STUDY.register({
+  title: "ملخص الدرس 7: مدينة الخارجة + أسلوب الشرط (أدوات الجزم)",
+  subtitle: "الوحدة الثانية · قراءة ونحو وإملاء — أول مدينة مصرية صديقة للبيئة",
+  terms: [["واحة", "قراءة", "أرض خضراء خصبة في الصحراء بها ماء (الجمع: واحات)."], ["يُحتذى به", "قراءة", "يُقتدى به ويُقلّد في الخير."], ["التراث", "قراءة", "الموروث الحضاري والثقافي من الأجداد."], ["مستدامة", "قراءة", "متواصلة ودائمة (المضاد: منقطعة ومؤقتة)."], ["ممارسات", "قراءة", "سلوكيات وأعمال متكررة (المفرد: ممارسة)."]],
+  laws: [["أركان أسلوب الشرط", "أداة الشرط + فعل الشرط + جواب الشرط", "جواب الشرط هو النتيجة المترتبة على حدوث الشرط."], ["أدوات الشرط الجازمة", "إنْ · مَنْ · ما · مهما · أيّ · متى · أيان · أينما · حيثما", "كلها تجزم فعلين مضارعين: فعل الشرط وجواب الشرط."], ["علامات الجزم الثلاث", "السكون · حذف حرف العلة · حذف النون", "صحيح الآخر←السكون، معتل الآخر←حذف العلة، أفعال خمسة←حذف النون."]],
+  comparisons: [{"title": "علامات جزم الفعل المضارع في أسلوب الشرط", "headers": ["نوع الفعل", "علامة الجزم", "مثال من الكتاب"], "rows": [["صحيح الآخر", "السكون (أصلية)", "إنْ تزُرْ مدينة الخارجة تجدْ الهدوء"], ["معتل الآخر", "حذف حرف العلة (فرعية)", "مَنْ يعلُ بنفسه تسمُ منزلته"], ["الأفعال الخمسة", "حذف النون (فرعية)", "متى تُنمّي وعيَكِ تُحقّقي أهدافَكِ"]]}],
+  whyList: [["لماذا حُذفت الواو في «مَنْ يعلُ… تسمُ»؟", "لأن الفعلين مضارعان معتلا الآخر مجزومان بأداة الشرط «مَنْ»."], ["لماذا اختيرت مدينة الخارجة نموذجاً بيئياً؟", "لأنها أول مدينة مصرية صديقة للبيئة وتلتزم بالتنمية المستدامة."], ["ما الخطأ في جملة «مضى السياح إلا مدينة الخارجة»؟", "الصواب «إلى» (حرف جر) وليس «إلا» (أداة استثناء)."], ["متى يكون الجزم بحذف النون؟", "إذا كان الفعل من الأفعال الخمسة (متصل بألف الاثنين أو واو الجماعة أو ياء المخاطبة)."]],
+});
+
+const LAB_ITEMS = [{"label": "إنْ تُحافظْ ← تستمتعْ", "meta": "السكون (أصلية)", "out": "الأداة: إنْ | فعلان صحيحا الآخر مجزومان بالسكون.", "note": "انظر للحرف الأخير."}, {"label": "مَنْ يعلُ ← تسمُ", "meta": "حذف حرف العلة", "out": "الأصل: يعلو / تسمو. حُذفت الواو وبقيت الضمة دليلاً.", "note": "علامة فرعية."}, {"label": "متى تُنمّي ← تُحقّقي", "meta": "حذف النون", "out": "فعلان من الأفعال الخمسة (ياء المخاطبة).", "note": "علامة فرعية."}, {"label": "إلى مدينة الخارجة", "meta": "إملاء الألف اللينة", "out": "«إلى» حرف جر يُكتب بألف لينة (ى) لا «إلا».", "note": "فخ امتحان متكرر."}];
+const labState = { idx: 0, g: null };
+function renderLab(s) {
+  const g = labState.g;
+  if (!g) return;
+  g.replaceChildren();
+  const it = LAB_ITEMS[s.idx] || LAB_ITEMS[0];
+  const box = is_card(g, 800, 350, 1200, 330, IC.main, null);
+  is_pill(box, it.label, 0, -110, 340, IC.main, null, 20);
+  T(box, it.meta, { x: 0, y: -42, size: 26, fill: IC.acc, anchor: 'middle', weight: 700 });
+  is_wrap(it.out, 50).slice(0, 2).forEach((ln, i) => T(box, ln, { x: 0, y: 24 + i * 42, size: 32, fill: COL.chalk, anchor: 'middle', weight: 800 }));
+  T(box, it.note, { x: 0, y: 120, size: 21, fill: IC.sec, anchor: 'middle', weight: 600 });
+}
+
+const BEATS = [
+  ['intro', "مدينة الخارجة + أسلوب الشرط (أدوات الجزم)", (m) => {
+    const p = panel(0);
+    is_pill(p, "الوحدة 2 · الدرس 7", 800, 215, 290, IC.main, 0.1, 20);
+    is_wrap("مدينة الخارجة + أسلوب الشرط (أدوات الجزم)", 28).forEach((ln, i) => is_t(p, ln, 800, 315 + i * 64, 0.2, { size: 46, fill: COL.chalk, weight: 800 }));
+    is_t(p, "أسلوب الشرط — أدوات الشرط الجازمة", 800, 470, 0.35, { size: 27, fill: IC.acc });
+    is_t(p, "واحة الخارجة · أدوات الشرط الجازمة وعلامات الجزم الثلاث", 800, 538, m('sub'), { size: 23, fill: COL.dim, weight: 600 });
+  }],
+
+  ['hook', 'الفكرة المحورية', (m) => {
+    const p = panel(0);
+    is_t(p, "أداة الشرط الجازمة تجزم فعلين: الشرط + الجواب", 800, 120, 0.1, { size: 35, fill: IC.main, weight: 800 });
+    const g = is_card(p, 800, 360, 1200, 280, IC.main, 0.2);
+    T(g, "إنْ تُحافظْ (سكون)  |  مَنْ يعلُ (حذف علة)  |  متى تُنمّي (حذف نون)", { x: 0, y: -38, size: 29, fill: COL.chalk, anchor: 'middle', weight: 800 });
+    show(T(g, "مدينة الخارجة أول مدينة مصرية صديقة للبيئة", { x: 0, y: 54, size: 31, fill: IC.acc, anchor: 'middle', weight: 800, o: 0 }), m('hit'), 0.5);
+    is_pill(p, 'قراءة · فهم · تطبيق', 800, 595, 340, IC.sec, m('hit') + 0.25, 21);
+  }],
+
+  ['vocab', 'المفردات والمعاني', (m) => {
+    const p = panel(0);
+    is_t(p, 'أهم المفردات والمعاني', 800, 82, 0.1, { size: 36, fill: IC.sky, weight: 800 });
+    const items = [["واحة", "قراءة", "أرض خضراء خصبة في الصحراء بها ماء (الجمع: واحات)."], ["يُحتذى به", "قراءة", "يُقتدى به ويُقلّد في الخير."], ["التراث", "قراءة", "الموروث الحضاري والثقافي من الأجداد."], ["مستدامة", "قراءة", "متواصلة ودائمة (المضاد: منقطعة ومؤقتة)."], ["ممارسات", "قراءة", "سلوكيات وأعمال متكررة (المفرد: ممارسة)."]];
+    items.forEach((v, i) => {
+      const col = i < 3 ? 1170 : 430;
+      const row = i < 3 ? (215 + i * 165) : (295 + (i - 3) * 165);
+      is_box(p, col, row, 680, 140, v[1], v[0], v[2], IC.main, m('v' + (i + 1)));
+    });
+  }],
+
+  ['grammar', 'القواعد والضوابط', (m) => {
+    const p = panel(0);
+    is_t(p, "أسلوب الشرط — أدوات الشرط الجازمة", 800, 92, 0.1, { size: 35, fill: IC.acc, weight: 800 });
+    const laws = [["أركان أسلوب الشرط", "أداة الشرط + فعل الشرط + جواب الشرط", "جواب الشرط هو النتيجة المترتبة على حدوث الشرط."], ["أدوات الشرط الجازمة", "إنْ · مَنْ · ما · مهما · أيّ · متى · أيان · أينما · حيثما", "كلها تجزم فعلين مضارعين: فعل الشرط وجواب الشرط."], ["علامات الجزم الثلاث", "السكون · حذف حرف العلة · حذف النون", "صحيح الآخر←السكون، معتل الآخر←حذف العلة، أفعال خمسة←حذف النون."]];
+    laws.forEach((lw, i) => {
+      is_box(p, 800, 230 + i * 172, 1200, 148, 'القاعدة ' + (i + 1), lw[0] + ' ← ' + lw[1], lw[2], i === 1 ? IC.sec : IC.acc, m('r' + (i + 1)));
+    });
+  }],
+
+  ['examples', 'أمثلة وتطبيقات', (m) => {
+    const p = panel(0);
+    is_t(p, 'أمثلة وتطبيقات من الكتاب', 800, 92, 0.1, { size: 36, fill: IC.main, weight: 800 });
+    const ex = [["صحيح الآخر (السكون)", "إنْ تُحافظْ على بيئتِك تستمتعْ بجمالِها.", "كلاهما مجزوم بالسكون."], ["معتل الآخر (حذف العلة)", "مَنْ يعلُ بنفسِه تسمُ منزلتُه.", "الأصل: يعلو / تسمو — حُذفت الواو للجزم."], ["الأفعال الخمسة (حذف النون)", "متى تُنمّي وعيَكِ تُحقّقي أهدافَكِ.", "لاتصال الفعلين بياء المخاطبة."]];
+    ex.forEach((e, i) => {
+      is_box(p, 800, 232 + i * 172, 1200, 148, e[0], e[1], e[2], [IC.main, IC.sec, IC.acc][i % 3], m('e' + (i + 1)));
+    });
+  }],
+
+  ['check1', 'تحقّق سريع', () => {
+    const p = panel(0);
+    is_t(p, 'تحقّق سريع — اختر الإجابة الصحيحة', 800, 170, 0.1, { size: 36, fill: IC.sky, weight: 800 });
+    const g = is_card(p, 800, 325, 1020, 160, IC.sky, 0.2);
+    const pl = is_wrap("علامة جزم الفعلين في «مَنْ يعلُ بنفسه تسمُ منزلته» هي:", 44);
+    pl.forEach((ln, i) => T(g, ln, { x: 0, y: (pl.length === 1 ? 10 : -14 + i * 42), size: 31, fill: COL.chalk, anchor: 'middle', weight: 800 }));
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'ch07-q1',
+      prompt: ["علامة جزم الفعلين في «مَنْ يعلُ بنفسه تسمُ منزلته» هي:"],
+      build: choice([["السكون"], ["حذف النون"], ["حذف حرف العلة"], ["الفتحة"]], 2, "أحسنت! الفعلان معتلّا الآخر (يعلو/تسمو) فيُجزمان بحذف حرف العلة.", ["السكون لصحيح الآخر.", "حذف النون للأفعال الخمسة.", null, "الفتحة للنصب لا الجزم."]),
+    }], done, 'تحقّق سريع'),
+  }],
+
+  ['skills', 'مهارات وفوائد', (m) => {
+    const p = panel(0);
+    is_t(p, "فخاخ شائعة في الشرط والإملاء", 800, 96, 0.1, { size: 36, fill: IC.acc, weight: 800 });
+    const sc = [["إلى ≠ إلا", "فخ إملائي شهير", "«إلى» حرف جر للانتهاء، أما «إلا» فأداة استثناء."], ["حرف العلة المحذوف", "لا تنسَ الحركة!", "يعلُ (ضمة)، يسعَ (فتحة)، يمضِ (كسرة)."], ["السياحة البيئية", "مدينة الخارجة", "تجمع بين التراث والهواء النقي والطرق النظيفة."]];
+    sc.forEach((c, i) => {
+      const g = is_card(p, 1280 - i * 480, 375, 430, 320, [IC.main, IC.sec, IC.acc][i % 3], m('s' + (i + 1)));
+      is_pill(g, c[0], 0, -108, 280, [IC.main, IC.sec, IC.acc][i % 3], null, 17);
+      T(g, c[1], { x: 0, y: -32, size: 25, fill: COL.chalk, anchor: 'middle', weight: 800 });
+      is_wrap(c[2], 24).slice(0, 3).forEach((ln, li) => T(g, ln, { x: 0, y: 28 + li * 30, size: 20, fill: COL.dim, anchor: 'middle', weight: 600 }));
+    });
+  }],
+
+  ['lab', "مختبر علامات الجزم في أسلوب الشرط", () => {
+    const p = panel(0);
+    is_t(p, "مختبر علامات الجزم في أسلوب الشرط", 800, 86, 0.1, { size: 36, fill: IC.main, weight: 800 });
+    is_t(p, "اختر مثالاً لتشاهد أركان أسلوب الشرط وعلامة الجزم الدقيقة.", 800, 132, 0.2, { size: 22, fill: COL.dim });
+    labState.g = G(p, {});
+    labState.idx = 0;
+    renderLab(labState);
+  }, {
+    ask: BOOK_STUDY.labAsk({
+      title: "مختبر علامات الجزم في أسلوب الشرط",
+      prompt: "اختر مثالاً لتشاهد أركان أسلوب الشرط وعلامة الجزم الدقيقة.",
+      initial: { idx: 0 },
+      controls: [
+        { type: 'pills', key: 'idx', label: 'اختر حالة:', options: LAB_ITEMS.map((it, i) => [i, it.label, IC.main]) },
+      ],
+      readout: s => (LAB_ITEMS[s.idx] || LAB_ITEMS[0]).out,
+      onChange: s => { labState.idx = s.idx; renderLab(s); },
+      onLock: () => { labState.g = null; },
+    }),
+  }],
+
+  ['why_apply', 'أسئلة الامتحان', (m) => {
+    const p = panel(0);
+    is_t(p, 'أهم أسئلة الامتحان ومواطن الجمال', 800, 86, 0.1, { size: 36, fill: IC.acc, weight: 800 });
+    const wh = [["لماذا حُذفت الواو في «مَنْ يعلُ… تسمُ»؟", "لأن الفعلين مضارعان معتلا الآخر مجزومان بأداة الشرط «مَنْ»."], ["لماذا اختيرت مدينة الخارجة نموذجاً بيئياً؟", "لأنها أول مدينة مصرية صديقة للبيئة وتلتزم بالتنمية المستدامة."], ["ما الخطأ في جملة «مضى السياح إلا مدينة الخارجة»؟", "الصواب «إلى» (حرف جر) وليس «إلا» (أداة استثناء)."], ["متى يكون الجزم بحذف النون؟", "إذا كان الفعل من الأفعال الخمسة (متصل بألف الاثنين أو واو الجماعة أو ياء المخاطبة)."]];
+    wh.forEach((w, i) => {
+      const col = i % 2 === 0 ? 1170 : 430;
+      const row = i < 2 ? 275 : 495;
+      is_box(p, col, row, 690, 185, 'سؤال ' + (i + 1), w[0].slice(0, 42), w[1], i % 2 === 0 ? IC.sky : IC.acc, m('t' + (i + 1)));
+    });
+  }],
+
+  ['final1', 'اختبار الدرس', () => {
+    const p = panel(0);
+    is_t(p, "اختبار الدرس 7", 800, 180, 0.1, { size: 42, fill: IC.main, weight: 800 });
+    is_t(p, '6 أسئلة متوازنة ومخلوطة عشوائياً', 800, 260, 0.2, { size: 28, fill: COL.dim });
+  }, {
+    ask: done => quiz(BAND, [
+
+      {
+        id: 'ch07-f1',
+        prompt: ["المدينة التي اختيرت أول مدينة مصرية صديقة للبيئة:"],
+        build: choice([["مدينة الخارجة"], ["الغردقة"], ["مطروح"], ["بورسعيد"]], 0, "مدينة الخارجة بالوادي الجديد.", [null, "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!"]),
+      },
+      {
+        id: 'ch07-f2',
+        prompt: ["جميع الأدوات الآتية جازمة للشرط ما عدا:"],
+        build: choice([["إنْ"], ["مَنْ"], ["أينما"], ["لو"]], 3, "«لو» أداة شرط غير جازمة.", ["راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", null]),
+      },
+      {
+        id: 'ch07-f3',
+        prompt: ["جواب الشرط في «إنْ تزُرْ مدينة الخارجة تجدْ الهدوء»:"],
+        build: choice([["تزُرْ"], ["تجدْ"], ["الهدوء"], ["إنْ"]], 1, "النتيجة المترتبة هي «تجدْ».", ["راجع الدرس وحاول مرة أخرى!", null, "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!"]),
+      },
+      {
+        id: 'ch07-f4',
+        prompt: ["علامة جزم «تُحقّقي» في «متى تُنمّي وعيَكِ تُحقّقي أهدافَكِ»:"],
+        build: choice([["السكون"], ["حذف حرف العلة"], ["حذف النون"], ["الكسرة"]], 2, "من الأفعال الخمسة لاتصاله بياء المخاطبة.", ["راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", null, "راجع الدرس وحاول مرة أخرى!"]),
+      },
+      {
+        id: 'ch07-f5',
+        prompt: ["الصواب الإملائي لـ «مضى السياح إلا مدينة الخارجة»:"],
+        build: choice([["إلى"], ["إلي"], ["علا"], ["إلاّ"]], 0, "الصواب حرف الجر «إلى».", [null, "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!"]),
+      },
+      {
+        id: 'ch07-f6',
+        prompt: ["علاقة «مياه النيل، السماء الصافية، جمال البيوت» بعد «الموارد الطبيعية»:"],
+        build: choice([["تضاد"], ["تعليل"], ["نتيجة"], ["تفصيل بعد إجمال"]], 3, "ذكرت العناصر بالتفصيل بعد الإجمال.", ["راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", null]),
+      }
+    ], done, 'اختبار الدرس'),
+  }],
+
+  ['finish', 'نهاية الدرس', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+if (window.VOICE_PICK) window.VOICE_PICK.apply(CHAPTER);
+boot();
+</script>
+</body>
+</html>

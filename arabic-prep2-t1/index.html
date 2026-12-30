@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-book-slug="arabic-prep2-t1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اللغة العربية — الصف الثاني الإعدادي (الترم الأول)</title>
+<meta name="description" content="كتاب تفاعلي متحرك ومسموع لمنهج اللغة العربية للصف الثاني الإعدادي الترم الأول: الاستماع، القراءة، النصوص الشعرية، النحو، الإملاء، والتعبير الكتابي.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23140b10'/%3E%3Cpath d='M18 46L34 18l12 28' fill='none' stroke='%23f59e0b' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='33' cy='38' r='4' fill='%23fb7185'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="lib/units.css">
+<link rel="stylesheet" href="lib/contents.css">
+<link rel="stylesheet" href="lib/student-card.css">
+<script src="lib/units.js"></script>
+<script src="lib/contents.js"></script>
+<script src="lib/voice-picker.js"></script>
+<script src="lib/student-card.js"></script>
+<script src="unit-art.js"></script>
+<link rel="expect" href="#ch01" blocking="render">
+<style>
+:root {
+  --page: #140b10;
+  --board: #1f1118;
+  --panel: #2b1821;
+  --edge: #4e2c3b;
+  --chalk: #fbf7f0;
+  --dim: #d2bac4;
+  --faint: #8e6b79;
+  --task: #f59e0b;
+  --quiz: #fb7185;
+  --good: #34d399;
+  --top-bg: rgba(31, 17, 24, .92);
+  --top-line: #452534;
+  --lift: rgba(0, 0, 0, .45);
+  color-scheme: dark;
+}
+html, body {
+  font-family: "Segoe UI", "Tahoma", "Cairo", "Noto Sans Arabic", system-ui, sans-serif;
+}
+h1, .kicker, .lede, .btn, .chalk span, .top strong, .prog, .meta {
+  letter-spacing: 0 !important;
+  font-family: "Segoe UI", "Tahoma", "Cairo", "Noto Sans Arabic", system-ui, sans-serif;
+}
+#cover h1 { line-height: 1.24; margin-bottom: 20px; }
+#cover .kicker { margin-top: 8px; }
+.voice-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 18px; border-radius: 999px;
+  background: #2b1821; border: 1.5px solid #6b3b50; color: var(--chalk);
+  font: 600 17px/1.3 "Segoe UI", "Tahoma", "Cairo", system-ui, sans-serif;
+  letter-spacing: 0 !important; cursor: pointer; white-space: nowrap;
+  transition: background-color .2s, border-color .2s, transform .15s;
+}
+.voice-btn:hover { background: #381f2b; border-color: var(--quiz); transform: translateY(-1px); }
+.voice-btn[data-voice="ar-m"] { border-color: var(--good); }
+.top-voice { margin-inline-start: 14px; font-size: 15px; padding: 6px 14px; }
+.top-shelf, .top-comp, .top-stick, .top-map {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 12px; border-radius: 999px;
+  font: 700 14px/1.3 "Segoe UI", "Tahoma", "Cairo", system-ui, sans-serif;
+  text-decoration: none; white-space: nowrap; margin-inline-start: 6px;
+}
+.top-shelf { background: rgba(251, 113, 133, .14); border: 1.5px solid var(--quiz); color: #fecdd3; }
+.top-comp { background: rgba(245, 158, 11, .14); border: 1.5px solid var(--task); color: #fde68a; }
+.top-stick { background: rgba(52, 211, 153, .14); border: 1.5px solid var(--good); color: #a7f3d0; }
+.top-map { background: rgba(167, 139, 250, .14); border: 1.5px solid #a78bfa; color: #ddd6fe; }
+.companion-strip {
+  max-width: 960px; margin: 28px auto 48px; padding: 20px 22px;
+  background: var(--panel); border: 1.5px solid var(--edge); border-radius: 18px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px;
+}
+.comp-card {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+  background: rgba(20, 11, 16, .68); border: 1.5px solid var(--edge); border-radius: 14px;
+  padding: 16px 18px; text-decoration: none; color: var(--chalk);
+  transition: transform .18s, border-color .18s;
+}
+.comp-card:hover { transform: translateY(-2px); border-color: var(--good); }
+.comp-card.assess:hover { border-color: var(--task); }
+.comp-card.map:hover { border-color: #a78bfa; }
+.comp-card b { font-size: 18px; display: block; }
+.comp-card p { margin: 0; color: var(--dim); font-size: 14px; line-height: 1.65; }
+.comp-card .comp-cta { font-weight: 800; font-size: 14px; color: var(--good); }
+.comp-card.assess .comp-cta { color: #fde68a; }
+.comp-card.map .comp-cta { color: #c4b5fd; }
+@media (max-width: 600px) {
+  #cover { padding: 36px 18px 48px; }
+  #cover h1 { font-size: clamp(30px, 9vw, 44px); margin-bottom: 14px; }
+  #cover .acts { flex-direction: column; width: 100%; max-width: 320px; gap: 10px; }
+  #cover .acts .btn, #cover .acts .voice-btn, #cover .acts .sc-btn { width: 100%; justify-content: center; font-size: 16px; padding: 11px 18px; }
+  #contents header.top { padding: 10px 14px; gap: 8px 10px; flex-wrap: wrap; }
+  #contents .home { flex: 1 1 auto; min-width: 0; }
+  #contents .home strong { font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .top-voice, .top-shelf, .top-comp, .top-stick, .top-map { margin-inline-start: 0; font-size: 13px; padding: 5px 10px; }
+  #contents .prog { width: 100%; font-size: 13.5px; margin-inline-start: 0; }
+  .unit { padding: 20px 12px 0; }
+  .unit::before { inset: 0 12px auto; }
+  .unit h2 { font-size: 22px; padding-top: 96px; }
+  .companion-strip { margin: 20px 12px 36px; padding: 14px; }
+}
+</style>
+</head>
+<body>
+<section id="cover">
+  <div class="chalk" aria-hidden="true">
+    <span style="left:7%;top:13%;--d:1.6">المعرب والمبني</span>
+    <span style="right:8%;top:17%;--d:1.9">الألف اللينة</span>
+    <span style="left:5%;bottom:20%;--d:2.2">أسلوب الشرط</span>
+    <span style="right:6%;bottom:15%;--d:2.5">الضمائر</span>
+  </div>
+  <svg class="mascot draw" id="guide" width="210" height="147" aria-hidden="true"></svg>
+  <h1>اللغة العربية<br>الصف الثاني الإعدادي</h1>
+  <p class="kicker">كتاب تفاعلي متحرك ومسموع — الترم الأول</p>
+  <p class="lede">شرح ميسّر بالصوتين (سلمى وحامد) لوحدات الاستماع والقراءة والنصوص الشعرية والنحو والإملاء والتعبير الكتابي، مع مختبرات تفاعلية، خرائط ذهنية، تقييمات، واستيكرات ليلة الامتحان.</p>
+  <div class="acts">
+    <a class="btn go" href="#contents" data-t="open">افتح الكتاب<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5 11.5 8 6 13.5 4.6 12.1 8.7 8 4.6 3.9z"/></svg></a>
+    <a class="btn quiet" href="mindmaps/">🧠 الخرائط الذهنية</a>
+    <a class="btn quiet" href="assessments/">📋 التقييمات والامتحانات</a>
+    <a class="btn quiet" href="stickers/">✨ استيكرات ليلة الامتحان</a>
+    <a class="btn quiet" href="../">🏠 الصفحة الرئيسية للصف</a>
+    <a class="btn quiet" id="resume" hidden></a>
+  </div>
+  <p class="meta" id="meta"></p>
+</section>
+
+<main id="contents">
+  <header class="top">
+    <a class="home" href="#book" aria-label="العودة إلى الغلاف" data-t-label="toCover"><svg class="mascot" id="guideSmall" width="52" height="36" aria-hidden="true"></svg><strong>اللغة العربية — 2 إعدادي</strong></a>
+    <a class="top-map" href="mindmaps/">🧠 خرائط ذهنية</a>
+    <a class="top-comp" href="assessments/">📋 التقييمات</a>
+    <a class="top-stick" href="stickers/">✨ الاستيكرات</a>
+    <a class="top-shelf" href="../">🏠 الرئيسية</a>
+    <span class="prog" id="prog"></span>
+  </header>
+  <div id="units"></div>
+  <section class="companion-strip" aria-label="مراكز المراجعة والتقييمات المرافقة">
+    <a class="comp-card map" href="mindmaps/">
+      <div>
+        <b>🧠 الخرائط الذهنية التفاعلية (المنهج + 3 وحدات)</b>
+        <p>خريطة المنهج الكاملة وخريطة تفصيلية لكل وحدة: المفردات، قواعد النحو والإملاء، مواطن الجمال، وفخاخ الامتحان مع وضع التسميع والطباعة وتصدير PNG/SVG.</p>
+      </div>
+      <span class="comp-cta">افتح الخرائط الذهنية ←</span>
+    </a>
+    <a class="comp-card assess" href="assessments/">
+      <div>
+        <b>📋 مركز التقييمات والامتحانات (أ / ب / ج)</b>
+        <p>12 تقييماً أسبوعياً بثلاث مجموعات متوازية، 45 سؤال صح وخطأ، امتحانات الشهور، الامتحان النهائي، وخطة المذاكرة مع طباعة PDF بنموذج الإجابة.</p>
+      </div>
+      <span class="comp-cta">افتح مركز التقييمات ←</span>
+    </a>
+    <a class="comp-card stick" href="stickers/">
+      <div>
+        <b>✨ استيكرات ليلة الامتحان</b>
+        <p>مراجعة سريعة بأسلوب الريلز أو الجدار القابل للطباعة: 180 بطاقة تشمل كل القواعد والمفردات ومواطن الجمال و24 فخ امتحان من الدروس الـ 12.</p>
+      </div>
+      <span class="comp-cta">افتح الاستيكرات ←</span>
+    </a>
+  </section>
+  <p class="refs-more" id="refsMore" hidden><a href="#references"><b data-t="references">المراجع</b><span id="refsCount"></span><i data-t="viewAll">عرض الكل ←</i></a></p>
+</main>
+
+<main id="refpage" aria-labelledby="refsTitle">
+  <header class="top">
+    <a class="back" href="#contents" data-t="backToContents">← الفهرس</a>
+    <span class="rp-book" id="rpBook"></span>
+  </header>
+  <section class="refs" id="references">
+    <h1 id="refsTitle" tabindex="-1" data-t="references">المراجع</h1>
+    <p class="lead" data-t="refsLead">الكتاب المدرسي الرسمي لوزارة التربية والتعليم والتعليم الفني.</p>
+    <ol id="refList"></ol>
+  </section>
+</main>
+
+<script>
+Contents.book({
+  start: { unit: 1, chapter: 1 },
+  units: [
+    ['الوحدة الأولى: انتمائي قوّتي', [
+      ['آمنة دهشان (سيدة المقاومة المصرية)', 8],
+      ['حرب أكتوبر + المعرب والمبني من الأسماء + الألف اللينة', 10],
+      ['محمد مبروك + المعرب والمبني من الأفعال', 9],
+      ['نص شعري: مصر التي في خاطري (أحمد رامي)', 9],
+    ]],
+    ['الوحدة الثانية: بيئتي مسئوليتي', [
+      ['أقدم وديعة في يد المصري (نص استماع)', 8],
+      ['من أجل غدٍ + الضمائر البارزة والمستترة + الألف اللينة في الحروف', 10],
+      ['مدينة الخارجة + أسلوب الشرط (أدوات الجزم)', 9],
+      ['نص شعري: ريفنا المصري (محمود غنيم)', 9],
+    ]],
+    ['الوحدة الثالثة: علمٌ وقيم', [
+      ['إنسانٌ أم ظلُّ إنسان؟ (د. هانم أحمد)', 8],
+      ['الخوارزمي + أدوات الشرط غير الجازمة + التاء والهاء', 10],
+      ['القراءة حياة (أحمد أمين) + مراجعة النحو والإملاء', 9],
+      ['نص شعري: الكدّ سبيل المعالي (الإمام الشافعي)', 9],
+    ]],
+  ],
+  references: [
+    ['كتاب اللغة العربية — الصف الثاني الإعدادي (الفصل الدراسي الأول)، وزارة التربية والتعليم والتعليم الفني، جمهورية مصر العربية.'],
+  ],
+});
+</script>
+</body>
+</html>

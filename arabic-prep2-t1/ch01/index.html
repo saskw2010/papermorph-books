@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-book-slug="arabic-prep2-t1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدرس 1: سيدة المقاومة المصرية: آمنة دهشان</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23140b10'/%3E%3Cpath d='M18 46L34 18l12 28' fill='none' stroke='%23f59e0b' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='33' cy='38' r='4' fill='%23fb7185'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/voice-picker.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/study-kit.js"></script>
+<script src="../lib/student-card.js"></script>
+<script src="../lib/noor-bridge.js"></script>
+<script src="audio/ar/timings.js"></script>
+<script>window.TIMINGS_AR = window.TIMINGS;</script>
+<script src="audio/ar-m/timings.js"></script>
+<script>window.TIMINGS_ARM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'ar-m') ? window.TIMINGS_ARM : window.TIMINGS_AR;</script>
+<script>
+'use strict';
+const CHAPTER = { number: 1, title: "سيدة المقاومة المصرية: آمنة دهشان", minutes: 9, language: 'ar', next: '../ch02/' };
+const IC = { main: "#fb7185", acc: '#f59e0b', sec: '#34d399', sky: '#fb7185', bad: '#f87171' };
+
+const is_t = (p, str, x, y, t0, { size = 28, fill = COL.chalk, anchor = 'middle', weight = 700, dur = 0.42 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
+  if (t0 !== null) show(e, t0, dur);
+  return e;
+};
+const is_card = (p, x, y, w, h, colr, t0, { fill = '#26141d', rx = 20, sw = 2.6 } = {}) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx, fill, stroke: colr, 'stroke-width': sw }, g);
+  if (t0 !== null) show(g, t0, 0.42);
+  return g;
+};
+const is_pill = (p, label, x, y, w, colr, t0, size = 19) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -19, width: w, height: 38, rx: 19, fill: colr, 'fill-opacity': 0.18, stroke: colr, 'stroke-width': 2 }, g);
+  T(g, label, { x: 0, y: 7, size, fill: colr, weight: 800, anchor: 'middle' });
+  if (t0 !== null) show(g, t0, 0.38);
+  return g;
+};
+const is_wrap = (s, n) => {
+  const w = String(s || '').split(' ');
+  const out = []; let cur = '';
+  for (const x of w) {
+    if ((cur + ' ' + x).trim().length <= n) cur = (cur + ' ' + x).trim();
+    else { if (cur) out.push(cur); cur = x; }
+  }
+  if (cur) out.push(cur);
+  return out;
+};
+const is_box = (p, x, y, w, h, tag, head, body, colr, t0) => {
+  const g = is_card(p, x, y, w, h, colr, t0);
+  const tw = Math.min(260, Math.max(120, tag.length * 12 + 34));
+  mk('rect', { x: w / 2 - 20 - tw, y: -h / 2 + 16, width: tw, height: 30, rx: 15, fill: colr, 'fill-opacity': 0.2, stroke: colr, 'stroke-width': 1.6 }, g);
+  T(g, tag, { x: w / 2 - 20 - tw / 2, y: -h / 2 + 37, size: 16, fill: colr, weight: 800, anchor: 'middle' });
+  T(g, head, { x: w / 2 - 24, y: -h / 2 + 80, size: 24, fill: COL.chalk, weight: 800, anchor: 'end' });
+  const lines = is_wrap(body, Math.floor((w - 52) / 11));
+  lines.slice(0, 2).forEach((ln, i) => T(g, ln, { x: w / 2 - 24, y: -h / 2 + 116 + i * 28, size: 19, fill: COL.dim, weight: 600, anchor: 'end' }));
+  return g;
+};
+
+BOOK_STUDY.configure({
+  slug: 'arabic-prep2-t1',
+  labTag: "🧪 مختبر محطات الكفاح",
+  tabLabels: { terms: 'المفردات والمعاني', laws: 'القواعد والضوابط', comparisons: 'المقارنات', why: 'سؤال وجواب / جماليات' },
+});
+
+BOOK_STUDY.register({
+  title: "ملخص الدرس 1: سيدة المقاومة المصرية: آمنة دهشان",
+  subtitle: "الوحدة الأولى · نص استماع — دور المرأة المصرية في المقاومة والانتماء",
+  terms: [["قسيمة الرجل", "مفردة نص", "شريكته ومثيلته (الجمع: قسائم)."], ["انخراطها", "مفردة نص", "دخولها ومشاركتها الفاعلة في العمل الوطني."], ["احتدم", "مفردة نص", "اشتدّ (المضاد: هدأ وفتر)."], ["الإغارة", "مفردة نص", "الهجوم المباغت (المضاد: الانسحاب والتراجع)."], ["غير آبهة", "مفردة نص", "غير مبالية ولا مهتمة (المضاد: مكترثة)."]],
+  laws: [["الميلاد والنشأة", "عام ⁦1925⁩م", "وُلدت آمنة دهشان في عزبة أبي دهشان بمحافظة الإسماعيلية."], ["مقاومة ⁦1948⁩م", "التمويه والإمداد", "دعمت الفدائيين بملابس الفلاحين وقدّمت الطعام وداوت الجرحى وأخفت السلاح داخل العربات."], ["صمود ⁦1967⁩م ونصر ⁦1973⁩م", "ثبات وعطاء", "رفضت تهجير مدن القناة، واستقبلت الجنود المنتصرين بالإسعافات الأولية في منزلها."]],
+  comparisons: [{"title": "دور آمنة دهشان بين عامي ⁦1948⁩ و⁦1973⁩", "headers": ["المرحلة", "الحدث التاريخي", "دورها البطولي"], "rows": [["⁦1948⁩م", "مقاومة الاحتلال البريطاني", "إخفاء الفدائيين بملابس الفلاحين ومداواة الجرحى وإمدادهم بالسلاح"], ["⁦1967⁩م", "نكسة يونيو وتهجير القناة", "رفض مغادرة أرضها والبقاء قرب الجبهة"], ["⁦1973⁩م", "نصر أكتوبر المجيد", "استقبال الجنود المنتصرين وتقديم الإسعافات الأولية"]]}],
+  whyList: [["لماذا قدّمت آمنة ملابس الفلاحين للفدائيين؟", "لإخفاء هويتهم عن الاحتلال عند الإغارة على معسكراته."], ["ما المقصود بأن المرأة قسيمة الرجل؟", "أنها شريكته ومثيلته في الواجبات والتضحيات الوطنية."], ["لماذا رفضت مغادرة الإسماعيلية عام ⁦1967⁩م؟", "لإيمانها بالبقاء قريبة من جبهات القتال ومؤازرة الأبطال."], ["ما عناصر الفقرة الأدبية المتكاملة؟", "فكرة واضحة، أسلوب أدبي، ترتيب (مقدمة/عرض/خاتمة)، ولغة موجزة."]],
+});
+
+const LAB_ITEMS = [{"label": "الميلاد ⁦1925⁩", "meta": "عزبة أبي دهشان — الإسماعيلية", "out": "نشأت في قلب مدن القناة التي صنعت تاريخ المقاومة.", "note": "القيمة: الجذور الوطنية."}, {"label": "فدائيو ⁦1948⁩", "meta": "ضد الاحتلال البريطاني", "out": "أخفت الأسلحة في العربات ووفرت ملابس الفلاحين والطعام.", "note": "القيمة: الشجاعة والفداء."}, {"label": "نكسة ⁦1967⁩", "meta": "تهجير مدن القناة", "out": "رفضت ترك أرضها وبقيت قريبة من الجبهة.", "note": "القيمة: الصمود والثبات."}, {"label": "نصر ⁦1973⁩", "meta": "عبور السادس من أكتوبر", "out": "استقبلت الجنود المنتصرين بالإسعافات الأولية في منزلها.", "note": "القيمة: الوفاء والعطاء."}];
+const labState = { idx: 0, g: null };
+function renderLab(s) {
+  const g = labState.g;
+  if (!g) return;
+  g.replaceChildren();
+  const it = LAB_ITEMS[s.idx] || LAB_ITEMS[0];
+  const box = is_card(g, 800, 350, 1200, 330, IC.main, null);
+  is_pill(box, it.label, 0, -110, 340, IC.main, null, 20);
+  T(box, it.meta, { x: 0, y: -42, size: 26, fill: IC.acc, anchor: 'middle', weight: 700 });
+  is_wrap(it.out, 50).slice(0, 2).forEach((ln, i) => T(box, ln, { x: 0, y: 24 + i * 42, size: 32, fill: COL.chalk, anchor: 'middle', weight: 800 }));
+  T(box, it.note, { x: 0, y: 120, size: 21, fill: IC.sec, anchor: 'middle', weight: 600 });
+}
+
+const BEATS = [
+  ['intro', "سيدة المقاومة المصرية: آمنة دهشان", (m) => {
+    const p = panel(0);
+    is_pill(p, "الوحدة 1 · الدرس 1", 800, 215, 290, IC.main, 0.1, 20);
+    is_wrap("سيدة المقاومة المصرية: آمنة دهشان", 28).forEach((ln, i) => is_t(p, ln, 800, 315 + i * 64, 0.2, { size: 46, fill: COL.chalk, weight: 800 }));
+    is_t(p, "محطات تاريخية ومهارة كتابة الفقرة", 800, 470, 0.35, { size: 27, fill: IC.acc });
+    is_t(p, "رحلة بطلة مصرية من عزبة أبي دهشان بالإسماعيلية حتى نصر أكتوبر ⁦1973⁩", 800, 538, m('sub'), { size: 23, fill: COL.dim, weight: 600 });
+  }],
+
+  ['hook', 'الفكرة المحورية', (m) => {
+    const p = panel(0);
+    is_t(p, "البطولة لا تعرف فرقاً بين رجل وامرأة", 800, 120, 0.1, { size: 35, fill: IC.main, weight: 800 });
+    const g = is_card(p, 800, 360, 1200, 280, IC.main, 0.2);
+    T(g, "إيمان بالوطن + شجاعة نادرة ← صمود وتضحية", { x: 0, y: -38, size: 29, fill: COL.chalk, anchor: 'middle', weight: 800 });
+    show(T(g, "آمنة دهشان نموذج مشرّف لدور المرأة المصرية في المقاومة", { x: 0, y: 54, size: 31, fill: IC.acc, anchor: 'middle', weight: 800, o: 0 }), m('hit'), 0.5);
+    is_pill(p, 'قراءة · فهم · تطبيق', 800, 595, 340, IC.sec, m('hit') + 0.25, 21);
+  }],
+
+  ['vocab', 'المفردات والمعاني', (m) => {
+    const p = panel(0);
+    is_t(p, 'أهم المفردات والمعاني', 800, 82, 0.1, { size: 36, fill: IC.sky, weight: 800 });
+    const items = [["قسيمة الرجل", "مفردة نص", "شريكته ومثيلته (الجمع: قسائم)."], ["انخراطها", "مفردة نص", "دخولها ومشاركتها الفاعلة في العمل الوطني."], ["احتدم", "مفردة نص", "اشتدّ (المضاد: هدأ وفتر)."], ["الإغارة", "مفردة نص", "الهجوم المباغت (المضاد: الانسحاب والتراجع)."], ["غير آبهة", "مفردة نص", "غير مبالية ولا مهتمة (المضاد: مكترثة)."]];
+    items.forEach((v, i) => {
+      const col = i < 3 ? 1170 : 430;
+      const row = i < 3 ? (215 + i * 165) : (295 + (i - 3) * 165);
+      is_box(p, col, row, 680, 140, v[1], v[0], v[2], IC.main, m('v' + (i + 1)));
+    });
+  }],
+
+  ['grammar', 'القواعد والضوابط', (m) => {
+    const p = panel(0);
+    is_t(p, "محطات تاريخية ومهارة كتابة الفقرة", 800, 92, 0.1, { size: 35, fill: IC.acc, weight: 800 });
+    const laws = [["الميلاد والنشأة", "عام ⁦1925⁩م", "وُلدت آمنة دهشان في عزبة أبي دهشان بمحافظة الإسماعيلية."], ["مقاومة ⁦1948⁩م", "التمويه والإمداد", "دعمت الفدائيين بملابس الفلاحين وقدّمت الطعام وداوت الجرحى وأخفت السلاح داخل العربات."], ["صمود ⁦1967⁩م ونصر ⁦1973⁩م", "ثبات وعطاء", "رفضت تهجير مدن القناة، واستقبلت الجنود المنتصرين بالإسعافات الأولية في منزلها."]];
+    laws.forEach((lw, i) => {
+      is_box(p, 800, 230 + i * 172, 1200, 148, 'القاعدة ' + (i + 1), lw[0] + ' ← ' + lw[1], lw[2], i === 1 ? IC.sec : IC.acc, m('r' + (i + 1)));
+    });
+  }],
+
+  ['examples', 'أمثلة وتطبيقات', (m) => {
+    const p = panel(0);
+    is_t(p, 'أمثلة وتطبيقات من الكتاب', 800, 92, 0.1, { size: 36, fill: IC.main, weight: 800 });
+    const ex = [["التمويه الذكي", "ارتداء الفدائيين ملابس الفلاحين.", "لإخفاء هويتهم عند الإغارة على معسكرات الإنجليز."], ["عناصر الفقرة الأدبية", "فكرة واضحة + أسلوب أدبي بالتشبيهات.", "مقدمة رقيقة، وعرض عميق، وخاتمة مؤثرة."], ["التهجير", "إخراج السكان من ديارهم قسراً.", "رفضته آمنة دهشان لتبقى قريبة من جبهة القتال."]];
+    ex.forEach((e, i) => {
+      is_box(p, 800, 232 + i * 172, 1200, 148, e[0], e[1], e[2], [IC.main, IC.sec, IC.acc][i % 3], m('e' + (i + 1)));
+    });
+  }],
+
+  ['check1', 'تحقّق سريع', () => {
+    const p = panel(0);
+    is_t(p, 'تحقّق سريع — اختر الإجابة الصحيحة', 800, 170, 0.1, { size: 36, fill: IC.sky, weight: 800 });
+    const g = is_card(p, 800, 325, 1020, 160, IC.sky, 0.2);
+    const pl = is_wrap("معنى كلمة «احتدم» في سياق «احتدم الصراع مع الاحتلال»:", 44);
+    pl.forEach((ln, i) => T(g, ln, { x: 0, y: (pl.length === 1 ? 10 : -14 + i * 42), size: 31, fill: COL.chalk, anchor: 'middle', weight: 800 }));
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'ch01-q1',
+      prompt: ["معنى كلمة «احتدم» في سياق «احتدم الصراع مع الاحتلال»:"],
+      build: choice([["هدأ وتوقّف"], ["اشتدّ وعظم"], ["تأجّل طويلاً"], ["ضعف وفتر"]], 1, "ممتاز! احتدم يعني اشتدّ، ومضادها هدأ أو فتر.", ["هدأ هي المضاد لا المعنى.", null, "لا علاقة لها بالتأجيل.", "ضعف عكس اشتدّ."]),
+    }], done, 'تحقّق سريع'),
+  }],
+
+  ['skills', 'مهارات وفوائد', (m) => {
+    const p = panel(0);
+    is_t(p, "دروس مستفادة من نص الاستماع", 800, 96, 0.1, { size: 36, fill: IC.acc, weight: 800 });
+    const sc = [["شجاعة نادرة", "إمداد بالسلاح", "أخفت الأسلحة داخل عربات غير آبهة بالمخاطر."], ["تكامل الأدوار", "قسيمة الرجل", "المرأة شريكة الرجل في الدفاع عن الوطن وبنائه."], ["فن الكتابة", "أسلوب موجز ومعبّر", "جمل قصيرة دقيقة تنقل المشاعر الصادقة."]];
+    sc.forEach((c, i) => {
+      const g = is_card(p, 1280 - i * 480, 375, 430, 320, [IC.main, IC.sec, IC.acc][i % 3], m('s' + (i + 1)));
+      is_pill(g, c[0], 0, -108, 280, [IC.main, IC.sec, IC.acc][i % 3], null, 17);
+      T(g, c[1], { x: 0, y: -32, size: 25, fill: COL.chalk, anchor: 'middle', weight: 800 });
+      is_wrap(c[2], 24).slice(0, 3).forEach((ln, li) => T(g, ln, { x: 0, y: 28 + li * 30, size: 20, fill: COL.dim, anchor: 'middle', weight: 600 }));
+    });
+  }],
+
+  ['lab', "مختبر محطات كفاح آمنة دهشان", () => {
+    const p = panel(0);
+    is_t(p, "مختبر محطات كفاح آمنة دهشان", 800, 86, 0.1, { size: 36, fill: IC.main, weight: 800 });
+    is_t(p, "اختر المحطة التاريخية لتتعرّف على الموقف البطولي والقيمة المستفادة.", 800, 132, 0.2, { size: 22, fill: COL.dim });
+    labState.g = G(p, {});
+    labState.idx = 0;
+    renderLab(labState);
+  }, {
+    ask: BOOK_STUDY.labAsk({
+      title: "مختبر محطات كفاح آمنة دهشان",
+      prompt: "اختر المحطة التاريخية لتتعرّف على الموقف البطولي والقيمة المستفادة.",
+      initial: { idx: 0 },
+      controls: [
+        { type: 'pills', key: 'idx', label: 'اختر حالة:', options: LAB_ITEMS.map((it, i) => [i, it.label, IC.main]) },
+      ],
+      readout: s => (LAB_ITEMS[s.idx] || LAB_ITEMS[0]).out,
+      onChange: s => { labState.idx = s.idx; renderLab(s); },
+      onLock: () => { labState.g = null; },
+    }),
+  }],
+
+  ['why_apply', 'أسئلة الامتحان', (m) => {
+    const p = panel(0);
+    is_t(p, 'أهم أسئلة الامتحان ومواطن الجمال', 800, 86, 0.1, { size: 36, fill: IC.acc, weight: 800 });
+    const wh = [["لماذا قدّمت آمنة ملابس الفلاحين للفدائيين؟", "لإخفاء هويتهم عن الاحتلال عند الإغارة على معسكراته."], ["ما المقصود بأن المرأة قسيمة الرجل؟", "أنها شريكته ومثيلته في الواجبات والتضحيات الوطنية."], ["لماذا رفضت مغادرة الإسماعيلية عام ⁦1967⁩م؟", "لإيمانها بالبقاء قريبة من جبهات القتال ومؤازرة الأبطال."], ["ما عناصر الفقرة الأدبية المتكاملة؟", "فكرة واضحة، أسلوب أدبي، ترتيب (مقدمة/عرض/خاتمة)، ولغة موجزة."]];
+    wh.forEach((w, i) => {
+      const col = i % 2 === 0 ? 1170 : 430;
+      const row = i < 2 ? 275 : 495;
+      is_box(p, col, row, 690, 185, 'سؤال ' + (i + 1), w[0].slice(0, 42), w[1], i % 2 === 0 ? IC.sky : IC.acc, m('t' + (i + 1)));
+    });
+  }],
+
+  ['final1', 'اختبار الدرس', () => {
+    const p = panel(0);
+    is_t(p, "اختبار الدرس 1", 800, 180, 0.1, { size: 42, fill: IC.main, weight: 800 });
+    is_t(p, '6 أسئلة متوازنة ومخلوطة عشوائياً', 800, 260, 0.2, { size: 28, fill: COL.dim });
+  }, {
+    ask: done => quiz(BAND, [
+
+      {
+        id: 'ch01-f1',
+        prompt: ["وُلدت آمنة دهشان عام ⁦1925⁩م في محافظة:"],
+        build: choice([["بورسعيد"], ["السويس"], ["الإسماعيلية"], ["الإسكندرية"]], 2, "وُلدت في عزبة أبي دهشان بمحافظة الإسماعيلية.", ["راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", null, "راجع الدرس وحاول مرة أخرى!"]),
+      },
+      {
+        id: 'ch01-f2',
+        prompt: ["قدّمت آمنة دهشان للفدائيين لإخفاء هويتهم:"],
+        build: choice([["ملابس الفلاحين"], ["خرائط بحرية"], ["جوازات سفر"], ["أوراقاً نقدية"]], 0, "دعمتهم بملابس الفلاحين لإخفاء هويتهم عند الإغارة.", [null, "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!"]),
+      },
+      {
+        id: 'ch01-f3',
+        prompt: ["مضاد كلمة «غير آبهة»:"],
+        build: choice([["شجاعة"], ["مسرعة"], ["غافلة"], ["مكترثة ومهتمة"]], 3, "آبهة تعني مهتمة ومكترثة.", ["راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", null]),
+      },
+      {
+        id: 'ch01-f4',
+        prompt: ["المقصود بـ «تهجير السكان»:"],
+        build: choice([["تشجيعهم على السفر"], ["إخراجهم من ديارهم قسراً"], ["بناء مساكن جديدة"], ["استقبال الضيوف"]], 1, "التهجير هو الإخراج القسري من الديار.", ["راجع الدرس وحاول مرة أخرى!", null, "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!"]),
+      },
+      {
+        id: 'ch01-f5',
+        prompt: ["موقف آمنة دهشان من نصر أكتوبر ⁦1973⁩م:"],
+        build: choice([["سافرت خارج مصر"], ["كتبت قصيدة فقط"], ["استقبلت الجنود بالإسعافات الأولية"], ["توقفت عن المساعدة"]], 2, "كانت في مقدمة مستقبلي الجنود وقدمت لهم الإسعافات الأولية.", ["راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", null, "راجع الدرس وحاول مرة أخرى!"]),
+      },
+      {
+        id: 'ch01-f6',
+        prompt: ["جمع كلمة «قسيمة»:"],
+        build: choice([["قسائم"], ["أقسام"], ["قواسم"], ["مقسمات"]], 0, "جمع قسيمة: قسائم.", [null, "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!"]),
+      }
+    ], done, 'اختبار الدرس'),
+  }],
+
+  ['finish', 'نهاية الدرس', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+if (window.VOICE_PICK) window.VOICE_PICK.apply(CHAPTER);
+boot();
+</script>
+</body>
+</html>
