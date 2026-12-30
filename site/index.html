@@ -59,6 +59,9 @@
   .book-card:hover { transform: translateY(-4px); }
   .book-card.sci:hover { border-color: var(--sci); }
   .book-card.math:hover { border-color: var(--math-acc); }
+  .book-card.ar:hover { border-color: #fb7185; }
+  .book-card.ar .icon-box { background: rgba(251, 113, 133, .15); border: 1.5px solid rgba(251, 113, 133, .45); }
+  .btn.primary-ar { background: #fb7185; color: #190910; }
   .badge-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
   .tag {
     display: inline-block; padding: 4px 12px; border-radius: 999px;
@@ -107,8 +110,8 @@
 <body>
   <div class="wrap">
     <header class="hero">
-      <div class="pill">Papermorph Books · v2.4 · 5 Books</div>
-      <h1>مكتبة الكتب التفاعلية<br>الصف الثاني الإعدادي — الترم الأول</h1>
+      <div class="pill">Papermorph Books · v2.5 · 6 Books</div>
+      <h1>بوابة الكتب التفاعلية<br>الصف الثاني الإعدادي — الترم الأول</h1>
       <p>دروس متحركة ومسموعة بصوتَين (سلمى وحامد)، مختبرات تفاعلية، ملخصات قابلة للطباعة، واختبارات ذكية بخلط عشوائي للاختيارات.</p>
     </header>
 
@@ -233,6 +236,31 @@
           <a class="btn ghost" href="./islamic-prep2-t1/mindmaps/">🧠 خرائط ذهنية</a>
           <a class="btn ghost" href="./islamic-prep2-t1/assessments/">📋 التقييمات</a>
           <a class="btn ghost" href="./islamic-prep2-t1/stickers/">✨ الاستيكرات</a>
+        </div>
+      </article>
+
+      <article class="book-card ar">
+        <div>
+          <div class="icon-box" aria-hidden="true">📖</div>
+          <div class="badge-row">
+            <span class="tag ready">✓ مكتمل · 12 درساً</span>
+            <span class="tag feat">📋 التقييمات (أ/ب/ج)</span>
+            <span class="tag feat">✨ 180 استيكر</span>
+            <span class="tag feat">🧠 خرائط ذهنية</span>
+          </div>
+          <h2>اللغة العربية</h2>
+          <p>منهج اللغة العربية كاملاً (3 وحدات / 12 درساً: الاستماع، القراءة، النصوص الشعرية، النحو: المعرب والمبني والضمائر وأسلوب الشرط، الإملاء، والتعبير الكتابي).</p>
+          <ul class="meta-list">
+            <li>• صوتان: سلمى وحامد + مختبر نحوي وتفاعلي في كل درس</li>
+            <li>• 12 أسبوع تقييم (أ/ب/ج) + 45 صح/خطأ + الشهور والنهائي</li>
+            <li>• خرائط ذهنية للمنهج والـ 3 وحدات + استيكرات ليلة الامتحان</li>
+          </ul>
+        </div>
+        <div class="actions">
+          <a class="btn primary-ar" href="./arabic-prep2-t1/">افتح كتاب اللغة العربية ←</a>
+          <a class="btn ghost" href="./arabic-prep2-t1/mindmaps/">🧠 خرائط ذهنية</a>
+          <a class="btn ghost" href="./arabic-prep2-t1/assessments/">📋 التقييمات</a>
+          <a class="btn ghost" href="./arabic-prep2-t1/stickers/">✨ الاستيكرات</a>
         </div>
       </article>
     </main>

@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-book-slug="arabic-prep2-t1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدرس 10: الخوارزمي + أدوات الشرط غير الجازمة + التاء والهاء</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23140b10'/%3E%3Cpath d='M18 46L34 18l12 28' fill='none' stroke='%23f59e0b' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='33' cy='38' r='4' fill='%23fb7185'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/voice-picker.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/study-kit.js"></script>
+<script src="../lib/student-card.js"></script>
+<script src="../lib/noor-bridge.js"></script>
+<script src="audio/ar/timings.js"></script>
+<script>window.TIMINGS_AR = window.TIMINGS;</script>
+<script src="audio/ar-m/timings.js"></script>
+<script>window.TIMINGS_ARM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'ar-m') ? window.TIMINGS_ARM : window.TIMINGS_AR;</script>
+<script>
+'use strict';
+const CHAPTER = { number: 10, title: "الخوارزمي + أدوات الشرط غير الجازمة + التاء والهاء", minutes: 9, language: 'ar', next: '../ch11/' };
+const IC = { main: "#f59e0b", acc: '#f59e0b', sec: '#34d399', sky: '#fb7185', bad: '#f87171' };
+
+const is_t = (p, str, x, y, t0, { size = 28, fill = COL.chalk, anchor = 'middle', weight = 700, dur = 0.42 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
+  if (t0 !== null) show(e, t0, dur);
+  return e;
+};
+const is_card = (p, x, y, w, h, colr, t0, { fill = '#26141d', rx = 20, sw = 2.6 } = {}) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx, fill, stroke: colr, 'stroke-width': sw }, g);
+  if (t0 !== null) show(g, t0, 0.42);
+  return g;
+};
+const is_pill = (p, label, x, y, w, colr, t0, size = 19) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -19, width: w, height: 38, rx: 19, fill: colr, 'fill-opacity': 0.18, stroke: colr, 'stroke-width': 2 }, g);
+  T(g, label, { x: 0, y: 7, size, fill: colr, weight: 800, anchor: 'middle' });
+  if (t0 !== null) show(g, t0, 0.38);
+  return g;
+};
+const is_wrap = (s, n) => {
+  const w = String(s || '').split(' ');
+  const out = []; let cur = '';
+  for (const x of w) {
+    if ((cur + ' ' + x).trim().length <= n) cur = (cur + ' ' + x).trim();
+    else { if (cur) out.push(cur); cur = x; }
+  }
+  if (cur) out.push(cur);
+  return out;
+};
+const is_box = (p, x, y, w, h, tag, head, body, colr, t0) => {
+  const g = is_card(p, x, y, w, h, colr, t0);
+  const tw = Math.min(260, Math.max(120, tag.length * 12 + 34));
+  mk('rect', { x: w / 2 - 20 - tw, y: -h / 2 + 16, width: tw, height: 30, rx: 15, fill: colr, 'fill-opacity': 0.2, stroke: colr, 'stroke-width': 1.6 }, g);
+  T(g, tag, { x: w / 2 - 20 - tw / 2, y: -h / 2 + 37, size: 16, fill: colr, weight: 800, anchor: 'middle' });
+  T(g, head, { x: w / 2 - 24, y: -h / 2 + 80, size: 24, fill: COL.chalk, weight: 800, anchor: 'end' });
+  const lines = is_wrap(body, Math.floor((w - 52) / 11));
+  lines.slice(0, 2).forEach((ln, i) => T(g, ln, { x: w / 2 - 24, y: -h / 2 + 116 + i * 28, size: 19, fill: COL.dim, weight: 600, anchor: 'end' }));
+  return g;
+};
+
+BOOK_STUDY.configure({
+  slug: 'arabic-prep2-t1',
+  labTag: "🧪 مختبر التاء والهاء والشرط",
+  tabLabels: { terms: 'المفردات والمعاني', laws: 'القواعد والضوابط', comparisons: 'المقارنات', why: 'سؤال وجواب / جماليات' },
+});
+
+BOOK_STUDY.register({
+  title: "ملخص الدرس 10: الخوارزمي + أدوات الشرط غير الجازمة + التاء والهاء",
+  subtitle: "الوحدة الثالثة · قراءة ونحو وإملاء — عندما يصبح العلم رسالة",
+  terms: [["حافلة بالعلم", "قراءة", "مليئة ومزدحمة به (المضاد: خالية وفارغة)."], ["مَوْئِل النهضة", "قراءة", "مرجع وملاذ للنهضة والتقدم."], ["التصحّر", "قراءة", "تحوّل الأرض الزراعية إلى صحراء قاحلة."], ["انبهرنا", "قراءة", "أُعجبنا ودُهشنا شديداً."], ["معامل التنقية", "قراءة", "محطات تصفية المياه (المفرد: معمل)."]],
+  laws: [["أدوات الشرط غير الجازمة", "إذا · لو · كلّما · لمّا", "لا عمل لها في الفعل المضارع: يبقى مرفوعاً (لو نُنظّفُ الشوارع لكانت أجمل)."], ["التاء المفتوحة (ت)", "تُنطق تاءً في الوصل والوقف", "مثل: ازدادتْ، ارتفعتْ، الأصواتُ، ثُمَّتَ، إسهامات."], ["التاء المربوطة (ة) والهاء (ه)", "ة: تاء وصلاً وهاء وقفاً | ه: هاء وصلاً ووقفاً", "مثل (ة): البيئة، الزراعة، عظيمة. مثل (ه): يواجه، الله، له."]],
+  comparisons: [{"title": "جدول التفريق بين (ت) و(ة) و(ه)", "headers": ["الحرف", "عند الوصل", "عند الوقف", "أمثلة"], "rows": [["التاء المفتوحة (ت)", "تاء", "تاء", "ازدادتْ · الأصوات · إسهامات"], ["التاء المربوطة (ة)", "تاء", "هاء", "البيئة · نهضة · عظيمة"], ["الهاء (ه)", "هاء", "هاء", "يواجه · له · ذاته"]]}],
+  whyList: [["لماذا نقول «لو نعيشُ» لا «لو نَعِشْ»؟", "لأن «لو» أداة شرط غير جازمة لا تؤثر في إعراب الفعل المضارع."], ["كيف نفرّق بين التاء المربوطة (ة) والهاء (ه)؟", "بنطق الكلمة عند الوصل (متحركة): المربوطة تُنطق تاءً والهاء تبقى هاءً."], ["ما الكتاب الأشهر للحسن بن الهيثم؟", "كتاب «المناظر» في البصريات والمنهج التجريبي."], ["ما الفرق بين النص المعلوماتي والنص الأدبي؟", "المعلوماتي ينقل حقائق مباشرة، والأدبي يخاطب الخيال والمشاعر."]],
+});
+
+const LAB_ITEMS = [{"label": "إسهامات / ازدادتْ", "meta": "تاء مفتوحة (ت)", "out": "تُنطق تاءً في الوصل والوقف — تُكتب (ت).", "note": "خطأ: إسهاماة!"}, {"label": "البيئة / نهضة", "meta": "تاء مربوطة (ة)", "out": "تُنطق تاءً وصلاً وهاءً وقفاً — بنقطتين.", "note": "خطأ: البيئه!"}, {"label": "يواجه / له", "meta": "هاء (ه)", "out": "تُنطق هاءً في الوصل والوقف — بلا نقطتين.", "note": "لا تضع نقطتين."}, {"label": "إذا تزيدُ / لو نعيشُ", "meta": "شرط غير جازم", "out": "الأداة لا تجزم، فيبقى المضارع مرفوعاً.", "note": "احذر جزم جواب لو!"}];
+const labState = { idx: 0, g: null };
+function renderLab(s) {
+  const g = labState.g;
+  if (!g) return;
+  g.replaceChildren();
+  const it = LAB_ITEMS[s.idx] || LAB_ITEMS[0];
+  const box = is_card(g, 800, 350, 1200, 330, IC.main, null);
+  is_pill(box, it.label, 0, -110, 340, IC.main, null, 20);
+  T(box, it.meta, { x: 0, y: -42, size: 26, fill: IC.acc, anchor: 'middle', weight: 700 });
+  is_wrap(it.out, 50).slice(0, 2).forEach((ln, i) => T(box, ln, { x: 0, y: 24 + i * 42, size: 32, fill: COL.chalk, anchor: 'middle', weight: 800 }));
+  T(box, it.note, { x: 0, y: 120, size: 21, fill: IC.sec, anchor: 'middle', weight: 600 });
+}
+
+const BEATS = [
+  ['intro', "الخوارزمي + أدوات الشرط غير الجازمة + التاء والهاء", (m) => {
+    const p = panel(0);
+    is_pill(p, "الوحدة 3 · الدرس 10", 800, 215, 290, IC.main, 0.1, 20);
+    is_wrap("الخوارزمي + أدوات الشرط غير الجازمة + التاء والهاء", 28).forEach((ln, i) => is_t(p, ln, 800, 315 + i * 64, 0.2, { size: 46, fill: COL.chalk, weight: 800 }));
+    is_t(p, "أدوات الشرط غير الجازمة + التاء والهاء", 800, 470, 0.35, { size: 27, fill: IC.acc });
+    is_t(p, "الخوارزمي وابن الهيثم · (إذا / لو / كلّما / لمّا) · (ت / ة / ه)", 800, 538, m('sub'), { size: 23, fill: COL.dim, weight: 600 });
+  }],
+
+  ['hook', 'الفكرة المحورية', (m) => {
+    const p = panel(0);
+    is_t(p, "أدوات الشرط غير الجازمة لا تجزم الفعل المضارع!", 800, 120, 0.1, { size: 35, fill: IC.main, weight: 800 });
+    const g = is_card(p, 800, 360, 1200, 280, IC.main, 0.2);
+    T(g, "إذا · لو · كلّما · لمّا  ←  يبقى المضارع مرفوعاً", { x: 0, y: -38, size: 29, fill: COL.chalk, anchor: 'middle', weight: 800 });
+    show(T(g, "تاء مفتوحة (ت): وصل/وقف · مربوطة (ة): ت/هـ · هاء (ه): هـ/هـ", { x: 0, y: 54, size: 31, fill: IC.acc, anchor: 'middle', weight: 800, o: 0 }), m('hit'), 0.5);
+    is_pill(p, 'قراءة · فهم · تطبيق', 800, 595, 340, IC.sec, m('hit') + 0.25, 21);
+  }],
+
+  ['vocab', 'المفردات والمعاني', (m) => {
+    const p = panel(0);
+    is_t(p, 'أهم المفردات والمعاني', 800, 82, 0.1, { size: 36, fill: IC.sky, weight: 800 });
+    const items = [["حافلة بالعلم", "قراءة", "مليئة ومزدحمة به (المضاد: خالية وفارغة)."], ["مَوْئِل النهضة", "قراءة", "مرجع وملاذ للنهضة والتقدم."], ["التصحّر", "قراءة", "تحوّل الأرض الزراعية إلى صحراء قاحلة."], ["انبهرنا", "قراءة", "أُعجبنا ودُهشنا شديداً."], ["معامل التنقية", "قراءة", "محطات تصفية المياه (المفرد: معمل)."]];
+    items.forEach((v, i) => {
+      const col = i < 3 ? 1170 : 430;
+      const row = i < 3 ? (215 + i * 165) : (295 + (i - 3) * 165);
+      is_box(p, col, row, 680, 140, v[1], v[0], v[2], IC.main, m('v' + (i + 1)));
+    });
+  }],
+
+  ['grammar', 'القواعد والضوابط', (m) => {
+    const p = panel(0);
+    is_t(p, "أدوات الشرط غير الجازمة + التاء والهاء", 800, 92, 0.1, { size: 35, fill: IC.acc, weight: 800 });
+    const laws = [["أدوات الشرط غير الجازمة", "إذا · لو · كلّما · لمّا", "لا عمل لها في الفعل المضارع: يبقى مرفوعاً (لو نُنظّفُ الشوارع لكانت أجمل)."], ["التاء المفتوحة (ت)", "تُنطق تاءً في الوصل والوقف", "مثل: ازدادتْ، ارتفعتْ، الأصواتُ، ثُمَّتَ، إسهامات."], ["التاء المربوطة (ة) والهاء (ه)", "ة: تاء وصلاً وهاء وقفاً | ه: هاء وصلاً ووقفاً", "مثل (ة): البيئة، الزراعة، عظيمة. مثل (ه): يواجه، الله، له."]];
+    laws.forEach((lw, i) => {
+      is_box(p, 800, 230 + i * 172, 1200, 148, 'القاعدة ' + (i + 1), lw[0] + ' ← ' + lw[1], lw[2], i === 1 ? IC.sec : IC.acc, m('r' + (i + 1)));
+    });
+  }],
+
+  ['examples', 'أمثلة وتطبيقات', (m) => {
+    const p = panel(0);
+    is_t(p, 'أمثلة وتطبيقات من الكتاب', 800, 92, 0.1, { size: 36, fill: IC.main, weight: 800 });
+    const ex = [["شرط غير جازم صحيح", "إذا تزيدُ… تصبحُ / لو نعيشُ… (وليس تَزِدْ / نَعِشْ).", "المضارع مرفوع لأن الأداة غير جازمة."], ["الحسن بن الهيثم", "وُلد بالبصرة عام ⁦965⁩م وألّف كتاب «المناظر».", "رائد المنهج العلمي التجريبي ومفسّر عملية الإبصار."], ["النص المعلوماتي vs الأدبي", "المعلوماتي ينقل حقائق مباشرة؛ والأدبي يعتمد على الخيال والمشاعر.", "نص ابن الهيثم معلوماتي، والشعر والرواية أدبيان."]];
+    ex.forEach((e, i) => {
+      is_box(p, 800, 232 + i * 172, 1200, 148, e[0], e[1], e[2], [IC.main, IC.sec, IC.acc][i % 3], m('e' + (i + 1)));
+    });
+  }],
+
+  ['check1', 'تحقّق سريع', () => {
+    const p = panel(0);
+    is_t(p, 'تحقّق سريع — اختر الإجابة الصحيحة', 800, 170, 0.1, { size: 36, fill: IC.sky, weight: 800 });
+    const g = is_card(p, 800, 325, 1020, 160, IC.sky, 0.2);
+    const pl = is_wrap("أيّ جملة مكتوبة بشكل إملائي صحيح تماماً؟", 44);
+    pl.forEach((ln, i) => T(g, ln, { x: 0, y: (pl.length === 1 ? 10 : -14 + i * 42), size: 31, fill: COL.chalk, anchor: 'middle', weight: 800 }));
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'ch10-q1',
+      prompt: ["أيّ جملة مكتوبة بشكل إملائي صحيح تماماً؟"],
+      build: choice([["نهضه علميه عظيمه"], ["نهضة علمية عظيمة"], ["نهضه علمية عظيمه"], ["نهضة علميه عظيمه"]], 1, "ممتاز! جميعها تاء مربوطة (ة) بنقطتين لأنها تُنطق تاءً عند الوصل.", ["ينقصها نقاط التاء المربوطة.", null, "خطأ في نهضه وعظيمه.", "خطأ في علميه وعظيمه."]),
+    }], done, 'تحقّق سريع'),
+  }],
+
+  ['skills', 'مهارات وفوائد', (m) => {
+    const p = panel(0);
+    is_t(p, "تصويب إملائي سريع ونوع النص", 800, 96, 0.1, { size: 36, fill: IC.acc, weight: 800 });
+    const sc = [["اختبار الوصل والوقف", "نوّن أو حرّك الكلمة", "إذا نطقت تاءً ثم هاءً فهي مربوطة بنقطتين (ة)."], ["تصويب التقويم", "الحديثه ← الحديثة", "الحديثة / نهضة / العربية / إسهامات / عظيمة."], ["إسهامات الخوارزمي", "الجبر والحساب", "وضع أسس الرياضيات الحديثة وأسهم في نهضة العلم."]];
+    sc.forEach((c, i) => {
+      const g = is_card(p, 1280 - i * 480, 375, 430, 320, [IC.main, IC.sec, IC.acc][i % 3], m('s' + (i + 1)));
+      is_pill(g, c[0], 0, -108, 280, [IC.main, IC.sec, IC.acc][i % 3], null, 17);
+      T(g, c[1], { x: 0, y: -32, size: 25, fill: COL.chalk, anchor: 'middle', weight: 800 });
+      is_wrap(c[2], 24).slice(0, 3).forEach((ln, li) => T(g, ln, { x: 0, y: 28 + li * 30, size: 20, fill: COL.dim, anchor: 'middle', weight: 600 }));
+    });
+  }],
+
+  ['lab', "مختبر التاء والهاء وأدوات الشرط غير الجازمة", () => {
+    const p = panel(0);
+    is_t(p, "مختبر التاء والهاء وأدوات الشرط غير الجازمة", 800, 86, 0.1, { size: 36, fill: IC.main, weight: 800 });
+    is_t(p, "اختر قاعدة لتفحص التطبيق والتصويب الإملائي أو النحوي.", 800, 132, 0.2, { size: 22, fill: COL.dim });
+    labState.g = G(p, {});
+    labState.idx = 0;
+    renderLab(labState);
+  }, {
+    ask: BOOK_STUDY.labAsk({
+      title: "مختبر التاء والهاء وأدوات الشرط غير الجازمة",
+      prompt: "اختر قاعدة لتفحص التطبيق والتصويب الإملائي أو النحوي.",
+      initial: { idx: 0 },
+      controls: [
+        { type: 'pills', key: 'idx', label: 'اختر حالة:', options: LAB_ITEMS.map((it, i) => [i, it.label, IC.main]) },
+      ],
+      readout: s => (LAB_ITEMS[s.idx] || LAB_ITEMS[0]).out,
+      onChange: s => { labState.idx = s.idx; renderLab(s); },
+      onLock: () => { labState.g = null; },
+    }),
+  }],
+
+  ['why_apply', 'أسئلة الامتحان', (m) => {
+    const p = panel(0);
+    is_t(p, 'أهم أسئلة الامتحان ومواطن الجمال', 800, 86, 0.1, { size: 36, fill: IC.acc, weight: 800 });
+    const wh = [["لماذا نقول «لو نعيشُ» لا «لو نَعِشْ»؟", "لأن «لو» أداة شرط غير جازمة لا تؤثر في إعراب الفعل المضارع."], ["كيف نفرّق بين التاء المربوطة (ة) والهاء (ه)؟", "بنطق الكلمة عند الوصل (متحركة): المربوطة تُنطق تاءً والهاء تبقى هاءً."], ["ما الكتاب الأشهر للحسن بن الهيثم؟", "كتاب «المناظر» في البصريات والمنهج التجريبي."], ["ما الفرق بين النص المعلوماتي والنص الأدبي؟", "المعلوماتي ينقل حقائق مباشرة، والأدبي يخاطب الخيال والمشاعر."]];
+    wh.forEach((w, i) => {
+      const col = i % 2 === 0 ? 1170 : 430;
+      const row = i < 2 ? 275 : 495;
+      is_box(p, col, row, 690, 185, 'سؤال ' + (i + 1), w[0].slice(0, 42), w[1], i % 2 === 0 ? IC.sky : IC.acc, m('t' + (i + 1)));
+    });
+  }],
+
+  ['final1', 'اختبار الدرس', () => {
+    const p = panel(0);
+    is_t(p, "اختبار الدرس 10", 800, 180, 0.1, { size: 42, fill: IC.main, weight: 800 });
+    is_t(p, '6 أسئلة متوازنة ومخلوطة عشوائياً', 800, 260, 0.2, { size: 28, fill: COL.dim });
+  }, {
+    ask: done => quiz(BAND, [
+
+      {
+        id: 'ch10-f1',
+        prompt: ["من أدوات الشرط غير الجازمة:"],
+        build: choice([["إنْ"], ["مَنْ"], ["أينما"], ["إذا"]], 3, "الأدوات غير الجازمة: إذا، لو، كلّما، لمّا.", ["راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", null]),
+      },
+      {
+        id: 'ch10-f2',
+        prompt: ["الصواب النحوي لجملة «لو نَعِشْ متعاونين نسعدْ»:"],
+        build: choice([["لو نعيشُ متعاونين لَسَعِدنا"], ["لو نعشْ متعاونين نسعدُ"], ["لو نعيشْ نسعدْ"], ["كلها خاطئة تماماً"]], 0, "«لو» غير جازمة فيبقى المضارع مرفوعاً.", [null, "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!"]),
+      },
+      {
+        id: 'ch10-f3',
+        prompt: ["وُلد الحسن بن الهيثم في البصرة عام ⁦965⁩م وألّف كتاب:"],
+        build: choice([["الرسالة"], ["المناظر"], ["الأم"], ["حياتي"]], 1, "ألّف كتاب المناظر في البصريات.", ["راجع الدرس وحاول مرة أخرى!", null, "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!"]),
+      },
+      {
+        id: 'ch10-f4',
+        prompt: ["التصويب الصحيح لكلمة «إسهاماة»:"],
+        build: choice([["إسهاماه"], ["إسهاماتُ (مفتوحة)"], ["إسهامة"], ["أسهامات"]], 1, "جمع المؤنث السالم ينتهي بتاء مفتوحة: إسهامات.", ["راجع الدرس وحاول مرة أخرى!", null, "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!"]),
+      },
+      {
+        id: 'ch10-f5',
+        prompt: ["النص الذي يعتمد على الخيال لإثارة المشاعر مثل الشعر والرواية يُسمى:"],
+        build: choice([["نصاً أدبياً"], ["نصاً معلوماتياً"], ["تقريراً إخبارياً"], ["جدول بيانات"]], 0, "النص الأدبي يقوم على الخيال والمشاعر.", [null, "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!"]),
+      },
+      {
+        id: 'ch10-f6',
+        prompt: ["التاء التي تُنطق هاءً عند الوقف وتاءً عند الوصل هي:"],
+        build: choice([["التاء المفتوحة"], ["الهاء الأصلية"], ["التاء المربوطة"], ["ألف التأنيث"]], 2, "التاء المربوطة تُرسم (ة) بنقطتين.", ["راجع الدرس وحاول مرة أخرى!", "راجع الدرس وحاول مرة أخرى!", null, "راجع الدرس وحاول مرة أخرى!"]),
+      }
+    ], done, 'اختبار الدرس'),
+  }],
+
+  ['finish', 'نهاية الدرس', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+if (window.VOICE_PICK) window.VOICE_PICK.apply(CHAPTER);
+boot();
+</script>
+</body>
+</html>

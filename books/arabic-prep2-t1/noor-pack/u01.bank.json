@@ -1,0 +1,412 @@
+{
+  "questions": [
+    {
+      "id": "ar-u1-001",
+      "skillId": "ar-p2-u1-c1-s1",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "معنى كلمة «احتدم» في سياق «احتدم الصراع مع الاحتلال»:",
+      "options": [
+        "اشتدّ وعظم",
+        "هدأ وتوقّف",
+        "تأجّل طويلاً",
+        "ضعف وفتر"
+      ],
+      "answerIndex": 0,
+      "remediation": "ممتاز! احتدم يعني اشتدّ، ومضادها هدأ أو فتر."
+    },
+    {
+      "id": "ar-u1-002",
+      "skillId": "ar-p2-u1-c1-s1",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "وُلدت آمنة دهشان عام ⁦1925⁩م في محافظة:",
+      "options": [
+        "بورسعيد",
+        "الإسماعيلية",
+        "السويس",
+        "الإسكندرية"
+      ],
+      "answerIndex": 1,
+      "remediation": "وُلدت في عزبة أبي دهشان بمحافظة الإسماعيلية."
+    },
+    {
+      "id": "ar-u1-003",
+      "skillId": "ar-p2-u1-c1-s1",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "قدّمت آمنة دهشان للفدائيين لإخفاء هويتهم:",
+      "options": [
+        "خرائط بحرية",
+        "جوازات سفر",
+        "ملابس الفلاحين",
+        "أوراقاً نقدية"
+      ],
+      "answerIndex": 2,
+      "remediation": "دعمتهم بملابس الفلاحين لإخفاء هويتهم عند الإغارة."
+    },
+    {
+      "id": "ar-u1-004",
+      "skillId": "ar-p2-u1-c1-s2",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "مضاد كلمة «غير آبهة»:",
+      "options": [
+        "شجاعة",
+        "مسرعة",
+        "غافلة",
+        "مكترثة ومهتمة"
+      ],
+      "answerIndex": 3,
+      "remediation": "آبهة تعني مهتمة ومكترثة."
+    },
+    {
+      "id": "ar-u1-005",
+      "skillId": "ar-p2-u1-c1-s2",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "المقصود بـ «تهجير السكان»:",
+      "options": [
+        "إخراجهم من ديارهم قسراً",
+        "تشجيعهم على السفر",
+        "بناء مساكن جديدة",
+        "استقبال الضيوف"
+      ],
+      "answerIndex": 0,
+      "remediation": "التهجير هو الإخراج القسري من الديار."
+    },
+    {
+      "id": "ar-u1-006",
+      "skillId": "ar-p2-u1-c1-s2",
+      "difficulty": "L4",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "موقف آمنة دهشان من نصر أكتوبر ⁦1973⁩م:",
+      "options": [
+        "سافرت خارج مصر",
+        "استقبلت الجنود بالإسعافات الأولية",
+        "كتبت قصيدة فقط",
+        "توقفت عن المساعدة"
+      ],
+      "answerIndex": 1,
+      "remediation": "كانت في مقدمة مستقبلي الجنود وقدمت لهم الإسعافات الأولية."
+    },
+    {
+      "id": "ar-u1-007",
+      "skillId": "ar-p2-u1-c2-s1",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "أيّ الأسماء الآتية يُعدّ اسماً معرباً وليس مبنياً؟",
+      "options": [
+        "هؤلاء",
+        "الذي",
+        "هذين",
+        "الآنَ"
+      ],
+      "answerIndex": 2,
+      "remediation": "صحيح! هذين وهاتين واللذين واللتين وأيّ أسماء معربة."
+    },
+    {
+      "id": "ar-u1-008",
+      "skillId": "ar-p2-u1-c2-s1",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "المقصود بـ «توهّم العدو» في نص العبور إلى المستقبل:",
+      "options": [
+        "تيقّن",
+        "علم بالحقيقة",
+        "أعلن الهزيمة",
+        "ظنّ خطأً وتخيّل"
+      ],
+      "answerIndex": 3,
+      "remediation": "توهّم تعني ظنّ خطأً ومضادها تيقّن."
+    },
+    {
+      "id": "ar-u1-009",
+      "skillId": "ar-p2-u1-c2-s1",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "جميع الحروف في اللغة العربية:",
+      "options": [
+        "مبنية دائماً",
+        "معربة دائماً",
+        "معربة بالفتحة فقط",
+        "تبنى على الضم فقط"
+      ],
+      "answerIndex": 0,
+      "remediation": "القاعدة الثابتة: جميع الحروف مبنية."
+    },
+    {
+      "id": "ar-u1-010",
+      "skillId": "ar-p2-u1-c2-s2",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "كُتبت كلمة «موسى» بألف لينة على صورة (ى) لأنها:",
+      "options": [
+        "ثلاثية أصلها ياء",
+        "من المستثنيات الأربعة في الأسماء الأعجمية",
+        "مسبوقة بياء",
+        "مبنية"
+      ],
+      "answerIndex": 1,
+      "remediation": "المستثنيات: موسى، عيسى، كسرى، بخارى."
+    },
+    {
+      "id": "ar-u1-011",
+      "skillId": "ar-p2-u1-c2-s2",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "عدد الكلمات المناسب لمقال وصف مكان:",
+      "options": [
+        "⁦30–50⁩ كلمة",
+        "⁦60–80⁩ كلمة",
+        "⁦130–170⁩ كلمة",
+        "⁦250–300⁩ كلمة"
+      ],
+      "answerIndex": 2,
+      "remediation": "مواصفات الكتاب: بين 130 و170 كلمة."
+    },
+    {
+      "id": "ar-u1-012",
+      "skillId": "ar-p2-u1-c2-s2",
+      "difficulty": "L4",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "الاسم المبني من بين الظروف الآتية:",
+      "options": [
+        "صباحاً",
+        "مساءً",
+        "يوماً",
+        "حيثُ"
+      ],
+      "answerIndex": 3,
+      "remediation": "من الظروف المبنية: حيث، منذ، مذ، أمس، الآن."
+    },
+    {
+      "id": "ar-u1-013",
+      "skillId": "ar-p2-u1-c3-s1",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "في جملة «المصريات يحققْنَ المجد»، الفعل «يحققْنَ» مضارع مبني على:",
+      "options": [
+        "السكون",
+        "الفتح",
+        "الضم",
+        "حذف النون"
+      ],
+      "answerIndex": 0,
+      "remediation": "أحسنت! لاتصاله بنون النسوة يُبنى على السكون."
+    },
+    {
+      "id": "ar-u1-014",
+      "skillId": "ar-p2-u1-c3-s1",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "تخرّج الشهيد محمد مبروك في كلية الشرطة عام:",
+      "options": [
+        "⁦1985⁩م",
+        "⁦1995⁩م",
+        "⁦2005⁩م",
+        "⁦2011⁩م"
+      ],
+      "answerIndex": 1,
+      "remediation": "تخرّج في كلية الشرطة عام 1995م."
+    },
+    {
+      "id": "ar-u1-015",
+      "skillId": "ar-p2-u1-c3-s1",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "علامة بناء الفعل الماضي في «رجال الشرطة جعلُوا الأمن راسخاً»:",
+      "options": [
+        "الفتح",
+        "السكون",
+        "الضم",
+        "حذف النون"
+      ],
+      "answerIndex": 2,
+      "remediation": "لاتصاله بواو الجماعة يُبنى الماضي على الضم."
+    },
+    {
+      "id": "ar-u1-016",
+      "skillId": "ar-p2-u1-c3-s2",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "علامة بناء فعل الأمر «اعتزّي يا مصر»:",
+      "options": [
+        "السكون",
+        "حذف حرف العلة",
+        "الفتح",
+        "حذف النون"
+      ],
+      "answerIndex": 3,
+      "remediation": "مضارعه من الأفعال الخمسة فيُبنى على حذف النون."
+    },
+    {
+      "id": "ar-u1-017",
+      "skillId": "ar-p2-u1-c3-s2",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "يُبنى الفعل المضارع على الفتح إذا اتصل بـ:",
+      "options": [
+        "نون التوكيد",
+        "ياء المخاطبة",
+        "نون النسوة",
+        "ألف الاثنين"
+      ],
+      "answerIndex": 0,
+      "remediation": "نون التوكيد تُبني المضارع على الفتح."
+    },
+    {
+      "id": "ar-u1-018",
+      "skillId": "ar-p2-u1-c3-s2",
+      "difficulty": "L4",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "الفعل «لم يرتضِ» مضارع:",
+      "options": [
+        "مرفوع بالضمة",
+        "مجزوم بحذف حرف العلة",
+        "منصوب بالفتحة",
+        "مبني على السكون"
+      ],
+      "answerIndex": 1,
+      "remediation": "لأنه معتل الآخر سبقته أداة الجزم «لم»."
+    },
+    {
+      "id": "ar-u1-019",
+      "skillId": "ar-p2-u1-c4-s1",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "في قول الشاعر «يا مصر يا مهد الرجاء»، مضاد كلمة «عزيزة» الواردة بالقصيدة:",
+      "options": [
+        "قوية",
+        "غالية",
+        "ذليلة",
+        "كريمة"
+      ],
+      "answerIndex": 2,
+      "remediation": "صحيح! عزيزة تعني قوية وكريمة ومضادها ذليلة."
+    },
+    {
+      "id": "ar-u1-020",
+      "skillId": "ar-p2-u1-c4-s1",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "وُلد الشاعر أحمد رامي بمحافظة القاهرة عام:",
+      "options": [
+        "⁦1901⁩م",
+        "⁦1886⁩م",
+        "⁦1925⁩م",
+        "⁦1892⁩م"
+      ],
+      "answerIndex": 3,
+      "remediation": "أحمد رامي: 1892–1981م."
+    },
+    {
+      "id": "ar-u1-021",
+      "skillId": "ar-p2-u1-c4-s1",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "المراد بكلمة «قوتنا» في النص:",
+      "options": [
+        "طعامنا",
+        "أموالنا فقط",
+        "أسلحتنا",
+        "ملابسنا"
+      ],
+      "answerIndex": 0,
+      "remediation": "قوتنا المراد بها طعامنا (ج: أقوات)."
+    },
+    {
+      "id": "ar-u1-022",
+      "skillId": "ar-p2-u1-c4-s2",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "الغرض من النهي في «لا تبخلوا بمائها على ظمي»:",
+      "options": [
+        "التهديد",
+        "النصح والإرشاد",
+        "السخرية",
+        "التعجب"
+      ],
+      "answerIndex": 1,
+      "remediation": "النصح والإرشاد للحث على الكرم والتكافل."
+    },
+    {
+      "id": "ar-u1-023",
+      "skillId": "ar-p2-u1-c4-s2",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "جمع كلمة «خاطري»:",
+      "options": [
+        "أخطار",
+        "خطوط",
+        "خواطر",
+        "مخاطر"
+      ],
+      "answerIndex": 2,
+      "remediation": "جمع خاطر/خاطري: خواطر."
+    },
+    {
+      "id": "ar-u1-024",
+      "skillId": "ar-p2-u1-c4-s2",
+      "difficulty": "L4",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "مضاد كلمة «كراماً»:",
+      "options": [
+        "شرفاء",
+        "أعزاء",
+        "كرماء",
+        "لئاماً"
+      ],
+      "answerIndex": 3,
+      "remediation": "كراماً تعني شرفاء وأعزاء، وضدها لئاماً."
+    }
+  ]
+}

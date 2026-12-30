@@ -1,0 +1,412 @@
+{
+  "questions": [
+    {
+      "id": "ar-u3-001",
+      "skillId": "ar-p2-u3-c9-s1",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "المقصود بتعبير «ظلّ إنسان» في نص د. هانم أحمد هو:",
+      "options": [
+        "تابع مقلّد فاقد لمبادئه وشخصيته",
+        "شخص يقف في الظل",
+        "شخص يحب الوحدة",
+        "رسام يرسم الظلال"
+      ],
+      "answerIndex": 0,
+      "remediation": "أحسنت! ظل الإنسان هو من يكون مجرد رد فعل تابع لتصرفات غيره."
+    },
+    {
+      "id": "ar-u3-002",
+      "skillId": "ar-p2-u3-c9-s1",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "مؤلفة نص «إنسان أم ظلّ إنسان؟» هي:",
+      "options": [
+        "آمنة دهشان",
+        "د. هانم أحمد",
+        "سميرة موسى",
+        "عائشة عبد الرحمن"
+      ],
+      "answerIndex": 1,
+      "remediation": "النص للدكتورة هانم أحمد."
+    },
+    {
+      "id": "ar-u3-003",
+      "skillId": "ar-p2-u3-c9-s1",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "مضاد كلمة «جفاء»:",
+      "options": [
+        "غلظة",
+        "قسوة",
+        "مودة ولطف",
+        "إعراض"
+      ],
+      "answerIndex": 2,
+      "remediation": "جفاء تعني غلظة وإعراض، ومضادها مودة ولطف."
+    },
+    {
+      "id": "ar-u3-004",
+      "skillId": "ar-p2-u3-c9-s2",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "معنى «أَلَمَّ بي» في النص:",
+      "options": [
+        "فرح بي",
+        "سافر عني",
+        "مدحني",
+        "أصابني ونزل بي"
+      ],
+      "answerIndex": 3,
+      "remediation": "ألمّ بي تعني أصابني ونزل بي."
+    },
+    {
+      "id": "ar-u3-005",
+      "skillId": "ar-p2-u3-c9-s2",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "نصحت الجدة حفيدتها بـ:",
+      "options": [
+        "العودة لمبادئها وسؤال صديقتها ومساعدتها",
+        "قطع علاقتها فوراً",
+        "مقابلة الإساءة بإساءة أكبر",
+        "كتمان الغضب"
+      ],
+      "answerIndex": 0,
+      "remediation": "العودة للقيم النبيلة والتواصل الودود مع الصديقة."
+    },
+    {
+      "id": "ar-u3-006",
+      "skillId": "ar-p2-u3-c9-s2",
+      "difficulty": "L4",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "مفرد كلمة «مبادئ»:",
+      "options": [
+        "بداية",
+        "مبدأ",
+        "مبدئ",
+        "بادئ"
+      ],
+      "answerIndex": 1,
+      "remediation": "مفرد مبادئ: مَبْدَأ."
+    },
+    {
+      "id": "ar-u3-007",
+      "skillId": "ar-p2-u3-c10-s1",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "أيّ جملة مكتوبة بشكل إملائي صحيح تماماً؟",
+      "options": [
+        "نهضه علميه عظيمه",
+        "نهضه علمية عظيمه",
+        "نهضة علمية عظيمة",
+        "نهضة علميه عظيمه"
+      ],
+      "answerIndex": 2,
+      "remediation": "ممتاز! جميعها تاء مربوطة (ة) بنقطتين لأنها تُنطق تاءً عند الوصل."
+    },
+    {
+      "id": "ar-u3-008",
+      "skillId": "ar-p2-u3-c10-s1",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "من أدوات الشرط غير الجازمة:",
+      "options": [
+        "إنْ",
+        "مَنْ",
+        "أينما",
+        "إذا"
+      ],
+      "answerIndex": 3,
+      "remediation": "الأدوات غير الجازمة: إذا، لو، كلّما، لمّا."
+    },
+    {
+      "id": "ar-u3-009",
+      "skillId": "ar-p2-u3-c10-s1",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "الصواب النحوي لجملة «لو نَعِشْ متعاونين نسعدْ»:",
+      "options": [
+        "لو نعيشُ متعاونين لَسَعِدنا",
+        "لو نعشْ متعاونين نسعدُ",
+        "لو نعيشْ نسعدْ",
+        "كلها خاطئة تماماً"
+      ],
+      "answerIndex": 0,
+      "remediation": "«لو» غير جازمة فيبقى المضارع مرفوعاً."
+    },
+    {
+      "id": "ar-u3-010",
+      "skillId": "ar-p2-u3-c10-s2",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "وُلد الحسن بن الهيثم في البصرة عام ⁦965⁩م وألّف كتاب:",
+      "options": [
+        "الرسالة",
+        "المناظر",
+        "الأم",
+        "حياتي"
+      ],
+      "answerIndex": 1,
+      "remediation": "ألّف كتاب المناظر في البصريات."
+    },
+    {
+      "id": "ar-u3-011",
+      "skillId": "ar-p2-u3-c10-s2",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "التصويب الصحيح لكلمة «إسهاماة»:",
+      "options": [
+        "إسهاماه",
+        "إسهامة",
+        "إسهاماتُ (مفتوحة)",
+        "أسهامات"
+      ],
+      "answerIndex": 2,
+      "remediation": "جمع المؤنث السالم ينتهي بتاء مفتوحة: إسهامات."
+    },
+    {
+      "id": "ar-u3-012",
+      "skillId": "ar-p2-u3-c10-s2",
+      "difficulty": "L4",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "النص الذي يعتمد على الخيال لإثارة المشاعر مثل الشعر والرواية يُسمى:",
+      "options": [
+        "نصاً معلوماتياً",
+        "تقريراً إخبارياً",
+        "جدول بيانات",
+        "نصاً أدبياً"
+      ],
+      "answerIndex": 3,
+      "remediation": "النص الأدبي يقوم على الخيال والمشاعر."
+    },
+    {
+      "id": "ar-u3-013",
+      "skillId": "ar-p2-u3-c11-s1",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "الضمير «نا» في كلمة «خُلِقْنا» يعرب في محل:",
+      "options": [
+        "رفع نائب فاعل",
+        "جر مضاف إليه",
+        "نصب مفعول به",
+        "جر بحرف الجر"
+      ],
+      "answerIndex": 0,
+      "remediation": "ممتاز! الفعل «خُلِقَ» مبني للمجهول، لذا فـ «نا» نائب فاعل."
+    },
+    {
+      "id": "ar-u3-014",
+      "skillId": "ar-p2-u3-c11-s1",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "من أشهر كتب الأديب والمفكّر أحمد أمين:",
+      "options": [
+        "صرخة في وادٍ",
+        "حياتي وفجر الإسلام",
+        "المناظر",
+        "الرسالة"
+      ],
+      "answerIndex": 1,
+      "remediation": "كتب فجر وضحى وظهر الإسلام وكتاب حياتي."
+    },
+    {
+      "id": "ar-u3-015",
+      "skillId": "ar-p2-u3-c11-s1",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "مضاد كلمة «التراخي»:",
+      "options": [
+        "الفتور",
+        "النوم",
+        "الجدّ والاجتهاد",
+        "الكسل"
+      ],
+      "answerIndex": 2,
+      "remediation": "التراخي هو التكاسل وضده الجدّ والاجتهاد."
+    },
+    {
+      "id": "ar-u3-016",
+      "skillId": "ar-p2-u3-c11-s2",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "الصواب في «إنْ نسعى مجدين نتقدم»:",
+      "options": [
+        "إنْ نسعو نتقدم",
+        "إنْ نسعُ نتقدّمْ",
+        "تبقى كما هي",
+        "إنْ نسعَ مجدّين نتقدّمْ"
+      ],
+      "answerIndex": 3,
+      "remediation": "حذف حرف العلة لـ «نسعَ» والسكون لـ «نتقدّمْ»."
+    },
+    {
+      "id": "ar-u3-017",
+      "skillId": "ar-p2-u3-c11-s2",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "التصويب الصحيح للجملة الإملائية «القراءه تفيد الحياه وتطور ذاته»:",
+      "options": [
+        "القراءة / الحياة / ذاته",
+        "القراءة / الحياة / ذاتة",
+        "القراءه / الحياة / ذاته",
+        "القراءة / الحياه / ذاته"
+      ],
+      "answerIndex": 0,
+      "remediation": "القراءة والحياة بتاء مربوطة، وذاته بهاء."
+    },
+    {
+      "id": "ar-u3-018",
+      "skillId": "ar-p2-u3-c11-s2",
+      "difficulty": "L4",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "فعل الأمر المبني على السكون في:",
+      "options": [
+        "تعلّمي",
+        "تعلّمْنَ",
+        "تعلّموا",
+        "تعلّما"
+      ],
+      "answerIndex": 1,
+      "remediation": "لاتصاله بنون النسوة يُبنى على السكون."
+    },
+    {
+      "id": "ar-u3-019",
+      "skillId": "ar-p2-u3-c12-s1",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "في قول الشاعر «وَمَن رامَ العُلا مِن غيرِ كَدٍّ»، معنى كلمة «رامَ»:",
+      "options": [
+        "ترك وزهد",
+        "خاف وهرب",
+        "طلب وتمنّى",
+        "رفض وأعرض"
+      ],
+      "answerIndex": 2,
+      "remediation": "أحسنت! رامَ يعني طلب وتمنّى، ومضادها زَهِدَ."
+    },
+    {
+      "id": "ar-u3-020",
+      "skillId": "ar-p2-u3-c12-s1",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "وُلد الإمام محمد بن إدريس الشافعي في:",
+      "options": [
+        "القاهرة بمصر",
+        "البصرة بالعراق",
+        "المدينة المنورة",
+        "غزة بفلسطين (⁦150⁩هـ)"
+      ],
+      "answerIndex": 3,
+      "remediation": "وُلد بغزة 150هـ وتوفي بالقاهرة 204هـ."
+    },
+    {
+      "id": "ar-u3-021",
+      "skillId": "ar-p2-u3-c12-s1",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "من أشهر مؤلفات الإمام الشافعي:",
+      "options": [
+        "الرسالة والأم",
+        "فجر الإسلام",
+        "المناظر",
+        "صرخة في وادٍ"
+      ],
+      "answerIndex": 0,
+      "remediation": "ألّف كتابَي الرسالة والأم ووضع أصول الفقه."
+    },
+    {
+      "id": "ar-u3-022",
+      "skillId": "ar-p2-u3-c12-s2",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "مفرد كلمة «اللآلي»:",
+      "options": [
+        "الليل",
+        "اللؤلؤة",
+        "الأُفق",
+        "العلا"
+      ],
+      "answerIndex": 1,
+      "remediation": "مفرد اللآلي: اللؤلؤ أو اللؤلؤة."
+    },
+    {
+      "id": "ar-u3-023",
+      "skillId": "ar-p2-u3-c12-s2",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "مضاد كلمة «الكَدّ»:",
+      "options": [
+        "التعب",
+        "الاجتهاد",
+        "التواني والكسل",
+        "الهمة"
+      ],
+      "answerIndex": 2,
+      "remediation": "الكدّ هو التعب والاجتهاد، وضده التواني والكسل."
+    },
+    {
+      "id": "ar-u3-024",
+      "skillId": "ar-p2-u3-c12-s2",
+      "difficulty": "L4",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "الغرض من الأمر في «وفّقني إلى تحصيل علمٍ»:",
+      "options": [
+        "الأمر بالوجوب",
+        "النصح للإنسان",
+        "التهديد",
+        "الدعاء والتضرّع"
+      ],
+      "answerIndex": 3,
+      "remediation": "المخاطب هو الله تعالى فيكون غرض الأمر الدعاء."
+    }
+  ]
+}

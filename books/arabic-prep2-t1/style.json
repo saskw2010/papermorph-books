@@ -1,0 +1,11 @@
+{
+  "slug": "arabic-prep2-t1",
+  "title": "اللغة العربية — الصف الثاني الإعدادي (الترم الأول)",
+  "language": "ar",
+  "dir": "rtl",
+  "tier": "lessons",
+  "voices": { "ar": "ar-EG-SalmaNeural", "ar-m": "ar-SA-HamedNeural" },
+  "palette": { "page": "#140b10", "board": "#1f1118", "panel": "#2b1821", "task": "#f59e0b", "quiz": "#fb7185", "good": "#34d399" },
+  "units": 3,
+  "chapters": 12
+}

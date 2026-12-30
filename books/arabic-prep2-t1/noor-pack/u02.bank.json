@@ -1,0 +1,412 @@
+{
+  "questions": [
+    {
+      "id": "ar-u2-001",
+      "skillId": "ar-p2-u2-c5-s1",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "أقرّت الأمم المتحدة اليوم العالمي للبيئة عام ⁦1973⁩م في يوم:",
+      "options": [
+        "5 يونيو",
+        "6 أكتوبر",
+        "1 يناير",
+        "21 مارس"
+      ],
+      "answerIndex": 0,
+      "remediation": "ممتاز! اليوم العالمي للبيئة هو 5 يونيو من كل عام."
+    },
+    {
+      "id": "ar-u2-002",
+      "skillId": "ar-p2-u2-c5-s1",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "المصدر الذي حذّر من أن الفوضى تؤدي إلى فساد الزراعة والجفاف:",
+      "options": [
+        "مسلة حتشبسوت",
+        "بردية إيبور",
+        "هرم خوفو",
+        "قانون حمورابي"
+      ],
+      "answerIndex": 1,
+      "remediation": "بردية إيبور ذكرت أثر الفوضى في فساد الزراعة والجفاف."
+    },
+    {
+      "id": "ar-u2-003",
+      "skillId": "ar-p2-u2-c5-s1",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "جمع كلمة «وديعة»:",
+      "options": [
+        "وداع",
+        "مودعات",
+        "ودائع",
+        "دوائع"
+      ],
+      "answerIndex": 2,
+      "remediation": "جمع وديعة: ودائع."
+    },
+    {
+      "id": "ar-u2-004",
+      "skillId": "ar-p2-u2-c5-s2",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "أقام المصري القديم مقابره ومعابده بعيداً على:",
+      "options": [
+        "وسط الزراعة",
+        "ضفاف البحر",
+        "أعلى الجزر",
+        "حواف الصحراء"
+      ],
+      "answerIndex": 3,
+      "remediation": "ليحافظ على الأرض الزراعية الخصبة."
+    },
+    {
+      "id": "ar-u2-005",
+      "skillId": "ar-p2-u2-c5-s2",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "مضاد كلمة «الجَوْر»:",
+      "options": [
+        "العدل والإنصاف",
+        "الظلم",
+        "البُعد",
+        "الجهل"
+      ],
+      "answerIndex": 0,
+      "remediation": "الجور هو الظلم، ومضاده العدل والإنصاف."
+    },
+    {
+      "id": "ar-u2-006",
+      "skillId": "ar-p2-u2-c5-s2",
+      "difficulty": "L4",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "استمد المصري القديم أعمدة معابده من:",
+      "options": [
+        "الحديد والصلب",
+        "البردي واللوتس والنخيل",
+        "الزجاج والبلاستيك",
+        "الذهب الخالص"
+      ],
+      "answerIndex": 1,
+      "remediation": "استوحى أشكال الأعمدة من نباتات بيئته."
+    },
+    {
+      "id": "ar-u2-007",
+      "skillId": "ar-p2-u2-c6-s1",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "تقدير الضمير المستتر في جملة «المعالي تتطلبُ مجدين»:",
+      "options": [
+        "أنا",
+        "أنتَ",
+        "هي",
+        "نحن"
+      ],
+      "answerIndex": 2,
+      "remediation": "ممتاز! فاعل «تتطلب» ضمير مستتر تقديره «هي» يعود على المعالي."
+    },
+    {
+      "id": "ar-u2-008",
+      "skillId": "ar-p2-u2-c6-s1",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "الاقتصاد الذي يُعنى بحماية البحار والشعب المرجانية بالبحر الأحمر:",
+      "options": [
+        "الاقتصاد الرقمي",
+        "الاقتصاد التقليدي",
+        "الاقتصاد الصناعي",
+        "الاقتصاد الأزرق"
+      ],
+      "answerIndex": 3,
+      "remediation": "الاقتصاد الأزرق يختص بالبحار والأنهار."
+    },
+    {
+      "id": "ar-u2-009",
+      "skillId": "ar-p2-u2-c6-s1",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "من القرى النموذجية التي طوّرتها مبادرة حياة كريمة:",
+      "options": [
+        "قرية تونس بالفيوم",
+        "قرية النوبة فقط",
+        "قرية الجبل بالوادي",
+        "قرية البردي بسيناء"
+      ],
+      "answerIndex": 0,
+      "remediation": "ذكر الكتاب قرية تونس بمحافظة الفيوم."
+    },
+    {
+      "id": "ar-u2-010",
+      "skillId": "ar-p2-u2-c6-s2",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "الضمير في «أنتَ تستحق حياة كريمة» نوعه:",
+      "options": [
+        "بارز متصل",
+        "بارز منفصل",
+        "مستتر",
+        "اسم إشارة"
+      ],
+      "answerIndex": 1,
+      "remediation": "أنتَ ضمير بارز منفصل للمخاطب."
+    },
+    {
+      "id": "ar-u2-011",
+      "skillId": "ar-p2-u2-c6-s2",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "مفرد كلمة «مَصافّ»:",
+      "options": [
+        "صفحة",
+        "صفيحة",
+        "مَصَفّ",
+        "مصفوفة"
+      ],
+      "answerIndex": 2,
+      "remediation": "مفرد مصافّ: مَصَفّ."
+    },
+    {
+      "id": "ar-u2-012",
+      "skillId": "ar-p2-u2-c6-s2",
+      "difficulty": "L4",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "تقدير الضمير المستتر في «نتحلى بالصبر»:",
+      "options": [
+        "أنا",
+        "هو",
+        "هي",
+        "نحن"
+      ],
+      "answerIndex": 3,
+      "remediation": "المضارع المبدوء بالنون فاعله المستتر «نحن»."
+    },
+    {
+      "id": "ar-u2-013",
+      "skillId": "ar-p2-u2-c7-s1",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "علامة جزم الفعلين في «مَنْ يعلُ بنفسه تسمُ منزلته» هي:",
+      "options": [
+        "حذف حرف العلة",
+        "السكون",
+        "حذف النون",
+        "الفتحة"
+      ],
+      "answerIndex": 0,
+      "remediation": "أحسنت! الفعلان معتلّا الآخر (يعلو/تسمو) فيُجزمان بحذف حرف العلة."
+    },
+    {
+      "id": "ar-u2-014",
+      "skillId": "ar-p2-u2-c7-s1",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "المدينة التي اختيرت أول مدينة مصرية صديقة للبيئة:",
+      "options": [
+        "الغردقة",
+        "مدينة الخارجة",
+        "مطروح",
+        "بورسعيد"
+      ],
+      "answerIndex": 1,
+      "remediation": "مدينة الخارجة بالوادي الجديد."
+    },
+    {
+      "id": "ar-u2-015",
+      "skillId": "ar-p2-u2-c7-s1",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "جميع الأدوات الآتية جازمة للشرط ما عدا:",
+      "options": [
+        "إنْ",
+        "مَنْ",
+        "لو",
+        "أينما"
+      ],
+      "answerIndex": 2,
+      "remediation": "«لو» أداة شرط غير جازمة."
+    },
+    {
+      "id": "ar-u2-016",
+      "skillId": "ar-p2-u2-c7-s2",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "جواب الشرط في «إنْ تزُرْ مدينة الخارجة تجدْ الهدوء»:",
+      "options": [
+        "تزُرْ",
+        "الهدوء",
+        "إنْ",
+        "تجدْ"
+      ],
+      "answerIndex": 3,
+      "remediation": "النتيجة المترتبة هي «تجدْ»."
+    },
+    {
+      "id": "ar-u2-017",
+      "skillId": "ar-p2-u2-c7-s2",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "علامة جزم «تُحقّقي» في «متى تُنمّي وعيَكِ تُحقّقي أهدافَكِ»:",
+      "options": [
+        "حذف النون",
+        "السكون",
+        "حذف حرف العلة",
+        "الكسرة"
+      ],
+      "answerIndex": 0,
+      "remediation": "من الأفعال الخمسة لاتصاله بياء المخاطبة."
+    },
+    {
+      "id": "ar-u2-018",
+      "skillId": "ar-p2-u2-c7-s2",
+      "difficulty": "L4",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "الصواب الإملائي لـ «مضى السياح إلا مدينة الخارجة»:",
+      "options": [
+        "إلي",
+        "إلى",
+        "علا",
+        "إلاّ"
+      ],
+      "answerIndex": 1,
+      "remediation": "الصواب حرف الجر «إلى»."
+    },
+    {
+      "id": "ar-u2-019",
+      "skillId": "ar-p2-u2-c8-s1",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "في قول الشاعر «فيه النُّضار أُذيبا»، معنى كلمة «النُّضار»:",
+      "options": [
+        "النحاس",
+        "الحديد",
+        "الذهب",
+        "الرمال"
+      ],
+      "answerIndex": 2,
+      "remediation": "ممتاز! النُّضار هو الذهب، والأصيل هو قبيل الغروب."
+    },
+    {
+      "id": "ar-u2-020",
+      "skillId": "ar-p2-u2-c8-s1",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "لُقّب الشاعر محمود غنيم بـ:",
+      "options": [
+        "شاعر النيل",
+        "أمير الشعراء",
+        "شاعر القطرين",
+        "شاعر الريف"
+      ],
+      "answerIndex": 3,
+      "remediation": "لُقّب بـ «شاعر الريف»."
+    },
+    {
+      "id": "ar-u2-021",
+      "skillId": "ar-p2-u2-c8-s1",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "من أشهر دواوين محمود غنيم:",
+      "options": [
+        "صرخة في وادٍ",
+        "الشوقيات",
+        "الأطلال",
+        "فجر الإسلام"
+      ],
+      "answerIndex": 0,
+      "remediation": "ديوان «صرخة في وادٍ»."
+    },
+    {
+      "id": "ar-u2-022",
+      "skillId": "ar-p2-u2-c8-s2",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "status": "Reviewed",
+      "stem": "معنى كلمة «تَضَوَّعَ» في «تضوّع طيباً»:",
+      "options": [
+        "اختفى",
+        "فاح وانتشر",
+        "تجمّد",
+        "ثقُل"
+      ],
+      "answerIndex": 1,
+      "remediation": "تضوّع تعني فاح وانتشر."
+    },
+    {
+      "id": "ar-u2-023",
+      "skillId": "ar-p2-u2-c8-s2",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "مضاد كلمة «حَبَتْ»:",
+      "options": [
+        "منحت",
+        "وهبت",
+        "منعت وحرمت",
+        "أعطت"
+      ],
+      "answerIndex": 2,
+      "remediation": "حَبَتْ = أعطت، ومضادها منعت وحرمت."
+    },
+    {
+      "id": "ar-u2-024",
+      "skillId": "ar-p2-u2-c8-s2",
+      "difficulty": "L4",
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "status": "Reviewed",
+      "stem": "معنى كلمة «الأصيل»:",
+      "options": [
+        "أول الصباح",
+        "منتصف الليل",
+        "وقت الظهيرة",
+        "قُبيل الغروب"
+      ],
+      "answerIndex": 3,
+      "remediation": "الأصيل هو الوقت قبيل الغروب (ج: الآصال)."
+    }
+  ]
+}

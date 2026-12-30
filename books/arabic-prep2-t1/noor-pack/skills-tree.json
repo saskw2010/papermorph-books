@@ -1,0 +1,386 @@
+{
+  "bookSlug": "arabic-prep2-t1",
+  "subject": "اللغة العربية",
+  "grade": "الصف الثاني الإعدادي — الترم الأول",
+  "version": "1.0.0",
+  "units": [
+    {
+      "unitId": "u01",
+      "title": "الوحدة الأولى: انتمائي قوّتي",
+      "chapters": [
+        {
+          "chapterId": "ch01",
+          "title": "سيدة المقاومة المصرية: آمنة دهشان",
+          "skills": [
+            {
+              "skillId": "ar-p2-u1-c1-s1",
+              "title": "مفردات وأفكار: سيدة المقاومة المصرية: آمنة دهشان",
+              "chapterId": "ch01",
+              "beatId": "vocab",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            {
+              "skillId": "ar-p2-u1-c1-s2",
+              "title": "قواعد وتطبيقات: محطات تاريخية ومهارة كتابة الفقرة",
+              "chapterId": "ch01",
+              "beatId": "grammar",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterId": "ch02",
+          "title": "حرب أكتوبر + المعرب والمبني من الأسماء + الألف اللينة",
+          "skills": [
+            {
+              "skillId": "ar-p2-u1-c2-s1",
+              "title": "مفردات وأفكار: حرب أكتوبر + المعرب والمبني من الأسماء + الألف اللينة",
+              "chapterId": "ch02",
+              "beatId": "vocab",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            {
+              "skillId": "ar-p2-u1-c2-s2",
+              "title": "قواعد وتطبيقات: المعرب والمبني من الأسماء + الألف اللينة في الأسماء",
+              "chapterId": "ch02",
+              "beatId": "grammar",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterId": "ch03",
+          "title": "من صقور الوطنية: محمد مبروك + المعرب والمبني من الأفعال",
+          "skills": [
+            {
+              "skillId": "ar-p2-u1-c3-s1",
+              "title": "مفردات وأفكار: من صقور الوطنية: محمد مبروك + المعرب والمبني من الأفعال",
+              "chapterId": "ch03",
+              "beatId": "vocab",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            {
+              "skillId": "ar-p2-u1-c3-s2",
+              "title": "قواعد وتطبيقات: المعرب والمبني من الأفعال",
+              "chapterId": "ch03",
+              "beatId": "grammar",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterId": "ch04",
+          "title": "نص شعري: مصر التي في خاطري (أحمد رامي)",
+          "skills": [
+            {
+              "skillId": "ar-p2-u1-c4-s1",
+              "title": "مفردات وأفكار: نص شعري: مصر التي في خاطري (أحمد رامي)",
+              "chapterId": "ch04",
+              "beatId": "vocab",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            {
+              "skillId": "ar-p2-u1-c4-s2",
+              "title": "قواعد وتطبيقات: أبرز الأفكار ومواطن الجمال في النص",
+              "chapterId": "ch04",
+              "beatId": "grammar",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "u02",
+      "title": "الوحدة الثانية: بيئتي مسئوليتي",
+      "chapters": [
+        {
+          "chapterId": "ch05",
+          "title": "أقدم وديعة في يد المصري (نص استماع)",
+          "skills": [
+            {
+              "skillId": "ar-p2-u2-c5-s1",
+              "title": "مفردات وأفكار: أقدم وديعة في يد المصري (نص استماع)",
+              "chapterId": "ch05",
+              "beatId": "vocab",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            {
+              "skillId": "ar-p2-u2-c5-s2",
+              "title": "قواعد وتطبيقات: الأدلة التاريخية لحماية المصري القديم للبيئة",
+              "chapterId": "ch05",
+              "beatId": "grammar",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterId": "ch06",
+          "title": "من أجل غدٍ + الضمائر البارزة والمستترة + الألف اللينة بالحروف",
+          "skills": [
+            {
+              "skillId": "ar-p2-u2-c6-s1",
+              "title": "مفردات وأفكار: من أجل غدٍ + الضمائر البارزة والمستترة + الألف اللينة بالحروف",
+              "chapterId": "ch06",
+              "beatId": "vocab",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            {
+              "skillId": "ar-p2-u2-c6-s2",
+              "title": "قواعد وتطبيقات: الضمائر البارزة والمستترة + المبادرات البيئية",
+              "chapterId": "ch06",
+              "beatId": "grammar",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterId": "ch07",
+          "title": "مدينة الخارجة + أسلوب الشرط (أدوات الجزم)",
+          "skills": [
+            {
+              "skillId": "ar-p2-u2-c7-s1",
+              "title": "مفردات وأفكار: مدينة الخارجة + أسلوب الشرط (أدوات الجزم)",
+              "chapterId": "ch07",
+              "beatId": "vocab",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            {
+              "skillId": "ar-p2-u2-c7-s2",
+              "title": "قواعد وتطبيقات: أسلوب الشرط — أدوات الشرط الجازمة",
+              "chapterId": "ch07",
+              "beatId": "grammar",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterId": "ch08",
+          "title": "نص شعري: ريفنا المصري (محمود غنيم)",
+          "skills": [
+            {
+              "skillId": "ar-p2-u2-c8-s1",
+              "title": "مفردات وأفكار: نص شعري: ريفنا المصري (محمود غنيم)",
+              "chapterId": "ch08",
+              "beatId": "vocab",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            {
+              "skillId": "ar-p2-u2-c8-s2",
+              "title": "قواعد وتطبيقات: صور وتشبيهات «ريفنا المصري»",
+              "chapterId": "ch08",
+              "beatId": "grammar",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "u03",
+      "title": "الوحدة الثالثة: علمٌ وقيم",
+      "chapters": [
+        {
+          "chapterId": "ch09",
+          "title": "إنسانٌ أم ظلُّ إنسان؟ (د. هانم أحمد)",
+          "skills": [
+            {
+              "skillId": "ar-p2-u3-c9-s1",
+              "title": "مفردات وأفكار: إنسانٌ أم ظلُّ إنسان؟ (د. هانم أحمد)",
+              "chapterId": "ch09",
+              "beatId": "vocab",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            {
+              "skillId": "ar-p2-u3-c9-s2",
+              "title": "قواعد وتطبيقات: قِيم النص وحكمة الجدة",
+              "chapterId": "ch09",
+              "beatId": "grammar",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterId": "ch10",
+          "title": "الخوارزمي + أدوات الشرط غير الجازمة + التاء والهاء",
+          "skills": [
+            {
+              "skillId": "ar-p2-u3-c10-s1",
+              "title": "مفردات وأفكار: الخوارزمي + أدوات الشرط غير الجازمة + التاء والهاء",
+              "chapterId": "ch10",
+              "beatId": "vocab",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            {
+              "skillId": "ar-p2-u3-c10-s2",
+              "title": "قواعد وتطبيقات: أدوات الشرط غير الجازمة + التاء والهاء",
+              "chapterId": "ch10",
+              "beatId": "grammar",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterId": "ch11",
+          "title": "القراءة حياة (أحمد أمين) + مراجعة النحو والإملاء",
+          "skills": [
+            {
+              "skillId": "ar-p2-u3-c11-s1",
+              "title": "مفردات وأفكار: القراءة حياة (أحمد أمين) + مراجعة النحو والإملاء",
+              "chapterId": "ch11",
+              "beatId": "vocab",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            {
+              "skillId": "ar-p2-u3-c11-s2",
+              "title": "قواعد وتطبيقات: المراجعة الذهبية لجميع قواعد الترم الأول",
+              "chapterId": "ch11",
+              "beatId": "grammar",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterId": "ch12",
+          "title": "نص شعري: الكدّ سبيل المعالي (الإمام الشافعي)",
+          "skills": [
+            {
+              "skillId": "ar-p2-u3-c12-s1",
+              "title": "مفردات وأفكار: نص شعري: الكدّ سبيل المعالي (الإمام الشافعي)",
+              "chapterId": "ch12",
+              "beatId": "vocab",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            {
+              "skillId": "ar-p2-u3-c12-s2",
+              "title": "قواعد وتطبيقات: بطاقة الشاعر ومواطن الجمال",
+              "chapterId": "ch12",
+              "beatId": "grammar",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

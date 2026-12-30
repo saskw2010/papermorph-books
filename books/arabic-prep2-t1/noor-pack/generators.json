@@ -1,0 +1,128 @@
+{
+  "bookSlug": "arabic-prep2-t1",
+  "generators": [
+    {
+      "generatorId": "gen-ar-article-words",
+      "skillId": "ar-p2-u1-c2-s2",
+      "difficulty": "L1",
+      "templateAr": "مقال وصف مكان يتكون من {p} فقرات، في كل فقرة {w} كلمة. ما إجمالي كلمات المقال؟",
+      "variables": {
+        "p": [
+          3,
+          4,
+          5
+        ],
+        "w": [
+          32,
+          35,
+          40,
+          42
+        ]
+      },
+      "formula": "p * w",
+      "unit": "كلمة",
+      "stepsAr": "نضرب عدد الفقرات × عدد الكلمات في كل فقرة: {p} × {w}."
+    },
+    {
+      "generatorId": "gen-ar-poem-age",
+      "skillId": "ar-p2-u1-c4-s1",
+      "difficulty": "L2",
+      "templateAr": "عاش الشاعر أحمد رامي من {b}م إلى {d}م. كم سنةً عاش؟",
+      "variables": {
+        "b": [
+          1892
+        ],
+        "d": [
+          1981
+        ]
+      },
+      "formula": "d - b",
+      "unit": "سنة",
+      "stepsAr": "نطرح سنة الميلاد من سنة الوفاة: {d} − {b}."
+    },
+    {
+      "generatorId": "gen-ar-mabni-count",
+      "skillId": "ar-p2-u1-c2-s2",
+      "difficulty": "L3",
+      "templateAr": "في فقرة بها {n} أسماء، منها {m} أسماء معربة والباقي مبنية. كم اسماً مبنياً في الفقرة؟",
+      "variables": {
+        "n": [
+          15,
+          20,
+          24,
+          30
+        ],
+        "m": [
+          9,
+          12,
+          14
+        ]
+      },
+      "formula": "n - m",
+      "unit": "اسم مبني",
+      "stepsAr": "نطرح عدد الأسماء المعربة من إجمالي الأسماء: {n} − {m}."
+    },
+    {
+      "generatorId": "gen-ar-speech-words",
+      "skillId": "ar-p2-u2-c6-s2",
+      "difficulty": "L2",
+      "templateAr": "كتب طالب خطبة إقناعية من فقرتين؛ الأولى {a} كلمة والثانية {b} كلمة. ما مجموع كلماتها؟",
+      "variables": {
+        "a": [
+          80,
+          85,
+          90,
+          95
+        ],
+        "b": [
+          90,
+          95,
+          100,
+          105
+        ]
+      },
+      "formula": "a + b",
+      "unit": "كلمة",
+      "stepsAr": "نجمع كلمات الفقرتين: {a} + {b}."
+    },
+    {
+      "generatorId": "gen-ar-amin-age",
+      "skillId": "ar-p2-u3-c11-s1",
+      "difficulty": "L2",
+      "templateAr": "إذا قرأتَ يومياً {p} صفحات من كتاب «حياتي» لأحمد أمين مدة {d} أيام، فكم صفحة قرأتَ؟",
+      "variables": {
+        "p": [
+          8,
+          10,
+          12,
+          15
+        ],
+        "d": [
+          5,
+          7,
+          10
+        ]
+      },
+      "formula": "p * d",
+      "unit": "صفحة",
+      "stepsAr": "نضرب عدد الصفحات اليومية × عدد الأيام: {p} × {d}."
+    },
+    {
+      "generatorId": "gen-ar-shafii-years",
+      "skillId": "ar-p2-u3-c12-s1",
+      "difficulty": "L3",
+      "templateAr": "عاش الإمام الشافعي من {b}هـ إلى {d}هـ. كم سنةً هجرية عاش؟",
+      "variables": {
+        "b": [
+          150
+        ],
+        "d": [
+          204
+        ]
+      },
+      "formula": "d - b",
+      "unit": "سنة هجرية",
+      "stepsAr": "نطرح سنة الميلاد الهجرية من سنة الوفاة: {d} − {b}."
+    }
+  ]
+}
