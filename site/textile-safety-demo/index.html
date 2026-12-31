@@ -119,6 +119,7 @@ h1, .kicker, .lede, .btn, .chalk span, .top strong, .prog, .meta {
   <div class="acts">
     <a class="btn go" href="#contents" data-t="open">افتح الوحدة التجريبية<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5 11.5 8 6 13.5 4.6 12.1 8.7 8 4.6 3.9z"/></svg></a>
     <a class="btn quiet" href="mindmaps/">🧠 الخريطة الذهنية</a>
+    <a class="btn quiet" href="videos/">🎬 الفيديوهات</a>
     <a class="btn quiet" href="assessments/">📋 التقييمات والاختبار</a>
     <a class="btn quiet" href="stickers/">✨ استيكرات السلامة</a>
     <a class="btn quiet" href="../">🏠 الصفحة الرئيسية</a>
@@ -131,6 +132,7 @@ h1, .kicker, .lede, .btn, .chalk span, .top strong, .prog, .meta {
   <header class="top">
     <a class="home" href="#book" aria-label="العودة إلى الغلاف" data-t-label="toCover"><svg class="mascot" id="guideSmall" width="52" height="36" aria-hidden="true"></svg><strong>مادة تجريبية: النسيج</strong></a>
     <a class="top-map" href="mindmaps/">🧠 خريطة ذهنية</a>
+    <a class="top-stick" href="videos/" style="border-color:#38bdf8;color:#bae6fd;background:rgba(56,189,248,.14);">🎬 الفيديوهات</a>
     <a class="top-comp" href="assessments/">📋 التقييمات</a>
     <a class="top-stick" href="stickers/">✨ الاستيكرات</a>
     <a class="top-shelf" href="../">🏠 الصفحة الرئيسية</a>
@@ -158,6 +160,13 @@ h1, .kicker, .lede, .btn, .chalk span, .top strong, .prog, .meta {
         <p>بطاقات تذكير سريعة بأسلوب الريلز أو جدار للطباعة والتعليق في صالة الإنتاج: أبرز التنبيهات والأخطاء القاتلة أثناء تشغيل ماكينات النسيج.</p>
       </div>
       <span class="comp-cta">افتح الاستيكرات ←</span>
+    </a>
+    <a class="comp-card map" href="videos/">
+      <div>
+        <b>🎬 مركز الفيديوهات التفاعلي (5 فيديوهات)</b>
+        <p>الدرس الكامل ⁦16:9⁩، فيديو قصير طولي ⁦9:16⁩ للموبايل، جولة المنصة، ورندرات ⁦Blender Cycles 3D⁩ مع ترجمة عربية وحفظ المشاهدة وتعدّد المخازن.</p>
+      </div>
+      <span class="comp-cta">افتح مركز الفيديوهات ←</span>
     </a>
   </section>
   <p class="refs-more" id="refsMore" hidden><a href="#references"><b data-t="references">المراجع</b><span id="refsCount"></span><i data-t="viewAll">عرض الكل ←</i></a></p>
@@ -187,6 +196,32 @@ Contents.book({
     ['معايير السلامة والصحة المهنية الدولية لتشغيل ماكينات الغزل والنسيج وحماية الأجزاء الدوّارة وإجراءات عزل الطاقة (LOTO) ومعدات الوقاية الشخصية (PPE).'],
   ],
 });
+</script>
+<script src="videos/videos-data.js"></script>
+<script>
+(function () {
+  function injectUnitVideoLinks() {
+    const D = window.VIDEOS_DATA;
+    if (!D || !Array.isArray(D.videos)) return;
+    document.querySelectorAll('#units .unit').forEach((sec, idx) => {
+      const h2 = sec.querySelector('h2');
+      if (!h2 || h2.querySelector('.unit-vid-pill')) return;
+      const uNum = idx + 1;
+      const cnt = D.videos.filter(v => v.unit === uNum).length;
+      if (!cnt) return;
+      const a = document.createElement('a');
+      a.className = 'unit-vid-pill';
+      a.href = `videos/?unit=${uNum}`;
+      a.textContent = `🎬 فيديوهات الوحدة (${cnt})`;
+      a.style.cssText = 'display:inline-flex;align-items:center;gap:5px;margin-inline-start:12px;padding:4px 12px;' +
+        'border-radius:999px;background:rgba(245,158,11,0.16);border:1.5px solid #f59e0b;color:#fde68a;' +
+        'font-size:13.5px;font-weight:800;text-decoration:none;vertical-align:middle;';
+      h2.appendChild(a);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(injectUnitVideoLinks, 60));
+  else setTimeout(injectUnitVideoLinks, 60);
+})();
 </script>
 </body>
 </html>

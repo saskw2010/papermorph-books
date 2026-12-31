@@ -1,0 +1,127 @@
+'use strict';
+// مصدر البيانات الموحّد لمركز الفيديوهات الهجين (Multi-Storage Video Registry)
+// يدعم تلقائياً التبديل والانتقال الاحتياطي (Failover) بين GitHub Releases وCloudflare R2 وYouTube والخادم المحلي.
+window.VIDEOS_DATA = {
+  bookSlug: 'textile-safety-demo',
+  bookTitle: 'مادة تجريبية: النسيج — السلامة المهنية',
+  releaseTag: 'v2.8-videos',
+  storageRegistry: {
+    'github-release': { label: 'GitHub Releases CDN', kind: 'mp4' },
+    'cloudflare-r2': { label: 'Cloudflare R2', kind: 'mp4' },
+    'youtube': { label: 'YouTube', kind: 'youtube' },
+    'local': { label: 'خادم محلي', kind: 'mp4' },
+  },
+  units: [
+    { unit: 1, title: 'الوحدة التجريبية: السلامة المهنية في مصانع الغزل والنسيج' },
+  ],
+  chapters: [
+    { chapterId: 'ch01', unit: 1, title: 'السلامة المهنية وحماية العامل أثناء تشغيل ماكينات الغزل والنسيج' },
+  ],
+  videos: [
+    {
+      id: 'tex-lesson-full',
+      unit: 1,
+      chapterId: 'ch01',
+      type: 'lesson',
+      typeLabel: '🎬 شرح كامل 16:9',
+      aspect: '16:9',
+      title: 'الدرس الكامل: السلامة المهنية وحماية عامل النسيج',
+      desc: 'شرح كامل بالصوت العربي (سلمى) وترجمة مدمجة مع درافيل متحركة ونقطة الانحشار وقواعد الحماية الأساسية وLOTO.',
+      duration: '5:46',
+      resolution: '1920×1080',
+      sizeLabel: '21.8 MiB',
+      poster: 'posters/lesson.jpg',
+      vtt: 'subs/lesson.vtt',
+      sources: [
+        {
+          provider: 'github-release',
+          url: 'https://github.com/saskw2010/papermorph-books/releases/download/v2.8-videos/01_textile_safety_lesson.mp4',
+        },
+      ],
+    },
+    {
+      id: 'tex-short-9x16',
+      unit: 1,
+      chapterId: 'ch01',
+      type: 'short',
+      typeLabel: '📱 شورتس 9:16',
+      aspect: '9:16',
+      title: '5 قواعد تنقذ حياتك أمام ماكينات النسيج (مراجعة سريعة)',
+      desc: 'فيديو قصير طولي للموبايل وحالات واتساب يلخّص معدات الوقاية، الحاجز الواقي، E-Stop، خطوات LOTO، وإطفاء حرائق الوبر.',
+      duration: '1:28',
+      resolution: '1080×1920',
+      sizeLabel: '8.78 MiB',
+      poster: 'posters/short.jpg',
+      vtt: 'subs/short.vtt',
+      sources: [
+        {
+          provider: 'github-release',
+          url: 'https://github.com/saskw2010/papermorph-books/releases/download/v2.8-videos/03_textile_safety_short_vertical.mp4',
+        },
+      ],
+    },
+    {
+      id: 'tex-blender-3d',
+      unit: 1,
+      chapterId: 'ch01',
+      type: 'studio3d',
+      typeLabel: '🧊 استوديو 3D',
+      aspect: '16:9',
+      title: 'ماكينة الغزل والنسيج 3D (Blender Cycles OPTIX)',
+      desc: 'رندر سينمائي ثلاثي الأبعاد للدرافيل المتعاكسة والتروس المتعاشقة ذات الـ 16 سناً والحاجز الواقي وقفل LOTO مع مدرّب السلامة.',
+      duration: '0:06',
+      resolution: '1280×720',
+      sizeLabel: '0.42 MiB',
+      poster: 'posters/textile3d.jpg',
+      vtt: '',
+      sources: [
+        {
+          provider: 'github-release',
+          url: 'https://github.com/saskw2010/papermorph-books/releases/download/v2.8-videos/textile_studio_3d.mp4',
+        },
+      ],
+    },
+    {
+      id: 'platform-walkthrough',
+      unit: 0,
+      chapterId: 'general',
+      type: 'walkthrough',
+      typeLabel: '🧭 جولة المنصة',
+      aspect: '16:9',
+      title: 'جولة تعريفية شاملة: البوابة v2.6 ومادة النسيج وNoorArena',
+      desc: 'جولة مرئية سريعة تستعرض الكتب الستة، مادة النسيج التجريبية، المختبر التفاعلي، الخرائط، الاستيكرات، ومنصة NoorArena.',
+      duration: '1:44',
+      resolution: '1280×720',
+      sizeLabel: '8.01 MiB',
+      poster: 'posters/walkthrough.jpg',
+      vtt: 'subs/walkthrough.vtt',
+      sources: [
+        {
+          provider: 'github-release',
+          url: 'https://github.com/saskw2010/papermorph-books/releases/download/v2.8-videos/02_platform_walkthrough.mp4',
+        },
+      ],
+    },
+    {
+      id: 'chem-blender-3d',
+      unit: 0,
+      chapterId: 'general',
+      type: 'studio3d',
+      typeLabel: '🧊 استوديو 3D',
+      aspect: '16:9',
+      title: 'معمل الكيمياء 3D — تفاعل التعادل (Blender Cycles OPTIX)',
+      desc: 'نموذج استوديو ثلاثي الأبعاد بزجاج عاكس حقيقي لتفاعل التعادل (HCl + NaOH) وفقاعات متصاعدة وأفاتار المعلّم بالعصا المضيئة.',
+      duration: '0:08',
+      resolution: '1280×720',
+      sizeLabel: '1.19 MiB',
+      poster: 'posters/chem3d.jpg',
+      vtt: '',
+      sources: [
+        {
+          provider: 'github-release',
+          url: 'https://github.com/saskw2010/papermorph-books/releases/download/v2.8-videos/chem_studio_3d.mp4',
+        },
+      ],
+    },
+  ],
+};
