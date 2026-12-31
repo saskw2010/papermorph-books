@@ -66,6 +66,10 @@
   .book-card.tex:hover { border-color: #f59e0b; }
   .book-card.tex .icon-box { background: rgba(245, 158, 11, .16); border: 1.5px solid rgba(245, 158, 11, .55); }
   .btn.primary-tex { background: #f59e0b; color: #0b1118; }
+  .book-card.lab3d { border-color: rgba(56, 189, 248, .55); background: linear-gradient(155deg, #0b1a2d 0%, #12283d 100%); }
+  .book-card.lab3d:hover { border-color: #38bdf8; }
+  .book-card.lab3d .icon-box { background: rgba(56, 189, 248, .18); border: 1.5px solid rgba(56, 189, 248, .65); }
+  .btn.primary-lab3d { background: linear-gradient(135deg, #38bdf8 0%, #34d399 100%); color: #06131c; }
   .badge-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
   .tag {
     display: inline-block; padding: 4px 12px; border-radius: 999px;
@@ -114,7 +118,7 @@
 <body>
   <div class="wrap">
     <header class="hero">
-      <div class="pill">Papermorph Books · v2.6 · 6 Books + 1 Demo</div>
+      <div class="pill">Papermorph Books · v2.7 · 6 Books + 1 Demo + 3D Lab</div>
       <h1>بوابة الكتب التفاعلية<br>الصف الثاني الإعدادي — الترم الأول</h1>
       <p>دروس متحركة ومسموعة بصوتَين (سلمى وحامد)، مختبرات تفاعلية، ملخصات قابلة للطباعة، واختبارات ذكية بخلط عشوائي للاختيارات.</p>
     </header>
@@ -290,6 +294,31 @@
           <a class="btn ghost" href="./textile-safety-demo/mindmaps/">🧠 خريطة ذهنية</a>
           <a class="btn ghost" href="./textile-safety-demo/assessments/">📋 التقييمات</a>
           <a class="btn ghost" href="./textile-safety-demo/stickers/">✨ الاستيكرات</a>
+        </div>
+      </article>
+
+      <article class="book-card lab3d">
+        <div>
+          <div class="icon-box" aria-hidden="true">🧊</div>
+          <div class="badge-row">
+            <span class="tag ready">✓ تفاعلي 3D WebGL</span>
+            <span class="tag feat">🧑‍🏫 معلّم افتراضي متحرك</span>
+            <span class="tag pilot">🎙️ صوتان + Lip-Sync</span>
+          </div>
+          <h2>مختبر التجارب ثلاثي الأبعاد</h2>
+          <p>بيئة ثلاثية الأبعاد تفاعلية مع أفاتار معلّم يتحرك وينطق بالعربية: تفاعل التعادل في الكيمياء، تفكيك شبكات المجسمات في الرياضيات، محاكي حالات المادة، وماكينة النسيج ⁦3D⁩.</p>
+          <ul class="meta-list">
+            <li>• يعمل 100% في المتصفح والموبايل بدون أي تثبيت (Three.js محلي)</li>
+            <li>• تدوير الكاميرا ⁦360°⁩ وتكبير/تصغير والتقاط صورة PNG للتجربة</li>
+            <li>• صوتان: سلمى وحامد مع تزامن حقيقي لحركة الفم وعصا الإشارة</li>
+          </ul>
+        </div>
+        <div class="actions">
+          <a class="btn primary-lab3d" href="./lab-3d/">افتح المختبر ثلاثي الأبعاد ←</a>
+          <a class="btn ghost" href="./lab-3d/#chem">🧪 كيمياء</a>
+          <a class="btn ghost" href="./lab-3d/#math">📐 رياضيات</a>
+          <a class="btn ghost" href="./lab-3d/#matter">⚛️ علوم</a>
+          <a class="btn ghost" href="./lab-3d/#textile">🧵 النسيج</a>
         </div>
       </article>
     </main>
