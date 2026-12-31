@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-book-slug="pebc-antibiotics-cps">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 2: Penicillins, Cephalosporins (1–5), Carbapenems & Aztreonam | PEBC Part I</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071318'/%3E%3Crect x='14' y='24' width='36' height='16' rx='8' transform='rotate(-35 32 32)' fill='none' stroke='%2314b8a6' stroke-width='4'/%3E%3Cpath d='M26 24l12 16' stroke='%23f59e0b' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+<style>
+  /* Ensure PEBC clinical vignette stems and 4 options wrap cleanly with high readability */
+  :root .card.band {
+    grid-template-columns: auto minmax(340px, 1.3fr) auto auto;
+    max-height: 46vh;
+    overflow-y: auto;
+  }
+  :root .card .prompt, :root .card p { line-height: 1.48; }
+  :root .opts button { text-align: left; white-space: normal; line-height: 1.35; padding: 10px 14px; }
+  @media (max-width: 720px) {
+    :root .card.band { grid-template-columns: 1fr; max-height: 58vh; }
+  }
+</style>
+</head>
+<body>
+<script src="../lib/voice-picker.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/study-kit.js"></script>
+<script src="../lib/student-card.js"></script>
+<script src="../lib/noor-bridge.js"></script>
+<script src="audio/en/timings.js"></script>
+<script>window.TIMINGS_EN = window.TIMINGS;</script>
+<script src="audio/en-m/timings.js"></script>
+<script>window.TIMINGS_ENM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'en-m') ? window.TIMINGS_ENM : window.TIMINGS_EN;</script>
+<script>
+'use strict';
+const CHAPTER = { number: 2, title: "Penicillins, Cephalosporins (1–5), Carbapenems & Aztreonam", minutes: 10, language: 'en', next: '../ch03/' };
+const EC = { main: "#14b8a6", acc: '#f59e0b', sec: '#38bdf8', pink: '#fb7185', vio: '#a78bfa', bad: '#fb7185' };
+
+const et = (p, str, x, y, t0, { size = 28, fill = COL.chalk, anchor = 'middle', weight = 700, dur = 0.42 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
+  if (t0 !== null) show(e, t0, dur);
+  return e;
+};
+const en_card = (p, x, y, w, h, colr, t0, { fill = '#0f252e', rx = 20, sw = 2.6 } = {}) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx, fill, stroke: colr, 'stroke-width': sw }, g);
+  if (t0 !== null) show(g, t0, 0.42);
+  return g;
+};
+const epill = (p, label, x, y, w, colr, t0, size = 18) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -19, width: w, height: 38, rx: 19, fill: colr, 'fill-opacity': 0.18, stroke: colr, 'stroke-width': 2 }, g);
+  T(g, label, { x: 0, y: 7, size, fill: colr, weight: 800, anchor: 'middle' });
+  if (t0 !== null) show(g, t0, 0.38);
+  return g;
+};
+const ewrap = (s, n) => {
+  const w = String(s || '').split(' ');
+  const out = []; let cur = '';
+  for (const x of w) {
+    if ((cur + ' ' + x).trim().length <= n) cur = (cur + ' ' + x).trim();
+    else { if (cur) out.push(cur); cur = x; }
+  }
+  if (cur) out.push(cur);
+  return out;
+};
+const ebox = (p, x, y, w, h, tag, head, body, colr, t0) => {
+  const g = en_card(p, x, y, w, h, colr, t0);
+  const tw = Math.min(w - 48, Math.max(150, tag.length * 9.8 + 34));
+  mk('rect', { x: -w / 2 + 18, y: -h / 2 + 14, width: tw, height: 28, rx: 14, fill: colr, 'fill-opacity': 0.2, stroke: colr, 'stroke-width': 1.5 }, g);
+  T(g, tag, { x: -w / 2 + 18 + tw / 2, y: -h / 2 + 34, size: 14.5, fill: colr, weight: 800, anchor: 'middle' });
+  const hl = ewrap(head, Math.floor((w - 42) / 11.2));
+  hl.slice(0, 1).forEach(ln => T(g, ln, { x: -w / 2 + 20, y: -h / 2 + 72, size: 21, fill: COL.chalk, weight: 800, anchor: 'start' }));
+  const lines = ewrap(body, Math.floor((w - 44) / 9.2));
+  lines.slice(0, h > 165 ? 4 : 3).forEach((ln, i) => T(g, ln, { x: -w / 2 + 20, y: -h / 2 + 102 + i * 22, size: 16.5, fill: COL.dim, weight: 600, anchor: 'start' }));
+  return g;
+};
+
+BOOK_STUDY.configure({
+  slug: 'pebc-antibiotics-cps',
+  labTag: "🧪 Beta-Lactam Selector Lab",
+  tabLabels: { terms: 'Terms & Abbr', laws: 'Dosing & PK/PD', comparisons: 'Spectrum Tables', why: 'Clinical Why' },
+});
+
+BOOK_STUDY.register({
+  title: "Chapter 2: Penicillins, Cephalosporins (1–5), Carbapenems & Aztreonam",
+  subtitle: "Unit 1 · Chapter 2 — PDF Sections §1 to §4 (Cell-Wall Beta-Lactams)",
+  terms: [["PBP2a (Penicillin-Binding Protein 2a)", "MRSA resistance gene mecA", "Prevents all penicillins and Gen 1–4 cephalosporins from binding. Only 5th-gen cephalosporins (ceftaroline, ceftobiprole) bind PBP2a."], ["Cloxacillin (Canada)", "Penicillinase-resistant", "Narrow spectrum for MSSA (Methicillin-Susceptible Staphylococcus aureus) only; poor oral absorption — take on an empty stomach."], ["Cefoxitin (2nd Gen)", "Anaerobic cephalosporin", "The ONLY cephalosporin in CPS tables with reliable anaerobic activity incl. Bacteroides fragilis (diabetic foot 2 g IV Q6–8H)."], ["ESBL (Extended-Spectrum Beta-Lactamase)", "Destroys pen/ceph", "Hydrolyses penicillins and 3rd-gen cephalosporins, NOT carbapenems (meropenem, ertapenem, imipenem)."], ["PHAC (Public Health Agency of Canada) Reserve", "Protect carbapenems", "ALL carbapenems are on the PHAC Reserve List — reserve for established resistant organisms."]],
+  laws: [["Penicillins (§1)", "Amox 1 g PO TID · Pip-tazo 4.5 g IV Q6H", "Pen G 2–4M U IV Q4H (CAP) / 12–18M U/d (IE) / benzathine 2.4M U IM (syphilis). Cloxacillin 500 mg PO Q6H / 2 g IV Q4H. Ampicillin 2 g IV Q4H (Listeria). Amox-clav 875 mg PO BID."], ["Cephalosporins (§2)", "Cefazolin 1–2 g Q8H · Ceftriaxone 1–2 g/d", "Cephalexin 500 mg PO Q6H (skin)/QID×7d (UTI). Cefuroxime 500 mg PO BID (CAP). Cefotaxime 2 g IV Q4–6H (meningitis). Ceftriaxone 2 g IV Q12H (meningitis) / 250 mg IM (gonorrhoea CPS 2023). Ceftazidime/cefepime 2 g IV Q8H (FN)."], ["Carbapenems (§3) & Gaps (§2/§4)", "Ertapenem 1 g Q24H · Meropenem 1–2 g Q8H", "Imipenem/cilastatin 500 mg IV Q6H (NOT meningitis: seizures!). NO CPS dose for ceftaroline, ceftobiprole, or IV aztreonam (Cayston inhaled only)."]],
+  comparisons: [{"title": "Beta-Lactam Subclass Spectrum Summary", "headers": ["Agent / Class", "Pseudomonas?", "Anaerobes?", "MRSA / Key GAP"], "rows": [["Pen G / Cloxacillin / Amp", "NO", "NO (B. fragilis)", "NO MRSA · Clox = MSSA only"], ["Pip-tazo / Amox-clav", "Pip-tazo: YES", "YES (B. fragilis)", "NO MRSA · NO atypicals"], ["Cefazolin / Cephalexin (1st)", "NO", "NO", "MSSA + strep · NO enterococci"], ["Cefoxitin (2nd)", "NO", "YES (unique ceph)", "NO Pseudomonas · NO MRSA"], ["Ceftriaxone / Cefotaxime (3rd)", "NO (ceftazidime: YES)", "NO", "Good CNS · NO Listeria/MRSA"], ["Cefepime (4th)", "YES", "NO", "AmpC-stable · NO MRSA/anaerobes"], ["Ceftaroline / Ceftobiprole (5th)", "Ceftobiprole: YES", "NO", "MRSA (PBP2a) · NO CPS dose"], ["Ertapenem vs. Meropenem", "Ertapenem: NO | Mero: YES", "YES", "ESBL+ · NO MRSA/VRE/Stenotrophomonas"], ["Aztreonam (monobactam)", "YES", "NO", "G− aerobes ONLY · NO CPS IV dose"]]}],
+  whyList: [["Why is imipenem avoided in bacterial meningitis?", "Imipenem carries a higher risk of seizures than meropenem; CPS recommends meropenem 2 g IV Q8H for resistant meningitis."], ["Why add ampicillin to ceftriaxone in elderly meningitis?", "Cephalosporins do NOT cover Listeria monocytogenes; ampicillin 2 g IV Q4H is the drug of choice for Listeria."], ["Why is cefoxitin uniquely used in diabetic foot?", "Among cephalosporins in CPS, cefoxitin (2 g IV Q6–8H) uniquely covers anaerobes including Bacteroides fragilis."], ["Why are carbapenems reserved for established resistance?", "All carbapenems are on the PHAC (Public Health Agency of Canada) Reserve List to prevent carbapenemase producers (KPC, NDM, OXA-48)."]],
+});
+
+const LAB_ITEMS = [{"label": "Listeria Meningitis", "meta": "Age >50 / immunocompromised", "out": "Add AMPICILLIN 2 g IV (Intravenous) Q4H (every 4 hours) to ceftriaxone 2 g IV Q12H + vancomycin.", "note": "Reason: NO cephalosporin covers Listeria monocytogenes. Duration for Listeria: 21 days."}, {"label": "MSSA Osteomyelitis", "meta": "Methicillin-Susceptible S. aureus", "out": "CLOXACILLIN 2 g IV Q4H OR CEFAZOLIN 2 g IV Q8H (oral step-down cloxacillin: empty stomach!).", "note": "Duration: acute osteomyelitis maximum 6 weeks. Cloxacillin has poor oral bioavailability."}, {"label": "ESBL + Pseudomonas", "meta": "Sepsis / Febrile Neutropenia (FN)", "out": "MEROPENEM 1 g IV Q8H (NOT ertapenem — ertapenem misses Pseudomonas aeruginosa!).", "note": "Also warn: carbapenems ↓ valproic acid levels → seizure risk! PHAC Reserve List."}, {"label": "Diabetic Foot (Anaerobes)", "meta": "Moderate-severe mixed flora", "out": "PIPERACILLIN/TAZOBACTAM 3.375–4.5 g IV Q6H OR CEFOXITIN 2 g IV Q6–8H (only anaerobic ceph).", "note": "Or amoxicillin/clavulanate 875/125 mg PO (Per Os) BID (twice daily) for oral step-down."}];
+const labState = { idx: 0, g: null };
+function renderLab(s) {
+  const g = labState.g;
+  if (!g) return;
+  g.replaceChildren();
+  const it = LAB_ITEMS[s.idx] || LAB_ITEMS[0];
+  const box = en_card(g, 800, 355, 1260, 360, EC.main, null);
+  epill(box, it.label, 0, -130, Math.min(500, Math.max(280, it.label.length * 11 + 44)), EC.main, null, 19);
+  T(box, it.meta, { x: 0, y: -66, size: 23, fill: EC.acc, anchor: 'middle', weight: 700 });
+  const lines = ewrap(it.out, 72);
+  lines.slice(0, 3).forEach((ln, i) => T(box, ln, { x: 0, y: -8 + i * 36, size: 24, fill: COL.chalk, anchor: 'middle', weight: 800 }));
+  ewrap(it.note, 86).slice(0, 2).forEach((ln, i) => T(box, ln, { x: 0, y: 112 + i * 25, size: 18, fill: EC.sec, anchor: 'middle', weight: 600 }));
+}
+
+const BEATS = [
+  ['intro', "Penicillins, Cephalosporins (1–5), Carbapenems & Aztreonam", (m) => {
+    const p = panel(0);
+    epill(p, "PEBC Part I · Unit 1 · Chapter 2", 800, 200, 420, EC.main, 0.1, 18);
+    const tl = ewrap("Penicillins, Cephalosporins (1–5), Carbapenems & Aztreonam", 34);
+    tl.forEach((ln, i) => et(p, ln, 800, 295 + i * 60, 0.2, { size: 46, fill: COL.chalk, weight: 800 }));
+    et(p, "Key CPS (Compendium of Pharmaceuticals and Specialties) Adult Doses (§1–§4)", 800, 455, 0.35, { size: 24, fill: EC.acc });
+    ewrap("Mechanism, spectrum trends, exact CPS adult doses, valproic acid drop & 5th-gen/aztreonam CPS gaps", 78).slice(0, 2).forEach((ln, i) => et(p, ln, 800, 520 + i * 30, m('sub'), { size: 21, fill: COL.dim, weight: 600 }));
+  }],
+
+  ['hook', 'Core Clinical Rule', (m) => {
+    const p = panel(0);
+    et(p, "All Beta-Lactams: Bind PBPs (Penicillin-Binding Proteins)", 800, 120, 0.1, { size: 34, fill: EC.main, weight: 800 });
+    const g = en_card(p, 800, 360, 1280, 290, EC.main, 0.2);
+    ewrap("Block Peptidoglycan Cross-Linking  →  Autolysins  →  Bactericidal (T>MIC)", 64).forEach((ln, i) => T(g, ln, { x: 0, y: -56 + i * 38, size: 26, fill: COL.chalk, anchor: 'middle', weight: 800 }));
+    show(T(g, "Ceph Gen 1→4: G+ ↓, G− ↑  |  Gen 5 regains MRSA (PBP2a)!", { x: 0, y: 66, size: 28, fill: EC.acc, anchor: 'middle', weight: 800, o: 0 }), m('hit'), 0.5);
+    epill(p, 'CPS (Compendium of Pharmaceuticals and Specialties) · PEBC Part I', 800, 595, 680, EC.sec, m('hit') + 0.25, 18);
+  }],
+
+  ['vocab', 'Terms & Abbreviations', (m) => {
+    const p = panel(0);
+    et(p, 'Key Clinical Terms & Abbreviations (Expanded)', 800, 76, 0.1, { size: 32, fill: EC.sec, weight: 800 });
+    const items = [["PBP2a (Penicillin-Binding Protein 2a)", "MRSA resistance gene mecA", "Prevents all penicillins and Gen 1–4 cephalosporins from binding. Only 5th-gen cephalosporins (ceftaroline, ceftobiprole) bind PBP2a."], ["Cloxacillin (Canada)", "Penicillinase-resistant", "Narrow spectrum for MSSA (Methicillin-Susceptible Staphylococcus aureus) only; poor oral absorption — take on an empty stomach."], ["Cefoxitin (2nd Gen)", "Anaerobic cephalosporin", "The ONLY cephalosporin in CPS tables with reliable anaerobic activity incl. Bacteroides fragilis (diabetic foot 2 g IV Q6–8H)."], ["ESBL (Extended-Spectrum Beta-Lactamase)", "Destroys pen/ceph", "Hydrolyses penicillins and 3rd-gen cephalosporins, NOT carbapenems (meropenem, ertapenem, imipenem)."], ["PHAC (Public Health Agency of Canada) Reserve", "Protect carbapenems", "ALL carbapenems are on the PHAC Reserve List — reserve for established resistant organisms."]];
+    items.forEach((v, i) => {
+      const col = i < 3 ? 425 : 1175;
+      const row = i < 3 ? (212 + i * 182) : (300 + (i - 3) * 182);
+      ebox(p, col, row, 710, 166, v[1], v[0], v[2], EC.main, m('v' + (i + 1)));
+    });
+  }],
+
+  ['grammar', 'Mechanism & CPS Doses', (m) => {
+    const p = panel(0);
+    et(p, "Key CPS (Compendium of Pharmaceuticals and Specialties) Adult Doses (§1–§4)", 800, 84, 0.1, { size: 32, fill: EC.acc, weight: 800 });
+    const laws = [["Penicillins (§1)", "Amox 1 g PO TID · Pip-tazo 4.5 g IV Q6H", "Pen G 2–4M U IV Q4H (CAP) / 12–18M U/d (IE) / benzathine 2.4M U IM (syphilis). Cloxacillin 500 mg PO Q6H / 2 g IV Q4H. Ampicillin 2 g IV Q4H (Listeria). Amox-clav 875 mg PO BID."], ["Cephalosporins (§2)", "Cefazolin 1–2 g Q8H · Ceftriaxone 1–2 g/d", "Cephalexin 500 mg PO Q6H (skin)/QID×7d (UTI). Cefuroxime 500 mg PO BID (CAP). Cefotaxime 2 g IV Q4–6H (meningitis). Ceftriaxone 2 g IV Q12H (meningitis) / 250 mg IM (gonorrhoea CPS 2023). Ceftazidime/cefepime 2 g IV Q8H (FN)."], ["Carbapenems (§3) & Gaps (§2/§4)", "Ertapenem 1 g Q24H · Meropenem 1–2 g Q8H", "Imipenem/cilastatin 500 mg IV Q6H (NOT meningitis: seizures!). NO CPS dose for ceftaroline, ceftobiprole, or IV aztreonam (Cayston inhaled only)."]];
+    laws.forEach((lw, i) => {
+      ebox(p, 800, 224 + i * 186, 1300, 168, 'RULE ' + (i + 1) + ' — ' + lw[0], lw[1], lw[2], i === 1 ? EC.sec : EC.acc, m('r' + (i + 1)));
+    });
+  }],
+
+  ['examples', 'Clinical Pearls in Practice', (m) => {
+    const p = panel(0);
+    et(p, 'High-Yield Clinical Scenarios (CPS)', 800, 84, 0.1, { size: 32, fill: EC.main, weight: 800 });
+    const ex = [["PREGNANCY & SYPHILIS", "Penicillin G Is First-Line", "Penicillins are preferred in pregnancy. If penicillin-allergic pregnant patient has syphilis → DESENSITIZE (do NOT use doxycycline or fluoroquinolones). Amoxicillin 500 mg PO TID × 7 d treats chlamydia in pregnancy."], ["CARBAPENEM INTERACTION", "Valproic Acid Concentration Drop", "ALL carbapenems sharply ↓ valproic acid levels and can precipitate breakthrough seizures — AVOID combination. Probenecid ↑ carbapenem levels."], ["AZTREONAM EXAM PEARL", "Gram-Negative Aerobes ONLY", "Monobactam (PBP3) covering Gram-negative aerobes incl. Pseudomonas aeruginosa ONLY. Zero Gram-positive, zero anaerobe, zero atypical activity. Safe in most penicillin allergies except ceftazidime side-chain."]];
+    ex.forEach((e, i) => {
+      ebox(p, 800, 224 + i * 186, 1300, 168, e[0], e[1], e[2], [EC.main, EC.sec, EC.acc][i % 3], m('e' + (i + 1)));
+    });
+  }],
+
+  ['check1', 'PEBC Quick Case', () => {
+    const p = panel(0);
+    et(p, 'PEBC (Pharmacy Examining Board of Canada) Quick Case', 800, 145, 0.1, { size: 34, fill: EC.sec, weight: 800 });
+    const g = en_card(p, 800, 275, 1180, 140, EC.sec, 0.2);
+    T(g, "44-year-old man · epilepsy on valproic acid · ESBL (Extended-Spectrum Beta-Lactamase) E. coli", { x: 0, y: -12, size: 25, fill: EC.acc, anchor: 'middle', weight: 800 });
+    T(g, 'Read the full clinical vignette & 4 options below', { x: 0, y: 28, size: 20, fill: COL.dim, anchor: 'middle', weight: 600 });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'ch02-q1',
+      prompt: ["A 44-year-old man with well-controlled epilepsy taking valproic acid is hospitalized with complicated Urinary Tract Infection (UTI) caused by Extended-Spectrum Beta-Lactamase (ESBL)-producing Escherichia coli. The team proposes starting meropenem 1 g Intravenous (IV) every 8 hours (Q8H). Which of the following is the MOST important pharmacist intervention?"],
+      build: choice([["Switch meropenem to ceftriaxone 1 g Intravenous (IV) every 24 hours (Q24H) to avoid CNS (Central Nervous System) toxicity"], ["Switch meropenem to imipenem/cilastatin 500 mg Intravenous (IV) every 6 hours (Q6H) because it does not affect valproic acid"], ["Add probenecid to reduce meropenem clearance and prevent hepatotoxicity"], ["Alert the team that carbapenems markedly decrease valproic acid levels and can precipitate breakthrough seizures"]], 3, "Correct! ALL carbapenems (meropenem, ertapenem, imipenem) substantially decrease valproic acid serum concentrations and can trigger breakthrough seizures — avoid the combination! Extended-Spectrum Beta-Lactamase (ESBL) producers hydrolyse ceftriaxone, imipenem shares the interaction AND has higher seizure risk, and probenecid increases carbapenem levels (not hepatoprotection).", ["Incorrect: Extended-Spectrum Beta-Lactamase (ESBL)-producing E. coli hydrolyses 3rd-generation cephalosporins like ceftriaxone.", "Incorrect: Imipenem also lowers valproic acid levels and actually carries a higher seizure risk than meropenem.", "Incorrect: Probenecid increases carbapenem serum concentrations and does not prevent seizures or hepatotoxicity.", null]),
+    }], done, 'PEBC Quick Case'),
+  }],
+
+  ['skills', 'Red Flags & Spectrum Traps', (m) => {
+    const p = panel(0);
+    et(p, "Coverage Gaps & High-Yield Traps", 800, 90, 0.1, { size: 33, fill: EC.pink, weight: 800 });
+    const sc = [["ERTAPENEM TRAP", "NO Pseudomonas!", "Ertapenem covers ESBL (Extended-Spectrum Beta-Lactamase) and anaerobes, but does NOT cover Pseudomonas, Acinetobacter, enterococci, or MRSA."], ["CEPHALOSPORIN GAPS", "No Enterococci / No Listeria", "NO cephalosporin (Gen 1–5) covers enterococci, Listeria monocytogenes, or atypicals. Add ampicillin 2 g IV Q4H to ceftriaxone if Listeria suspected!"], ["EBV MONONUCLEOSIS", "Amoxicillin Rash", "Amoxicillin causes a non-IgE maculopapular rash in Epstein-Barr Virus (EBV) mononucleosis. Ceftriaxone can cause biliary sludge/pseudolithiasis."]];
+    sc.forEach((c, i) => {
+      const g = en_card(p, 305 + i * 495, 385, 455, 355, [EC.main, EC.sec, EC.acc][i % 3], m('s' + (i + 1)));
+      epill(g, c[0], 0, -125, 360, [EC.main, EC.sec, EC.acc][i % 3], null, 15.5);
+      ewrap(c[1], 24).slice(0, 2).forEach((ln, li) => T(g, ln, { x: 0, y: -56 + li * 30, size: 23, fill: COL.chalk, anchor: 'middle', weight: 800 }));
+      ewrap(c[2], 34).slice(0, 6).forEach((ln, li) => T(g, ln, { x: 0, y: 18 + li * 25, size: 17.5, fill: COL.dim, anchor: 'middle', weight: 600 }));
+    });
+  }],
+
+  ['lab', "Beta-Lactam Spectrum & Dose Selector", () => {
+    const p = panel(0);
+    et(p, "Beta-Lactam Spectrum & Dose Selector", 800, 78, 0.1, { size: 33, fill: EC.main, weight: 800 });
+    et(p, "Pick a clinical infection to match the CPS (Compendium of Pharmaceuticals and Specialties) beta-lactam choice.", 800, 122, 0.2, { size: 20, fill: COL.dim });
+    labState.g = G(p, {});
+    labState.idx = 0;
+    renderLab(labState);
+  }, {
+    ask: BOOK_STUDY.labAsk({
+      title: "Beta-Lactam Spectrum & Dose Selector",
+      prompt: "Pick a clinical infection to match the CPS (Compendium of Pharmaceuticals and Specialties) beta-lactam choice.",
+      initial: { idx: 0 },
+      controls: [
+        { type: 'pills', key: 'idx', label: 'Clinical Case:', options: LAB_ITEMS.map((it, i) => [i, it.label, EC.main]) },
+      ],
+      readout: s => (LAB_ITEMS[s.idx] || LAB_ITEMS[0]).out,
+      onChange: s => { labState.idx = s.idx; renderLab(s); },
+      onLock: () => { labState.g = null; },
+    }),
+  }],
+
+  ['why_apply', 'Clinical Why & PEBC Traps', (m) => {
+    const p = panel(0);
+    et(p, 'PEBC (Pharmacy Examining Board of Canada) Clinical Why', 800, 78, 0.1, { size: 31, fill: EC.acc, weight: 800 });
+    const wh = [["Why is imipenem avoided in bacterial meningitis?", "Imipenem carries a higher risk of seizures than meropenem; CPS recommends meropenem 2 g IV Q8H for resistant meningitis."], ["Why add ampicillin to ceftriaxone in elderly meningitis?", "Cephalosporins do NOT cover Listeria monocytogenes; ampicillin 2 g IV Q4H is the drug of choice for Listeria."], ["Why is cefoxitin uniquely used in diabetic foot?", "Among cephalosporins in CPS, cefoxitin (2 g IV Q6–8H) uniquely covers anaerobes including Bacteroides fragilis."], ["Why are carbapenems reserved for established resistance?", "All carbapenems are on the PHAC (Public Health Agency of Canada) Reserve List to prevent carbapenemase producers (KPC, NDM, OXA-48)."]];
+    wh.forEach((w, i) => {
+      const col = i % 2 === 0 ? 425 : 1175;
+      const row = i < 2 ? 268 : 495;
+      ebox(p, col, row, 710, 198, 'WHY #' + (i + 1), w[0], w[1], i % 2 === 0 ? EC.sec : EC.acc, m('t' + (i + 1)));
+    });
+  }],
+
+  ['final1', 'PEBC Part I Clinical Cases', () => {
+    const p = panel(0);
+    et(p, "PEBC Part I Cases — Chapter 2", 800, 165, 0.1, { size: 38, fill: EC.main, weight: 800 });
+    et(p, '6 Clinical Vignettes · Full Abbreviation Expansions · Distractor Rationales', 800, 230, 0.2, { size: 22, fill: COL.dim });
+  }, {
+    ask: done => quiz(BAND, [
+
+      {
+        id: 'ch02-f1',
+        prompt: ["A 68-year-old man admitted with severe Diabetic Foot Infection (DFI) has cultures growing Extended-Spectrum Beta-Lactamase (ESBL)-producing Klebsiella pneumoniae and Pseudomonas aeruginosa. Which carbapenem must be AVOIDED as definitive monotherapy?"],
+        build: choice([["Ertapenem 1 g Intravenous (IV) every 24 hours (Q24H)"], ["Meropenem 1 g Intravenous (IV) every 8 hours (Q8H)"], ["Imipenem/cilastatin 500 mg Intravenous (IV) every 6 hours (Q6H)"], ["All three carbapenems cover Pseudomonas aeruginosa equally"]], 0, "Correct! Ertapenem does NOT cover Pseudomonas aeruginosa, Acinetobacter, enterococci, or MRSA (Methicillin-Resistant Staphylococcus aureus). Meropenem (1 g IV Q8H) and imipenem/cilastatin (500 mg IV Q6H) both cover Pseudomonas and ESBL producers. All carbapenems are on the Public Health Agency of Canada (PHAC) Reserve List.", [null, "Meropenem 1 g IV Q8H DOES cover both Extended-Spectrum Beta-Lactamase (ESBL) producers and Pseudomonas aeruginosa.", "Imipenem/cilastatin 500 mg IV Q6H covers both Pseudomonas and ESBL producers (avoid in meningitis).", "Incorrect: Ertapenem uniquely lacks Pseudomonas aeruginosa and Acinetobacter coverage."]),
+      },
+      {
+        id: 'ch02-f2',
+        prompt: ["A 27-year-old pregnant woman (18 weeks' gestation) with documented severe Immunoglobulin E (IgE)-mediated penicillin allergy (anaphylaxis) is diagnosed with early syphilis. What is the MOST appropriate management per CPS (Compendium of Pharmaceuticals and Specialties)?"],
+        build: choice([["Oral doxycycline 100 mg Per Os (PO) Twice Daily (BID) for 14 days"], ["Penicillin desensitization followed by benzathine penicillin G 2.4 million units Intramuscular (IM) single dose"], ["Oral ciprofloxacin 500 mg Per Os (PO) Twice Daily (BID) for 14 days"], ["Oral azithromycin 1 g Per Os (PO) single dose as definitive first-line therapy"]], 1, "Correct! Per CPS (Compendium of Pharmaceuticals and Specialties), penicillin G is first-line for syphilis in pregnancy (benzathine penicillin G 2.4 million units IM single dose for early syphilis; weekly × 3 weeks for late latent). If penicillin-allergic in pregnancy, DESENSITIZE — do NOT use doxycycline (teratogenic: teeth/bone) or fluoroquinolones (cartilage toxicity).", ["Doxycycline is an alternative only in NON-pregnant patients; it is contraindicated in pregnancy (teeth/bone toxicity).", null, "Fluoroquinolones are avoided in pregnancy (cartilage toxicity) and do not treat syphilis.", "Azithromycin is NOT the recommended first-line regimen for syphilis in pregnancy per CPS."]),
+      },
+      {
+        id: 'ch02-f3',
+        prompt: ["A 71-year-old man is treated for moderate Diabetic Foot Infection (DFI) with a cephalosporin chosen specifically for its anaerobic activity including Bacteroides fragilis. Which cephalosporin matches this description?"],
+        build: choice([["Cefazolin 1 g Intravenous (IV) every 8 hours (Q8H) (first-generation)"], ["Ceftriaxone 1 g Intravenous (IV) every 24 hours (Q24H) (third-generation)"], ["Cefoxitin 2 g Intravenous (IV) every 6–8 hours (Q6–8H) (second-generation)"], ["Cefepime 2 g Intravenous (IV) every 12 hours (Q12H) (fourth-generation)"]], 2, "Correct! Cefoxitin (second-generation cephalosporin, 2 g IV Q6–8H) is the ONLY cephalosporin in CPS (Compendium of Pharmaceuticals and Specialties) drug tables with reliable anaerobic activity including Bacteroides fragilis. Cefazolin, ceftriaxone, and cefepime lack Bacteroides fragilis coverage.", ["Cefazolin (1st-gen) has NO anaerobic activity.", "Ceftriaxone (3rd-gen) has NO Bacteroides fragilis anaerobic activity.", null, "Cefepime (4th-gen) covers Pseudomonas and AmpC beta-lactamases, but NOT anaerobes."]),
+      },
+      {
+        id: 'ch02-f4',
+        prompt: ["A pharmacy candidate is reviewing aztreonam (monobactam) for the PEBC (Pharmacy Examining Board of Canada) Part I exam. Which statement is TRUE per CPS (Compendium of Pharmaceuticals and Specialties)?"],
+        build: choice([["Standard CPS adult dose is 2 g Intravenous (IV) every 6 hours (Q6H) for bacterial meningitis"], ["Covers Methicillin-Resistant Staphylococcus aureus (MRSA) and anaerobes safely in penicillin allergy"], ["Cross-reacts strongly with amoxicillin and ampicillin due to identical beta-lactam side chains"], ["Covers Gram-negative aerobes only (including Pseudomonas aeruginosa); no CPS Therapeutic Choices IV (Intravenous) dose is listed"]], 3, "Correct! Aztreonam binds Penicillin-Binding Protein 3 (PBP3) and covers Gram-negative aerobes ONLY (including Pseudomonas) with ZERO Gram-positive, anaerobic, or atypical activity. It cross-reacts only with ceftazidime (shared side chain). CPS Therapeutic Choices contains NO IV aztreonam dose (only inhaled Cayston for cystic fibrosis).", ["CPS Therapeutic Choices provides NO Intravenous (IV) aztreonam dose — do not invent one!", "Aztreonam has NO Gram-positive (including MRSA) and NO anaerobic activity.", "Aztreonam cross-reacts ONLY with ceftazidime, NOT amoxicillin/ampicillin.", null]),
+      },
+      {
+        id: 'ch02-f5',
+        prompt: ["A 52-year-old man with severe bacterial meningitis caused by penicillin- and cephalosporin-resistant Streptococcus pneumoniae requires a carbapenem. Which agent and dose are appropriate?"],
+        build: choice([["Meropenem 2 g Intravenous (IV) every 8 hours (Q8H)"], ["Imipenem/cilastatin 500 mg Intravenous (IV) every 6 hours (Q6H) — preferred for meningitis"], ["Ertapenem 1 g Intravenous (IV) every 24 hours (Q24H)"], ["Ceftaroline 600 mg Intravenous (IV) every 12 hours (Q12H) from the CPS (Compendium of Pharmaceuticals and Specialties) meningitis table"]], 0, "Correct! CPS (Compendium of Pharmaceuticals and Specialties) lists meropenem 2 g Intravenous (IV) every 8 hours (Q8H) for resistant pneumococcal or Gram-negative meningitis. Imipenem is NOT recommended for meningitis (seizure risk). Ceftaroline has NO entry or dose in CPS Therapeutic Choices.", [null, "Imipenem is NOT recommended for bacterial meningitis because of seizure risk.", "Ertapenem lacks adequate meningitis indication and Pseudomonas coverage.", "Ceftaroline has NO Therapeutic Choices entry or dose in CPS (Compendium of Pharmaceuticals and Specialties)."]),
+      },
+      {
+        id: 'ch02-f6',
+        prompt: ["A 22-year-old woman with confirmed uncomplicated gonorrhoea (Neisseria gonorrhoeae) and no drug allergies visits a clinic. What is the exact CPS (Compendium of Pharmaceuticals and Specialties) 2023 Sexually Transmitted Infections (STI) chapter dose of ceftriaxone stated in this reference?"],
+        build: choice([["Cefazolin 1 g Intramuscular (IM) single dose"], ["Ceftriaxone 250 mg Intramuscular (IM) single dose plus azithromycin 1 g Per Os (PO) single dose"], ["Ceftriaxone 2 g Intravenous (IV) every 12 hours (Q12H) for 7 days"], ["Ceftazidime 2 g Intravenous (IV) every 8 hours (Q8H) monotherapy"]], 1, "Correct! The 2023 CPS (Compendium of Pharmaceuticals and Specialties) Sexually Transmitted Infections (STI) chapter records ceftriaxone 250 mg Intramuscular (IM) single dose + azithromycin 1 g Per Os (PO) single dose (noting current guidelines use a higher ceftriaxone dose, but 250 mg IM is the exact figure stated in CPS 2023).", ["Cefazolin is a 1st-generation cephalosporin not used for gonorrhoea.", null, "2 g IV Q12H is the bacterial meningitis dose, not uncomplicated gonorrhoea.", "Ceftazidime 2 g IV Q8H is for Pseudomonas meningitis, febrile neutropenia, or severe diabetic foot."]),
+      }
+    ], done, 'PEBC Part I Cases'),
+  }],
+
+  ['finish', 'Chapter Complete', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+if (window.VOICE_PICK) window.VOICE_PICK.apply(CHAPTER);
+boot();
+</script>
+</body>
+</html>

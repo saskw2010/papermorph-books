@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مكتبة الكتب التفاعلية — الصف الثاني الإعدادي</title>
-<meta name="description" content="مكتبة تفاعلية متحركة ومسموعة لكتب الصف الثاني الإعدادي (الترم الأول): العلوم والرياضيات بالصوتين (سلمى وحامد) ومختبرات واختبارات ذكية.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e1624'/%3E%3Ccircle cx='24' cy='28' r='10' fill='none' stroke='%234db6e5' stroke-width='4'/%3E%3Cpath d='M36 42l6 8 8-22h6' fill='none' stroke='%23f59e0b' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>الأكاديمية التفاعلية — بوابة المسارات التعليمية (v3.0)</title>
+<meta name="description" content="منصة الكتب التفاعلية المتحركة والمسموعة: الصف الثاني الإعدادي (الترم الأول)، معادلة الصيادلة الكندية (PEBC Part I)، السلامة المهنية لمصانع الغزل والنسيج، والمختبر ثلاثي الأبعاد.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b111d'/%3E%3Ccircle cx='22' cy='28' r='9' fill='none' stroke='%2314b8a6' stroke-width='4'/%3E%3Cpath d='M36 42l6 8 8-22h6' fill='none' stroke='%23f59e0b' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
   :root {
     --bg: #0b111d;
@@ -14,9 +14,8 @@
     --ink: #f4f6fb;
     --dim: #a6b7d0;
     --sci: #4db6e5;
-    --sci-acc: #f2a65a;
-    --math: #38bdf8;
     --math-acc: #f59e0b;
+    --pebc: #14b8a6;
     --good: #34d399;
     color-scheme: dark;
   }
@@ -24,32 +23,66 @@
   body {
     margin: 0;
     min-height: 100vh;
-    background: radial-gradient(circle at 18% 12%, rgba(56, 189, 248, .12), transparent 40%),
-                radial-gradient(circle at 82% 85%, rgba(245, 158, 11, .10), transparent 42%),
+    background: radial-gradient(circle at 14% 10%, rgba(20, 184, 166, .13), transparent 42%),
+                radial-gradient(circle at 86% 18%, rgba(56, 189, 248, .12), transparent 40%),
+                radial-gradient(circle at 75% 88%, rgba(245, 158, 11, .10), transparent 42%),
                 var(--bg);
     color: var(--ink);
     font-family: "Segoe UI", "Tahoma", "Cairo", "Noto Sans Arabic", system-ui, sans-serif;
-    padding: 36px 18px 56px;
+    padding: 32px 18px 60px;
   }
-  .wrap { max-width: 1040px; margin: 0 auto; }
-  header.hero { text-align: center; margin-bottom: 36px; }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  header.hero { text-align: center; margin-bottom: 26px; }
   .pill {
     display: inline-block; padding: 6px 16px; border-radius: 999px;
-    background: rgba(56, 189, 248, .14); border: 1px solid rgba(56, 189, 248, .4);
-    color: #bae6fd; font-size: 14px; font-weight: 700; margin-bottom: 14px;
+    background: rgba(20, 184, 166, .14); border: 1px solid rgba(20, 184, 166, .45);
+    color: #99f6e4; font-size: 13.5px; font-weight: 700; margin-bottom: 14px;
   }
-  h1 { margin: 0 0 12px; font-size: clamp(28px, 5vw, 44px); line-height: 1.25; }
-  header.hero p { margin: 0 auto; max-width: 640px; color: var(--dim); font-size: 17px; line-height: 1.7; }
+  h1 { margin: 0 0 12px; font-size: clamp(27px, 4.8vw, 44px); line-height: 1.25; }
+  header.hero p { margin: 0 auto; max-width: 720px; color: var(--dim); font-size: 16.5px; line-height: 1.7; }
+
+  /* شريط الفلترة بين المسارات */
+  .track-filters {
+    display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+    margin: 22px auto 34px; max-width: 960px;
+  }
+  .track-tab {
+    padding: 9px 18px; border-radius: 999px;
+    background: #121f31; border: 1.5px solid var(--edge); color: var(--dim);
+    font: 700 14.5px/1.3 inherit; cursor: pointer;
+    transition: transform .15s, border-color .15s, background-color .15s, color .15s;
+  }
+  .track-tab:hover { border-color: var(--pebc); color: var(--ink); transform: translateY(-1px); }
+  .track-tab.is-active {
+    background: linear-gradient(135deg, #14b8a6 0%, #38bdf8 100%);
+    border-color: transparent; color: #041315;
+  }
+
+  /* أقسام المسارات */
+  .track-section { margin-bottom: 42px; }
+  .track-section[hidden] { display: none !important; }
+  .track-head {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px;
+    padding: 0 4px 12px; margin-bottom: 18px;
+    border-bottom: 1.5px solid rgba(255, 255, 255, .1);
+  }
+  .track-head h2 { margin: 0; font-size: clamp(20px, 3vw, 26px); display: flex; align-items: center; gap: 10px; }
+  .track-head span { color: var(--dim); font-size: 14px; font-weight: 600; }
+  .track-head.pebc h2 { color: #5eead4; }
+  .track-head.prep2 h2 { color: #bae6fd; }
+  .track-head.textile h2 { color: #fcd34d; }
+  .track-head.lab3d h2 { color: #7dd3fc; }
+
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 22px;
+    grid-template-columns: repeat(auto-fit, minmax(305px, 1fr));
+    gap: 20px;
   }
   .book-card {
     background: var(--card);
     border: 2px solid var(--edge);
     border-radius: 22px;
-    padding: 26px 24px;
+    padding: 24px 22px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -62,6 +95,13 @@
   .book-card.ar:hover { border-color: #fb7185; }
   .book-card.ar .icon-box { background: rgba(251, 113, 133, .15); border: 1.5px solid rgba(251, 113, 133, .45); }
   .btn.primary-ar { background: #fb7185; color: #190910; }
+  .book-card.pebc {
+    border-color: rgba(20, 184, 166, .58);
+    background: linear-gradient(155deg, #071920 0%, #0d2a34 100%);
+  }
+  .book-card.pebc:hover { border-color: #14b8a6; }
+  .book-card.pebc .icon-box { background: rgba(20, 184, 166, .18); border: 1.5px solid rgba(20, 184, 166, .6); }
+  .btn.primary-pebc { background: linear-gradient(135deg, #14b8a6 0%, #0ea5e9 100%); color: #041315; }
   .book-card.tex { border-color: rgba(245, 158, 11, .42); background: linear-gradient(160deg, #121c27 0%, #192635 100%); }
   .book-card.tex:hover { border-color: #f59e0b; }
   .book-card.tex .icon-box { background: rgba(245, 158, 11, .16); border: 1.5px solid rgba(245, 158, 11, .55); }
@@ -70,31 +110,32 @@
   .book-card.lab3d:hover { border-color: #38bdf8; }
   .book-card.lab3d .icon-box { background: rgba(56, 189, 248, .18); border: 1.5px solid rgba(56, 189, 248, .65); }
   .btn.primary-lab3d { background: linear-gradient(135deg, #38bdf8 0%, #34d399 100%); color: #06131c; }
-  .badge-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-bottom: 13px; }
   .tag {
-    display: inline-block; padding: 4px 12px; border-radius: 999px;
-    font-size: 12.5px; font-weight: 700;
+    display: inline-block; padding: 4px 11px; border-radius: 999px;
+    font-size: 12px; font-weight: 700;
   }
   .tag.ready { background: rgba(52, 211, 153, .16); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, .45); }
+  .tag.new { background: rgba(20, 184, 166, .2); color: #5eead4; border: 1px solid rgba(20, 184, 166, .6); }
   .tag.pilot { background: rgba(245, 158, 11, .16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, .45); }
   .tag.feat { background: rgba(167, 139, 250, .14); color: #ddd6fe; border: 1px solid rgba(167, 139, 250, .35); }
   .icon-box {
-    width: 64px; height: 64px; border-radius: 16px;
+    width: 60px; height: 60px; border-radius: 16px;
     display: flex; align-items: center; justify-content: center;
-    margin-bottom: 16px; font-size: 28px;
+    margin-bottom: 14px; font-size: 28px;
   }
   .book-card.sci .icon-box { background: rgba(77, 182, 229, .15); border: 1.5px solid rgba(77, 182, 229, .45); }
   .book-card.math .icon-box { background: rgba(245, 158, 11, .15); border: 1.5px solid rgba(245, 158, 11, .45); }
-  .book-card h2 { margin: 0 0 8px; font-size: 26px; line-height: 1.3; }
-  .book-card p { margin: 0 0 18px; color: var(--dim); font-size: 15.5px; line-height: 1.7; }
+  .book-card h3 { margin: 0 0 8px; font-size: 23px; line-height: 1.3; }
+  .book-card p { margin: 0 0 16px; color: var(--dim); font-size: 15px; line-height: 1.68; }
   .meta-list {
-    margin: 0 0 22px; padding: 0; list-style: none;
-    color: #cbd5e1; font-size: 14px; line-height: 1.9;
+    margin: 0 0 20px; padding: 0; list-style: none;
+    color: #cbd5e1; font-size: 13.8px; line-height: 1.85;
   }
-  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 9px; }
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    padding: 11px 22px; border-radius: 999px; font-size: 15.5px; font-weight: 800;
+    padding: 10px 18px; border-radius: 999px; font-size: 14.5px; font-weight: 800;
     text-decoration: none; transition: opacity .15s, transform .15s;
   }
   .btn:hover { opacity: .92; transform: translateY(-1px); }
@@ -105,229 +146,320 @@
     border: 1.5px solid #355073;
   }
   footer {
-    margin-top: 38px; text-align: center; color: #7f94b2; font-size: 13.5px;
+    margin-top: 28px; text-align: center; color: #7f94b2; font-size: 13.5px;
   }
-  @media (max-width: 520px) {
-    body { padding: 24px 12px 40px; }
-    .book-card { padding: 20px 18px; }
+  @media (max-width: 560px) {
+    body { padding: 22px 12px 44px; }
+    .book-card { padding: 19px 16px; }
     .actions { flex-direction: column; }
     .btn { width: 100%; }
+    .track-tab { font-size: 13px; padding: 7px 14px; }
   }
 </style>
 </head>
 <body>
   <div class="wrap">
     <header class="hero">
-      <div class="pill">Papermorph Books · v2.8 · 6 Books + 1 Demo + 3D Lab + Videos</div>
-      <h1>بوابة الكتب التفاعلية<br>الصف الثاني الإعدادي — الترم الأول</h1>
-      <p>دروس متحركة ومسموعة بصوتَين (سلمى وحامد)، مختبرات تفاعلية، ملخصات قابلة للطباعة، واختبارات ذكية بخلط عشوائي للاختيارات.</p>
+      <div class="pill">Papermorph Academy Portal · v3.0 · 3 Tracks + 3D Lab + Videos</div>
+      <h1>بوابة الأكاديمية التفاعلية<br>الكتب المسموعة والمحاكاة العملية</h1>
+      <p>منصة تعليمية موحّدة تضم 3 مسارات متخصصة: <strong>الصف الثاني الإعدادي — ترم أول</strong>، <strong>معادلة الصيادلة الكندية (⁦PEBC Part I⁩)</strong>، و<strong>مصانع الغزل والنسيج</strong>، بالإضافة إلى <strong>المختبر ثلاثي الأبعاد</strong> ومركز الفيديوهات.</p>
     </header>
 
-    <main class="grid">
-      <article class="book-card sci">
-        <div>
-          <div class="icon-box" aria-hidden="true">🔬</div>
-          <div class="badge-row">
-            <span class="tag ready">✓ مكتمل · 11 درساً</span>
-            <span class="tag feat">✨ 213 استيكر</span>
-            <span class="tag feat">🧠 خرائط ذهنية</span>
-          </div>
-          <h2>العلوم</h2>
-          <p>منهج العلوم كاملاً (4 وحدات / 11 درساً) مع تجارب حيّة، نماذج جسيمية متحركة، استيكرات ليلة الامتحان، وبطاقة إنجاز الطالب.</p>
-          <ul class="meta-list">
-            <li>• صوتان: سلمى وحامد + تجاوب كامل للموبايل</li>
-            <li>• خلط عشوائي ذكي لكل اختيارات الأسئلة</li>
-            <li>• ملخص 4 تبويبات قابل للطباعة في كل درس</li>
-          </ul>
-        </div>
-        <div class="actions">
-          <a class="btn primary-sci" href="./science-prep2-t1/">افتح كتاب العلوم ←</a>
-          <a class="btn ghost" href="./science-prep2-t1/mindmaps/">🧠 خرائط ذهنية</a>
-          <a class="btn ghost" href="./science-prep2-t1/stickers/">✨ الاستيكرات</a>
-        </div>
-      </article>
+    <nav class="track-filters" aria-label="تصفية المسارات التعليمية">
+      <button type="button" class="track-tab is-active" data-track="all">الكل (9)</button>
+      <button type="button" class="track-tab" data-track="prep2">🏫 الصف الثاني الإعدادي (6)</button>
+      <button type="button" class="track-tab" data-track="pebc">💊 معادلة الصيادلة الكندية (1)</button>
+      <button type="button" class="track-tab" data-track="textile">🏭 مصانع الغزل والنسيج (1)</button>
+      <button type="button" class="track-tab" data-track="lab3d">🧊 المختبر ثلاثي الأبعاد (1)</button>
+    </nav>
 
-      <article class="book-card math">
-        <div>
-          <div class="icon-box" aria-hidden="true">📐</div>
-          <div class="badge-row">
-            <span class="tag ready">✓ مكتمل · 17 درساً</span>
-            <span class="tag feat">📋 التقييمات (أ/ب/ج)</span>
-            <span class="tag feat">✨ استيكرات ليلة الامتحان</span>
-            <span class="tag feat">🧠 خرائط ذهنية</span>
+    <!-- المسار 1: الصف الثاني الإعدادي — ترم أول -->
+    <section class="track-section" data-section="prep2" id="track-prep2">
+      <div class="track-head prep2">
+        <h2>🏫 الصف الثاني الإعدادي — ترم أول</h2>
+        <span>6 كتب كاملة · عربي ولغات · صوتان · تقييمات أ/ب/ج · خرائط ذهنية</span>
+      </div>
+      <div class="grid">
+        <article class="book-card sci">
+          <div>
+            <div class="icon-box" aria-hidden="true">🔬</div>
+            <div class="badge-row">
+              <span class="tag ready">✓ مكتمل · 11 درساً</span>
+              <span class="tag feat">✨ 213 استيكر</span>
+              <span class="tag feat">🧠 خرائط ذهنية</span>
+            </div>
+            <h3>العلوم</h3>
+            <p>منهج العلوم كاملاً (4 وحدات / 11 درساً) مع تجارب حيّة، نماذج جسيمية متحركة، استيكرات ليلة الامتحان، وبطاقة إنجاز الطالب.</p>
+            <ul class="meta-list">
+              <li>• صوتان: سلمى وحامد + تجاوب كامل للموبايل</li>
+              <li>• خلط عشوائي ذكي لكل اختيارات الأسئلة</li>
+              <li>• ملخص 4 تبويبات قابل للطباعة في كل درس</li>
+            </ul>
           </div>
-          <h2>الرياضيات</h2>
-          <p>منهج الرياضيات كاملاً (4 وحدات / 17 درساً: الأعداد، التحليل، الهندسة، الإحصاء) مع مختبرات تفاعلية، 12 أسبوع تقييم بثلاث مجموعات، امتحانات الشهور والنهائي، وخطة المذاكرة.</p>
-          <ul class="meta-list">
-            <li>• صوتان: سلمى وحامد + تجاوب كامل للموبايل</li>
-            <li>• أسئلة متوازنة ومخلوطة عشوائياً + طباعة PDF بنموذج الإجابة</li>
-            <li>• بطاقة إنجاز الطالب + استيكرات ريلز وجدار قابل للطباعة</li>
-          </ul>
-        </div>
-        <div class="actions">
-          <a class="btn primary-math" href="./math-prep2-t1/">افتح كتاب الرياضيات ←</a>
-          <a class="btn ghost" href="./math-prep2-t1/mindmaps/">🧠 خرائط ذهنية</a>
-          <a class="btn ghost" href="./math-prep2-t1/assessments/">📋 التقييمات</a>
-          <a class="btn ghost" href="./math-prep2-t1/stickers/">✨ الاستيكرات</a>
-        </div>
-      </article>
+          <div class="actions">
+            <a class="btn primary-sci" href="./science-prep2-t1/">افتح كتاب العلوم ←</a>
+            <a class="btn ghost" href="./science-prep2-t1/mindmaps/">🧠 خرائط ذهنية</a>
+            <a class="btn ghost" href="./science-prep2-t1/stickers/">✨ الاستيكرات</a>
+          </div>
+        </article>
 
-      <article class="book-card sci">
-        <div>
-          <div class="icon-box" aria-hidden="true">💻</div>
-          <div class="badge-row">
-            <span class="tag ready">✓ مكتمل · 8 دروس</span>
-            <span class="tag feat">📋 التقييمات (Weeks 14–15)</span>
-            <span class="tag feat">✨ استيكرات ثنائية اللغة</span>
-            <span class="tag feat">🧠 Mind Maps</span>
+        <article class="book-card math">
+          <div>
+            <div class="icon-box" aria-hidden="true">📐</div>
+            <div class="badge-row">
+              <span class="tag ready">✓ مكتمل · 17 درساً</span>
+              <span class="tag feat">📋 التقييمات (أ/ب/ج)</span>
+              <span class="tag feat">✨ استيكرات</span>
+              <span class="tag feat">🧠 خرائط ذهنية</span>
+            </div>
+            <h3>الرياضيات</h3>
+            <p>منهج الرياضيات كاملاً (4 وحدات / 17 درساً: الأعداد، التحليل، الهندسة، الإحصاء) مع مختبرات تفاعلية، 12 أسبوع تقييم بثلاث مجموعات، امتحانات الشهور والنهائي، وخطة المذاكرة.</p>
+            <ul class="meta-list">
+              <li>• صوتان: سلمى وحامد + تجاوب كامل للموبايل</li>
+              <li>• أسئلة متوازنة ومخلوطة عشوائياً + طباعة PDF بنموذج الإجابة</li>
+              <li>• بطاقة إنجاز الطالب + استيكرات ريلز وجدار قابل للطباعة</li>
+            </ul>
           </div>
-          <h2>الكمبيوتر وتكنولوجيا المعلومات (ICT — لغات)</h2>
-          <p>منهج ICT باللغة الإنجليزية كاملاً (الذكاء الاصطناعي، الأمن السيبراني، البيانات الضخمة، UX/UI، CSS، مشروع المدرسة، ومنصات الذكاء الاصطناعي Wegic.ai وJimdo Dolphin).</p>
-          <ul class="meta-list">
-            <li>• صوتان إنجليزيان: Jenny &amp; Guy + مختبرات تفاعلية</li>
-            <li>• 8 أسابيع تقييم (A / B / C) متضمنة أسئلة الأسبوعين 14 و15</li>
-            <li>• استيكرات ليلة الامتحان + مصطلحات عربي/إنجليزي + خطة مذاكرة</li>
-          </ul>
-        </div>
-        <div class="actions">
-          <a class="btn primary-sci" href="./ict-prep2-t1/">Open ICT Book ←</a>
-          <a class="btn ghost" href="./ict-prep2-t1/mindmaps/">🧠 Mind Maps</a>
-          <a class="btn ghost" href="./ict-prep2-t1/assessments/">📋 Assessments</a>
-          <a class="btn ghost" href="./ict-prep2-t1/stickers/">✨ Stickers</a>
-        </div>
-      </article>
+          <div class="actions">
+            <a class="btn primary-math" href="./math-prep2-t1/">افتح كتاب الرياضيات ←</a>
+            <a class="btn ghost" href="./math-prep2-t1/mindmaps/">🧠 خرائط ذهنية</a>
+            <a class="btn ghost" href="./math-prep2-t1/assessments/">📋 التقييمات</a>
+            <a class="btn ghost" href="./math-prep2-t1/stickers/">✨ الاستيكرات</a>
+          </div>
+        </article>
 
-      <article class="book-card math">
-        <div>
-          <div class="icon-box" aria-hidden="true">📘</div>
-          <div class="badge-row">
-            <span class="tag ready">✓ مكتمل · 12 درساً</span>
-            <span class="tag feat">📋 التقييمات (A/B/C)</span>
-            <span class="tag feat">✨ استيكرات EN/AR</span>
-            <span class="tag feat">🧠 Mind Maps</span>
+        <article class="book-card sci">
+          <div>
+            <div class="icon-box" aria-hidden="true">💻</div>
+            <div class="badge-row">
+              <span class="tag ready">✓ مكتمل · 8 دروس</span>
+              <span class="tag feat">📋 التقييمات (Weeks 14–15)</span>
+              <span class="tag feat">✨ استيكرات ثنائية اللغة</span>
+              <span class="tag feat">🧠 Mind Maps</span>
+            </div>
+            <h3>الكمبيوتر وتكنولوجيا المعلومات (⁦ICT⁩ — لغات)</h3>
+            <p>منهج ⁦ICT⁩ باللغة الإنجليزية كاملاً (الذكاء الاصطناعي، الأمن السيبراني، البيانات الضخمة، ⁦UX/UI⁩، ⁦CSS⁩، مشروع المدرسة، ومنصات ⁦Wegic.ai⁩ و⁦Jimdo Dolphin⁩).</p>
+            <ul class="meta-list">
+              <li>• صوتان إنجليزيان: ⁦Jenny &amp; Guy⁩ + مختبرات تفاعلية</li>
+              <li>• 8 أسابيع تقييم (⁦A / B / C⁩) متضمنة أسئلة الأسبوعين 14 و15</li>
+              <li>• استيكرات ليلة الامتحان + مصطلحات عربي/إنجليزي + خطة مذاكرة</li>
+            </ul>
           </div>
-          <h2>اللغة الإنجليزية (English — Grade 8)</h2>
-          <p>منهج اللغة الإنجليزية كاملاً (6 وحدات / 12 درساً: Gen Alpha، البصمة الرقمية، مواجهة التحديات، الفن، حول العالم، المبتكرون الصغار + قصتَي The Little Inventor وThe Hidden Island).</p>
-          <ul class="meta-list">
-            <li>• صوتان إنجليزيان: Jenny &amp; Guy + مختبرات تفاعلية</li>
-            <li>• 12 أسبوع تقييم (A / B / C) + 48 صح/خطأ + الشهور والنهائي</li>
-            <li>• خرائط ذهنية للمنهج والـ 6 وحدات + استيكرات ثنائية اللغة</li>
-          </ul>
-        </div>
-        <div class="actions">
-          <a class="btn primary-math" href="./english-prep2-t1/">Open English Book ←</a>
-          <a class="btn ghost" href="./english-prep2-t1/mindmaps/">🧠 Mind Maps</a>
-          <a class="btn ghost" href="./english-prep2-t1/assessments/">📋 Assessments</a>
-          <a class="btn ghost" href="./english-prep2-t1/stickers/">✨ Stickers</a>
-        </div>
-      </article>
+          <div class="actions">
+            <a class="btn primary-sci" href="./ict-prep2-t1/">Open ICT Book ←</a>
+            <a class="btn ghost" href="./ict-prep2-t1/mindmaps/">🧠 Mind Maps</a>
+            <a class="btn ghost" href="./ict-prep2-t1/assessments/">📋 Assessments</a>
+            <a class="btn ghost" href="./ict-prep2-t1/stickers/">✨ Stickers</a>
+          </div>
+        </article>
 
-      <article class="book-card sci">
-        <div>
-          <div class="icon-box" aria-hidden="true">🕌</div>
-          <div class="badge-row">
-            <span class="tag ready">✓ مكتمل · 15 درساً</span>
-            <span class="tag feat">📋 التقييمات (أ/ب/ج)</span>
-            <span class="tag feat">✨ استيكرات + فخاخ</span>
-            <span class="tag feat">🧠 خرائط ذهنية</span>
+        <article class="book-card math">
+          <div>
+            <div class="icon-box" aria-hidden="true">📘</div>
+            <div class="badge-row">
+              <span class="tag ready">✓ مكتمل · 12 درساً</span>
+              <span class="tag feat">📋 التقييمات (A/B/C)</span>
+              <span class="tag feat">✨ استيكرات EN/AR</span>
+              <span class="tag feat">🧠 Mind Maps</span>
+            </div>
+            <h3>اللغة الإنجليزية (⁦English — Grade 8⁩)</h3>
+            <p>منهج اللغة الإنجليزية كاملاً (6 وحدات / 12 درساً: ⁦Gen Alpha⁩، البصمة الرقمية، مواجهة التحديات، الفن، حول العالم، المبتكرون الصغار + قصتَي ⁦The Little Inventor⁩ و⁦The Hidden Island⁩).</p>
+            <ul class="meta-list">
+              <li>• صوتان إنجليزيان: ⁦Jenny &amp; Guy⁩ + مختبرات تفاعلية</li>
+              <li>• 12 أسبوع تقييم (⁦A / B / C⁩) + 48 صح/خطأ + الشهور والنهائي</li>
+              <li>• خرائط ذهنية للمنهج والـ 6 وحدات + استيكرات ثنائية اللغة</li>
+            </ul>
           </div>
-          <h2>التربية الدينية الإسلامية</h2>
-          <p>منهج التربية الدينية الإسلامية كاملاً (3 وحدات / 15 درساً: العقيدة، سور المنافقون والجمعة، أحكام التجويد، يسر الصلاة والصيام، السير والشخصيات، والأخلاق).</p>
-          <ul class="meta-list">
-            <li>• صوتان: سلمى وحامد + مختبر تفاعلي في كل درس</li>
-            <li>• 12 أسبوع تقييم (أ/ب/ج) + 45 صح/خطأ + الشهور والنهائي</li>
-            <li>• خرائط ذهنية للمنهج والـ 3 وحدات + استيكرات ليلة الامتحان</li>
-          </ul>
-        </div>
-        <div class="actions">
-          <a class="btn primary-sci" href="./islamic-prep2-t1/">افتح كتاب التربية الدينية ←</a>
-          <a class="btn ghost" href="./islamic-prep2-t1/mindmaps/">🧠 خرائط ذهنية</a>
-          <a class="btn ghost" href="./islamic-prep2-t1/assessments/">📋 التقييمات</a>
-          <a class="btn ghost" href="./islamic-prep2-t1/stickers/">✨ الاستيكرات</a>
-        </div>
-      </article>
+          <div class="actions">
+            <a class="btn primary-math" href="./english-prep2-t1/">Open English Book ←</a>
+            <a class="btn ghost" href="./english-prep2-t1/mindmaps/">🧠 Mind Maps</a>
+            <a class="btn ghost" href="./english-prep2-t1/assessments/">📋 Assessments</a>
+            <a class="btn ghost" href="./english-prep2-t1/stickers/">✨ Stickers</a>
+          </div>
+        </article>
 
-      <article class="book-card ar">
-        <div>
-          <div class="icon-box" aria-hidden="true">📖</div>
-          <div class="badge-row">
-            <span class="tag ready">✓ مكتمل · 12 درساً</span>
-            <span class="tag feat">📋 التقييمات (أ/ب/ج)</span>
-            <span class="tag feat">✨ 180 استيكر</span>
-            <span class="tag feat">🧠 خرائط ذهنية</span>
+        <article class="book-card sci">
+          <div>
+            <div class="icon-box" aria-hidden="true">🕌</div>
+            <div class="badge-row">
+              <span class="tag ready">✓ مكتمل · 15 درساً</span>
+              <span class="tag feat">📋 التقييمات (أ/ب/ج)</span>
+              <span class="tag feat">✨ استيكرات + فخاخ</span>
+              <span class="tag feat">🧠 خرائط ذهنية</span>
+            </div>
+            <h3>التربية الدينية الإسلامية</h3>
+            <p>منهج التربية الدينية الإسلامية كاملاً (3 وحدات / 15 درساً: العقيدة، سور المنافقون والجمعة، أحكام التجويد، يسر الصلاة والصيام، السير والشخصيات، والأخلاق).</p>
+            <ul class="meta-list">
+              <li>• صوتان: سلمى وحامد + مختبر تفاعلي في كل درس</li>
+              <li>• 12 أسبوع تقييم (أ/ب/ج) + 45 صح/خطأ + الشهور والنهائي</li>
+              <li>• خرائط ذهنية للمنهج والـ 3 وحدات + استيكرات ليلة الامتحان</li>
+            </ul>
           </div>
-          <h2>اللغة العربية</h2>
-          <p>منهج اللغة العربية كاملاً (3 وحدات / 12 درساً: الاستماع، القراءة، النصوص الشعرية، النحو: المعرب والمبني والضمائر وأسلوب الشرط، الإملاء، والتعبير الكتابي).</p>
-          <ul class="meta-list">
-            <li>• صوتان: سلمى وحامد + مختبر نحوي وتفاعلي في كل درس</li>
-            <li>• 12 أسبوع تقييم (أ/ب/ج) + 45 صح/خطأ + الشهور والنهائي</li>
-            <li>• خرائط ذهنية للمنهج والـ 3 وحدات + استيكرات ليلة الامتحان</li>
-          </ul>
-        </div>
-        <div class="actions">
-          <a class="btn primary-ar" href="./arabic-prep2-t1/">افتح كتاب اللغة العربية ←</a>
-          <a class="btn ghost" href="./arabic-prep2-t1/mindmaps/">🧠 خرائط ذهنية</a>
-          <a class="btn ghost" href="./arabic-prep2-t1/assessments/">📋 التقييمات</a>
-          <a class="btn ghost" href="./arabic-prep2-t1/stickers/">✨ الاستيكرات</a>
-        </div>
-      </article>
+          <div class="actions">
+            <a class="btn primary-sci" href="./islamic-prep2-t1/">افتح كتاب التربية الدينية ←</a>
+            <a class="btn ghost" href="./islamic-prep2-t1/mindmaps/">🧠 خرائط ذهنية</a>
+            <a class="btn ghost" href="./islamic-prep2-t1/assessments/">📋 التقييمات</a>
+            <a class="btn ghost" href="./islamic-prep2-t1/stickers/">✨ الاستيكرات</a>
+          </div>
+        </article>
 
-      <article class="book-card tex">
-        <div>
-          <div class="icon-box" aria-hidden="true">🧵</div>
-          <div class="badge-row">
-            <span class="tag pilot">🧪 مادة تجريبية · درس تفاعلي</span>
-            <span class="tag ready">🦺 سلامة مهنية</span>
-            <span class="tag feat">✨ 16 استيكر</span>
-            <span class="tag feat">🧠 خريطة ذهنية</span>
+        <article class="book-card ar">
+          <div>
+            <div class="icon-box" aria-hidden="true">📖</div>
+            <div class="badge-row">
+              <span class="tag ready">✓ مكتمل · 12 درساً</span>
+              <span class="tag feat">📋 التقييمات (أ/ب/ج)</span>
+              <span class="tag feat">✨ 180 استيكر</span>
+              <span class="tag feat">🧠 خرائط ذهنية</span>
+            </div>
+            <h3>اللغة العربية</h3>
+            <p>منهج اللغة العربية كاملاً (3 وحدات / 12 درساً: الاستماع، القراءة، النصوص الشعرية، النحو: المعرب والمبني والضمائر وأسلوب الشرط، الإملاء، والتعبير الكتابي).</p>
+            <ul class="meta-list">
+              <li>• صوتان: سلمى وحامد + مختبر نحوي وتفاعلي في كل درس</li>
+              <li>• 12 أسبوع تقييم (أ/ب/ج) + 45 صح/خطأ + الشهور والنهائي</li>
+              <li>• خرائط ذهنية للمنهج والـ 3 وحدات + استيكرات ليلة الامتحان</li>
+            </ul>
           </div>
-          <h2>مادة تجريبية: النسيج</h2>
-          <p>وحدة تدريبية تفاعلية لحماية العامل أثناء تشغيل ماكينات الغزل والنسيج في مصانع العزل والنسيج: درافيل وتروس متحركة، نقاط الانحشار، الحواجز الواقية، إجراء ⁦LOTO⁩، وزر ⁦E-Stop⁩.</p>
-          <ul class="meta-list">
-            <li>• صوتان: سلمى وحامد + مختبر محاكاة تفاعلي لأرض المصنع</li>
-            <li>• 3 مجموعات تدريبية (أ/ب/ج) + 12 صح/خطأ + اختبار شهادة السلامة</li>
-            <li>• 16 بطاقة استيكر (تشمل 3 فخاخ قاتلة) + خريطة ذهنية للطباعة</li>
-          </ul>
-        </div>
-        <div class="actions">
-          <a class="btn primary-tex" href="./textile-safety-demo/">افتح مادة النسيج ←</a>
-          <a class="btn ghost" href="./textile-safety-demo/videos/">🎬 الفيديوهات</a>
-          <a class="btn ghost" href="./textile-safety-demo/mindmaps/">🧠 خريطة ذهنية</a>
-          <a class="btn ghost" href="./textile-safety-demo/assessments/">📋 التقييمات</a>
-          <a class="btn ghost" href="./textile-safety-demo/stickers/">✨ الاستيكرات</a>
-        </div>
-      </article>
+          <div class="actions">
+            <a class="btn primary-ar" href="./arabic-prep2-t1/">افتح كتاب اللغة العربية ←</a>
+            <a class="btn ghost" href="./arabic-prep2-t1/mindmaps/">🧠 خرائط ذهنية</a>
+            <a class="btn ghost" href="./arabic-prep2-t1/assessments/">📋 التقييمات</a>
+            <a class="btn ghost" href="./arabic-prep2-t1/stickers/">✨ الاستيكرات</a>
+          </div>
+        </article>
+      </div>
+    </section>
 
-      <article class="book-card lab3d">
-        <div>
-          <div class="icon-box" aria-hidden="true">🧊</div>
-          <div class="badge-row">
-            <span class="tag ready">✓ تفاعلي 3D WebGL</span>
-            <span class="tag feat">🧑‍🏫 معلّم افتراضي متحرك</span>
-            <span class="tag pilot">🎙️ صوتان + Lip-Sync</span>
+    <!-- المسار 2: معادلة الصيادلة الكندية -->
+    <section class="track-section" data-section="pebc" id="track-pebc">
+      <div class="track-head pebc">
+        <h2>💊 معادلة الصيادلة الكندية (⁦PEBC Part I⁩)</h2>
+        <span>Pharmacy Examining Board of Canada · CPS Therapeutic Choices</span>
+      </div>
+      <div class="grid">
+        <article class="book-card pebc">
+          <div>
+            <div class="icon-box" aria-hidden="true">💊</div>
+            <div class="badge-row">
+              <span class="tag new">★ جديد · 3 وحدات / 6 فصول</span>
+              <span class="tag ready">✓ 72 حالة PEBC MCQ</span>
+              <span class="tag feat">🔤 90 اختصاراً مفصّلاً</span>
+              <span class="tag feat">✨ 96 استيكر</span>
+            </div>
+            <h3>المضادات الحيوية — ملخص ⁦CPS⁩ (⁦PEBC Part I⁩)</h3>
+            <p>مرجع تفاعلي شامل مستخلص من 9 فصول ⁦CPS (Compendium of Pharmaceuticals and Specialties) Therapeutic Choices⁩ مع شرح إكلينيكي، فك كامل لكل الاختصارات، وأسئلة حالات سريرية مطابقة لامتحان ⁦PEBC Part I MCQ⁩ مع تفسير استبعاد المشتّتات.</p>
+            <ul class="meta-list">
+              <li>• صوتان إنجليزيان: ⁦Jenny &amp; Guy⁩ + جاهزية للترقية إلى ⁦Gemini 2.5 TTS⁩</li>
+              <li>• 72 حالة ⁦A/B/C⁩ + 36 صح/خطأ + امتحانات البلوك + امتحان ⁦Mock PEBC⁩ من 24 سؤالاً</li>
+              <li>• قاموس اختصارات تفاعلي (90 مصطلحاً) + خارطة طريق المنهج وخطة مذاكرة + خرائط ذهنية</li>
+            </ul>
           </div>
-          <h2>مختبر التجارب ثلاثي الأبعاد</h2>
-          <p>بيئة ثلاثية الأبعاد تفاعلية مع أفاتار معلّم يتحرك وينطق بالعربية: تفاعل التعادل في الكيمياء، تفكيك شبكات المجسمات في الرياضيات، محاكي حالات المادة، وماكينة النسيج ⁦3D⁩.</p>
-          <ul class="meta-list">
-            <li>• يعمل 100% في المتصفح والموبايل بدون أي تثبيت (Three.js محلي)</li>
-            <li>• تدوير الكاميرا ⁦360°⁩ وتكبير/تصغير والتقاط صورة PNG للتجربة</li>
-            <li>• صوتان: سلمى وحامد مع تزامن حقيقي لحركة الفم وعصا الإشارة</li>
-          </ul>
-        </div>
-        <div class="actions">
-          <a class="btn primary-lab3d" href="./lab-3d/">افتح المختبر ثلاثي الأبعاد ←</a>
-          <a class="btn ghost" href="./textile-safety-demo/videos/?type=studio3d">🎬 فيديو 3D</a>
-          <a class="btn ghost" href="./lab-3d/#chem">🧪 كيمياء</a>
-          <a class="btn ghost" href="./lab-3d/#math">📐 رياضيات</a>
-          <a class="btn ghost" href="./lab-3d/#matter">⚛️ علوم</a>
-          <a class="btn ghost" href="./lab-3d/#textile">🧵 النسيج</a>
-        </div>
-      </article>
-    </main>
+          <div class="actions">
+            <a class="btn primary-pebc" href="./pebc-antibiotics-cps/">افتح كتاب المضادات الحيوية ←</a>
+            <a class="btn ghost" href="./pebc-antibiotics-cps/mindmaps/">🧠 الخرائط الذهنية</a>
+            <a class="btn ghost" href="./pebc-antibiotics-cps/assessments/">📋 اختبارات PEBC</a>
+            <a class="btn ghost" href="./pebc-antibiotics-cps/assessments/#abbr">🔤 الاختصارات</a>
+            <a class="btn ghost" href="./pebc-antibiotics-cps/stickers/">✨ الاستيكرات</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- المسار 3: مصانع الغزل والنسيج -->
+    <section class="track-section" data-section="textile" id="track-textile">
+      <div class="track-head textile">
+        <h2>🏭 مصانع الغزل والنسيج</h2>
+        <span>تدريب السلامة المهنية · محاكاة أرض المصنع · فيديوهات تدريبية</span>
+      </div>
+      <div class="grid">
+        <article class="book-card tex">
+          <div>
+            <div class="icon-box" aria-hidden="true">🧵</div>
+            <div class="badge-row">
+              <span class="tag pilot">🧪 مادة تجريبية · درس تفاعلي</span>
+              <span class="tag ready">🦺 سلامة مهنية</span>
+              <span class="tag feat">✨ 16 استيكر</span>
+              <span class="tag feat">🧠 خريطة ذهنية</span>
+            </div>
+            <h3>مادة تجريبية: النسيج</h3>
+            <p>وحدة تدريبية تفاعلية لحماية العامل أثناء تشغيل ماكينات الغزل والنسيج في مصانع العزل والنسيج: درافيل وتروس متحركة، نقاط الانحشار، الحواجز الواقية، إجراء ⁦LOTO⁩، وزر ⁦E-Stop⁩.</p>
+            <ul class="meta-list">
+              <li>• صوتان: سلمى وحامد + مختبر محاكاة تفاعلي لأرض المصنع</li>
+              <li>• 3 مجموعات تدريبية (أ/ب/ج) + 12 صح/خطأ + اختبار شهادة السلامة</li>
+              <li>• 16 بطاقة استيكر (تشمل 3 فخاخ قاتلة) + خريطة ذهنية للطباعة</li>
+            </ul>
+          </div>
+          <div class="actions">
+            <a class="btn primary-tex" href="./textile-safety-demo/">افتح مادة النسيج ←</a>
+            <a class="btn ghost" href="./textile-safety-demo/videos/">🎬 الفيديوهات</a>
+            <a class="btn ghost" href="./textile-safety-demo/mindmaps/">🧠 خريطة ذهنية</a>
+            <a class="btn ghost" href="./textile-safety-demo/assessments/">📋 التقييمات</a>
+            <a class="btn ghost" href="./textile-safety-demo/stickers/">✨ الاستيكرات</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- المسار 4: المختبر ثلاثي الأبعاد -->
+    <section class="track-section" data-section="lab3d" id="track-lab3d">
+      <div class="track-head lab3d">
+        <h2>🧊 المختبر ثلاثي الأبعاد</h2>
+        <span>تجارب تفاعلية Three.js WebGL · أفاتار معلّم متحرك ناطق</span>
+      </div>
+      <div class="grid">
+        <article class="book-card lab3d">
+          <div>
+            <div class="icon-box" aria-hidden="true">🧊</div>
+            <div class="badge-row">
+              <span class="tag ready">✓ تفاعلي 3D WebGL</span>
+              <span class="tag feat">🧑‍🏫 معلّم افتراضي متحرك</span>
+              <span class="tag pilot">🎙️ صوتان + Lip-Sync</span>
+            </div>
+            <h3>مختبر التجارب ثلاثي الأبعاد</h3>
+            <p>بيئة ثلاثية الأبعاد تفاعلية مع أفاتار معلّم يتحرك وينطق بالعربية: تفاعل التعادل في الكيمياء، تفكيك شبكات المجسمات في الرياضيات، محاكي حالات المادة، وماكينة النسيج ⁦3D⁩.</p>
+            <ul class="meta-list">
+              <li>• يعمل 100% في المتصفح والموبايل بدون أي تثبيت (⁦Three.js⁩ محلي)</li>
+              <li>• تدوير الكاميرا ⁦360°⁩ وتكبير/تصغير والتقاط صورة ⁦PNG⁩ للتجربة</li>
+              <li>• صوتان: سلمى وحامد مع تزامن حقيقي لحركة الفم وعصا الإشارة</li>
+            </ul>
+          </div>
+          <div class="actions">
+            <a class="btn primary-lab3d" href="./lab-3d/">افتح المختبر ثلاثي الأبعاد ←</a>
+            <a class="btn ghost" href="./textile-safety-demo/videos/?type=studio3d">🎬 فيديو 3D</a>
+            <a class="btn ghost" href="./lab-3d/#chem">🧪 كيمياء</a>
+            <a class="btn ghost" href="./lab-3d/#math">📐 رياضيات</a>
+            <a class="btn ghost" href="./lab-3d/#matter">⚛️ علوم</a>
+            <a class="btn ghost" href="./lab-3d/#textile">🧵 النسيج</a>
+          </div>
+        </article>
+      </div>
+    </section>
 
     <footer>
-      صُنع بـ Papermorph + Noor Edu Studio · يعمل بالكامل محلياً وعلى الموبايل والكمبيوتر
+      صُنع بـ Papermorph + Noor Edu Studio · v3.0 · يعمل بالكامل على الويب والموبايل والكمبيوتر
     </footer>
   </div>
+
+<script>
+(() => {
+  const tabs = document.querySelectorAll('.track-tab');
+  const sections = document.querySelectorAll('.track-section');
+  function setTrack(track) {
+    tabs.forEach(t => t.classList.toggle('is-active', t.dataset.track === track));
+    sections.forEach(s => {
+      s.hidden = !(track === 'all' || s.dataset.section === track);
+    });
+  }
+  tabs.forEach(t => {
+    t.addEventListener('click', () => {
+      const k = t.dataset.track;
+      setTrack(k);
+      try { history.replaceState(null, '', k === 'all' ? '#all' : `#track-${k}`); } catch {}
+    });
+  });
+  const h = (location.hash || '').replace(/^#(track-)?/, '');
+  if (['prep2', 'pebc', 'textile', 'lab3d'].includes(h)) setTrack(h);
+})();
+</script>
 </body>
 </html>

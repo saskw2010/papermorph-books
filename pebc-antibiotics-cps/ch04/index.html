@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-book-slug="pebc-antibiotics-cps">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 4: Fluoroquinolones & Aminoglycosides (Reserved & Synergy) | PEBC Part I</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071318'/%3E%3Crect x='14' y='24' width='36' height='16' rx='8' transform='rotate(-35 32 32)' fill='none' stroke='%2314b8a6' stroke-width='4'/%3E%3Cpath d='M26 24l12 16' stroke='%23f59e0b' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+<style>
+  /* Ensure PEBC clinical vignette stems and 4 options wrap cleanly with high readability */
+  :root .card.band {
+    grid-template-columns: auto minmax(340px, 1.3fr) auto auto;
+    max-height: 46vh;
+    overflow-y: auto;
+  }
+  :root .card .prompt, :root .card p { line-height: 1.48; }
+  :root .opts button { text-align: left; white-space: normal; line-height: 1.35; padding: 10px 14px; }
+  @media (max-width: 720px) {
+    :root .card.band { grid-template-columns: 1fr; max-height: 58vh; }
+  }
+</style>
+</head>
+<body>
+<script src="../lib/voice-picker.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/study-kit.js"></script>
+<script src="../lib/student-card.js"></script>
+<script src="../lib/noor-bridge.js"></script>
+<script src="audio/en/timings.js"></script>
+<script>window.TIMINGS_EN = window.TIMINGS;</script>
+<script src="audio/en-m/timings.js"></script>
+<script>window.TIMINGS_ENM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'en-m') ? window.TIMINGS_ENM : window.TIMINGS_EN;</script>
+<script>
+'use strict';
+const CHAPTER = { number: 4, title: "Fluoroquinolones & Aminoglycosides (Reserved & Synergy)", minutes: 10, language: 'en', next: '../ch05/' };
+const EC = { main: "#38bdf8", acc: '#f59e0b', sec: '#38bdf8', pink: '#fb7185', vio: '#a78bfa', bad: '#fb7185' };
+
+const et = (p, str, x, y, t0, { size = 28, fill = COL.chalk, anchor = 'middle', weight = 700, dur = 0.42 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
+  if (t0 !== null) show(e, t0, dur);
+  return e;
+};
+const en_card = (p, x, y, w, h, colr, t0, { fill = '#0f252e', rx = 20, sw = 2.6 } = {}) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx, fill, stroke: colr, 'stroke-width': sw }, g);
+  if (t0 !== null) show(g, t0, 0.42);
+  return g;
+};
+const epill = (p, label, x, y, w, colr, t0, size = 18) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -19, width: w, height: 38, rx: 19, fill: colr, 'fill-opacity': 0.18, stroke: colr, 'stroke-width': 2 }, g);
+  T(g, label, { x: 0, y: 7, size, fill: colr, weight: 800, anchor: 'middle' });
+  if (t0 !== null) show(g, t0, 0.38);
+  return g;
+};
+const ewrap = (s, n) => {
+  const w = String(s || '').split(' ');
+  const out = []; let cur = '';
+  for (const x of w) {
+    if ((cur + ' ' + x).trim().length <= n) cur = (cur + ' ' + x).trim();
+    else { if (cur) out.push(cur); cur = x; }
+  }
+  if (cur) out.push(cur);
+  return out;
+};
+const ebox = (p, x, y, w, h, tag, head, body, colr, t0) => {
+  const g = en_card(p, x, y, w, h, colr, t0);
+  const tw = Math.min(w - 48, Math.max(150, tag.length * 9.8 + 34));
+  mk('rect', { x: -w / 2 + 18, y: -h / 2 + 14, width: tw, height: 28, rx: 14, fill: colr, 'fill-opacity': 0.2, stroke: colr, 'stroke-width': 1.5 }, g);
+  T(g, tag, { x: -w / 2 + 18 + tw / 2, y: -h / 2 + 34, size: 14.5, fill: colr, weight: 800, anchor: 'middle' });
+  const hl = ewrap(head, Math.floor((w - 42) / 11.2));
+  hl.slice(0, 1).forEach(ln => T(g, ln, { x: -w / 2 + 20, y: -h / 2 + 72, size: 21, fill: COL.chalk, weight: 800, anchor: 'start' }));
+  const lines = ewrap(body, Math.floor((w - 44) / 9.2));
+  lines.slice(0, h > 165 ? 4 : 3).forEach((ln, i) => T(g, ln, { x: -w / 2 + 20, y: -h / 2 + 102 + i * 22, size: 16.5, fill: COL.dim, weight: 600, anchor: 'start' }));
+  return g;
+};
+
+BOOK_STUDY.configure({
+  slug: 'pebc-antibiotics-cps',
+  labTag: "🧪 Reserved & Synergy Lab",
+  tabLabels: { terms: 'Terms & Abbr', laws: 'Dosing & PK/PD', comparisons: 'Spectrum Tables', why: 'Clinical Why' },
+});
+
+BOOK_STUDY.register({
+  title: "Chapter 4: Fluoroquinolones & Aminoglycosides (Reserved & Synergy)",
+  subtitle: "Unit 2 · Chapter 4 — PDF Sections §7 & §8 (Tendon, QT, Aortic & Nephro/Ototoxicity)",
+  terms: [["Fluoroquinolone Class Rule", "RESERVED agents in CPS", "Reserved for patients who cannot use other agents or documented resistant organisms due to serious adverse effects and resistance."], ["Ciprofloxacin vs. Moxifloxacin", "Spectrum swap trap", "Cipro: strong Pseudomonas, NO anaerobes/poor atypicals. Levo: respiratory + Pseudomonas. Moxi: anaerobes (B. fragilis) + atypicals, NO Pseudomonas!"], ["Aortic Aneurysm Warning", "CPS monograph class alert", "Fluoroquinolones carry warnings for tendinopathy/Achilles rupture (esp. elderly + steroids), neuropathy, CNS effects, QT, dysglycaemia & aortic aneurysm/dissection."], ["O₂-Dependent Uptake", "Why NO anaerobes for AGs", "Aminoglycosides need oxygen-dependent active transport into bacterial cells → ZERO anaerobic activity; synergy with beta-lactam/vancomycin lets AG enter Gram-positives."], ["IBW (Ideal Body Weight)", "Aminoglycoside dosing", "Dose gentamicin/tobramycin/amikacin by IBW; monitor peak/trough levels & renal function; once-daily dosing = higher peak + less nephrotoxicity."]],
+  laws: [["Ciprofloxacin & Levofloxacin (§7)", "Cipro 500–750 BID · Levo 750 mg daily", "Cipro: cystitis 500 BID × 3 d, pyelo × 7 d, DF/osteo 750 BID (Pseudomonas). Levo: 750 mg PO/IV daily (CAP/skin/DF; pyelo × 5 d). Moxi: 400 mg PO/IV daily (NO Pseudomonas)."], ["Fluoroquinolone Cation Timing", "2 h BEFORE or 6 h AFTER", "Antacids, iron, magnesium, calcium & sucralfate chelate FQs! Also cipro ↓ theophylline & caffeine clearance; ↑ INR with warfarin."], ["Aminoglycosides (§8)", "Gent 3–5 mg/kg/d · Amikacin 15–20 mg/kg/d", "Meningitis synergy (GBS/Listeria w/ amp): gent 5 mg/kg/d ÷ Q8H. IE (E. faecalis w/ amp): gent 1 mg/kg Q8H or 3 mg/kg/d × 2–6 wk. Gonorrhoea alt: gent 240 mg IM + azithro 2 g PO."]],
+  comparisons: [{"title": "Ciprofloxacin vs. Levofloxacin vs. Moxifloxacin", "headers": ["Feature", "Ciprofloxacin", "Levofloxacin", "Moxifloxacin"], "rows": [["S. pneumoniae (CAP)", "Weak (NOT respiratory FQ)", "YES (respiratory FQ)", "YES (respiratory FQ)"], ["Pseudomonas aeruginosa", "YES (strongest)", "YES", "NO!"], ["Anaerobes (B. fragilis)", "NO", "NO", "YES (unique among 3)"], ["Atypicals (Legionella/Myco)", "Poor / NO", "YES", "YES"], ["UTI / Pyelonephritis", "YES (500 BID × 7 d)", "YES (750 daily × 5 d)", "NO (poor urine levels)"]]}],
+  whyList: [["Why separate fluoroquinolones 2 h before or 6 h after antacids?", "Polyvalent cations (Al³⁺, Mg²⁺, Ca²⁺, Fe²⁺, sucralfate) chelate fluoroquinolones in the GI tract and drastically reduce oral bioavailability."], ["Why is moxifloxacin NOT used for Pseudomonas or UTI?", "Moxifloxacin lacks reliable Pseudomonas aeruginosa activity and achieves inadequate urinary concentrations compared with ciprofloxacin/levofloxacin."], ["Why are aminoglycosides ineffective against anaerobes?", "Intracellular uptake requires oxygen-dependent active transport, which anaerobes lack."], ["Why is once-daily aminoglycoside dosing preferred?", "Produces higher peak/MIC (maximizing concentration-dependent killing & PAE) while allowing drug clearance between doses to reduce nephrotoxicity."]],
+});
+
+const LAB_ITEMS = [{"label": "72M on Prednisone", "meta": "Elderly + corticosteroid + UTI", "out": "WARNING: Markedly ↑ risk of Achilles tendinopathy / tendon rupture + aortic aneurysm warning! Avoid FQ if alternatives exist.", "note": "Counsel: stop immediately and seek care for sudden tendon pain, swelling, or bruising."}, {"label": "Cipro + Calcium/Iron", "meta": "Patient takes CaCO₃ + FeSO₄", "out": "TIMING RULE: Give ciprofloxacin at least 2 hours BEFORE or 6 hours AFTER antacids, calcium, iron, magnesium, or sucralfate.", "note": "Also monitor: cipro ↓ theophylline & caffeine clearance; ↑ INR with warfarin."}, {"label": "Moxifloxacin Trap", "meta": "Suspected Pseudomonas DF ulcer", "out": "STOP! Moxifloxacin has NO Pseudomonas aeruginosa activity (covers anaerobes instead). Choose ciprofloxacin 750 mg BID or levofloxacin 750 mg daily if FQ required.", "note": "Remember: FQs are RESERVED agents — verify no safer beta-lactam option exists!"}, {"label": "E. faecalis Endocarditis", "meta": "Ampicillin + Gentamicin", "out": "SYNERGY: Gentamicin 1 mg/kg IV Q8H or 3 mg/kg IV daily × 2–6 wk added to ampicillin 2 g IV Q4H (cell-wall agent lets AG enter).", "note": "Dose by IBW (Ideal Body Weight); monitor renal function & levels; avoid loop diuretics."}];
+const labState = { idx: 0, g: null };
+function renderLab(s) {
+  const g = labState.g;
+  if (!g) return;
+  g.replaceChildren();
+  const it = LAB_ITEMS[s.idx] || LAB_ITEMS[0];
+  const box = en_card(g, 800, 355, 1260, 360, EC.main, null);
+  epill(box, it.label, 0, -130, Math.min(500, Math.max(280, it.label.length * 11 + 44)), EC.main, null, 19);
+  T(box, it.meta, { x: 0, y: -66, size: 23, fill: EC.acc, anchor: 'middle', weight: 700 });
+  const lines = ewrap(it.out, 72);
+  lines.slice(0, 3).forEach((ln, i) => T(box, ln, { x: 0, y: -8 + i * 36, size: 24, fill: COL.chalk, anchor: 'middle', weight: 800 }));
+  ewrap(it.note, 86).slice(0, 2).forEach((ln, i) => T(box, ln, { x: 0, y: 112 + i * 25, size: 18, fill: EC.sec, anchor: 'middle', weight: 600 }));
+}
+
+const BEATS = [
+  ['intro', "Fluoroquinolones & Aminoglycosides (Reserved & Synergy)", (m) => {
+    const p = panel(0);
+    epill(p, "PEBC Part I · Unit 2 · Chapter 4", 800, 200, 420, EC.main, 0.1, 18);
+    const tl = ewrap("Fluoroquinolones & Aminoglycosides (Reserved & Synergy)", 34);
+    tl.forEach((ln, i) => et(p, ln, 800, 295 + i * 60, 0.2, { size: 46, fill: COL.chalk, weight: 800 }));
+    et(p, "Key CPS (Compendium of Pharmaceuticals and Specialties) Adult Doses (§7–§8)", 800, 455, 0.35, { size: 24, fill: EC.acc });
+    ewrap("Cipro vs. Levo vs. Moxi, PHAC Reserve warnings, cation spacing & aminoglycoside O₂-dependent synergy", 78).slice(0, 2).forEach((ln, i) => et(p, ln, 800, 520 + i * 30, m('sub'), { size: 21, fill: COL.dim, weight: 600 }));
+  }],
+
+  ['hook', 'Core Clinical Rule', (m) => {
+    const p = panel(0);
+    et(p, "Concentration-Dependent Bactericidal Killers + PAE (Post-Antibiotic Effect)", 800, 120, 0.1, { size: 34, fill: EC.main, weight: 800 });
+    const g = en_card(p, 800, 360, 1280, 290, EC.main, 0.2);
+    ewrap("Fluoroquinolones (DNA Gyrase/Topo IV)  ·  Aminoglycosides (30S Irreversible)", 64).forEach((ln, i) => T(g, ln, { x: 0, y: -56 + i * 38, size: 26, fill: COL.chalk, anchor: 'middle', weight: 800 }));
+    show(T(g, "Reserve FQs!  |  AGs require O₂ (NO anaerobes) & Ideal Body Weight!", { x: 0, y: 66, size: 28, fill: EC.acc, anchor: 'middle', weight: 800, o: 0 }), m('hit'), 0.5);
+    epill(p, 'CPS (Compendium of Pharmaceuticals and Specialties) · PEBC Part I', 800, 595, 680, EC.sec, m('hit') + 0.25, 18);
+  }],
+
+  ['vocab', 'Terms & Abbreviations', (m) => {
+    const p = panel(0);
+    et(p, 'Key Clinical Terms & Abbreviations (Expanded)', 800, 76, 0.1, { size: 32, fill: EC.sec, weight: 800 });
+    const items = [["Fluoroquinolone Class Rule", "RESERVED agents in CPS", "Reserved for patients who cannot use other agents or documented resistant organisms due to serious adverse effects and resistance."], ["Ciprofloxacin vs. Moxifloxacin", "Spectrum swap trap", "Cipro: strong Pseudomonas, NO anaerobes/poor atypicals. Levo: respiratory + Pseudomonas. Moxi: anaerobes (B. fragilis) + atypicals, NO Pseudomonas!"], ["Aortic Aneurysm Warning", "CPS monograph class alert", "Fluoroquinolones carry warnings for tendinopathy/Achilles rupture (esp. elderly + steroids), neuropathy, CNS effects, QT, dysglycaemia & aortic aneurysm/dissection."], ["O₂-Dependent Uptake", "Why NO anaerobes for AGs", "Aminoglycosides need oxygen-dependent active transport into bacterial cells → ZERO anaerobic activity; synergy with beta-lactam/vancomycin lets AG enter Gram-positives."], ["IBW (Ideal Body Weight)", "Aminoglycoside dosing", "Dose gentamicin/tobramycin/amikacin by IBW; monitor peak/trough levels & renal function; once-daily dosing = higher peak + less nephrotoxicity."]];
+    items.forEach((v, i) => {
+      const col = i < 3 ? 425 : 1175;
+      const row = i < 3 ? (212 + i * 182) : (300 + (i - 3) * 182);
+      ebox(p, col, row, 710, 166, v[1], v[0], v[2], EC.main, m('v' + (i + 1)));
+    });
+  }],
+
+  ['grammar', 'Mechanism & CPS Doses', (m) => {
+    const p = panel(0);
+    et(p, "Key CPS (Compendium of Pharmaceuticals and Specialties) Adult Doses (§7–§8)", 800, 84, 0.1, { size: 32, fill: EC.acc, weight: 800 });
+    const laws = [["Ciprofloxacin & Levofloxacin (§7)", "Cipro 500–750 BID · Levo 750 mg daily", "Cipro: cystitis 500 BID × 3 d, pyelo × 7 d, DF/osteo 750 BID (Pseudomonas). Levo: 750 mg PO/IV daily (CAP/skin/DF; pyelo × 5 d). Moxi: 400 mg PO/IV daily (NO Pseudomonas)."], ["Fluoroquinolone Cation Timing", "2 h BEFORE or 6 h AFTER", "Antacids, iron, magnesium, calcium & sucralfate chelate FQs! Also cipro ↓ theophylline & caffeine clearance; ↑ INR with warfarin."], ["Aminoglycosides (§8)", "Gent 3–5 mg/kg/d · Amikacin 15–20 mg/kg/d", "Meningitis synergy (GBS/Listeria w/ amp): gent 5 mg/kg/d ÷ Q8H. IE (E. faecalis w/ amp): gent 1 mg/kg Q8H or 3 mg/kg/d × 2–6 wk. Gonorrhoea alt: gent 240 mg IM + azithro 2 g PO."]];
+    laws.forEach((lw, i) => {
+      ebox(p, 800, 224 + i * 186, 1300, 168, 'RULE ' + (i + 1) + ' — ' + lw[0], lw[1], lw[2], i === 1 ? EC.sec : EC.acc, m('r' + (i + 1)));
+    });
+  }],
+
+  ['examples', 'Clinical Pearls in Practice', (m) => {
+    const p = panel(0);
+    et(p, 'High-Yield Clinical Scenarios (CPS)', 800, 84, 0.1, { size: 32, fill: EC.main, weight: 800 });
+    const ex = [["ACHILLES TENDON RUPTURE", "Elderly + Corticosteroids", "Risk of tendinopathy/Achilles rupture spikes in older adults and concurrent corticosteroid users. Discontinue FQ immediately at first tendon pain!"], ["NO PEDIATRIC / PREGNANCY USE", "Cartilage & Fetal Toxicity", "Avoid fluoroquinolones in children <18 years, pregnancy, and breastfeeding (cartilage toxicity). Avoid aminoglycosides in pregnancy (fetal ototoxicity/nephrotoxicity)."], ["AMINOGLYCOSIDE SYNERGY", "Never Monotherapy for G+", "Aminoglycosides are NEVER monotherapy for Gram-positives/streptococci/enterococci — cell-wall agent (ampicillin/vancomycin) opens the door for AG entry."]];
+    ex.forEach((e, i) => {
+      ebox(p, 800, 224 + i * 186, 1300, 168, e[0], e[1], e[2], [EC.main, EC.sec, EC.acc][i % 3], m('e' + (i + 1)));
+    });
+  }],
+
+  ['check1', 'PEBC Quick Case', () => {
+    const p = panel(0);
+    et(p, 'PEBC (Pharmacy Examining Board of Canada) Quick Case', 800, 145, 0.1, { size: 34, fill: EC.sec, weight: 800 });
+    const g = en_card(p, 800, 275, 1180, 140, EC.sec, 0.2);
+    T(g, "73-year-old man · oral prednisone 20 mg/day · ciprofloxacin for cystitis", { x: 0, y: -12, size: 25, fill: EC.acc, anchor: 'middle', weight: 800 });
+    T(g, 'Read the full clinical vignette & 4 options below', { x: 0, y: 28, size: 20, fill: COL.dim, anchor: 'middle', weight: 600 });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'ch04-q1',
+      prompt: ["A 73-year-old man taking chronic oral prednisone 20 mg daily for polymyalgia rheumatica presents with a prescription for ciprofloxacin 500 mg Per Os (PO) Twice Daily (BID) for uncomplicated cystitis. He takes calcium carbonate daily. Which of the following represents the MOST serious safety risk prompting reassessment of this fluoroquinolone?"],
+      build: choice([["High risk of irreversible biliary sludge and kernicterus"], ["Risk of Achilles tendinopathy and tendon rupture amplified by older age and concurrent corticosteroid therapy"], ["Disulfiram-like reaction with ethanol up to 48 hours after dosing"], ["Severe serotonin syndrome with selective serotonin reuptake inhibitors (SSRIs)"]], 1, "Correct! Per CPS (Compendium of Pharmaceuticals and Specialties), fluoroquinolones are RESERVED agents (avoid as first-line for uncomplicated cystitis) and carry serious warnings including tendinopathy/Achilles tendon rupture (markedly increased in older adults and concurrent corticosteroid users) and aortic aneurysm/dissection. Biliary sludge/kernicterus = ceftriaxone; disulfiram-like reaction = metronidazole; serotonin syndrome = linezolid.", ["Incorrect: Biliary sludge and neonatal kernicterus are adverse effects of ceftriaxone, not fluoroquinolones.", null, "Incorrect: The 48-hour disulfiram-like alcohol reaction is characteristic of metronidazole.", "Incorrect: Serotonin syndrome is a major warning of linezolid (weak MAOI)."]),
+    }], done, 'PEBC Quick Case'),
+  }],
+
+  ['skills', 'Red Flags & Spectrum Traps', (m) => {
+    const p = panel(0);
+    et(p, "Safety & Resistance Checklist", 800, 90, 0.1, { size: 33, fill: EC.pink, weight: 800 });
+    const sc = [["FLUOROQUINOLONE CLASS GAPS", "No MRSA, Variable Enterococci", "Class does NOT reliably cover MRSA (Methicillin-Resistant Staphylococcus aureus). Delafloxacin is approved for CAP but NOT yet available in Canada."], ["AG TOXICITIES", "Irreversible Vestibular/Auditory", "Nephrotoxicity + irreversible ototoxicity (vestibular & auditory). Avoid concurrent nephrotoxins (loop diuretics, vancomycin, amphotericin B, cisplatin)."], ["RESISTANCE MECHANISMS", "gyrA/parC vs. AMEs", "FQs: gyrA/parC mutations, efflux, qnr plasmids. AGs: Aminoglycoside-Modifying Enzymes (AMEs), 16S rRNA methylation (amikacin-resistant)."]];
+    sc.forEach((c, i) => {
+      const g = en_card(p, 305 + i * 495, 385, 455, 355, [EC.main, EC.sec, EC.acc][i % 3], m('s' + (i + 1)));
+      epill(g, c[0], 0, -125, 360, [EC.main, EC.sec, EC.acc][i % 3], null, 15.5);
+      ewrap(c[1], 24).slice(0, 2).forEach((ln, li) => T(g, ln, { x: 0, y: -56 + li * 30, size: 23, fill: COL.chalk, anchor: 'middle', weight: 800 }));
+      ewrap(c[2], 34).slice(0, 6).forEach((ln, li) => T(g, ln, { x: 0, y: 18 + li * 25, size: 17.5, fill: COL.dim, anchor: 'middle', weight: 600 }));
+    });
+  }],
+
+  ['lab', "Fluoroquinolone & Aminoglycoside Safety Lab", () => {
+    const p = panel(0);
+    et(p, "Fluoroquinolone & Aminoglycoside Safety Lab", 800, 78, 0.1, { size: 33, fill: EC.main, weight: 800 });
+    et(p, "Explore each clinical case to apply CPS warnings and spectrum distinctions.", 800, 122, 0.2, { size: 20, fill: COL.dim });
+    labState.g = G(p, {});
+    labState.idx = 0;
+    renderLab(labState);
+  }, {
+    ask: BOOK_STUDY.labAsk({
+      title: "Fluoroquinolone & Aminoglycoside Safety Lab",
+      prompt: "Explore each clinical case to apply CPS warnings and spectrum distinctions.",
+      initial: { idx: 0 },
+      controls: [
+        { type: 'pills', key: 'idx', label: 'Clinical Case:', options: LAB_ITEMS.map((it, i) => [i, it.label, EC.main]) },
+      ],
+      readout: s => (LAB_ITEMS[s.idx] || LAB_ITEMS[0]).out,
+      onChange: s => { labState.idx = s.idx; renderLab(s); },
+      onLock: () => { labState.g = null; },
+    }),
+  }],
+
+  ['why_apply', 'Clinical Why & PEBC Traps', (m) => {
+    const p = panel(0);
+    et(p, 'PEBC (Pharmacy Examining Board of Canada) Clinical Why', 800, 78, 0.1, { size: 31, fill: EC.acc, weight: 800 });
+    const wh = [["Why separate fluoroquinolones 2 h before or 6 h after antacids?", "Polyvalent cations (Al³⁺, Mg²⁺, Ca²⁺, Fe²⁺, sucralfate) chelate fluoroquinolones in the GI tract and drastically reduce oral bioavailability."], ["Why is moxifloxacin NOT used for Pseudomonas or UTI?", "Moxifloxacin lacks reliable Pseudomonas aeruginosa activity and achieves inadequate urinary concentrations compared with ciprofloxacin/levofloxacin."], ["Why are aminoglycosides ineffective against anaerobes?", "Intracellular uptake requires oxygen-dependent active transport, which anaerobes lack."], ["Why is once-daily aminoglycoside dosing preferred?", "Produces higher peak/MIC (maximizing concentration-dependent killing & PAE) while allowing drug clearance between doses to reduce nephrotoxicity."]];
+    wh.forEach((w, i) => {
+      const col = i % 2 === 0 ? 425 : 1175;
+      const row = i < 2 ? 268 : 495;
+      ebox(p, col, row, 710, 198, 'WHY #' + (i + 1), w[0], w[1], i % 2 === 0 ? EC.sec : EC.acc, m('t' + (i + 1)));
+    });
+  }],
+
+  ['final1', 'PEBC Part I Clinical Cases', () => {
+    const p = panel(0);
+    et(p, "PEBC Part I Cases — Chapter 4", 800, 165, 0.1, { size: 38, fill: EC.main, weight: 800 });
+    et(p, '6 Clinical Vignettes · Full Abbreviation Expansions · Distractor Rationales', 800, 230, 0.2, { size: 22, fill: COL.dim });
+  }, {
+    ask: done => quiz(BAND, [
+
+      {
+        id: 'ch04-f1',
+        prompt: ["A 66-year-old man with severe Diabetic Foot Infection (DFI) requires oral coverage that includes Bacteroides fragilis (anaerobes) AND atypical respiratory pathogens, but cultures show NO Pseudomonas aeruginosa. Which fluoroquinolone fits this spectrum?"],
+        build: choice([["Ciprofloxacin 750 mg Per Os (PO) Twice Daily (BID)"], ["Levofloxacin 750 mg Per Os (PO) once daily"], ["Moxifloxacin 400 mg Per Os (PO) once daily"], ["All fluoroquinolones cover Bacteroides fragilis equally"]], 2, "Correct! Moxifloxacin (400 mg PO/IV once daily) is the ONLY commonly used fluoroquinolone with reliable anaerobic coverage (including Bacteroides fragilis), alongside Gram-positive, Gram-negative, and atypical activity — but it has NO Pseudomonas aeruginosa activity. Ciprofloxacin lacks anaerobes and atypicals; levofloxacin lacks anaerobes.", ["Ciprofloxacin covers Pseudomonas aeruginosa strongly but lacks anaerobes and atypicals.", "Levofloxacin covers S. pneumoniae, atypicals, and Pseudomonas, NOT Bacteroides fragilis anaerobes.", null, "Only moxifloxacin among the three covers Bacteroides fragilis anaerobes."]),
+      },
+      {
+        id: 'ch04-f2',
+        prompt: ["A patient taking oral ciprofloxacin 500 mg Per Os (PO) Twice Daily (BID) also takes a magnesium-aluminum antacid and oral iron tablets. What is the correct separation interval to prevent chelation?"],
+        build: choice([["Wait 48 hours between doses of ciprofloxacin and antacids"], ["Take ciprofloxacin at the exact same time as iron to improve absorption"], ["Separate by 15 minutes only"], ["Take ciprofloxacin at least 2 hours BEFORE or 6 hours AFTER antacids/iron"]], 3, "Correct! Per CPS (Compendium of Pharmaceuticals and Specialties), polyvalent cations (antacids, iron, magnesium, calcium, sucralfate) chelate fluoroquinolones — separate fluoroquinolones by 2 hours BEFORE or 6 hours AFTER cation-containing products.", ["48 hours is the alcohol avoidance rule after metronidazole, not cation separation.", "Co-administration drastically lowers fluoroquinolone absorption and risks treatment failure.", "15 minutes is insufficient to prevent chelation in the gastrointestinal tract.", null]),
+      },
+      {
+        id: 'ch04-f3',
+        prompt: ["Which statement accurately explains why gentamicin is ineffective as monotherapy against intra-abdominal abscesses caused by Bacteroides fragilis?"],
+        build: choice([["Aminoglycosides require oxygen-dependent active transport into bacterial cells, which anaerobes lack"], ["Aminoglycosides bind Penicillin-Binding Protein 2a (PBP2a) poorly"], ["Aminoglycosides are inactivated by gastric acid when given Intravenously (IV)"], ["Aminoglycosides are strictly bacteriostatic against Gram-negative rods"]], 0, "Correct! Aminoglycosides bind the 30S ribosomal subunit irreversibly (bactericidal, concentration-dependent) but require oxygen-dependent active transport into the cell — therefore they have ZERO activity against strict anaerobes like Bacteroides fragilis.", [null, "PBP2a binding relates to MRSA beta-lactam resistance, not aminoglycosides.", "Intravenous (IV) dosing bypasses gastric acid entirely.", "Aminoglycosides are bactericidal, NOT bacteriostatic."]),
+      },
+      {
+        id: 'ch04-f4',
+        prompt: ["A 62-year-old man (weight 110 kg, Ideal Body Weight [IBW] 72 kg) is started on Intravenous (IV) gentamicin for complicated Urinary Tract Infection (UTI) alongside loop diuretic therapy (furosemide). Which dosing and monitoring strategy is MOST appropriate?"],
+        build: choice([["Dose strictly by actual body weight divided four times daily with no level monitoring"], ["Dose by Ideal Body Weight (IBW), prefer once-daily dosing (3–5 mg/kg/day), monitor serum levels/renal function, and flag concurrent furosemide ototoxicity/nephrotoxicity"], ["Use gentamicin monotherapy to treat Enterococcus faecalis endocarditis"], ["Use in pregnancy as first-line to protect fetal hearing"]], 1, "Correct! Per CPS (Compendium of Pharmaceuticals and Specialties), aminoglycosides are dosed by Ideal Body Weight (IBW) using once-daily dosing (3–5 mg/kg/day gentamicin/tobramycin; 15–20 mg/kg/day amikacin) for higher peak and less nephrotoxicity, with level and renal monitoring. Avoid concurrent nephrotoxins/ototoxins (loop diuretics, vancomycin, amphotericin B, cisplatin) and avoid in pregnancy (fetal ototoxicity/nephrotoxicity).", ["Using actual body weight in obesity and ignoring levels sharply raises nephro/ototoxicity risk.", null, "Aminoglycosides are NEVER monotherapy for enterococci (require cell-wall agent synergy).", "Aminoglycosides are AVOIDED in pregnancy due to fetal ototoxicity and nephrotoxicity."]),
+      },
+      {
+        id: 'ch04-f5',
+        prompt: ["A 24-year-old man with severe cephalosporin allergy is diagnosed with uncomplicated gonorrhoea (Neisseria gonorrhoeae). What is the alternative CPS (Compendium of Pharmaceuticals and Specialties) regimen using an aminoglycoside?"],
+        build: choice([["Amikacin 500 mg Per Os (PO) daily for 7 days"], ["Tobramycin 100 mg Per Os (PO) Twice Daily (BID) for 3 days"], ["Gentamicin 240 mg Intramuscular (IM) single dose + azithromycin 2 g Per Os (PO) single dose"], ["Gentamicin 1 mg/kg Intravenous (IV) monotherapy every 8 hours (Q8H) × 2 weeks"]], 2, "Correct! Per CPS (Compendium of Pharmaceuticals and Specialties) Sexually Transmitted Infections (STI) chapter, the alternative gonorrhoea regimen for cephalosporin allergy is gentamicin 240 mg Intramuscular (IM) single dose + azithromycin 2 g Per Os (PO) single dose. Aminoglycosides have negligible oral bioavailability.", ["Aminoglycosides are NOT absorbed orally for systemic infections.", "Tobramycin is not given orally for gonorrhoea.", null, "That regimen is endocarditis synergy dosing, not gonorrhoea."]),
+      },
+      {
+        id: 'ch04-f6',
+        prompt: ["A 38-year-old man with asthma taking chronic theophylline starts ciprofloxacin 500 mg Per Os (PO) Twice Daily (BID). Which drug-drug interaction must the pharmacist monitor closely?"],
+        build: choice([["Ciprofloxacin rapidly induces Cytochrome P450 3A4 (CYP3A4), causing subtherapeutic theophylline levels"], ["Ciprofloxacin precipitates with calcium in the bile duct causing pseudolithiasis"], ["Ciprofloxacin causes acute optic neuropathy within 24 hours with theophylline"], ["Ciprofloxacin decreases theophylline and caffeine clearance, raising toxicity risk"]], 3, "Correct! Per CPS (Compendium of Pharmaceuticals and Specialties), ciprofloxacin decreases the clearance of theophylline and caffeine (risk of tachycardia, tremor, seizures) and may elevate the International Normalized Ratio (INR) with warfarin. Optic neuropathy = prolonged linezolid; biliary pseudolithiasis = ceftriaxone.", ["Ciprofloxacin inhibits clearance (raises levels), rather than inducing metabolism.", "Biliary pseudolithiasis is associated with ceftriaxone.", "Optic/peripheral neuropathy is associated with prolonged linezolid therapy.", null]),
+      }
+    ], done, 'PEBC Part I Cases'),
+  }],
+
+  ['finish', 'Chapter Complete', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+if (window.VOICE_PICK) window.VOICE_PICK.apply(CHAPTER);
+boot();
+</script>
+</body>
+</html>

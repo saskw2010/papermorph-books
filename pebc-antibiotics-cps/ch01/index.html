@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-book-slug="pebc-antibiotics-cps">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 1: General Principles, PK/PD, Renal Dosing & Allergy | PEBC Part I</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071318'/%3E%3Crect x='14' y='24' width='36' height='16' rx='8' transform='rotate(-35 32 32)' fill='none' stroke='%2314b8a6' stroke-width='4'/%3E%3Cpath d='M26 24l12 16' stroke='%23f59e0b' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+<style>
+  /* Ensure PEBC clinical vignette stems and 4 options wrap cleanly with high readability */
+  :root .card.band {
+    grid-template-columns: auto minmax(340px, 1.3fr) auto auto;
+    max-height: 46vh;
+    overflow-y: auto;
+  }
+  :root .card .prompt, :root .card p { line-height: 1.48; }
+  :root .opts button { text-align: left; white-space: normal; line-height: 1.35; padding: 10px 14px; }
+  @media (max-width: 720px) {
+    :root .card.band { grid-template-columns: 1fr; max-height: 58vh; }
+  }
+</style>
+</head>
+<body>
+<script src="../lib/voice-picker.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/study-kit.js"></script>
+<script src="../lib/student-card.js"></script>
+<script src="../lib/noor-bridge.js"></script>
+<script src="audio/en/timings.js"></script>
+<script>window.TIMINGS_EN = window.TIMINGS;</script>
+<script src="audio/en-m/timings.js"></script>
+<script>window.TIMINGS_ENM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'en-m') ? window.TIMINGS_ENM : window.TIMINGS_EN;</script>
+<script>
+'use strict';
+const CHAPTER = { number: 1, title: "General Principles, PK/PD, Renal Dosing & Allergy", minutes: 10, language: 'en', next: '../ch02/' };
+const EC = { main: "#14b8a6", acc: '#f59e0b', sec: '#38bdf8', pink: '#fb7185', vio: '#a78bfa', bad: '#fb7185' };
+
+const et = (p, str, x, y, t0, { size = 28, fill = COL.chalk, anchor = 'middle', weight = 700, dur = 0.42 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
+  if (t0 !== null) show(e, t0, dur);
+  return e;
+};
+const en_card = (p, x, y, w, h, colr, t0, { fill = '#0f252e', rx = 20, sw = 2.6 } = {}) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx, fill, stroke: colr, 'stroke-width': sw }, g);
+  if (t0 !== null) show(g, t0, 0.42);
+  return g;
+};
+const epill = (p, label, x, y, w, colr, t0, size = 18) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -19, width: w, height: 38, rx: 19, fill: colr, 'fill-opacity': 0.18, stroke: colr, 'stroke-width': 2 }, g);
+  T(g, label, { x: 0, y: 7, size, fill: colr, weight: 800, anchor: 'middle' });
+  if (t0 !== null) show(g, t0, 0.38);
+  return g;
+};
+const ewrap = (s, n) => {
+  const w = String(s || '').split(' ');
+  const out = []; let cur = '';
+  for (const x of w) {
+    if ((cur + ' ' + x).trim().length <= n) cur = (cur + ' ' + x).trim();
+    else { if (cur) out.push(cur); cur = x; }
+  }
+  if (cur) out.push(cur);
+  return out;
+};
+const ebox = (p, x, y, w, h, tag, head, body, colr, t0) => {
+  const g = en_card(p, x, y, w, h, colr, t0);
+  const tw = Math.min(w - 48, Math.max(150, tag.length * 9.8 + 34));
+  mk('rect', { x: -w / 2 + 18, y: -h / 2 + 14, width: tw, height: 28, rx: 14, fill: colr, 'fill-opacity': 0.2, stroke: colr, 'stroke-width': 1.5 }, g);
+  T(g, tag, { x: -w / 2 + 18 + tw / 2, y: -h / 2 + 34, size: 14.5, fill: colr, weight: 800, anchor: 'middle' });
+  const hl = ewrap(head, Math.floor((w - 42) / 11.2));
+  hl.slice(0, 1).forEach(ln => T(g, ln, { x: -w / 2 + 20, y: -h / 2 + 72, size: 21, fill: COL.chalk, weight: 800, anchor: 'start' }));
+  const lines = ewrap(body, Math.floor((w - 44) / 9.2));
+  lines.slice(0, h > 165 ? 4 : 3).forEach((ln, i) => T(g, ln, { x: -w / 2 + 20, y: -h / 2 + 102 + i * 22, size: 16.5, fill: COL.dim, weight: 600, anchor: 'start' }));
+  return g;
+};
+
+BOOK_STUDY.configure({
+  slug: 'pebc-antibiotics-cps',
+  labTag: "🧪 Stewardship & Allergy Lab",
+  tabLabels: { terms: 'Terms & Abbr', laws: 'Dosing & PK/PD', comparisons: 'Spectrum Tables', why: 'Clinical Why' },
+});
+
+BOOK_STUDY.register({
+  title: "Chapter 1: General Principles, PK/PD, Renal Dosing & Allergy",
+  subtitle: "Unit 1 · Chapter 1 — CPS (Compendium of Pharmaceuticals and Specialties) Core Rules",
+  terms: [["PK/PD (Pharmacokinetics / Pharmacodynamics)", "Drug concentration vs. effect", "T>MIC (time above Minimum Inhibitory Concentration) for beta-lactams; AUC/MIC (Area Under Curve / MIC) for vancomycin."], ["Antibiogram", "Local resistance map", "Use trimethoprim-sulfamethoxazole (TMP-SMX) first-line for Urinary Tract Infection (UTI) only if local E. coli resistance <20%."], ["PAE (Post-Antibiotic Effect)", "Suppressed growth post-dose", "Seen with aminoglycosides and fluoroquinolones (concentration-dependent killers)."], ["IgE (Immunoglobulin E) Allergy", "True immediate reaction", "<1% of reported penicillin allergies are true IgE-mediated (<6 h: urticaria, angioedema, bronchospasm, anaphylaxis)."], ["CrCl (Creatinine Clearance)", "Renal dosing trigger", "Every CPS drug table notes renal adjustment; nitrofurantoin is contraindicated if CrCl <30 mL/min (millilitres per minute)."]],
+  laws: [["Standard Adult Durations", "Cystitis 3 d · CAP ≥5 d · Cellulitis 5 d", "Nitrofurantoin 5 d, fosfomycin single 3 g; Diabetic Foot (DF) soft tissue 1–2 wk; osteomyelitis max 6 wk; endocarditis 4–6 wk."], ["Meningitis Durations", "H. flu 7 d · S. pneumo 10 d · GBS 14 d", "Gram-Negative Bacilli (GNB) or Listeria monocytogenes: 21 days. Never delay dexamethasone or antibiotics for LP (Lumbar Puncture) / CT (Computed Tomography)."], ["PK/PD & Vancomycin Target", "Beta-lactam T>MIC · Vanco AUC 400–600", "Vancomycin target AUC/MIC 400–600 mg·h/L (milligram-hours per litre) for MRSA (Methicillin-Resistant Staphylococcus aureus); trough-only 10–15 mg/L (endocarditis) or 15–20 mg/L (meningitis)."]],
+  comparisons: [{"title": "Culture Timing & PK/PD (Pharmacokinetics/Pharmacodynamics) Matrix", "headers": ["Category", "Key Example", "CPS / Pharmacology Rule"], "rows": [["Time-dependent", "Beta-lactams (penicillins, cephalosporins, carbapenems)", "Maximize T>MIC (time above Minimum Inhibitory Concentration)"], ["Concentration-dependent + PAE", "Aminoglycosides, fluoroquinolones", "High peak/MIC + Post-Antibiotic Effect (PAE)"], ["AUC/MIC-driven", "Vancomycin (MRSA)", "Target AUC 400–600 mg·h/L; check MIC ≥2 mg/L"], ["Meningitis vs. Osteomyelitis", "Urgency of empiric therapy", "Meningitis: NEVER delay for LP/CT. Osteomyelitis: delay until cultures if stable"]]}],
+  whyList: [["Why never use nitrofurantoin in pyelonephritis?", "Nitrofurantoin achieves therapeutic concentrations only in urine, NOT in renal tissue or blood, and is contraindicated if CrCl (Creatinine Clearance) <30 mL/min."], ["Why do cephalexin & amoxicillin cross-react?", "Cross-reactivity depends on shared R1 side chains — NOT the beta-lactam ring. Cephalexin/cefadroxil share a side chain with ampicillin/amoxicillin."], ["Why avoid ceftriaxone in neonates receiving IV calcium?", "Ceftriaxone precipitates with calcium-containing IV (Intravenous) solutions and displaces bilirubin from albumin (kernicterus risk); prefer cefazolin or cefotaxime."], ["Why avoid daptomycin in pneumonia?", "Daptomycin is inactivated by pulmonary surfactant, causing clinical failure in pneumonia despite potent Gram-positive activity."]],
+});
+
+const LAB_ITEMS = [{"label": "Meningitis + CT Delay", "meta": "CT (Computed Tomography) wait: 45 min", "out": "ACTION: Give IV (Intravenous) dexamethasone + empiric antibiotics NOW — do NOT wait for CT or LP (Lumbar Puncture).", "note": "Duration: 7 d H. influenzae, 10 d S. pneumoniae, 14 d GBS (Group B Streptococcus), 21 d GNB (Gram-Negative Bacilli)/Listeria."}, {"label": "Penicillin Allergy", "meta": "Remote rash 15 yrs ago; no IgE signs", "out": "ACTION: <1% are truly IgE-allergic (<6 h onset). Check shared side chains; cefazolin has a dissimilar side chain to amoxicillin.", "note": "Avoid cephalexin/cefadroxil if true IgE allergy to ampicillin/amoxicillin; aztreonam shares a side chain only with ceftazidime."}, {"label": "Cystitis CrCl 24", "meta": "CrCl (Creatinine Clearance) 24 mL/min", "out": "ACTION: STOP nitrofurantoin — contraindicated if CrCl <30 mL/min (ineffective urine levels + systemic toxicity).", "note": "Also never use nitrofurantoin, fosfomycin, or pivmecillinam for pyelonephritis or bacteraemia."}, {"label": "Stable Osteomyelitis", "meta": "Adult, afebrile, no sepsis", "out": "ACTION: DELAY empiric antibiotics until microbiological cultures are obtained if clinically possible.", "note": "Maximum acute osteomyelitis duration: 6 weeks; de-escalate once culture and sensitivity return."}];
+const labState = { idx: 0, g: null };
+function renderLab(s) {
+  const g = labState.g;
+  if (!g) return;
+  g.replaceChildren();
+  const it = LAB_ITEMS[s.idx] || LAB_ITEMS[0];
+  const box = en_card(g, 800, 355, 1260, 360, EC.main, null);
+  epill(box, it.label, 0, -130, Math.min(500, Math.max(280, it.label.length * 11 + 44)), EC.main, null, 19);
+  T(box, it.meta, { x: 0, y: -66, size: 23, fill: EC.acc, anchor: 'middle', weight: 700 });
+  const lines = ewrap(it.out, 72);
+  lines.slice(0, 3).forEach((ln, i) => T(box, ln, { x: 0, y: -8 + i * 36, size: 24, fill: COL.chalk, anchor: 'middle', weight: 800 }));
+  ewrap(it.note, 86).slice(0, 2).forEach((ln, i) => T(box, ln, { x: 0, y: 112 + i * 25, size: 18, fill: EC.sec, anchor: 'middle', weight: 600 }));
+}
+
+const BEATS = [
+  ['intro', "General Principles, PK/PD, Renal Dosing & Allergy", (m) => {
+    const p = panel(0);
+    epill(p, "PEBC Part I · Unit 1 · Chapter 1", 800, 200, 420, EC.main, 0.1, 18);
+    const tl = ewrap("General Principles, PK/PD, Renal Dosing & Allergy", 34);
+    tl.forEach((ln, i) => et(p, ln, 800, 295 + i * 60, 0.2, { size: 46, fill: COL.chalk, weight: 800 }));
+    et(p, "CPS Durations & PK/PD (Pharmacokinetics/Pharmacodynamics) Targets", 800, 455, 0.35, { size: 24, fill: EC.acc });
+    ewrap("Cultures, antibiograms, durations, PK/PD (Pharmacokinetics/Pharmacodynamics), NEVER-USE rules & beta-lactam allergy", 78).slice(0, 2).forEach((ln, i) => et(p, ln, 800, 520 + i * 30, m('sub'), { size: 21, fill: COL.dim, weight: 600 }));
+  }],
+
+  ['hook', 'Core Clinical Rule', (m) => {
+    const p = panel(0);
+    et(p, "Core CPS (Compendium of Pharmaceuticals and Specialties) Rule", 800, 120, 0.1, { size: 34, fill: EC.main, weight: 800 });
+    const g = en_card(p, 800, 360, 1280, 290, EC.main, 0.2);
+    ewrap("Right Culture  +  Narrowest Spectrum  +  PK/PD Target", 64).forEach((ln, i) => T(g, ln, { x: 0, y: -56 + i * 38, size: 26, fill: COL.chalk, anchor: 'middle', weight: 800 }));
+    show(T(g, "De-escalate early — shortest effective duration!", { x: 0, y: 66, size: 28, fill: EC.acc, anchor: 'middle', weight: 800, o: 0 }), m('hit'), 0.5);
+    epill(p, 'CPS (Compendium of Pharmaceuticals and Specialties) · PEBC Part I', 800, 595, 680, EC.sec, m('hit') + 0.25, 18);
+  }],
+
+  ['vocab', 'Terms & Abbreviations', (m) => {
+    const p = panel(0);
+    et(p, 'Key Clinical Terms & Abbreviations (Expanded)', 800, 76, 0.1, { size: 32, fill: EC.sec, weight: 800 });
+    const items = [["PK/PD (Pharmacokinetics / Pharmacodynamics)", "Drug concentration vs. effect", "T>MIC (time above Minimum Inhibitory Concentration) for beta-lactams; AUC/MIC (Area Under Curve / MIC) for vancomycin."], ["Antibiogram", "Local resistance map", "Use trimethoprim-sulfamethoxazole (TMP-SMX) first-line for Urinary Tract Infection (UTI) only if local E. coli resistance <20%."], ["PAE (Post-Antibiotic Effect)", "Suppressed growth post-dose", "Seen with aminoglycosides and fluoroquinolones (concentration-dependent killers)."], ["IgE (Immunoglobulin E) Allergy", "True immediate reaction", "<1% of reported penicillin allergies are true IgE-mediated (<6 h: urticaria, angioedema, bronchospasm, anaphylaxis)."], ["CrCl (Creatinine Clearance)", "Renal dosing trigger", "Every CPS drug table notes renal adjustment; nitrofurantoin is contraindicated if CrCl <30 mL/min (millilitres per minute)."]];
+    items.forEach((v, i) => {
+      const col = i < 3 ? 425 : 1175;
+      const row = i < 3 ? (212 + i * 182) : (300 + (i - 3) * 182);
+      ebox(p, col, row, 710, 166, v[1], v[0], v[2], EC.main, m('v' + (i + 1)));
+    });
+  }],
+
+  ['grammar', 'Mechanism & CPS Doses', (m) => {
+    const p = panel(0);
+    et(p, "CPS Durations & PK/PD (Pharmacokinetics/Pharmacodynamics) Targets", 800, 84, 0.1, { size: 32, fill: EC.acc, weight: 800 });
+    const laws = [["Standard Adult Durations", "Cystitis 3 d · CAP ≥5 d · Cellulitis 5 d", "Nitrofurantoin 5 d, fosfomycin single 3 g; Diabetic Foot (DF) soft tissue 1–2 wk; osteomyelitis max 6 wk; endocarditis 4–6 wk."], ["Meningitis Durations", "H. flu 7 d · S. pneumo 10 d · GBS 14 d", "Gram-Negative Bacilli (GNB) or Listeria monocytogenes: 21 days. Never delay dexamethasone or antibiotics for LP (Lumbar Puncture) / CT (Computed Tomography)."], ["PK/PD & Vancomycin Target", "Beta-lactam T>MIC · Vanco AUC 400–600", "Vancomycin target AUC/MIC 400–600 mg·h/L (milligram-hours per litre) for MRSA (Methicillin-Resistant Staphylococcus aureus); trough-only 10–15 mg/L (endocarditis) or 15–20 mg/L (meningitis)."]];
+    laws.forEach((lw, i) => {
+      ebox(p, 800, 224 + i * 186, 1300, 168, 'RULE ' + (i + 1) + ' — ' + lw[0], lw[1], lw[2], i === 1 ? EC.sec : EC.acc, m('r' + (i + 1)));
+    });
+  }],
+
+  ['examples', 'Clinical Pearls in Practice', (m) => {
+    const p = panel(0);
+    et(p, 'High-Yield Clinical Scenarios (CPS)', 800, 84, 0.1, { size: 32, fill: EC.main, weight: 800 });
+    const ex = [["CULTURE TIMING", "Osteomyelitis vs. Bacterial Meningitis", "Osteomyelitis: delay antibiotics until microbiological work-up if clinically stable. Meningitis: give dexamethasone + antibiotics IMMEDIATELY before LP (Lumbar Puncture) / CT (Computed Tomography)."], ["NEVER-USE RULES", "Site & Drug Mismatches in CPS", "No nitrofurantoin/fosfomycin/pivmecillinam for pyelonephritis (no tissue levels). No daptomycin for pneumonia (surfactant inactivation). No clindamycin for endocarditis prophylaxis (CPS 2024)."], ["ALLERGY & NEONATES", "Side Chains & Ceftriaxone Calcium Rule", "Cross-reactivity follows shared side chains, NOT the beta-lactam ring (cephalexin/cefadroxil ↔ amp/amox; aztreonam ↔ ceftazidime). Avoid ceftriaxone + IV (Intravenous) calcium in neonates; use cefazolin or cefotaxime."]];
+    ex.forEach((e, i) => {
+      ebox(p, 800, 224 + i * 186, 1300, 168, e[0], e[1], e[2], [EC.main, EC.sec, EC.acc][i % 3], m('e' + (i + 1)));
+    });
+  }],
+
+  ['check1', 'PEBC Quick Case', () => {
+    const p = panel(0);
+    et(p, 'PEBC (Pharmacy Examining Board of Canada) Quick Case', 800, 145, 0.1, { size: 34, fill: EC.sec, weight: 800 });
+    const g = en_card(p, 800, 275, 1180, 140, EC.sec, 0.2);
+    T(g, "58-year-old man · fever, neck stiffness · CT (Computed Tomography) in 60 min", { x: 0, y: -12, size: 25, fill: EC.acc, anchor: 'middle', weight: 800 });
+    T(g, 'Read the full clinical vignette & 4 options below', { x: 0, y: 28, size: 20, fill: COL.dim, anchor: 'middle', weight: 600 });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'ch01-q1',
+      prompt: ["A 58-year-old man presents to the emergency department with fever, severe headache, and neck stiffness suspicious for acute bacterial meningitis. A Computed Tomography (CT) scan of the head cannot be performed for 60 minutes, after which a Lumbar Puncture (LP) is planned. Which of the following is the MOST appropriate pharmacist recommendation regarding timing of antimicrobial therapy?"],
+      build: choice([["Administer Intravenous (IV) dexamethasone and empiric antibiotics immediately before CT (Computed Tomography) and LP (Lumbar Puncture)"], ["Withhold empiric Intravenous (IV) antibiotics until both CT (Computed Tomography) and LP (Lumbar Puncture) cerebrospinal fluid cultures are collected"], ["Start oral (Per Os [PO]) amoxicillin now and delay Intravenous (IV) therapy until after the LP (Lumbar Puncture)"], ["Delay antibiotics for up to 6 hours while obtaining blood cultures and reviewing the local antibiogram"]], 0, "Correct! Per CPS (Compendium of Pharmaceuticals and Specialties) Therapeutic Choices (Bacterial Meningitis), NEVER delay dexamethasone or empiric Intravenous (IV) antibiotics for Computed Tomography (CT) or Lumbar Puncture (LP). Waiting for microbiological work-up applies only to clinically stable acute osteomyelitis (NOT meningitis). Oral (PO) amoxicillin lacks adequate central nervous system penetration and empiric spectrum.", [null, "Incorrect: Delaying therapy for CT (Computed Tomography) or LP (Lumbar Puncture) increases mortality in bacterial meningitis; cultures-before-antibiotics delay applies only to stable osteomyelitis.", "Incorrect: Bacterial meningitis requires immediate Intravenous (IV) broad-spectrum therapy, not oral (PO) amoxicillin.", "Incorrect: A 6-hour delay in bacterial meningitis is dangerous and contradicts CPS (Compendium of Pharmaceuticals and Specialties) guidance."]),
+    }], done, 'PEBC Quick Case'),
+  }],
+
+  ['skills', 'Red Flags & Spectrum Traps', (m) => {
+    const p = panel(0);
+    et(p, "High-Yield Red Flags (Page 1)", 800, 90, 0.1, { size: 33, fill: EC.pink, weight: 800 });
+    const sc = [["PRIOR ANTIBIOTICS", "CAP 3-Month Rule", "In Community-Acquired Pneumonia (CAP), select a different antibiotic class if the patient received antibiotics within the prior 3 months."], ["MRSA PNEUMONIA", "Vancomycin MIC & Linezolid", "Check Minimum Inhibitory Concentration (MIC): consider alternative if vancomycin MIC ≥2 mg/L. Do NOT continue empiric linezolid >48 hours unless MRSA is confirmed."], ["UNCOMPLICATED ABSCESS", "Drainage First", "An uncomplicated skin abscess after adequate incision and drainage often requires NO systemic antibiotics at all."]];
+    sc.forEach((c, i) => {
+      const g = en_card(p, 305 + i * 495, 385, 455, 355, [EC.main, EC.sec, EC.acc][i % 3], m('s' + (i + 1)));
+      epill(g, c[0], 0, -125, 360, [EC.main, EC.sec, EC.acc][i % 3], null, 15.5);
+      ewrap(c[1], 24).slice(0, 2).forEach((ln, li) => T(g, ln, { x: 0, y: -56 + li * 30, size: 23, fill: COL.chalk, anchor: 'middle', weight: 800 }));
+      ewrap(c[2], 34).slice(0, 6).forEach((ln, li) => T(g, ln, { x: 0, y: 18 + li * 25, size: 17.5, fill: COL.dim, anchor: 'middle', weight: 600 }));
+    });
+  }],
+
+  ['lab', "Stewardship & Clinical Safety Simulator", () => {
+    const p = panel(0);
+    et(p, "Stewardship & Clinical Safety Simulator", 800, 78, 0.1, { size: 33, fill: EC.main, weight: 800 });
+    et(p, "Select a patient scenario to verify the CPS (Compendium of Pharmaceuticals and Specialties) action.", 800, 122, 0.2, { size: 20, fill: COL.dim });
+    labState.g = G(p, {});
+    labState.idx = 0;
+    renderLab(labState);
+  }, {
+    ask: BOOK_STUDY.labAsk({
+      title: "Stewardship & Clinical Safety Simulator",
+      prompt: "Select a patient scenario to verify the CPS (Compendium of Pharmaceuticals and Specialties) action.",
+      initial: { idx: 0 },
+      controls: [
+        { type: 'pills', key: 'idx', label: 'Clinical Case:', options: LAB_ITEMS.map((it, i) => [i, it.label, EC.main]) },
+      ],
+      readout: s => (LAB_ITEMS[s.idx] || LAB_ITEMS[0]).out,
+      onChange: s => { labState.idx = s.idx; renderLab(s); },
+      onLock: () => { labState.g = null; },
+    }),
+  }],
+
+  ['why_apply', 'Clinical Why & PEBC Traps', (m) => {
+    const p = panel(0);
+    et(p, 'PEBC (Pharmacy Examining Board of Canada) Clinical Why', 800, 78, 0.1, { size: 31, fill: EC.acc, weight: 800 });
+    const wh = [["Why never use nitrofurantoin in pyelonephritis?", "Nitrofurantoin achieves therapeutic concentrations only in urine, NOT in renal tissue or blood, and is contraindicated if CrCl (Creatinine Clearance) <30 mL/min."], ["Why do cephalexin & amoxicillin cross-react?", "Cross-reactivity depends on shared R1 side chains — NOT the beta-lactam ring. Cephalexin/cefadroxil share a side chain with ampicillin/amoxicillin."], ["Why avoid ceftriaxone in neonates receiving IV calcium?", "Ceftriaxone precipitates with calcium-containing IV (Intravenous) solutions and displaces bilirubin from albumin (kernicterus risk); prefer cefazolin or cefotaxime."], ["Why avoid daptomycin in pneumonia?", "Daptomycin is inactivated by pulmonary surfactant, causing clinical failure in pneumonia despite potent Gram-positive activity."]];
+    wh.forEach((w, i) => {
+      const col = i % 2 === 0 ? 425 : 1175;
+      const row = i < 2 ? 268 : 495;
+      ebox(p, col, row, 710, 198, 'WHY #' + (i + 1), w[0], w[1], i % 2 === 0 ? EC.sec : EC.acc, m('t' + (i + 1)));
+    });
+  }],
+
+  ['final1', 'PEBC Part I Clinical Cases', () => {
+    const p = panel(0);
+    et(p, "PEBC Part I Cases — Chapter 1", 800, 165, 0.1, { size: 38, fill: EC.main, weight: 800 });
+    et(p, '6 Clinical Vignettes · Full Abbreviation Expansions · Distractor Rationales', 800, 230, 0.2, { size: 22, fill: COL.dim });
+  }, {
+    ask: done => quiz(BAND, [
+
+      {
+        id: 'ch01-f1',
+        prompt: ["A 32-year-old woman is diagnosed with acute uncomplicated pyelonephritis (fever, flank pain, nausea). Her Creatinine Clearance (CrCl) is 85 mL/min (millilitres per minute). Which of the following antibiotics should NEVER be selected for her infection?"],
+        build: choice([["Ceftriaxone 1 g Intravenous (IV) once daily"], ["Nitrofurantoin 100 mg Per Os (PO, by mouth) Twice Daily (BID)"], ["Ciprofloxacin 500 mg Per Os (PO, by mouth) Twice Daily (BID) for 7 days (if local resistance allows)"], ["Trimethoprim-sulfamethoxazole (TMP-SMX) 1 Double-Strength (DS) tablet Per Os (PO) Twice Daily (BID) for 7–14 days if susceptible"]], 1, "Correct! Per CPS (Compendium of Pharmaceuticals and Specialties), nitrofurantoin (along with fosfomycin and pivmecillinam) achieves NO therapeutic renal tissue or blood levels and must NEVER be used for pyelonephritis or bacteraemia. Ceftriaxone 1 g IV daily is a CPS alternative, ciprofloxacin 500 mg PO BID × 7 days treats pyelonephritis (reserved), and TMP-SMX DS BID × 7–14 days treats susceptible upper Urinary Tract Infection (UTI).", ["Ceftriaxone 1 g Intravenous (IV) daily IS an acceptable CPS alternative for acute pyelonephritis.", null, "Ciprofloxacin 500 mg Per Os (PO) Twice Daily (BID) × 7 days treats pyelonephritis when fluoroquinolones are appropriate.", "TMP-SMX (Trimethoprim-Sulfamethoxazole) Double-Strength (DS) Twice Daily (BID) × 7–14 days IS effective if susceptible."]),
+      },
+      {
+        id: 'ch01-f2',
+        prompt: ["A 64-year-old hospitalized patient is receiving Intravenous (IV) vancomycin for suspected Methicillin-Resistant Staphylococcus aureus (MRSA) pneumonia. Cultures confirm MRSA with a vancomycin Minimum Inhibitory Concentration (MIC) of 2 mg/L. Which of the following pharmacokinetic/pharmacodynamic (PK/PD) targets and actions is MOST appropriate?"],
+        build: choice([["Maintain beta-lactam time above Minimum Inhibitory Concentration (T>MIC) and continue vancomycin unchanged"], ["Target Area Under the Concentration-Time Curve to MIC ratio (AUC/MIC) of 100–200 mg·h/L (milligram-hours per litre)"], ["Consider an alternative agent to vancomycin because the Minimum Inhibitory Concentration (MIC) is ≥2 mg/L"], ["Switch immediately to daptomycin 6 mg/kg Intravenous (IV) every 24 hours (Q24H)"]], 2, "Correct! CPS (Compendium of Pharmaceuticals and Specialties) recommends targeting AUC/MIC (Area Under the Concentration-Time Curve / Minimum Inhibitory Concentration) 400–600 mg·h/L for susceptible MRSA and considering an alternative when vancomycin MIC is ≥2 mg/L. Daptomycin is NEVER used for pneumonia (inactivated by pulmonary surfactant), and T>MIC applies primarily to beta-lactams.", ["T>MIC (Time Above Minimum Inhibitory Concentration) is the primary target for beta-lactams; vancomycin MIC ≥2 mg/L prompts an alternative agent.", "Target AUC/MIC (Area Under the Curve / MIC) for susceptible MRSA is 400–600 mg·h/L, NOT 100–200 mg·h/L.", null, "Daptomycin is inactivated by pulmonary surfactant and must NEVER be used for pneumonia."]),
+      },
+      {
+        id: 'ch01-f3',
+        prompt: ["A 29-year-old woman had confirmed urticaria and bronchospasm 2 hours after taking amoxicillin 3 years ago (true Immunoglobulin E [IgE]-mediated allergy). Which of the following agents carries the HIGHEST risk of cross-reactivity due to a shared side chain?"],
+        build: choice([["Aztreonam (monobactam)"], ["Vancomycin (glycopeptide)"], ["Meropenem (carbapenem)"], ["Cephalexin (first-generation cephalosporin)"]], 3, "Correct! Cross-reactivity between penicillins and cephalosporins depends on shared side chains — NOT the beta-lactam ring. Cephalexin and cefadroxil share a side chain with ampicillin/amoxicillin. Aztreonam cross-reacts only with ceftazidime; carbapenems have <1% penicillin cross-reactivity; vancomycin is structurally unrelated (glycopeptide).", ["Aztreonam shares a side chain with ceftazidime, NOT amoxicillin/ampicillin.", "Vancomycin is a glycopeptide with zero beta-lactam side-chain cross-reactivity.", "Carbapenems show <1% cross-reactivity with penicillins per CPS (Compendium of Pharmaceuticals and Specialties) Urinary Tract Infection chapter.", null]),
+      },
+      {
+        id: 'ch01-f4',
+        prompt: ["Which of the following statements accurately matches the CPS (Compendium of Pharmaceuticals and Specialties) treatment duration for an adult infection?"],
+        build: choice([["Acute bacterial meningitis caused by Listeria monocytogenes or Gram-Negative Bacilli (GNB): 21 days"], ["Community-Acquired Pneumonia (CAP) responding within 48 hours: 3 days total"], ["Acute bacterial meningitis caused by Streptococcus pneumoniae: 21 days"], ["Uncomplicated cystitis treated with nitrofurantoin: 10 days"]], 0, "Correct! Per CPS (Compendium of Pharmaceuticals and Specialties) meningitis durations: Haemophilus influenzae = 7 days, Streptococcus pneumoniae = 10 days, Streptococcus agalactiae (Group B Streptococcus [GBS]) = 14 days, and Gram-Negative Bacilli (GNB) or Listeria monocytogenes = 21 days. Nitrofurantoin cystitis is 5 days (not 10); CAP (Community-Acquired Pneumonia) minimum is 5 days (not 3).", [null, "Community-Acquired Pneumonia (CAP) requires a minimum of 5 days if responding within 48 hours.", "Streptococcus pneumoniae meningitis duration is 10 days, NOT 21 days.", "Nitrofurantoin for uncomplicated cystitis is 5 days (other short regimens: 3 days; fosfomycin single 3 g dose)."]),
+      },
+      {
+        id: 'ch01-f5',
+        prompt: ["A 6-day-old neonate requires Intravenous (IV) antibiotics while also receiving calcium-containing Intravenous (IV) fluids. Which cephalosporin must be AVOIDED in this neonate?"],
+        build: choice([["Cefotaxime"], ["Ceftriaxone"], ["Cefazolin"], ["Ampicillin (aminopenicillin, not a cephalosporin)"]], 1, "Correct! CPS (Compendium of Pharmaceuticals and Specialties) warns to AVOID ceftriaxone in neonates requiring calcium-containing Intravenous (IV) fluids (risk of fatal calcium-ceftriaxone precipitation) and notes it displaces bilirubin from albumin (kernicterus risk). Cefazolin and cefotaxime are preferred in neonates (cefotaxime preferred in infants <6 weeks).", ["Cefotaxime IS preferred over ceftriaxone in neonates and infants <6 weeks.", null, "Cefazolin IS preferred over ceftriaxone in neonates when clinically appropriate.", "Ampicillin is safe and commonly used in neonates (e.g., Listeria coverage)."]),
+      },
+      {
+        id: 'ch01-f6',
+        prompt: ["A 45-year-old dental patient reports a history of penicillin allergy and asks for prophylaxis before a dental extraction. According to the 2024 CPS (Compendium of Pharmaceuticals and Specialties) Infective Endocarditis (IE) chapter, which agent should NO LONGER be used for endocarditis prophylaxis?"],
+        build: choice([["Cefazolin (when no severe Immunoglobulin E [IgE]-mediated allergy)"], ["Azithromycin (macrolide alternative)"], ["Clindamycin (lincosamide)"], ["Amoxicillin (first-line when non-allergic)"]], 2, "Correct! CPS (Compendium of Pharmaceuticals and Specialties) 2024 explicitly states: NEVER use clindamycin for Infective Endocarditis (IE) prophylaxis (high Clostridioides difficile infection risk and lack of preference). Amoxicillin remains first-line in non-allergic patients, and alternatives such as azithromycin or cefazolin are used when appropriate.", ["Cefazolin may be used in certain non-severe penicillin allergy situations.", "Azithromycin is a macrolide alternative when beta-lactams cannot be used.", null, "Amoxicillin is the standard first-line option for patients without penicillin allergy."]),
+      }
+    ], done, 'PEBC Part I Cases'),
+  }],
+
+  ['finish', 'Chapter Complete', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+if (window.VOICE_PICK) window.VOICE_PICK.apply(CHAPTER);
+boot();
+</script>
+</body>
+</html>

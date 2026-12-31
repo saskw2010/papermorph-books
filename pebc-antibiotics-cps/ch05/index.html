@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-book-slug="pebc-antibiotics-cps">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 5: Vancomycin, Clindamycin, Linezolid & Daptomycin | PEBC Part I</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071318'/%3E%3Crect x='14' y='24' width='36' height='16' rx='8' transform='rotate(-35 32 32)' fill='none' stroke='%2314b8a6' stroke-width='4'/%3E%3Cpath d='M26 24l12 16' stroke='%23f59e0b' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+<style>
+  /* Ensure PEBC clinical vignette stems and 4 options wrap cleanly with high readability */
+  :root .card.band {
+    grid-template-columns: auto minmax(340px, 1.3fr) auto auto;
+    max-height: 46vh;
+    overflow-y: auto;
+  }
+  :root .card .prompt, :root .card p { line-height: 1.48; }
+  :root .opts button { text-align: left; white-space: normal; line-height: 1.35; padding: 10px 14px; }
+  @media (max-width: 720px) {
+    :root .card.band { grid-template-columns: 1fr; max-height: 58vh; }
+  }
+</style>
+</head>
+<body>
+<script src="../lib/voice-picker.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/study-kit.js"></script>
+<script src="../lib/student-card.js"></script>
+<script src="../lib/noor-bridge.js"></script>
+<script src="audio/en/timings.js"></script>
+<script>window.TIMINGS_EN = window.TIMINGS;</script>
+<script src="audio/en-m/timings.js"></script>
+<script>window.TIMINGS_ENM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'en-m') ? window.TIMINGS_ENM : window.TIMINGS_EN;</script>
+<script>
+'use strict';
+const CHAPTER = { number: 5, title: "Vancomycin, Clindamycin, Linezolid & Daptomycin", minutes: 10, language: 'en', next: '../ch06/' };
+const EC = { main: "#f59e0b", acc: '#f59e0b', sec: '#38bdf8', pink: '#fb7185', vio: '#a78bfa', bad: '#fb7185' };
+
+const et = (p, str, x, y, t0, { size = 28, fill = COL.chalk, anchor = 'middle', weight = 700, dur = 0.42 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
+  if (t0 !== null) show(e, t0, dur);
+  return e;
+};
+const en_card = (p, x, y, w, h, colr, t0, { fill = '#0f252e', rx = 20, sw = 2.6 } = {}) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx, fill, stroke: colr, 'stroke-width': sw }, g);
+  if (t0 !== null) show(g, t0, 0.42);
+  return g;
+};
+const epill = (p, label, x, y, w, colr, t0, size = 18) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -19, width: w, height: 38, rx: 19, fill: colr, 'fill-opacity': 0.18, stroke: colr, 'stroke-width': 2 }, g);
+  T(g, label, { x: 0, y: 7, size, fill: colr, weight: 800, anchor: 'middle' });
+  if (t0 !== null) show(g, t0, 0.38);
+  return g;
+};
+const ewrap = (s, n) => {
+  const w = String(s || '').split(' ');
+  const out = []; let cur = '';
+  for (const x of w) {
+    if ((cur + ' ' + x).trim().length <= n) cur = (cur + ' ' + x).trim();
+    else { if (cur) out.push(cur); cur = x; }
+  }
+  if (cur) out.push(cur);
+  return out;
+};
+const ebox = (p, x, y, w, h, tag, head, body, colr, t0) => {
+  const g = en_card(p, x, y, w, h, colr, t0);
+  const tw = Math.min(w - 48, Math.max(150, tag.length * 9.8 + 34));
+  mk('rect', { x: -w / 2 + 18, y: -h / 2 + 14, width: tw, height: 28, rx: 14, fill: colr, 'fill-opacity': 0.2, stroke: colr, 'stroke-width': 1.5 }, g);
+  T(g, tag, { x: -w / 2 + 18 + tw / 2, y: -h / 2 + 34, size: 14.5, fill: colr, weight: 800, anchor: 'middle' });
+  const hl = ewrap(head, Math.floor((w - 42) / 11.2));
+  hl.slice(0, 1).forEach(ln => T(g, ln, { x: -w / 2 + 20, y: -h / 2 + 72, size: 21, fill: COL.chalk, weight: 800, anchor: 'start' }));
+  const lines = ewrap(body, Math.floor((w - 44) / 9.2));
+  lines.slice(0, h > 165 ? 4 : 3).forEach((ln, i) => T(g, ln, { x: -w / 2 + 20, y: -h / 2 + 102 + i * 22, size: 16.5, fill: COL.dim, weight: 600, anchor: 'start' }));
+  return g;
+};
+
+BOOK_STUDY.configure({
+  slug: 'pebc-antibiotics-cps',
+  labTag: "🧪 MRSA / VRE Monitoring Lab",
+  tabLabels: { terms: 'Terms & Abbr', laws: 'Dosing & PK/PD', comparisons: 'Spectrum Tables', why: 'Clinical Why' },
+});
+
+BOOK_STUDY.register({
+  title: "Chapter 5: Vancomycin, Clindamycin, Linezolid & Daptomycin",
+  subtitle: "Unit 3 · Chapter 5 — PDF Sections §9, §10, §14 & §15 (MRSA & VRE)",
+  terms: [["VRE (Vancomycin-Resistant Enterococci)", "vanA/vanB gene mutation", "Changes D-Ala-D-Ala to D-Ala-D-Lac → vancomycin fails. Use LINEZOLID or DAPTOMYCIN (PHAC Reserve List)."], ["Red Man / Infusion Reaction", "NOT a true allergy!", "Flushing, erythema, hypotension from rapid IV (Intravenous) vancomycin (<1 hour). Infuse slowly over ≥1 hour."], ["D-Test (Inducible Resistance)", "Mandatory for MRSA", "Lab test for inducible clindamycin resistance in MRSA (Methicillin-Resistant Staphylococcus aureus). If D-test POSITIVE → do NOT use clindamycin!"], ["CBC (Complete Blood Count) Weekly", "Linezolid myelosuppression", "Linezolid (600 mg PO/IV Q12H, 100% oral bioavailability): thrombocytopenia, anemia, lactic acidosis, optic neuropathy + MAOI/SSRI serotonin syndrome!"], ["CPK (Creatine Phosphokinase) Weekly", "Daptomycin myopathy", "Calcium-dependent depolarization → rhabdomyolysis risk (hold statins!). NEVER use daptomycin for pneumonia (pulmonary surfactant!)."]],
+  laws: [["Vancomycin (§9)", "15–20 mg/kg IV Q8–12H (AUC 400–600)", "Osteo: 15 mg/kg IV Q12H (round nearest 250 mg, max 1,500 mg/dose). IE trough 10–15 mg/L; meningitis trough 15–20 mg/L (give ceftriaxone 2 h BEFORE vanco!). PO vanco = C. difficile ONLY."], ["Clindamycin (§10)", "300–450 PO Q6H · 600–900 IV Q8H", "Osteo (susceptible MRSA): 600 mg IV/PO Q6–8H. BV alt: 300 mg PO BID × 7 d or 2% cream. Toxin suppression in GAS/necrotizing fasciitis. NO IE prophylaxis (CPS 2024)!"], ["Linezolid (§14) & Daptomycin (§15)", "Linez 600 Q12H · Dapto 4–6 mg/kg Q24H", "Linezolid: IV=PO (100%), no renal adjust, PHAC Reserve, avoid empiric MRSA CAP >48 h unless confirmed. Dapto: skin 4 mg/kg, IE/osteo 6 mg/kg (experts ≥8 mg/kg MRSA IE), PHAC Reserve."]],
+  comparisons: [{"title": "MRSA / VRE Agents Head-to-Head", "headers": ["Agent", "VRE?", "Anaerobes?", "Pneumonia?", "Mandatory Monitoring / Trap"], "rows": [["Vancomycin", "NO (vanA/vanB)", "PO: C. diff only", "YES (check MIC ≥2)", "AUC 400–600; infuse ≥1 h (Red Man)"], ["Clindamycin", "NO", "YES (B. fragilis)", "Aspiration/toxin", "D-test (MRSA); highest C. diff; NO IE proph"], ["Linezolid", "YES (E. faecium/faecalis)", "NO", "YES (confirmed >48 h)", "Weekly CBC; optic neuro; MAOI/SSRI"], ["Daptomycin", "YES", "NO", "NEVER (surfactant!)", "Weekly CPK; hold statins; false ↑ INR"]]}],
+  whyList: [["Why infuse vancomycin over at least 1 hour?", "Rapid infusion (<1 h) triggers histamine-mediated 'Red Man' infusion reaction (flushing, pruritus, hypotension), which is NOT a true IgE allergy."], ["Why check the D-test before giving clindamycin for MRSA?", "Even if initial susceptibility shows erythromycin-resistant / clindamycin-susceptible MRSA, inducible erm resistance (positive D-test) causes clinical failure."], ["Why check CBC weekly with linezolid?", "Linezolid causes bone marrow suppression (thrombocytopenia, anemia, leukopenia), especially after >2 weeks, plus lactic acidosis and optic/peripheral neuropathy."], ["Why hold statins during daptomycin therapy?", "Both daptomycin and statins cause skeletal muscle toxicity; holding statins reduces rhabdomyolysis risk. Monitor CPK (Creatine Phosphokinase) weekly."]],
+});
+
+const LAB_ITEMS = [{"label": "VRE + Pneumonia", "meta": "Vancomycin-Resistant Enterococci CAP", "out": "CHOICE: LINEZOLID 600 mg PO/IV (100% bioavailable!) Q12H. NEVER daptomycin (pulmonary surfactant inactivation!).", "note": "Monitor: weekly CBC (Complete Blood Count), baseline eye exam (prolonged), screen SSRIs/MAOIs!"}, {"label": "MRSA Bacteraemia + Statin", "meta": "Vancomycin MIC = 2 mg/L", "out": "CHOICE: Switch to DAPTOMYCIN 6 mg/kg (≥8 mg/kg expert MRSA IE) IV Q24H. Consider HOLDING atorvastatin/simvastatin.", "note": "Monitor: weekly CPK (Creatine Phosphokinase) + check false elevation of PT/INR with certain reagents."}, {"label": "Necrotizing Fasciitis", "meta": "Severe Group A Streptococcus (GAS)", "out": "ADD CLINDAMYCIN 600–900 mg IV Q8H for TOXIN suppression alongside beta-lactam therapy.", "note": "Warn: highest C. difficile risk! For MRSA, require NEGATIVE D-test; NEVER use for IE prophylaxis."}, {"label": "Red Man Flushing", "meta": "Vancomycin finished in 25 min", "out": "ACTION: STOP infusion, manage symptoms, resume SLOWLY over ≥1 hour (NOT a true allergy — no need to permanently ban!).", "note": "Also remember: oral vancomycin is NOT absorbed — used ONLY for Clostridioides difficile colitis."}];
+const labState = { idx: 0, g: null };
+function renderLab(s) {
+  const g = labState.g;
+  if (!g) return;
+  g.replaceChildren();
+  const it = LAB_ITEMS[s.idx] || LAB_ITEMS[0];
+  const box = en_card(g, 800, 355, 1260, 360, EC.main, null);
+  epill(box, it.label, 0, -130, Math.min(500, Math.max(280, it.label.length * 11 + 44)), EC.main, null, 19);
+  T(box, it.meta, { x: 0, y: -66, size: 23, fill: EC.acc, anchor: 'middle', weight: 700 });
+  const lines = ewrap(it.out, 72);
+  lines.slice(0, 3).forEach((ln, i) => T(box, ln, { x: 0, y: -8 + i * 36, size: 24, fill: COL.chalk, anchor: 'middle', weight: 800 }));
+  ewrap(it.note, 86).slice(0, 2).forEach((ln, i) => T(box, ln, { x: 0, y: 112 + i * 25, size: 18, fill: EC.sec, anchor: 'middle', weight: 600 }));
+}
+
+const BEATS = [
+  ['intro', "Vancomycin, Clindamycin, Linezolid & Daptomycin", (m) => {
+    const p = panel(0);
+    epill(p, "PEBC Part I · Unit 3 · Chapter 5", 800, 200, 420, EC.main, 0.1, 18);
+    const tl = ewrap("Vancomycin, Clindamycin, Linezolid & Daptomycin", 34);
+    tl.forEach((ln, i) => et(p, ln, 800, 295 + i * 60, 0.2, { size: 46, fill: COL.chalk, weight: 800 }));
+    et(p, "CPS (Compendium of Pharmaceuticals and Specialties) Adult Doses (§9, §10, §14, §15)", 800, 455, 0.35, { size: 24, fill: EC.acc });
+    ewrap("AUC 400–600, Red Man ≥1 h, D-test, weekly CBC (linezolid) & CPK (daptomycin), NO dapto in pneumonia", 78).slice(0, 2).forEach((ln, i) => et(p, ln, 800, 520 + i * 30, m('sub'), { size: 21, fill: COL.dim, weight: 600 }));
+  }],
+
+  ['hook', 'Core Clinical Rule', (m) => {
+    const p = panel(0);
+    et(p, "Resistant Gram-Positive Arsenal: MRSA & VRE", 800, 120, 0.1, { size: 34, fill: EC.main, weight: 800 });
+    const g = en_card(p, 800, 360, 1280, 290, EC.main, 0.2);
+    ewrap("Vancomycin (D-Ala-D-Ala)  ·  Clindamycin (50S/Toxin)  ·  Linezolid (VRE/CBC)  ·  Daptomycin (CPK/No CAP)", 64).forEach((ln, i) => T(g, ln, { x: 0, y: -56 + i * 38, size: 26, fill: COL.chalk, anchor: 'middle', weight: 800 }));
+    show(T(g, "Match the drug to the site AND monitoring lab every time!", { x: 0, y: 66, size: 28, fill: EC.acc, anchor: 'middle', weight: 800, o: 0 }), m('hit'), 0.5);
+    epill(p, 'CPS (Compendium of Pharmaceuticals and Specialties) · PEBC Part I', 800, 595, 680, EC.sec, m('hit') + 0.25, 18);
+  }],
+
+  ['vocab', 'Terms & Abbreviations', (m) => {
+    const p = panel(0);
+    et(p, 'Key Clinical Terms & Abbreviations (Expanded)', 800, 76, 0.1, { size: 32, fill: EC.sec, weight: 800 });
+    const items = [["VRE (Vancomycin-Resistant Enterococci)", "vanA/vanB gene mutation", "Changes D-Ala-D-Ala to D-Ala-D-Lac → vancomycin fails. Use LINEZOLID or DAPTOMYCIN (PHAC Reserve List)."], ["Red Man / Infusion Reaction", "NOT a true allergy!", "Flushing, erythema, hypotension from rapid IV (Intravenous) vancomycin (<1 hour). Infuse slowly over ≥1 hour."], ["D-Test (Inducible Resistance)", "Mandatory for MRSA", "Lab test for inducible clindamycin resistance in MRSA (Methicillin-Resistant Staphylococcus aureus). If D-test POSITIVE → do NOT use clindamycin!"], ["CBC (Complete Blood Count) Weekly", "Linezolid myelosuppression", "Linezolid (600 mg PO/IV Q12H, 100% oral bioavailability): thrombocytopenia, anemia, lactic acidosis, optic neuropathy + MAOI/SSRI serotonin syndrome!"], ["CPK (Creatine Phosphokinase) Weekly", "Daptomycin myopathy", "Calcium-dependent depolarization → rhabdomyolysis risk (hold statins!). NEVER use daptomycin for pneumonia (pulmonary surfactant!)."]];
+    items.forEach((v, i) => {
+      const col = i < 3 ? 425 : 1175;
+      const row = i < 3 ? (212 + i * 182) : (300 + (i - 3) * 182);
+      ebox(p, col, row, 710, 166, v[1], v[0], v[2], EC.main, m('v' + (i + 1)));
+    });
+  }],
+
+  ['grammar', 'Mechanism & CPS Doses', (m) => {
+    const p = panel(0);
+    et(p, "CPS (Compendium of Pharmaceuticals and Specialties) Adult Doses (§9, §10, §14, §15)", 800, 84, 0.1, { size: 32, fill: EC.acc, weight: 800 });
+    const laws = [["Vancomycin (§9)", "15–20 mg/kg IV Q8–12H (AUC 400–600)", "Osteo: 15 mg/kg IV Q12H (round nearest 250 mg, max 1,500 mg/dose). IE trough 10–15 mg/L; meningitis trough 15–20 mg/L (give ceftriaxone 2 h BEFORE vanco!). PO vanco = C. difficile ONLY."], ["Clindamycin (§10)", "300–450 PO Q6H · 600–900 IV Q8H", "Osteo (susceptible MRSA): 600 mg IV/PO Q6–8H. BV alt: 300 mg PO BID × 7 d or 2% cream. Toxin suppression in GAS/necrotizing fasciitis. NO IE prophylaxis (CPS 2024)!"], ["Linezolid (§14) & Daptomycin (§15)", "Linez 600 Q12H · Dapto 4–6 mg/kg Q24H", "Linezolid: IV=PO (100%), no renal adjust, PHAC Reserve, avoid empiric MRSA CAP >48 h unless confirmed. Dapto: skin 4 mg/kg, IE/osteo 6 mg/kg (experts ≥8 mg/kg MRSA IE), PHAC Reserve."]];
+    laws.forEach((lw, i) => {
+      ebox(p, 800, 224 + i * 186, 1300, 168, 'RULE ' + (i + 1) + ' — ' + lw[0], lw[1], lw[2], i === 1 ? EC.sec : EC.acc, m('r' + (i + 1)));
+    });
+  }],
+
+  ['examples', 'Clinical Pearls in Practice', (m) => {
+    const p = panel(0);
+    et(p, 'High-Yield Clinical Scenarios (CPS)', 800, 84, 0.1, { size: 32, fill: EC.main, weight: 800 });
+    const ex = [["VANCOMYCIN MENINGITIS", "Give Cephalosporin 2 Hours First", "Vancomycin alone is INSUFFICIENT for meningitis — always combine with a 3rd-gen cephalosporin given 2 hours BEFORE vancomycin. Target trough: 15–20 mg/L."], ["CLINDAMYCIN C. DIFF TRAP", "Highest C. difficile Risk", "Clindamycin carries the HIGHEST risk of Clostridioides difficile infection / pseudomembranous colitis among antibiotics. Does NOT cover Gram-negative aerobes or enterococci."], ["LINEZOLID SEROTONIN", "Weak Reversible MAOI", "CONTRAINDICATED within 2 weeks of an MAOI (Monoamine Oxidase Inhibitor). Caution with SSRIs, SNRIs, tramadol, meperidine (serotonin syndrome) & tyramine foods (hypertensive crisis)."]];
+    ex.forEach((e, i) => {
+      ebox(p, 800, 224 + i * 186, 1300, 168, e[0], e[1], e[2], [EC.main, EC.sec, EC.acc][i % 3], m('e' + (i + 1)));
+    });
+  }],
+
+  ['check1', 'PEBC Quick Case', () => {
+    const p = panel(0);
+    et(p, 'PEBC (Pharmacy Examining Board of Canada) Quick Case', 800, 145, 0.1, { size: 34, fill: EC.sec, weight: 800 });
+    const g = en_card(p, 800, 275, 1180, 140, EC.sec, 0.2);
+    T(g, "61-year-old man · MRSA pneumonia · daptomycin proposed", { x: 0, y: -12, size: 25, fill: EC.acc, anchor: 'middle', weight: 800 });
+    T(g, 'Read the full clinical vignette & 4 options below', { x: 0, y: 28, size: 20, fill: COL.dim, anchor: 'middle', weight: 600 });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'ch05-q1',
+      prompt: ["A 61-year-old man admitted with confirmed Methicillin-Resistant Staphylococcus aureus (MRSA) pneumonia has a vancomycin Minimum Inhibitory Concentration (MIC) of 2 mg/L. The resident suggests switching to daptomycin 6 mg/kg Intravenous (IV) every 24 hours (Q24H). Which of the following is the MOST appropriate pharmacist response?"],
+      build: choice([["Reject daptomycin because it is inactivated by pulmonary surfactant and causes treatment failure in pneumonia"], ["Approve daptomycin 6 mg/kg Intravenous (IV) every 24 hours (Q24H) and monitor Creatine Phosphokinase (CPK) weekly"], ["Switch to oral (Per Os [PO]) vancomycin 125 mg four times daily (QID) for systemic lung penetration"], ["Switch to clindamycin without requesting a D-test because MRSA is uniformly susceptible"]], 0, "Correct! Daptomycin MUST NEVER be used for pneumonia because it is irreversibly inactivated by pulmonary surfactant. Vancomycin MIC ≥2 mg/L warrants an alternative such as linezolid (600 mg IV/PO Q12H — check CBC weekly and SSRI/MAOI interactions!). Oral vancomycin is NOT absorbed systemically (C. difficile colitis only), and clindamycin requires a NEGATIVE D-test for MRSA.", [null, "Incorrect: Even though CPK (Creatine Phosphokinase) monitoring is right for daptomycin, daptomycin fails in pneumonia due to surfactant inactivation.", "Incorrect: Oral vancomycin is NOT absorbed from the gastrointestinal tract and treats only Clostridioides difficile colitis.", "Incorrect: Never use clindamycin for MRSA without confirming a NEGATIVE D-test (inducible resistance)."]),
+    }], done, 'PEBC Quick Case'),
+  }],
+
+  ['skills', 'Red Flags & Spectrum Traps', (m) => {
+    const p = panel(0);
+    et(p, "Key Drug-Specific Traps", 800, 90, 0.1, { size: 33, fill: EC.pink, weight: 800 });
+    const sc = [["NO DAPTOMYCIN IN CAP", "Surfactant Inactivation", "Pulmonary surfactant irreversibly inactivates daptomycin! Also watch rare eosinophilic pneumonia & false ↑ PT/INR (Prothrombin Time / International Normalized Ratio)."], ["MIC ≥2 mg/L WARNING", "Vancomycin Failure Risk", "If MRSA vancomycin Minimum Inhibitory Concentration (MIC) ≥2 mg/L, consider an alternative agent (e.g., daptomycin for bacteraemia/IE; NOT daptomycin for pneumonia!)."], ["PREGNANCY SUMMARY", "Benefit vs. Risk", "Vancomycin (fetal ototoxicity/nephrotoxicity), clindamycin (crosses placenta; metronidazole preferred in BV), linezolid & daptomycin (no adequate studies)."]];
+    sc.forEach((c, i) => {
+      const g = en_card(p, 305 + i * 495, 385, 455, 355, [EC.main, EC.sec, EC.acc][i % 3], m('s' + (i + 1)));
+      epill(g, c[0], 0, -125, 360, [EC.main, EC.sec, EC.acc][i % 3], null, 15.5);
+      ewrap(c[1], 24).slice(0, 2).forEach((ln, li) => T(g, ln, { x: 0, y: -56 + li * 30, size: 23, fill: COL.chalk, anchor: 'middle', weight: 800 }));
+      ewrap(c[2], 34).slice(0, 6).forEach((ln, li) => T(g, ln, { x: 0, y: 18 + li * 25, size: 17.5, fill: COL.dim, anchor: 'middle', weight: 600 }));
+    });
+  }],
+
+  ['lab', "MRSA / VRE Monitoring & Selection Lab", () => {
+    const p = panel(0);
+    et(p, "MRSA / VRE Monitoring & Selection Lab", 800, 78, 0.1, { size: 33, fill: EC.main, weight: 800 });
+    et(p, "Pick a clinical vignette to verify the safest resistant Gram-positive agent and monitoring lab.", 800, 122, 0.2, { size: 20, fill: COL.dim });
+    labState.g = G(p, {});
+    labState.idx = 0;
+    renderLab(labState);
+  }, {
+    ask: BOOK_STUDY.labAsk({
+      title: "MRSA / VRE Monitoring & Selection Lab",
+      prompt: "Pick a clinical vignette to verify the safest resistant Gram-positive agent and monitoring lab.",
+      initial: { idx: 0 },
+      controls: [
+        { type: 'pills', key: 'idx', label: 'Clinical Case:', options: LAB_ITEMS.map((it, i) => [i, it.label, EC.main]) },
+      ],
+      readout: s => (LAB_ITEMS[s.idx] || LAB_ITEMS[0]).out,
+      onChange: s => { labState.idx = s.idx; renderLab(s); },
+      onLock: () => { labState.g = null; },
+    }),
+  }],
+
+  ['why_apply', 'Clinical Why & PEBC Traps', (m) => {
+    const p = panel(0);
+    et(p, 'PEBC (Pharmacy Examining Board of Canada) Clinical Why', 800, 78, 0.1, { size: 31, fill: EC.acc, weight: 800 });
+    const wh = [["Why infuse vancomycin over at least 1 hour?", "Rapid infusion (<1 h) triggers histamine-mediated 'Red Man' infusion reaction (flushing, pruritus, hypotension), which is NOT a true IgE allergy."], ["Why check the D-test before giving clindamycin for MRSA?", "Even if initial susceptibility shows erythromycin-resistant / clindamycin-susceptible MRSA, inducible erm resistance (positive D-test) causes clinical failure."], ["Why check CBC weekly with linezolid?", "Linezolid causes bone marrow suppression (thrombocytopenia, anemia, leukopenia), especially after >2 weeks, plus lactic acidosis and optic/peripheral neuropathy."], ["Why hold statins during daptomycin therapy?", "Both daptomycin and statins cause skeletal muscle toxicity; holding statins reduces rhabdomyolysis risk. Monitor CPK (Creatine Phosphokinase) weekly."]];
+    wh.forEach((w, i) => {
+      const col = i % 2 === 0 ? 425 : 1175;
+      const row = i < 2 ? 268 : 495;
+      ebox(p, col, row, 710, 198, 'WHY #' + (i + 1), w[0], w[1], i % 2 === 0 ? EC.sec : EC.acc, m('t' + (i + 1)));
+    });
+  }],
+
+  ['final1', 'PEBC Part I Clinical Cases', () => {
+    const p = panel(0);
+    et(p, "PEBC Part I Cases — Chapter 5", 800, 165, 0.1, { size: 38, fill: EC.main, weight: 800 });
+    et(p, '6 Clinical Vignettes · Full Abbreviation Expansions · Distractor Rationales', 800, 230, 0.2, { size: 22, fill: COL.dim });
+  }, {
+    ask: done => quiz(BAND, [
+
+      {
+        id: 'ch05-f1',
+        prompt: ["A 55-year-old woman taking sertraline (a Selective Serotonin Reuptake Inhibitor [SSRI]) is prescribed linezolid 600 mg Per Os (PO) Twice Daily (BID) for 3 weeks for Vancomycin-Resistant Enterococci (VRE) infection. Which monitoring and safety statement is MOST accurate?"],
+        build: choice([["Monitor serum trough 15–20 mg/L and infuse over ≥1 hour to prevent Red Man reaction"], ["Monitor Complete Blood Count (CBC) weekly for myelosuppression, assess vision for optic neuropathy, and watch closely for serotonin syndrome with sertraline"], ["Reduce the oral dose by 50% compared to Intravenous (IV) because of poor oral absorption"], ["Linezolid requires aggressive renal dose reduction when Creatinine Clearance (CrCl) <30 mL/min"]], 1, "Correct! Linezolid is a weak reversible Monoamine Oxidase Inhibitor (MAOI) — contraindicated within 2 weeks of MAOIs and high caution with SSRIs (Selective Serotonin Reuptake Inhibitors) such as sertraline (serotonin syndrome). Monitor CBC (Complete Blood Count) weekly (especially >2 weeks), lactic acidosis, and baseline eye exam. Oral bioavailability is 100% (IV = PO), with NO renal dose adjustment.", ["Trough 15–20 mg/L and Red Man reaction belong to vancomycin, not linezolid.", null, "Linezolid has 100% oral bioavailability (Intravenous [IV] = Per Os [PO]).", "Linezolid requires NO renal dose adjustment per CPS."]),
+      },
+      {
+        id: 'ch05-f2',
+        prompt: ["A 49-year-old man receiving Intravenous (IV) vancomycin for Methicillin-Resistant Staphylococcus aureus (MRSA) meningitis develops flushing and erythema of the neck and chest 25 minutes into a 30-minute infusion. Which action is MOST appropriate?"],
+        build: choice([["Document a permanent true Immunoglobulin E (IgE)-mediated allergy and avoid all glycopeptides for life"], ["Discontinue ceftriaxone immediately and maintain vancomycin trough <10 mg/L"], ["Slow the infusion to run over at least 1 hour (Red Man infusion reaction — NOT a true allergy), targeting meningitis trough 15–20 mg/L"], ["Switch to oral (Per Os [PO]) vancomycin for meningitis"]], 2, "Correct! Rapid infusion (<1 hour) causes histamine-mediated 'Red Man' infusion reaction — NOT a true IgE allergy. Infuse vancomycin over ≥1 hour. Bacterial meningitis requires target trough 15–20 mg/L (higher than endocarditis 10–15 mg/L), AND ceftriaxone/cefotaxime should be given 2 hours BEFORE vancomycin.", ["Red Man syndrome is NOT a true IgE-mediated allergy.", "Never discontinue the 3rd-generation cephalosporin; vancomycin alone is insufficient for meningitis.", null, "Oral vancomycin is NOT absorbed and cannot treat meningitis."]),
+      },
+      {
+        id: 'ch05-f3',
+        prompt: ["A laboratory culture reports community-acquired Methicillin-Resistant Staphylococcus aureus (MRSA) from a skin abscess as 'erythromycin-resistant, clindamycin-susceptible, D-test POSITIVE'. What is the correct pharmacist interpretation?"],
+        build: choice([["Clindamycin is ideal first-line oral therapy because it shows susceptible initially"], ["Use clindamycin exclusively for endocarditis prophylaxis in this patient"], ["Double the clindamycin dose to overcome the D-test result"], ["Do NOT use clindamycin because a positive D-test confirms inducible resistance"]], 3, "Correct! A POSITIVE D-test detects inducible clindamycin resistance in MRSA (Methicillin-Resistant Staphylococcus aureus); do NOT use clindamycin. Also remember CPS 2024: clindamycin is NOT recommended for Infective Endocarditis (IE) prophylaxis.", ["Initial susceptibility alone misses inducible resistance revealed by the D-test.", "CPS 2024 explicitly recommends AGAINST clindamycin for endocarditis prophylaxis.", "Increasing the dose does not overcome inducible MLSB resistance.", null]),
+      },
+      {
+        id: 'ch05-f4',
+        prompt: ["A 66-year-old man on atorvastatin 40 mg daily is started on daptomycin 6 mg/kg Intravenous (IV) every 24 hours (Q24H) for Methicillin-Resistant Staphylococcus aureus (MRSA) infective endocarditis. Which monitoring action is MOST critical?"],
+        build: choice([["Check weekly Creatine Phosphokinase (CPK) and consider holding atorvastatin during daptomycin therapy"], ["Perform weekly audiometry and avoid calcium-containing IV (Intravenous) fluids"], ["Check weekly serum amylase and discontinue aspirin"], ["Measure daily vancomycin trough 15–20 mg/L"]], 0, "Correct! Daptomycin causes myopathy/rhabdomyolysis — monitor Creatine Phosphokinase (CPK) weekly and consider holding statins (atorvastatin) during therapy. Calcium-containing IV fluid precipitation applies to ceftriaxone in neonates.", [null, "Calcium IV fluid incompatibility applies to ceftriaxone in neonates.", "Amylase/pancreatitis is a warning for tigecycline, not the primary weekly monitor for daptomycin.", "Vancomycin trough monitoring does not apply to daptomycin."]),
+      },
+      {
+        id: 'ch05-f5',
+        prompt: ["A hospitalized patient is empirically started on linezolid for suspected Methicillin-Resistant Staphylococcus aureus (MRSA) pneumonia. Per CPS (Compendium of Pharmaceuticals and Specialties), when should empiric linezolid be stopped/re-evaluated if MRSA has NOT been confirmed?"],
+        build: choice([["Continue empirically for at least 14 days regardless of negative cultures"], ["Do NOT use linezolid as empiric MRSA pneumonia therapy for more than 48 hours unless MRSA is confirmed"], ["Add clindamycin for double Gram-positive coverage"], ["Switch to daptomycin after 72 hours even if MRSA is unconfirmed"]], 1, "Correct! Page 1 & §14 of the CPS (Compendium of Pharmaceuticals and Specialties) summary explicitly warn: do NOT use linezolid as empiric MRSA pneumonia therapy >48 hours unless MRSA is confirmed. Linezolid is on the Public Health Agency of Canada (PHAC) Reserve List.", ["Continuing linezolid empirically >48 h without confirmed MRSA promotes toxicity and resistance.", null, "Adding clindamycin increases C. difficile risk without justification.", "Daptomycin must NEVER be used for pneumonia (inactivated by surfactant)."]),
+      },
+      {
+        id: 'ch05-f6',
+        prompt: ["Which statement correctly describes the antibacterial activity of vancomycin, linezolid, and daptomycin as a group?"],
+        build: choice([["Anaerobes only (including Bacteroides fragilis) and protozoa"], ["Broad Gram-negative including Pseudomonas aeruginosa and ESBL producers"], ["Gram-positive ONLY (no systemic Gram-negative coverage)"], ["Atypical respiratory pathogens (Mycoplasma, Legionella, Chlamydia)"]], 2, "Correct! Vancomycin, linezolid, and daptomycin cover Gram-positive organisms ONLY (MRSA, MSSA, streptococci; linezolid/daptomycin also cover VRE). None cross the outer membrane of Gram-negative bacilli, and none cover atypicals or systemic anaerobes (only oral vancomycin treats Clostridioides difficile colitis locally in the gut).", ["Anaerobes-only + protozoa describes metronidazole.", "All three lack Gram-negative activity (including Pseudomonas and ESBL).", null, "Atypicals are covered by macrolides, tetracyclines, and respiratory fluoroquinolones."]),
+      }
+    ], done, 'PEBC Part I Cases'),
+  }],
+
+  ['finish', 'Chapter Complete', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+if (window.VOICE_PICK) window.VOICE_PICK.apply(CHAPTER);
+boot();
+</script>
+</body>
+</html>
