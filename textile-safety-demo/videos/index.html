@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-book-slug="textile-safety-demo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مركز الفيديوهات التفاعلي — مادة تجريبية: النسيج</title>
+<meta name="description" content="مكتبة فيديوهات الشرح الكامل والمراجعة السريعة 9:16 ورندرات استوديو Blender 3D لمادة النسيج والسلامة المهنية.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1118'/%3E%3Cpolygon points='24,18 48,32 24,46' fill='%23f59e0b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="videos.css">
+</head>
+<body>
+<header class="v-top">
+  <div class="v-brand">
+    <span style="font-size:24px;" aria-hidden="true">🎬</span>
+    <div>
+      <h1>مركز الفيديوهات — مادة تجريبية: النسيج</h1>
+      <small>شرح كامل · شورتس ⁦9:16⁩ · استوديو ⁦Blender 3D⁩ · متعدد المخازن</small>
+    </div>
+  </div>
+  <nav class="v-nav">
+    <a class="v-pill amber" href="../#contents">📘 فهرس المادة</a>
+    <a class="v-pill" href="../ch01/">▶️ الدرس التفاعلي</a>
+    <a class="v-pill cyan" href="../../lab-3d/">🧊 المختبر 3D</a>
+    <a class="v-pill" href="../../">🏠 البوابة</a>
+  </nav>
+</header>
+
+<main class="v-wrap">
+  <div class="v-toolbar">
+    <div class="filter-strip" id="unitStrip" role="group" aria-label="تصفية حسب الوحدة"></div>
+    <div class="filter-strip" id="typeStrip" role="group" aria-label="تصفية حسب النوع"></div>
+    <input type="search" id="searchInput" class="v-search" placeholder="ابحث في الفيديوهات..." aria-label="بحث في الفيديوهات">
+  </div>
+
+  <div class="v-prog-row">
+    <span id="progTxt">شاهدت 0 من 5 (0%)</span>
+    <div class="v-prog-track"><div class="v-prog-fill" id="progFill"></div></div>
+    <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+      <input type="checkbox" id="chkAuto" checked> تشغيل تلقائي للتالي
+    </label>
+  </div>
+
+  <section class="theater">
+    <article class="player-card">
+      <div class="player-frame" id="playerFrame"></div>
+      <div class="player-info" id="playerInfo"></div>
+    </article>
+
+    <aside class="playlist" aria-label="قائمة الفيديوهات">
+      <div class="pl-head">
+        <span>قائمة التشغيل</span>
+        <span style="color:var(--amber);font-size:12px;">GitHub Releases CDN</span>
+      </div>
+      <div id="playlistItems" style="display:flex;flex-direction:column;gap:9px;"></div>
+    </aside>
+  </section>
+</main>
+
+<script src="videos-data.js"></script>
+<script src="videos.js"></script>
+</body>
+</html>
