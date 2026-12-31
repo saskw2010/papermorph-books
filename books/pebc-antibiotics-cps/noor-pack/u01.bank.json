@@ -1,0 +1,276 @@
+{
+  "questions": [
+    {
+      "id": "pebc-u1-001",
+      "skillId": "PEBC-U1-S01",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 45,
+      "status": "Reviewed",
+      "stem": "A 54-year-old man with fever, neck stiffness, and altered mental status requires a head Computed Tomography (CT) scan before Lumbar Puncture (LP). Which action is MOST appropriate per CPS (Compendium of Pharmaceuticals and Specialties)?",
+      "options": [
+        "Administer Intravenous (IV) dexamethasone and empiric antibiotics immediately BEFORE CT (Computed Tomography) and LP (Lumbar Puncture)",
+        "Withhold antibiotics until LP (Lumbar Puncture) cerebrospinal fluid culture results",
+        "Start oral Per Os (PO) amoxicillin while awaiting CT (Computed Tomography)",
+        "Delay antibiotics 6 hours while reviewing the local antibiogram"
+      ],
+      "answerIndex": 0,
+      "remediation": "NEVER delay dexamethasone or empiric IV antibiotics for CT or LP in bacterial meningitis. Culture-delay applies only to stable osteomyelitis. Oral amoxicillin cannot treat meningitis."
+    },
+    {
+      "id": "pebc-u1-002",
+      "skillId": "PEBC-U1-S01",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 45,
+      "status": "Reviewed",
+      "stem": "A 28-year-old woman is diagnosed with acute pyelonephritis (flank pain, fever 38.9 °C). Creatinine Clearance (CrCl) is 92 mL/min (millilitres per minute). Which antibiotic MUST be excluded?",
+      "options": [
+        "Ceftriaxone 1 g Intravenous (IV) once daily",
+        "Nitrofurantoin 100 mg Per Os (PO) Twice Daily (BID)",
+        "Ciprofloxacin 500 mg Per Os (PO) Twice Daily (BID) × 7 days",
+        "Trimethoprim-Sulfamethoxazole (TMP-SMX) 1 Double-Strength (DS) Twice Daily (BID) × 7–14 days"
+      ],
+      "answerIndex": 1,
+      "remediation": "Nitrofurantoin, fosfomycin, and pivmecillinam achieve NO renal tissue/blood levels and must NEVER treat pyelonephritis or bacteraemia. Ceftriaxone, ciprofloxacin (reserved), and susceptible TMP-SMX all treat pyelonephritis."
+    },
+    {
+      "id": "pebc-u1-003",
+      "skillId": "PEBC-U1-S01",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 60,
+      "status": "Reviewed",
+      "stem": "A 62-year-old man with Methicillin-Resistant Staphylococcus aureus (MRSA) endocarditis receives Intravenous (IV) vancomycin. Which pharmacokinetic/pharmacodynamic (PK/PD) target is recommended in CPS (Compendium of Pharmaceuticals and Specialties)?",
+      "options": [
+        "Time above Minimum Inhibitory Concentration (T>MIC) 100%",
+        "Peak concentration <5 mg/L",
+        "Area Under the Curve to Minimum Inhibitory Concentration ratio (AUC/MIC) 400–600 mg·h/L (milligram-hours per litre)",
+        "Fixed 500 mg Per Os (PO) Twice Daily (BID) without level checks"
+      ],
+      "answerIndex": 2,
+      "remediation": "Vancomycin is AUC/MIC-driven: target 400–600 mg·h/L for susceptible MRSA (trough-only: 10–15 mg/L endocarditis, 15–20 mg/L meningitis). T>MIC is the primary driver for beta-lactams."
+    },
+    {
+      "id": "pebc-u1-004",
+      "skillId": "PEBC-U1-S01",
+      "difficulty": "L4",
+      "type": "mcq",
+      "timeLimitSec": 60,
+      "status": "Reviewed",
+      "stem": "A 30-year-old woman with confirmed immediate urticaria and angioedema 90 minutes after amoxicillin (true Immunoglobulin E [IgE]-mediated allergy) needs an oral antibiotic. Which cephalosporin shares a side chain with amoxicillin?",
+      "options": [
+        "Cefuroxime",
+        "Cefdinir",
+        "Ceftriaxone",
+        "Cephalexin"
+      ],
+      "answerIndex": 3,
+      "remediation": "Cross-reactivity depends on shared R1 side chains, NOT the beta-lactam ring. Cephalexin and cefadroxil share a side chain with ampicillin/amoxicillin."
+    },
+    {
+      "id": "pebc-u1-005",
+      "skillId": "PEBC-U1-S02",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 45,
+      "status": "Reviewed",
+      "stem": "A 40-year-old healthy woman has acute uncomplicated cystitis. Local Escherichia coli resistance to Trimethoprim-Sulfamethoxazole (TMP-SMX) is 28%. What is the MOST appropriate empiric approach?",
+      "options": [
+        "Avoid empiric TMP-SMX because local Escherichia coli resistance must be <20% for first-line empiric Urinary Tract Infection (UTI) use",
+        "Double the TMP-SMX dose to overcome resistance",
+        "Prescribe daptomycin 4 mg/kg Intravenous (IV) once daily",
+        "Prescribe oral doxycycline 100 mg Per Os (PO) Twice Daily (BID) × 7 days"
+      ],
+      "answerIndex": 0,
+      "remediation": "Per CPS (Compendium of Pharmaceuticals and Specialties), TMP-SMX is first-line empiric for uncomplicated UTI ONLY if local E. coli resistance is <20%. Daptomycin is Gram-positive only; doxycycline is NOT a UTI drug in CPS."
+    },
+    {
+      "id": "pebc-u1-006",
+      "skillId": "PEBC-U1-S02",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 45,
+      "status": "Reviewed",
+      "stem": "A 68-year-old woman with uncomplicated cystitis has Creatinine Clearance (CrCl) 22 mL/min (millilitres per minute). Which medication is CONTRAINDICATED?",
+      "options": [
+        "Fosfomycin tromethamine 3 g Per Os (PO) single dose",
+        "Nitrofurantoin macrocrystals 100 mg Per Os (PO) Twice Daily (BID)",
+        "Pivmecillinam (note lower efficacy data in severe renal impairment)",
+        "Amoxicillin 500 mg Per Os (PO) Three Times Daily (TID) if susceptible"
+      ],
+      "answerIndex": 1,
+      "remediation": "Nitrofurantoin is CONTRAINDICATED when CrCl (Creatinine Clearance) <30 mL/min — urinary concentrations are ineffective and systemic toxicity (pulmonary fibrosis, neuropathy, hepatitis) increases."
+    },
+    {
+      "id": "pebc-u1-007",
+      "skillId": "PEBC-U1-S02",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 60,
+      "status": "Reviewed",
+      "stem": "A stable, afebrile 49-year-old man is suspected of having acute osteomyelitis without sepsis. What is the CPS (Compendium of Pharmaceuticals and Specialties) rule for starting antibiotics?",
+      "options": [
+        "Start clindamycin immediately without any cultures",
+        "Start nitrofurantoin until imaging confirms infection",
+        "Delay antibiotics until microbiological work-up (cultures) is obtained, if clinically possible",
+        "Treat for a total duration of 3 days"
+      ],
+      "answerIndex": 2,
+      "remediation": "For clinically stable acute osteomyelitis, delay antibiotics until microbiological work-up if possible (unlike meningitis!). Maximum osteomyelitis duration is 6 weeks, not 3 days."
+    },
+    {
+      "id": "pebc-u1-008",
+      "skillId": "PEBC-U1-S02",
+      "difficulty": "L4",
+      "type": "mcq",
+      "timeLimitSec": 60,
+      "status": "Reviewed",
+      "stem": "A 4-day-old neonate requires Intravenous (IV) antibiotics and calcium-containing Intravenous (IV) nutrition fluids. Which agent is CONTRAINDICATED?",
+      "options": [
+        "Cefotaxime",
+        "Cefazolin",
+        "Ampicillin",
+        "Ceftriaxone"
+      ],
+      "answerIndex": 3,
+      "remediation": "Ceftriaxone precipitates with calcium-containing IV solutions in neonates and displaces bilirubin from albumin (kernicterus risk). Cefazolin and cefotaxime are preferred."
+    },
+    {
+      "id": "pebc-u1-009",
+      "skillId": "PEBC-U1-S03",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 45,
+      "status": "Reviewed",
+      "stem": "A 46-year-old man taking valproic acid for seizures develops Extended-Spectrum Beta-Lactamase (ESBL)-producing Escherichia coli bacteraemia. Meropenem is ordered. What MUST the pharmacist flag?",
+      "options": [
+        "Carbapenems sharply decrease valproic acid concentrations and can precipitate breakthrough seizures",
+        "Meropenem raises valproic acid levels to fatal toxicity",
+        "Switch meropenem to ceftriaxone because ceftriaxone destroys ESBL (Extended-Spectrum Beta-Lactamase) enzymes",
+        "Add probenecid to speed up meropenem clearance"
+      ],
+      "answerIndex": 0,
+      "remediation": "ALL carbapenems sharply drop valproic acid levels (avoid combination!). ESBL hydrolyses 3rd-gen cephalosporins like ceftriaxone; probenecid INCREASES carbapenem levels."
+    },
+    {
+      "id": "pebc-u1-010",
+      "skillId": "PEBC-U1-S03",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 45,
+      "status": "Reviewed",
+      "stem": "A 65-year-old immunocompromised man presents with bacterial meningitis. Ceftriaxone 2 g Intravenous (IV) every 12 hours (Q12H) and vancomycin are started. Which agent MUST be added for Listeria monocytogenes?",
+      "options": [
+        "Cefazolin 2 g Intravenous (IV) every 8 hours (Q8H)",
+        "Ampicillin 2 g Intravenous (IV) every 4 hours (Q4H)",
+        "Aztreonam Intravenous (IV)",
+        "Cloxacillin 2 g Intravenous (IV) every 4 hours (Q4H)"
+      ],
+      "answerIndex": 1,
+      "remediation": "NO cephalosporin (Gen 1–5) covers Listeria monocytogenes. Ampicillin 2 g IV Q4H is the drug of choice for Listeria meningitis (21-day duration)."
+    },
+    {
+      "id": "pebc-u1-011",
+      "skillId": "PEBC-U1-S03",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 60,
+      "status": "Reviewed",
+      "stem": "A 71-year-old man with severe Diabetic Foot Infection (DFI) requires coverage of both Extended-Spectrum Beta-Lactamase (ESBL) Gram-negatives and Pseudomonas aeruginosa. Which carbapenem does NOT cover Pseudomonas?",
+      "options": [
+        "Meropenem 1 g Intravenous (IV) every 8 hours (Q8H)",
+        "Imipenem/cilastatin 500 mg Intravenous (IV) every 6 hours (Q6H)",
+        "Ertapenem 1 g Intravenous (IV) every 24 hours (Q24H)",
+        "Doripenem"
+      ],
+      "answerIndex": 2,
+      "remediation": "Ertapenem misses Pseudomonas aeruginosa, Acinetobacter, enterococci, and MRSA. Meropenem and imipenem cover Pseudomonas."
+    },
+    {
+      "id": "pebc-u1-012",
+      "skillId": "PEBC-U1-S03",
+      "difficulty": "L4",
+      "type": "mcq",
+      "timeLimitSec": 60,
+      "status": "Reviewed",
+      "stem": "Which cephalosporin in CPS (Compendium of Pharmaceuticals and Specialties) drug tables uniquely provides reliable anaerobic coverage including Bacteroides fragilis?",
+      "options": [
+        "Cefazolin (first-generation)",
+        "Ceftriaxone (third-generation)",
+        "Cefepime (fourth-generation)",
+        "Cefoxitin 2 g Intravenous (IV) every 6–8 hours (Q6–8H) (second-generation)"
+      ],
+      "answerIndex": 3,
+      "remediation": "Cefoxitin (2nd-gen) is the ONLY cephalosporin in CPS with reliable Bacteroides fragilis anaerobic coverage (used in diabetic foot)."
+    },
+    {
+      "id": "pebc-u1-013",
+      "skillId": "PEBC-U1-S04",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 45,
+      "status": "Reviewed",
+      "stem": "A 25-year-old pregnant woman with anaphylaxis to penicillin has early syphilis. What is the CPS (Compendium of Pharmaceuticals and Specialties) first-line action?",
+      "options": [
+        "Penicillin desensitization followed by benzathine penicillin G 2.4 million units Intramuscular (IM) single dose",
+        "Doxycycline 100 mg Per Os (PO) Twice Daily (BID) × 14 days",
+        "Ciprofloxacin 500 mg Per Os (PO) Twice Daily (BID) × 14 days",
+        "Nitrofurantoin 100 mg Per Os (PO) Twice Daily (BID) × 5 days"
+      ],
+      "answerIndex": 0,
+      "remediation": "Penicillin G is first-line for syphilis in pregnancy; if allergic, DESENSITIZE! Never use doxycycline (teeth/bone) or fluoroquinolones (cartilage) in pregnancy."
+    },
+    {
+      "id": "pebc-u1-014",
+      "skillId": "PEBC-U1-S04",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 45,
+      "status": "Reviewed",
+      "stem": "Which statement accurately describes cloxacillin (Canada) per CPS (Compendium of Pharmaceuticals and Specialties)?",
+      "options": [
+        "Broad Gram-negative and anaerobic activity including Pseudomonas",
+        "Narrow Methicillin-Susceptible Staphylococcus aureus (MSSA) spectrum only; poor oral absorption (take on empty stomach)",
+        "First-line therapy for Methicillin-Resistant Staphylococcus aureus (MRSA)",
+        "Preferred over cefotaxime for Listeria meningitis"
+      ],
+      "answerIndex": 1,
+      "remediation": "Cloxacillin is a penicillinase-resistant penicillin active against MSSA only (no MRSA, no Gram-negatives, no anaerobes); take oral dose on an empty stomach."
+    },
+    {
+      "id": "pebc-u1-015",
+      "skillId": "PEBC-U1-S04",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 60,
+      "status": "Reviewed",
+      "stem": "A 49-year-old man with penicillin-resistant pneumococcal meningitis requires a carbapenem. Why is imipenem/cilastatin NOT recommended?",
+      "options": [
+        "Imipenem lacks Gram-positive activity",
+        "Imipenem cannot be infused Intravenously (IV)",
+        "Imipenem carries higher seizure risk than meropenem; meropenem 2 g Intravenous (IV) every 8 hours (Q8H) is preferred",
+        "Imipenem is only for uncomplicated cystitis"
+      ],
+      "answerIndex": 2,
+      "remediation": "CPS explicitly warns imipenem is NOT recommended for meningitis (seizure risk); use meropenem 2 g IV Q8H."
+    },
+    {
+      "id": "pebc-u1-016",
+      "skillId": "PEBC-U1-S04",
+      "difficulty": "L4",
+      "type": "mcq",
+      "timeLimitSec": 60,
+      "status": "Reviewed",
+      "stem": "Which agent(s) have NO dose listed in CPS (Compendium of Pharmaceuticals and Specialties) Therapeutic Choices drug tables?",
+      "options": [
+        "Piperacillin/tazobactam and cefepime",
+        "Amoxicillin/clavulanate and cefuroxime",
+        "Ceftriaxone and cefotaxime",
+        "Ceftaroline, ceftobiprole, and Intravenous (IV) aztreonam"
+      ],
+      "answerIndex": 3,
+      "remediation": "CPS Therapeutic Choices contains NO dose for ceftaroline (0 results), ceftobiprole (footnote only), or IV aztreonam (inhaled Cayston only)."
+    }
+  ]
+}

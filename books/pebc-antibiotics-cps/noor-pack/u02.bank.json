@@ -1,0 +1,276 @@
+{
+  "questions": [
+    {
+      "id": "pebc-u2-001",
+      "skillId": "PEBC-U2-S01",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 45,
+      "status": "Reviewed",
+      "stem": "A 27-year-old pregnant woman (14 weeks) is diagnosed with Chlamydia trachomatis. Which regimen is MOST appropriate per CPS (Compendium of Pharmaceuticals and Specialties)?",
+      "options": [
+        "Azithromycin 1 g Per Os (PO) single dose (or amoxicillin 500 mg PO Three Times Daily [TID] × 7 days)",
+        "Doxycycline 100 mg Per Os (PO) Twice Daily (BID) × 7 days",
+        "Clarithromycin 500 mg Per Os (PO) Twice Daily (BID) × 7 days",
+        "Minocycline 100 mg Per Os (PO) Twice Daily (BID) × 7 days"
+      ],
+      "answerIndex": 0,
+      "remediation": "Doxycycline/minocycline are CONTRAINDICATED in pregnancy (teeth/bone). Clarithromycin should be avoided (animal teratogenicity). Azithromycin 1 g single dose (re-dose if vomits!) or amoxicillin 500 mg TID × 7 d are safe."
+    },
+    {
+      "id": "pebc-u2-002",
+      "skillId": "PEBC-U2-S01",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 45,
+      "status": "Reviewed",
+      "stem": "A 71-year-old man on simvastatin, diltiazem, and warfarin needs atypical Community-Acquired Pneumonia (CAP) coverage. Which macrolide has the STRONGEST Cytochrome P450 3A4 (CYP3A4) inhibition?",
+      "options": [
+        "Azithromycin",
+        "Clarithromycin",
+        "Fosfomycin",
+        "Nitrofurantoin"
+      ],
+      "answerIndex": 1,
+      "remediation": "Clarithromycin potently inhibits CYP3A4 (statins, calcium-channel blockers, benzodiazepines, warfarin INR ↑). Azithromycin has minimal CYP interactions."
+    },
+    {
+      "id": "pebc-u2-003",
+      "skillId": "PEBC-U2-S01",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 60,
+      "status": "Reviewed",
+      "stem": "A 25-year-old non-pregnant man tests positive for uncomplicated urogenital Chlamydia trachomatis. Which regimen is FIRST-LINE per CPS (Compendium of Pharmaceuticals and Specialties) Sexually Transmitted Infections (STI)?",
+      "options": [
+        "Ciprofloxacin 500 mg Per Os (PO) Twice Daily (BID) × 3 days",
+        "Nitrofurantoin 100 mg Per Os (PO) Twice Daily (BID) × 5 days",
+        "Doxycycline 100 mg Per Os (PO) Twice Daily (BID) × 7 days",
+        "Clindamycin 300 mg Per Os (PO) every 6 hours (Q6H) × 7 days"
+      ],
+      "answerIndex": 2,
+      "remediation": "Doxycycline 100 mg PO BID × 7 d is FIRST-LINE (preferred over azithromycin in CPS STI for non-pregnant adults). Nitrofurantoin is urine-only."
+    },
+    {
+      "id": "pebc-u2-004",
+      "skillId": "PEBC-U2-S01",
+      "difficulty": "L4",
+      "type": "mcq",
+      "timeLimitSec": 60,
+      "status": "Reviewed",
+      "stem": "Which counselling instruction is ESSENTIAL for a patient starting oral doxycycline?",
+      "options": [
+        "Take with milk and antacids right before bedtime",
+        "Stop automatically if Creatinine Clearance (CrCl) is 45 mL/min",
+        "Avoid all sunscreen outdoors",
+        "Take with a full glass of water, stay upright ≥30 minutes, and separate aluminium/bismuth/iron/magnesium by 2 hours"
+      ],
+      "answerIndex": 3,
+      "remediation": "Prevents pill esophagitis (upright ≥30 min) and cation chelation (separate 2 h). Photosensitivity requires sunscreen! No renal adjustment needed for doxycycline."
+    },
+    {
+      "id": "pebc-u2-005",
+      "skillId": "PEBC-U2-S02",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 45,
+      "status": "Reviewed",
+      "stem": "A 62-year-old woman with Chronic Obstructive Pulmonary Disease (COPD) presents with Community-Acquired Pneumonia (CAP). Why should azithromycin monotherapy NOT be used?",
+      "options": [
+        "Rising Canadian S. pneumoniae resistance, comorbidities, and possible prior 3-month antibiotic exposure contraindicate macrolide monotherapy",
+        "Azithromycin does not cover Mycoplasma or Legionella",
+        "Azithromycin is inactivated by pulmonary surfactant",
+        "Azithromycin causes irreversible tendon rupture"
+      ],
+      "answerIndex": 0,
+      "remediation": "CPS warns against macrolide monotherapy in CAP with high local resistance, comorbidities, or antibiotics in prior 3 months. Pulmonary surfactant = daptomycin; tendons = fluoroquinolones."
+    },
+    {
+      "id": "pebc-u2-006",
+      "skillId": "PEBC-U2-S02",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 45,
+      "status": "Reviewed",
+      "stem": "A 31-year-old man vomits 15 minutes after taking azithromycin 1 g Per Os (PO) single dose for chlamydia. What should the pharmacist advise?",
+      "options": [
+        "No action needed — dose is fully absorbed within 5 minutes",
+        "Re-dose azithromycin 1 g Per Os (PO) single dose per CPS (Compendium of Pharmaceuticals and Specialties)",
+        "Switch to oral nitrofurantoin × 5 days",
+        "Administer gentamicin 5 mg/kg daily × 14 days"
+      ],
+      "answerIndex": 1,
+      "remediation": "CPS STI chapter explicitly states: if a patient vomits after azithromycin 1 g single dose for chlamydia, re-dose."
+    },
+    {
+      "id": "pebc-u2-007",
+      "skillId": "PEBC-U2-S02",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 60,
+      "status": "Reviewed",
+      "stem": "A 5-year-old child needs an oral antibiotic. Which tetracycline adverse effect prohibits routine use in children under 8 years?",
+      "options": [
+        "Acute Achilles tendon rupture",
+        "Permanent orange discoloration of tears",
+        "Permanent tooth discoloration and inhibition of bone growth",
+        "Severe lactic acidosis and optic neuropathy"
+      ],
+      "answerIndex": 2,
+      "remediation": "Tetracyclines bind calcium in developing teeth/bones — avoid in children <8 years and contraindicate in pregnancy."
+    },
+    {
+      "id": "pebc-u2-008",
+      "skillId": "PEBC-U2-S02",
+      "difficulty": "L4",
+      "type": "mcq",
+      "timeLimitSec": 60,
+      "status": "Reviewed",
+      "stem": "A patient with Creatinine Clearance (CrCl) 18 mL/min (millilitres per minute) requires a tetracycline for community-acquired skin infection. Which is preferred?",
+      "options": [
+        "Erythromycin IV",
+        "Nitrofurantoin PO",
+        "Tetracycline 500 mg Q6H",
+        "Doxycycline (tetracycline of choice in renal impairment — no dose adjustment)"
+      ],
+      "answerIndex": 3,
+      "remediation": "Doxycycline is explicitly the tetracycline of choice in renal impairment because it requires no dose adjustment."
+    },
+    {
+      "id": "pebc-u2-009",
+      "skillId": "PEBC-U2-S03",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 45,
+      "status": "Reviewed",
+      "stem": "A 75-year-old woman taking chronic oral prednisone receives ciprofloxacin for mild uncomplicated cystitis. What is the HIGHEST-priority pharmacist warning?",
+      "options": [
+        "Tendinopathy and Achilles tendon rupture (elevated by older age + corticosteroids) plus aortic aneurysm class warning",
+        "Biliary sludge and neonatal kernicterus",
+        "Permanent orange discoloration of contact lenses",
+        "Disulfiram-like ethanol reaction"
+      ],
+      "answerIndex": 0,
+      "remediation": "Fluoroquinolones are RESERVED agents — risk of Achilles rupture spikes with age + steroids, plus aortic aneurysm/dissection warning."
+    },
+    {
+      "id": "pebc-u2-010",
+      "skillId": "PEBC-U2-S03",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 45,
+      "status": "Reviewed",
+      "stem": "A 64-year-old man has mixed Diabetic Foot Infection (DFI) with Bacteroides fragilis anaerobes and NO Pseudomonas aeruginosa. Which fluoroquinolone uniquely covers anaerobes?",
+      "options": [
+        "Ciprofloxacin",
+        "Moxifloxacin 400 mg Per Os/Intravenous (PO/IV) once daily",
+        "Levofloxacin",
+        "None — no fluoroquinolone covers anaerobes"
+      ],
+      "answerIndex": 1,
+      "remediation": "Moxifloxacin covers anaerobes (B. fragilis) + atypicals + S. pneumoniae, but has NO Pseudomonas activity and is NOT used for UTI."
+    },
+    {
+      "id": "pebc-u2-011",
+      "skillId": "PEBC-U2-S03",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 60,
+      "status": "Reviewed",
+      "stem": "A patient takes oral ciprofloxacin alongside calcium carbonate and iron sulfate. What is the exact CPS separation rule?",
+      "options": [
+        "Take together with meals",
+        "Separate by 30 minutes only",
+        "Give fluoroquinolone at least 2 hours BEFORE or 6 hours AFTER antacids/calcium/iron/sucralfate",
+        "Wait 48 hours between doses"
+      ],
+      "answerIndex": 2,
+      "remediation": "Polyvalent cations chelate fluoroquinolones — separate 2 hours before OR 6 hours after."
+    },
+    {
+      "id": "pebc-u2-012",
+      "skillId": "PEBC-U2-S03",
+      "difficulty": "L4",
+      "type": "mcq",
+      "timeLimitSec": 60,
+      "status": "Reviewed",
+      "stem": "Why are aminoglycosides completely inactive against strict anaerobes (e.g., Bacteroides fragilis)?",
+      "options": [
+        "Rapid hepatic glucuronidation",
+        "Destroyed by pulmonary surfactant",
+        "Bacteriostatic binding to 50S subunit",
+        "Require oxygen-dependent active transport into bacterial cells"
+      ],
+      "answerIndex": 3,
+      "remediation": "Aminoglycosides bind 30S irreversibly (bactericidal) and need O₂-dependent uptake — ZERO anaerobic activity!"
+    },
+    {
+      "id": "pebc-u2-013",
+      "skillId": "PEBC-U2-S04",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 45,
+      "status": "Reviewed",
+      "stem": "A 68-year-old man weighing 105 kg (Ideal Body Weight [IBW] 70 kg) starts gentamicin once daily for complicated Urinary Tract Infection (UTI). How should gentamicin be dosed and monitored?",
+      "options": [
+        "Dose by Ideal Body Weight (IBW) (3–5 mg/kg/day once daily) and monitor serum levels and renal function",
+        "Dose strictly by actual body weight Q4H with no monitoring",
+        "Give orally 500 mg Twice Daily (BID)",
+        "Add furosemide to protect against ototoxicity"
+      ],
+      "answerIndex": 0,
+      "remediation": "Dose AGs by IBW (once-daily preferred: higher peak, less nephrotoxicity). Monitor levels & renal function; AVOID loop diuretics (additive ototoxicity!)."
+    },
+    {
+      "id": "pebc-u2-014",
+      "skillId": "PEBC-U2-S04",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 45,
+      "status": "Reviewed",
+      "stem": "A 26-year-old man with severe cephalosporin allergy has uncomplicated gonorrhoea. What is the CPS alternative regimen using an aminoglycoside?",
+      "options": [
+        "Gentamicin 3 mg/kg Intravenous (IV) × 6 weeks",
+        "Gentamicin 240 mg Intramuscular (IM) single dose + azithromycin 2 g Per Os (PO) single dose",
+        "Amikacin 500 mg Per Os (PO) daily × 7 days",
+        "Tobramycin inhaled monotherapy"
+      ],
+      "answerIndex": 1,
+      "remediation": "Exact CPS STI alternative: gentamicin 240 mg IM single dose + azithromycin 2 g PO single dose."
+    },
+    {
+      "id": "pebc-u2-015",
+      "skillId": "PEBC-U2-S04",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 60,
+      "status": "Reviewed",
+      "stem": "A 42-year-old woman taking theophylline starts ciprofloxacin 500 mg Per Os (PO) Twice Daily (BID). Which interaction occurs?",
+      "options": [
+        "Decreased INR (International Normalized Ratio) with warfarin",
+        "Markedly reduced theophylline levels",
+        "Ciprofloxacin decreases theophylline and caffeine clearance, raising toxicity risk (seizures, tachycardia)",
+        "Induces serotonin syndrome"
+      ],
+      "answerIndex": 2,
+      "remediation": "Ciprofloxacin decreases theophylline and caffeine clearance AND increases warfarin INR."
+    },
+    {
+      "id": "pebc-u2-016",
+      "skillId": "PEBC-U2-S04",
+      "difficulty": "L4",
+      "type": "mcq",
+      "timeLimitSec": 60,
+      "status": "Reviewed",
+      "stem": "Which fluoroquinolone is approved for Community-Acquired Pneumonia (CAP) in some regions but explicitly NOT yet available in Canada per CPS summary?",
+      "options": [
+        "Ciprofloxacin",
+        "Levofloxacin",
+        "Moxifloxacin",
+        "Delafloxacin"
+      ],
+      "answerIndex": 3,
+      "remediation": "Delafloxacin is noted in CPS §7 as newer, approved for CAP, NOT yet available in Canada."
+    }
+  ]
+}

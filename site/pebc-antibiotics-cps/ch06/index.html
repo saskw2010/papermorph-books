@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-book-slug="pebc-antibiotics-cps">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 6: TMP-SMX, Metronidazole, Urinary & Special Agents + Matrix | PEBC Part I</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071318'/%3E%3Crect x='14' y='24' width='36' height='16' rx='8' transform='rotate(-35 32 32)' fill='none' stroke='%2314b8a6' stroke-width='4'/%3E%3Cpath d='M26 24l12 16' stroke='%23f59e0b' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+<style>
+  /* Ensure PEBC clinical vignette stems and 4 options wrap cleanly with high readability */
+  :root .card.band {
+    grid-template-columns: auto minmax(340px, 1.3fr) auto auto;
+    max-height: 46vh;
+    overflow-y: auto;
+  }
+  :root .card .prompt, :root .card p { line-height: 1.48; }
+  :root .opts button { text-align: left; white-space: normal; line-height: 1.35; padding: 10px 14px; }
+  @media (max-width: 720px) {
+    :root .card.band { grid-template-columns: 1fr; max-height: 58vh; }
+  }
+</style>
+</head>
+<body>
+<script src="../lib/voice-picker.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/study-kit.js"></script>
+<script src="../lib/student-card.js"></script>
+<script src="../lib/noor-bridge.js"></script>
+<script src="audio/en/timings.js"></script>
+<script>window.TIMINGS_EN = window.TIMINGS;</script>
+<script src="audio/en-m/timings.js"></script>
+<script>window.TIMINGS_ENM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'en-m') ? window.TIMINGS_ENM : window.TIMINGS_EN;</script>
+<script>
+'use strict';
+const CHAPTER = { number: 6, title: "TMP-SMX, Metronidazole, Urinary & Special Agents + Matrix", minutes: 10, language: 'en', next: null };
+const EC = { main: "#f59e0b", acc: '#f59e0b', sec: '#38bdf8', pink: '#fb7185', vio: '#a78bfa', bad: '#fb7185' };
+
+const et = (p, str, x, y, t0, { size = 28, fill = COL.chalk, anchor = 'middle', weight = 700, dur = 0.42 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
+  if (t0 !== null) show(e, t0, dur);
+  return e;
+};
+const en_card = (p, x, y, w, h, colr, t0, { fill = '#0f252e', rx = 20, sw = 2.6 } = {}) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx, fill, stroke: colr, 'stroke-width': sw }, g);
+  if (t0 !== null) show(g, t0, 0.42);
+  return g;
+};
+const epill = (p, label, x, y, w, colr, t0, size = 18) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -19, width: w, height: 38, rx: 19, fill: colr, 'fill-opacity': 0.18, stroke: colr, 'stroke-width': 2 }, g);
+  T(g, label, { x: 0, y: 7, size, fill: colr, weight: 800, anchor: 'middle' });
+  if (t0 !== null) show(g, t0, 0.38);
+  return g;
+};
+const ewrap = (s, n) => {
+  const w = String(s || '').split(' ');
+  const out = []; let cur = '';
+  for (const x of w) {
+    if ((cur + ' ' + x).trim().length <= n) cur = (cur + ' ' + x).trim();
+    else { if (cur) out.push(cur); cur = x; }
+  }
+  if (cur) out.push(cur);
+  return out;
+};
+const ebox = (p, x, y, w, h, tag, head, body, colr, t0) => {
+  const g = en_card(p, x, y, w, h, colr, t0);
+  const tw = Math.min(w - 48, Math.max(150, tag.length * 9.8 + 34));
+  mk('rect', { x: -w / 2 + 18, y: -h / 2 + 14, width: tw, height: 28, rx: 14, fill: colr, 'fill-opacity': 0.2, stroke: colr, 'stroke-width': 1.5 }, g);
+  T(g, tag, { x: -w / 2 + 18 + tw / 2, y: -h / 2 + 34, size: 14.5, fill: colr, weight: 800, anchor: 'middle' });
+  const hl = ewrap(head, Math.floor((w - 42) / 11.2));
+  hl.slice(0, 1).forEach(ln => T(g, ln, { x: -w / 2 + 20, y: -h / 2 + 72, size: 21, fill: COL.chalk, weight: 800, anchor: 'start' }));
+  const lines = ewrap(body, Math.floor((w - 44) / 9.2));
+  lines.slice(0, h > 165 ? 4 : 3).forEach((ln, i) => T(g, ln, { x: -w / 2 + 20, y: -h / 2 + 102 + i * 22, size: 16.5, fill: COL.dim, weight: 600, anchor: 'start' }));
+  return g;
+};
+
+BOOK_STUDY.configure({
+  slug: 'pebc-antibiotics-cps',
+  labTag: "🧪 Master Spectrum & Traps Lab",
+  tabLabels: { terms: 'Terms & Abbr', laws: 'Dosing & PK/PD', comparisons: 'Spectrum Tables', why: 'Clinical Why' },
+});
+
+BOOK_STUDY.register({
+  title: "Chapter 6: TMP-SMX, Metronidazole, Urinary & Special Agents + Matrix",
+  subtitle: "Unit 3 · Chapter 6 — PDF Sections §11–§13, §16–§17, Master Spectrum Matrix & Gaps",
+  terms: [["TMP-SMX (Trimethoprim-Sulfamethoxazole)", "Sequential folate blocker", "SMX: dihydropteroate synthase; TMP: dihydrofolate reductase. 1 DS (Double-Strength) = SMX 800 mg / TMP 160 mg. PJP first-line; NOT GAS, NOT Pseudomonas!"], ["Metronidazole (48 h Alcohol)", "Anaerobes + protozoa ONLY", "Covers B. fragilis, C. difficile (2nd-line PO), Trichomonas, Giardia, Entamoeba. Zero aerobes! Disulfiram-like ethanol reaction during & 48 h after."], ["Nitrofurantoin (CrCl <30 CI)", "Lower UTI (cystitis) ONLY", "100 mg PO BID × 5 d (food ↑ absorption). Long-term: pulmonary fibrosis, hepatitis, neuropathy. Avoid near term (last 2–4 wk) & G6PD deficiency!"], ["Fosfomycin Tromethamine", "Single-dose MurA inhibitor", "3 g PO single dose for uncomplicated cystitis ONLY (covers ESBL E. coli, E. faecalis; NOT Pseudomonas, NOT pyelonephritis!)."], ["Rifampin (NEVER Monotherapy)", "Potent CYP inducer", "Rapid resistance if alone! Prosthetic-valve staph IE: 300 mg PO/IV Q8H × 6 wk (combo). Turns urine/tears/sweat ORANGE; interacts w/ warfarin & OCPs!"]],
+  laws: [["TMP-SMX & Metronidazole (§11–§12)", "TMP-SMX 1 DS BID × 3 d · Metro 500 BID × 7 d", "TMP-SMX: UTI <20% E. coli; MRSA skin 1–2 DS BID; osteo 2 DS Q12H; Listeria alt TMP 10–20 mg/kg/d ÷ Q6H IV. Metro: DF/skin 500 Q8H; PID 500 BID × 14 d; trich/BV 500 BID × 7 d."], ["Urinary & Single-Dose (§13, §16)", "Pivmecillinam 200 TID×3d · Dalbavancin 1500 IV", "Cefixime 800 mg PO + azithro 1 g PO (gonorrhoea; NOT pyelo). Dalbavancin 1,500 mg IV single dose (half-life ~14 d, $3,000/vial, skin MRSA/strep). Mupirocin 2% nasal MRSA / fusidic acid topical."], ["NO CPS Dose (§17 Gaps & Flags)", "Colistin · Tigecycline · Aztreonam · 5th-gen", "Colistin (polymyxin E): LPS disruptor, G− last resort (NOT Proteus/Serratia/Burkholderia). Tigecycline: broad incl. MRSA/VRE/ESBL, NOT Pseudo/Proteus/UTI/bacteraemia, black-box mortality!"]],
+  comparisons: [{"title": "Master 'Key NO' Matrix — Highest-Yield PEBC Table", "headers": ["Drug Class", "Anaerobes / Atypicals", "Key 'NO' (Exam Eliminator!)"], "rows": [["TMP-SMX", "Poor / NO", "NO Pseudomonas · NO Group A Strep (GAS)"], ["Metronidazole", "YES only / NO", "NO aerobes (G+ or G−) · NOT a UTI drug"], ["Nitrofurantoin / Fosfomycin", "NO / NO", "NO tissue/blood (NEVER pyelonephritis)"], ["Colistin (no CPS dose)", "NO / NO", "NO G+ · NO Proteus/Serratia/Burkholderia"], ["Tigecycline (no CPS dose)", "YES / YES", "NO Pseudo/Proteus · NO bacteraemia/UTI"], ["Rifampin", "Combo only", "NEVER monotherapy (rapid resistance + orange fluids)"]]}],
+  whyList: [["Why is TMP-SMX avoided in 1st trimester & last 6 weeks of pregnancy?", "1st trimester: antifolate neural-tube defect risk. Last 6 weeks: sulfonamide displaces bilirubin causing neonatal hyperbilirubinaemia / kernicterus."], ["Why avoid TMP-SMX for Group A Streptococcal pharyngitis?", "Treatment failures occur — TMP-SMX does NOT reliably eradicate Group A Streptococcus (GAS / Streptococcus pyogenes)."], ["Why do CPS chapters differ on metronidazole in pregnancy?", "Context matters: CAP chapter avoids in 1st trimester, while STI chapter recommends 500 mg PO BID × 7 d because untreated trichomoniasis/BV in pregnancy poses greater risk."], ["Why can rifampin never be used as monotherapy?", "Single-step mutations cause rapid resistance; always combine (e.g., prosthetic-valve staph IE). Warn patients: orange urine/tears/sweat + potent CYP induction."]],
+});
+
+const LAB_ITEMS = [{"label": "TMP-SMX + Lisinopril", "meta": "70M, ACEi + CrCl 42 + UTI", "out": "ALERT: ↑ K⁺ (hyperkalaemia) with ACEi/ARB/spironolactone + ↑ methotrexate toxicity + ↑ INR! Check local E. coli resistance (<20% required for empiric UTI).", "note": "Also screen for G6PD (Glucose-6-Phosphate Dehydrogenase) deficiency and sulfonamide allergy (SJS/DRESS)."}, {"label": "Nitrofurantoin + CrCl 26", "meta": "78F, cystitis, CrCl 26 mL/min", "out": "CONTRAINDICATED! Nitrofurantoin is ineffective and toxic when CrCl <30 mL/min (pulmonary fibrosis, neuropathy, hepatitis).", "note": "Consider alternative oral cystitis agent such as fosfomycin 3 g PO single dose (check guidelines/renal)."}, {"label": "Pregnant + Trichomonas", "meta": "28F, 12 wk, Trichomonas vaginalis", "out": "STI CHAPTER: METRONIDAZOLE 500 mg PO BID × 7 d IS safe & treatment of choice (better cure than 2 g single dose!). Counsel: NO alcohol × 48 h after.", "note": "Note dual CPS nuance: CAP chapter says avoid in 1st trimester; STI chapter prefers it!"}, {"label": "Rifampin + Warfarin/OCP", "meta": "Prosthetic-valve staph IE", "out": "COMBINATION ONLY (300 mg PO/IV Q8H × 6 wk)! Potent CYP inducer: ↓ warfarin, ↓ OCPs (add backup!), ↓ anticonvulsants/ARVs. Orange urine/tears/sweat!", "note": "Never use rifampin alone — rapid resistance!"}];
+const labState = { idx: 0, g: null };
+function renderLab(s) {
+  const g = labState.g;
+  if (!g) return;
+  g.replaceChildren();
+  const it = LAB_ITEMS[s.idx] || LAB_ITEMS[0];
+  const box = en_card(g, 800, 355, 1260, 360, EC.main, null);
+  epill(box, it.label, 0, -130, Math.min(500, Math.max(280, it.label.length * 11 + 44)), EC.main, null, 19);
+  T(box, it.meta, { x: 0, y: -66, size: 23, fill: EC.acc, anchor: 'middle', weight: 700 });
+  const lines = ewrap(it.out, 72);
+  lines.slice(0, 3).forEach((ln, i) => T(box, ln, { x: 0, y: -8 + i * 36, size: 24, fill: COL.chalk, anchor: 'middle', weight: 800 }));
+  ewrap(it.note, 86).slice(0, 2).forEach((ln, i) => T(box, ln, { x: 0, y: 112 + i * 25, size: 18, fill: EC.sec, anchor: 'middle', weight: 600 }));
+}
+
+const BEATS = [
+  ['intro', "TMP-SMX, Metronidazole, Urinary & Special Agents + Matrix", (m) => {
+    const p = panel(0);
+    epill(p, "PEBC Part I · Unit 3 · Chapter 6", 800, 200, 420, EC.main, 0.1, 18);
+    const tl = ewrap("TMP-SMX, Metronidazole, Urinary & Special Agents + Matrix", 34);
+    tl.forEach((ln, i) => et(p, ln, 800, 295 + i * 60, 0.2, { size: 46, fill: COL.chalk, weight: 800 }));
+    et(p, "Special Agents (§16) & CPS Gaps (§17) — Exact Reference Doses", 800, 455, 0.35, { size: 24, fill: EC.acc });
+    ewrap("Folate block, alcohol 48 h, dual pregnancy split, CrCl <30 nitro, fosfomycin 3 g, dalbavancin, rifampin & CPS gaps", 78).slice(0, 2).forEach((ln, i) => et(p, ln, 800, 520 + i * 30, m('sub'), { size: 21, fill: COL.dim, weight: 600 }));
+  }],
+
+  ['hook', 'Core Clinical Rule', (m) => {
+    const p = panel(0);
+    et(p, "Specialized Agents + Master Spectrum Matrix (§11–§17)", 800, 120, 0.1, { size: 34, fill: EC.main, weight: 800 });
+    const g = en_card(p, 800, 360, 1280, 290, EC.main, 0.2);
+    ewrap("TMP-SMX (Folate)  ·  Metro (Anaerobes)  ·  Nitro/Fosfo (Urine ONLY)  ·  Colistin/Tige (NO CPS dose)", 64).forEach((ln, i) => T(g, ln, { x: 0, y: -56 + i * 38, size: 26, fill: COL.chalk, anchor: 'middle', weight: 800 }));
+    show(T(g, "Master the 'Key NO' column — that wins PEBC (Pharmacy Examining Board of Canada) Part I!", { x: 0, y: 66, size: 28, fill: EC.acc, anchor: 'middle', weight: 800, o: 0 }), m('hit'), 0.5);
+    epill(p, 'CPS (Compendium of Pharmaceuticals and Specialties) · PEBC Part I', 800, 595, 680, EC.sec, m('hit') + 0.25, 18);
+  }],
+
+  ['vocab', 'Terms & Abbreviations', (m) => {
+    const p = panel(0);
+    et(p, 'Key Clinical Terms & Abbreviations (Expanded)', 800, 76, 0.1, { size: 32, fill: EC.sec, weight: 800 });
+    const items = [["TMP-SMX (Trimethoprim-Sulfamethoxazole)", "Sequential folate blocker", "SMX: dihydropteroate synthase; TMP: dihydrofolate reductase. 1 DS (Double-Strength) = SMX 800 mg / TMP 160 mg. PJP first-line; NOT GAS, NOT Pseudomonas!"], ["Metronidazole (48 h Alcohol)", "Anaerobes + protozoa ONLY", "Covers B. fragilis, C. difficile (2nd-line PO), Trichomonas, Giardia, Entamoeba. Zero aerobes! Disulfiram-like ethanol reaction during & 48 h after."], ["Nitrofurantoin (CrCl <30 CI)", "Lower UTI (cystitis) ONLY", "100 mg PO BID × 5 d (food ↑ absorption). Long-term: pulmonary fibrosis, hepatitis, neuropathy. Avoid near term (last 2–4 wk) & G6PD deficiency!"], ["Fosfomycin Tromethamine", "Single-dose MurA inhibitor", "3 g PO single dose for uncomplicated cystitis ONLY (covers ESBL E. coli, E. faecalis; NOT Pseudomonas, NOT pyelonephritis!)."], ["Rifampin (NEVER Monotherapy)", "Potent CYP inducer", "Rapid resistance if alone! Prosthetic-valve staph IE: 300 mg PO/IV Q8H × 6 wk (combo). Turns urine/tears/sweat ORANGE; interacts w/ warfarin & OCPs!"]];
+    items.forEach((v, i) => {
+      const col = i < 3 ? 425 : 1175;
+      const row = i < 3 ? (212 + i * 182) : (300 + (i - 3) * 182);
+      ebox(p, col, row, 710, 166, v[1], v[0], v[2], EC.main, m('v' + (i + 1)));
+    });
+  }],
+
+  ['grammar', 'Mechanism & CPS Doses', (m) => {
+    const p = panel(0);
+    et(p, "Special Agents (§16) & CPS Gaps (§17) — Exact Reference Doses", 800, 84, 0.1, { size: 32, fill: EC.acc, weight: 800 });
+    const laws = [["TMP-SMX & Metronidazole (§11–§12)", "TMP-SMX 1 DS BID × 3 d · Metro 500 BID × 7 d", "TMP-SMX: UTI <20% E. coli; MRSA skin 1–2 DS BID; osteo 2 DS Q12H; Listeria alt TMP 10–20 mg/kg/d ÷ Q6H IV. Metro: DF/skin 500 Q8H; PID 500 BID × 14 d; trich/BV 500 BID × 7 d."], ["Urinary & Single-Dose (§13, §16)", "Pivmecillinam 200 TID×3d · Dalbavancin 1500 IV", "Cefixime 800 mg PO + azithro 1 g PO (gonorrhoea; NOT pyelo). Dalbavancin 1,500 mg IV single dose (half-life ~14 d, $3,000/vial, skin MRSA/strep). Mupirocin 2% nasal MRSA / fusidic acid topical."], ["NO CPS Dose (§17 Gaps & Flags)", "Colistin · Tigecycline · Aztreonam · 5th-gen", "Colistin (polymyxin E): LPS disruptor, G− last resort (NOT Proteus/Serratia/Burkholderia). Tigecycline: broad incl. MRSA/VRE/ESBL, NOT Pseudo/Proteus/UTI/bacteraemia, black-box mortality!"]];
+    laws.forEach((lw, i) => {
+      ebox(p, 800, 224 + i * 186, 1300, 168, 'RULE ' + (i + 1) + ' — ' + lw[0], lw[1], lw[2], i === 1 ? EC.sec : EC.acc, m('r' + (i + 1)));
+    });
+  }],
+
+  ['examples', 'Clinical Pearls in Practice', (m) => {
+    const p = panel(0);
+    et(p, 'High-Yield Clinical Scenarios (CPS)', 800, 84, 0.1, { size: 32, fill: EC.main, weight: 800 });
+    const ex = [["METRONIDAZOLE PREGNANCY SPLIT", "Know BOTH CPS Statements!", "CAP chapter: avoid metronidazole in 1st trimester (safety not established). STI chapter: 500 mg PO BID × 7 d IS safe & treatment of choice for trichomoniasis/BV (untreated risk > drug risk)."], ["TMP-SMX SERIOUS INTERACTIONS", "Hyperkalaemia, G6PD & Pregnancy", "↑ K⁺ with ACEi/ARB/spironolactone; ↑ phenytoin/INR/methotrexate toxicity; hypoglycaemia w/ sulfonylureas; SJS/DRESS; G6PD haemolysis. Avoid 1st trimester (neural tube) & last 6 wk (kernicterus)!"], ["KEY 'NO' MASTER RULE", "Why Distractors Fail on PEBC", "TMP-SMX: NO GAS/Pseudomonas. Nitro/fosfo/pivmecillinam: NO pyelo. Metro: NO aerobes. Tigecycline: NO bacteraemia/UTI/Pseudo. Colistin: NO G+/Proteus/Serratia."]];
+    ex.forEach((e, i) => {
+      ebox(p, 800, 224 + i * 186, 1300, 168, e[0], e[1], e[2], [EC.main, EC.sec, EC.acc][i % 3], m('e' + (i + 1)));
+    });
+  }],
+
+  ['check1', 'PEBC Quick Case', () => {
+    const p = panel(0);
+    et(p, 'PEBC (Pharmacy Examining Board of Canada) Quick Case', 800, 145, 0.1, { size: 34, fill: EC.sec, weight: 800 });
+    const g = en_card(p, 800, 275, 1180, 140, EC.sec, 0.2);
+    T(g, "69-year-old man · lisinopril (ACEi) + spironolactone · TMP-SMX prescribed", { x: 0, y: -12, size: 25, fill: EC.acc, anchor: 'middle', weight: 800 });
+    T(g, 'Read the full clinical vignette & 4 options below', { x: 0, y: 28, size: 20, fill: COL.dim, anchor: 'middle', weight: 600 });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'ch06-q1',
+      prompt: ["A 69-year-old man taking lisinopril (an Angiotensin-Converting Enzyme Inhibitor [ACEi]), spironolactone, and warfarin is prescribed Trimethoprim-Sulfamethoxazole (TMP-SMX) 1 Double-Strength (DS) tablet Per Os (PO) Twice Daily (BID) for 3 days. Which of the following laboratory abnormalities is MOST urgent to monitor?"],
+      build: choice([["Orange discoloration of contact lenses and tears"], ["Acute rhabdomyolysis with markedly elevated Creatine Phosphokinase (CPK)"], ["Irreversible vestibular ototoxicity and hearing loss"], ["Severe hyperkalaemia and elevated International Normalized Ratio (INR)"]], 3, "Correct! Trimethoprim-Sulfamethoxazole (TMP-SMX) causes hyperkalaemia (especially dangerous with Angiotensin-Converting Enzyme Inhibitors [ACEi], Angiotensin II Receptor Blockers [ARB], and spironolactone) AND elevates warfarin International Normalized Ratio (INR). Rhabdomyolysis/CPK = daptomycin; ototoxicity = aminoglycosides; orange body fluids = rifampin.", ["Incorrect: Orange discoloration of urine/tears/sweat is caused by rifampin.", "Incorrect: Rhabdomyolysis requiring weekly CPK (Creatine Phosphokinase) monitoring is associated with daptomycin.", "Incorrect: Irreversible vestibular/auditory ototoxicity is associated with aminoglycosides.", null]),
+    }], done, 'PEBC Quick Case'),
+  }],
+
+  ['skills', 'Red Flags & Spectrum Traps', (m) => {
+    const p = panel(0);
+    et(p, "Master Spectrum Cheat Sheet (PDF p.10–11)", 800, 90, 0.1, { size: 33, fill: EC.pink, weight: 800 });
+    const sc = [["URINE ONLY AGENTS", "Nitrofurantoin / Fosfomycin / Pivmecillinam", "NEVER use for pyelonephritis, prostatitis, or bacteraemia! Nitrofurantoin contraindicated if CrCl (Creatinine Clearance) <30 mL/min."], ["ANAEROBES ONLY", "Metronidazole", "Zero activity against aerobic Gram-positives or Gram-negatives. Always combine with aerobic coverage in mixed infections (DF, PID)."], ["DALBAVANCIN & TOPICALS", "Skin Chapter Pearls", "Dalbavancin = 1,500 mg IV single dose (t½ ~14 d). Fusidic acid resists fast if systemic monotherapy — topical impetigo only!"]];
+    sc.forEach((c, i) => {
+      const g = en_card(p, 305 + i * 495, 385, 455, 355, [EC.main, EC.sec, EC.acc][i % 3], m('s' + (i + 1)));
+      epill(g, c[0], 0, -125, 360, [EC.main, EC.sec, EC.acc][i % 3], null, 15.5);
+      ewrap(c[1], 24).slice(0, 2).forEach((ln, li) => T(g, ln, { x: 0, y: -56 + li * 30, size: 23, fill: COL.chalk, anchor: 'middle', weight: 800 }));
+      ewrap(c[2], 34).slice(0, 6).forEach((ln, li) => T(g, ln, { x: 0, y: 18 + li * 25, size: 17.5, fill: COL.dim, anchor: 'middle', weight: 600 }));
+    });
+  }],
+
+  ['lab', "Master Spectrum & Contraindication Lab", () => {
+    const p = panel(0);
+    et(p, "Master Spectrum & Contraindication Lab", 800, 78, 0.1, { size: 33, fill: EC.main, weight: 800 });
+    et(p, "Select a high-yield PEBC Part I vignette to test your Key 'NO' mastery.", 800, 122, 0.2, { size: 20, fill: COL.dim });
+    labState.g = G(p, {});
+    labState.idx = 0;
+    renderLab(labState);
+  }, {
+    ask: BOOK_STUDY.labAsk({
+      title: "Master Spectrum & Contraindication Lab",
+      prompt: "Select a high-yield PEBC Part I vignette to test your Key 'NO' mastery.",
+      initial: { idx: 0 },
+      controls: [
+        { type: 'pills', key: 'idx', label: 'Clinical Case:', options: LAB_ITEMS.map((it, i) => [i, it.label, EC.main]) },
+      ],
+      readout: s => (LAB_ITEMS[s.idx] || LAB_ITEMS[0]).out,
+      onChange: s => { labState.idx = s.idx; renderLab(s); },
+      onLock: () => { labState.g = null; },
+    }),
+  }],
+
+  ['why_apply', 'Clinical Why & PEBC Traps', (m) => {
+    const p = panel(0);
+    et(p, 'PEBC (Pharmacy Examining Board of Canada) Clinical Why', 800, 78, 0.1, { size: 31, fill: EC.acc, weight: 800 });
+    const wh = [["Why is TMP-SMX avoided in 1st trimester & last 6 weeks of pregnancy?", "1st trimester: antifolate neural-tube defect risk. Last 6 weeks: sulfonamide displaces bilirubin causing neonatal hyperbilirubinaemia / kernicterus."], ["Why avoid TMP-SMX for Group A Streptococcal pharyngitis?", "Treatment failures occur — TMP-SMX does NOT reliably eradicate Group A Streptococcus (GAS / Streptococcus pyogenes)."], ["Why do CPS chapters differ on metronidazole in pregnancy?", "Context matters: CAP chapter avoids in 1st trimester, while STI chapter recommends 500 mg PO BID × 7 d because untreated trichomoniasis/BV in pregnancy poses greater risk."], ["Why can rifampin never be used as monotherapy?", "Single-step mutations cause rapid resistance; always combine (e.g., prosthetic-valve staph IE). Warn patients: orange urine/tears/sweat + potent CYP induction."]];
+    wh.forEach((w, i) => {
+      const col = i % 2 === 0 ? 425 : 1175;
+      const row = i < 2 ? 268 : 495;
+      ebox(p, col, row, 710, 198, 'WHY #' + (i + 1), w[0], w[1], i % 2 === 0 ? EC.sec : EC.acc, m('t' + (i + 1)));
+    });
+  }],
+
+  ['final1', 'PEBC Part I Clinical Cases', () => {
+    const p = panel(0);
+    et(p, "PEBC Part I Cases — Chapter 6", 800, 165, 0.1, { size: 38, fill: EC.main, weight: 800 });
+    et(p, '6 Clinical Vignettes · Full Abbreviation Expansions · Distractor Rationales', 800, 230, 0.2, { size: 22, fill: COL.dim });
+  }, {
+    ask: done => quiz(BAND, [
+
+      {
+        id: 'ch06-f1',
+        prompt: ["A 76-year-old woman with recurrent uncomplicated cystitis has a Creatinine Clearance (CrCl) of 24 mL/min (millilitres per minute). Which statement regarding nitrofurantoin is TRUE per CPS (Compendium of Pharmaceuticals and Specialties)?"],
+        build: choice([["Contraindicated because Creatinine Clearance (CrCl) is <30 mL/min (millilitres per minute) — urinary concentration is too low and toxicity risk rises"], ["Ideal choice if her infection progresses to acute pyelonephritis"], ["Safe and first-line at 100 mg Per Os (PO) Twice Daily (BID) × 5 days regardless of renal function"], ["Safe in the final 2 weeks of pregnancy and in Glucose-6-Phosphate Dehydrogenase (G6PD) deficiency"]], 0, "Correct! Nitrofurantoin is CONTRAINDICATED when Creatinine Clearance (CrCl) <30 mL/min (ineffective urinary levels + increased toxicity: pulmonary pneumonitis/fibrosis, hepatotoxicity, peripheral neuropathy). It is NEVER used for pyelonephritis and should be avoided near term (last 2–4 weeks) and in Glucose-6-Phosphate Dehydrogenase (G6PD) deficiency (haemolysis).", [null, "Nitrofurantoin achieves NO renal tissue levels and must NEVER treat pyelonephritis.", "Contraindicated when CrCl (Creatinine Clearance) <30 mL/min.", "Avoid near term (last 2–4 weeks) and in G6PD deficiency due to neonatal haemolysis and kernicterus."]),
+      },
+      {
+        id: 'ch06-f2',
+        prompt: ["A 29-year-old woman is treated with metronidazole 500 mg Per Os (PO) Twice Daily (BID) for 7 days for trichomoniasis. Which counselling point and pregnancy statement accurately reflect CPS (Compendium of Pharmaceuticals and Specialties)?"],
+        build: choice([["Alcohol may be consumed safely 2 hours after each dose"], ["Avoid alcohol during therapy and for 48 hours after completion; the STI (Sexually Transmitted Infections) chapter considers 500 mg Twice Daily (BID) × 7 days safe and preferred in pregnancy, whereas the CAP (Community-Acquired Pneumonia) chapter says avoid in the 1st trimester"], ["Metronidazole is first-line monotherapy for aerobic Escherichia coli Urinary Tract Infection (UTI)"], ["Single-dose 2 g is preferred over 7-day therapy for trichomoniasis due to higher cure rate"]], 1, "Correct! Metronidazole causes a disulfiram-like reaction with ethanol — avoid alcohol during therapy and for 48 hours after! Know the EXACT dual CPS nuance: STI (Sexually Transmitted Infections) chapter calls 500 mg PO BID × 7 d safe/treatment of choice in pregnancy (preferred over 2 g single dose!), while CAP (Community-Acquired Pneumonia) chapter advises avoiding in 1st trimester. Zero aerobic activity.", ["Alcohol must be avoided during therapy AND for 48 hours after the final dose.", null, "Metronidazole covers anaerobes/protozoa ONLY — zero aerobic E. coli coverage.", "CPS prefers 500 mg BID × 7 days over 2 g single dose (higher cure, fewer adverse effects)."]),
+      },
+      {
+        id: 'ch06-f3',
+        prompt: ["A 45-year-old woman with acute uncomplicated cystitis asks about fosfomycin tromethamine. Which dose, mechanism, and limitation are TRUE?"],
+        build: choice([["3 g Per Os (PO) Twice Daily (BID) for 7 days; treats acute pyelonephritis effectively"], ["200 mg Per Os (PO) Three Times Daily (TID) for 3 days; covers Pseudomonas aeruginosa reliably"], ["3 g Per Os (PO) single dose; inhibits MurA (early peptidoglycan synthesis); covers ESBL (Extended-Spectrum Beta-Lactamase) E. coli; NOT for pyelonephritis"], ["1,500 mg Intravenous (IV) single dose with a 14-day half-life for bacterial skin infections"]], 2, "Correct! Fosfomycin tromethamine = 3 g PO single dose inhibiting MurA (early peptidoglycan synthesis) — covers Extended-Spectrum Beta-Lactamase (ESBL)-producing E. coli, E. faecalis, S. aureus; NOT Pseudomonas reliably and NEVER pyelonephritis. Note: 200 mg TID × 3 d = pivmecillinam; 1,500 mg IV single dose = dalbavancin (skin!).", ["Fosfomycin is a SINGLE 3 g dose for uncomplicated cystitis ONLY — NOT pyelonephritis.", "200 mg PO TID × 3 days is pivmecillinam (Gram-negative only).", null, "1,500 mg IV single dose (t½ ~14 days) is dalbavancin for acute bacterial skin infections."]),
+      },
+      {
+        id: 'ch06-f4',
+        prompt: ["A 63-year-old patient with prosthetic-valve staphylococcal Infective Endocarditis (IE) is prescribed adjunctive rifampin 300 mg Per Os (PO) every 8 hours (Q8H) × 6 weeks. What must the pharmacist counsel AND verify?"],
+        build: choice([["Stop vancomycin and use rifampin as oral monotherapy to reduce toxicity"], ["Reassure her that rifampin has zero Cytochrome P450 (CYP) drug interactions"], ["Expect nephrotoxicity requiring daily Creatine Phosphokinase (CPK) checks"], ["NEVER use rifampin as monotherapy (rapid resistance); expect orange urine/tears/sweat; verify potent CYP induction (warfarin, oral contraceptives, anticonvulsants)"]], 3, "Correct! Rifampin is NEVER used as monotherapy (rapid resistance — always combination!). It is a potent Cytochrome P450 (CYP) inducer lowering warfarin, oral contraceptives, anticonvulsants, and antiretrovirals, and causes harmless orange discoloration of urine, tears, and sweat (warn contact lens wearers!).", ["Rifampin monotherapy rapidly selects resistant mutants and causes treatment failure.", "Rifampin is one of the strongest Cytochrome P450 (CYP) inducers in pharmacology.", "Weekly CPK (Creatine Phosphokinase) monitoring applies to daptomycin, not rifampin.", null]),
+      },
+      {
+        id: 'ch06-f5',
+        prompt: ["Which agent is NOT in any CPS (Compendium of Pharmaceuticals and Specialties) Therapeutic Choices chapter (no CPS dose) AND carries a black-box warning for increased mortality while lacking Pseudomonas aeruginosa, Proteus spp., and urinary/bloodstream utility?"],
+        build: choice([["Tigecycline (glycylcycline)"], ["Pivmecillinam"], ["Dalbavancin"], ["Fosfomycin tromethamine"]], 0, "Correct! Tigecycline (glycylcycline, §17) has NO Therapeutic Choices chapter/dose in CPS (only a CPhA Drug Summary). It covers MRSA/VRE/ESBL/anaerobes/atypicals, but NOT Pseudomonas, Proteus, or Providencia — and poor serum/urine levels preclude bacteraemia/Urinary Tract Infection (UTI) use, plus increased mortality black-box warning!", [null, "Pivmecillinam IS in the CPS UTI chapter (200 mg PO TID × 3 d).", "Dalbavancin IS in the CPS Skin chapter (1,500 mg IV single dose, $3,000/vial).", "Fosfomycin IS in the CPS UTI chapter (3 g PO single dose)."]),
+      },
+      {
+        id: 'ch06-f6',
+        prompt: ["A 19-year-old student presents with acute exudative pharyngitis caused by Group A Streptococcus (GAS / Streptococcus pyogenes). Why should Trimethoprim-Sulfamethoxazole (TMP-SMX) NOT be used?"],
+        build: choice([["TMP-SMX is inactivated by pulmonary surfactant"], ["TMP-SMX is NOT effective against Group A Streptococcus (GAS) — treatment failures occur"], ["TMP-SMX covers ONLY anaerobes and protozoa"], ["TMP-SMX has no Gram-positive activity against any staphylococci or streptococci"]], 1, "Correct! Per CPS (Compendium of Pharmaceuticals and Specialties), Trimethoprim-Sulfamethoxazole (TMP-SMX) is NOT effective for Group A Streptococcal (GAS) pharyngitis (treatment failures) and also does NOT cover Pseudomonas aeruginosa. Pulmonary surfactant = daptomycin; anaerobes/protozoa only = metronidazole.", ["Pulmonary surfactant inactivates daptomycin, NOT TMP-SMX.", null, "Anaerobes and protozoa only describes metronidazole.", "TMP-SMX DOES cover community MRSA (Methicillin-Resistant Staphylococcus aureus) and MSSA."]),
+      }
+    ], done, 'PEBC Part I Cases'),
+  }],
+
+  ['finish', 'Chapter Complete', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+if (window.VOICE_PICK) window.VOICE_PICK.apply(CHAPTER);
+boot();
+</script>
+</body>
+</html>

@@ -1,0 +1,276 @@
+{
+  "questions": [
+    {
+      "id": "pebc-u3-001",
+      "skillId": "PEBC-U3-S01",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 45,
+      "status": "Reviewed",
+      "stem": "A 63-year-old man has confirmed Methicillin-Resistant Staphylococcus aureus (MRSA) pneumonia with vancomycin Minimum Inhibitory Concentration (MIC) = 2 mg/L. Why must daptomycin NOT be selected?",
+      "options": [
+        "Daptomycin is irreversibly inactivated by pulmonary surfactant, causing failure in pneumonia",
+        "Daptomycin lacks any MRSA activity",
+        "Daptomycin is oral-only",
+        "Daptomycin causes immediate bronchospasm"
+      ],
+      "answerIndex": 0,
+      "remediation": "NEVER use daptomycin for pneumonia (inactivated by pulmonary surfactant)! Consider linezolid (check CBC/SSRI/MAOI) when MRSA MIC ≥2 mg/L in pneumonia."
+    },
+    {
+      "id": "pebc-u3-002",
+      "skillId": "PEBC-U3-S01",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 45,
+      "status": "Reviewed",
+      "stem": "A 51-year-old woman taking sertraline (Selective Serotonin Reuptake Inhibitor [SSRI]) starts linezolid 600 mg Per Os (PO) every 12 hours (Q12H). Which monitoring triad is MOST appropriate?",
+      "options": [
+        "Daily trough 15–20 mg/L + audiometry + hold statins",
+        "Weekly Complete Blood Count (CBC), baseline eye exam (optic neuropathy), and serotonin syndrome screening (weak MAOI)",
+        "Weekly CPK (Creatine Phosphokinase) + avoid alcohol 48 h",
+        "Monitor serum potassium with ACE inhibitors"
+      ],
+      "answerIndex": 1,
+      "remediation": "Linezolid = weekly CBC (myelosuppression >2 wk), lactic acidosis, optic/peripheral neuropathy, weak reversible MAOI (CI within 2 wk of MAOI; caution SSRI/SNRI/tramadol)."
+    },
+    {
+      "id": "pebc-u3-003",
+      "skillId": "PEBC-U3-S01",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 60,
+      "status": "Reviewed",
+      "stem": "A 47-year-old man develops flushing, erythema, and pruritus 20 minutes into a fast Intravenous (IV) vancomycin infusion. What is the BEST pharmacist action?",
+      "options": [
+        "Label as lifelong true Immunoglobulin E (IgE) allergy and stop all glycopeptides",
+        "Switch to oral vancomycin for systemic bacteraemia",
+        "Manage Red Man infusion reaction (NOT a true allergy) and infuse future doses slowly over ≥1 hour",
+        "Double the infusion rate next dose"
+      ],
+      "answerIndex": 2,
+      "remediation": "Red Man syndrome is a histamine-mediated rate-related reaction (<1 h infusion), NOT true allergy. Infuse ≥1 hour!"
+    },
+    {
+      "id": "pebc-u3-004",
+      "skillId": "PEBC-U3-S01",
+      "difficulty": "L4",
+      "type": "mcq",
+      "timeLimitSec": 60,
+      "status": "Reviewed",
+      "stem": "An MRSA wound culture reads 'clindamycin-susceptible, erythromycin-resistant, D-test POSITIVE'. What does this mean?",
+      "options": [
+        "Use clindamycin at half dose",
+        "Use clindamycin exclusively for endocarditis prophylaxis",
+        "Double clindamycin duration to 6 weeks",
+        "Do NOT use clindamycin — positive D-test confirms inducible resistance"
+      ],
+      "answerIndex": 3,
+      "remediation": "Positive D-test = inducible clindamycin resistance → treatment failure! Also CPS 2024: NO clindamycin for endocarditis prophylaxis."
+    },
+    {
+      "id": "pebc-u3-005",
+      "skillId": "PEBC-U3-S02",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 45,
+      "status": "Reviewed",
+      "stem": "A 58-year-old man with bacterial meningitis receives ceftriaxone + vancomycin. What is the CPS timing and trough target for vancomycin?",
+      "options": [
+        "Give ceftriaxone/cefotaxime 2 hours BEFORE vancomycin; target meningitis trough 15–20 mg/L",
+        "Give vancomycin alone — cephalosporins are unnecessary",
+        "Target trough <5 mg/L to prevent seizures",
+        "Use oral vancomycin 125 mg QID for CNS penetration"
+      ],
+      "answerIndex": 0,
+      "remediation": "Vancomycin alone is insufficient for meningitis! Give 3rd-gen cephalosporin 2 h BEFORE vancomycin; meningitis target trough is 15–20 mg/L (higher than IE 10–15 mg/L)."
+    },
+    {
+      "id": "pebc-u3-006",
+      "skillId": "PEBC-U3-S02",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 45,
+      "status": "Reviewed",
+      "stem": "A 66-year-old man on atorvastatin starts daptomycin 6 mg/kg Intravenous (IV) every 24 hours (Q24H) for MRSA infective endocarditis. Which action is MOST important?",
+      "options": [
+        "Administer oral vancomycin alongside daptomycin",
+        "Monitor Creatine Phosphokinase (CPK) weekly and consider holding atorvastatin (myopathy/rhabdomyolysis risk)",
+        "Give ceftriaxone 2 hours prior to avoid Red Man reaction",
+        "Check weekly vision exam for optic neuropathy"
+      ],
+      "answerIndex": 1,
+      "remediation": "Daptomycin = weekly CPK + consider holding statins! Also note rare eosinophilic pneumonia and false ↑ PT/INR."
+    },
+    {
+      "id": "pebc-u3-007",
+      "skillId": "PEBC-U3-S02",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 60,
+      "status": "Reviewed",
+      "stem": "Which antibiotic among those listed carries the HIGHEST risk of Clostridioides difficile infection / pseudomembranous colitis?",
+      "options": [
+        "Nitrofurantoin",
+        "Fosfomycin",
+        "Clindamycin",
+        "Aztreonam"
+      ],
+      "answerIndex": 2,
+      "remediation": "Clindamycin carries the highest risk of C. difficile colitis among antibiotics. It is also used for toxin suppression in severe GAS/necrotizing fasciitis."
+    },
+    {
+      "id": "pebc-u3-008",
+      "skillId": "PEBC-U3-S02",
+      "difficulty": "L4",
+      "type": "mcq",
+      "timeLimitSec": 60,
+      "status": "Reviewed",
+      "stem": "What is the oral bioavailability and renal adjustment requirement for linezolid 600 mg every 12 hours (Q12H)?",
+      "options": [
+        "10% oral bioavailability; strict renal adjustment required",
+        "50% oral bioavailability; double dose in renal failure",
+        "Not absorbed orally (IV only)",
+        "100% oral bioavailability (IV = PO); NO renal dose adjustment"
+      ],
+      "answerIndex": 3,
+      "remediation": "Linezolid has 100% oral bioavailability (IV = PO) and requires NO renal dose adjustment. PHAC Reserve List!"
+    },
+    {
+      "id": "pebc-u3-009",
+      "skillId": "PEBC-U3-S03",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 45,
+      "status": "Reviewed",
+      "stem": "A 72-year-old man taking lisinopril (Angiotensin-Converting Enzyme Inhibitor [ACEi]), spironolactone, and warfarin receives Trimethoprim-Sulfamethoxazole (TMP-SMX). Which labs require urgent attention?",
+      "options": [
+        "Serum potassium (hyperkalaemia) and International Normalized Ratio (INR ↑)",
+        "Weekly Creatine Phosphokinase (CPK)",
+        "Weekly audiometry",
+        "Serum amylase for acute pancreatitis"
+      ],
+      "answerIndex": 0,
+      "remediation": "TMP-SMX raises K⁺ (dangerous w/ ACEi/ARB/spironolactone) and increases warfarin INR (plus phenytoin, methotrexate toxicity, hypoglycaemia w/ sulfonylureas)."
+    },
+    {
+      "id": "pebc-u3-010",
+      "skillId": "PEBC-U3-S03",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 45,
+      "status": "Reviewed",
+      "stem": "A 28-year-old pregnant woman (10 weeks) has symptomatic trichomoniasis. Which statement captures BOTH CPS chapters accurately?",
+      "options": [
+        "Metronidazole 2 g single dose is superior to 7 days",
+        "STI chapter calls metronidazole 500 mg PO BID × 7 days safe/preferred in pregnancy (better cure than 2 g); CAP chapter says avoid in 1st trimester; avoid alcohol × 48 h after",
+        "Alcohol is safe 4 hours after metronidazole",
+        "TMP-SMX is first-line in the 1st trimester and last 6 weeks"
+      ],
+      "answerIndex": 1,
+      "remediation": "Exact dual CPS pregnancy nuance! Avoid TMP-SMX in 1st trimester (neural tube) and last 6 wk (kernicterus)."
+    },
+    {
+      "id": "pebc-u3-011",
+      "skillId": "PEBC-U3-S03",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 60,
+      "status": "Reviewed",
+      "stem": "A 40-year-old woman with uncomplicated cystitis asks about fosfomycin tromethamine. What is its CPS dose, target, and limitation?",
+      "options": [
+        "500 mg PO BID × 7 days; first-line pyelonephritis",
+        "200 mg PO TID × 3 days; Pseudomonas only",
+        "3 g Per Os (PO) single dose; inhibits MurA; covers ESBL E. coli; NOT for pyelonephritis",
+        "1,500 mg IV single dose for acute bacterial skin infection"
+      ],
+      "answerIndex": 2,
+      "remediation": "Fosfomycin = 3 g PO single dose (MurA, cystitis ONLY!). 200 mg TID×3d = pivmecillinam; 1,500 mg IV single = dalbavancin."
+    },
+    {
+      "id": "pebc-u3-012",
+      "skillId": "PEBC-U3-S03",
+      "difficulty": "L4",
+      "type": "mcq",
+      "timeLimitSec": 60,
+      "status": "Reviewed",
+      "stem": "Which drug has NO CPS Therapeutic Choices dose, black-box increased mortality warning, NO Pseudomonas/Proteus activity, and is NOT for bacteraemia or UTI?",
+      "options": [
+        "Fosfomycin",
+        "Dalbavancin",
+        "Rifampin",
+        "Tigecycline"
+      ],
+      "answerIndex": 3,
+      "remediation": "Tigecycline (§17, glycylcycline): CPhA Drug Summary only — NO CPS dose, black-box mortality, NO Pseudo/Proteus, NOT for bacteraemia/UTI."
+    },
+    {
+      "id": "pebc-u3-013",
+      "skillId": "PEBC-U3-S04",
+      "difficulty": "L1",
+      "type": "mcq",
+      "timeLimitSec": 45,
+      "status": "Reviewed",
+      "stem": "A 20-year-old man has Group A Streptococcal (GAS / Streptococcus pyogenes) pharyngitis. Why must Trimethoprim-Sulfamethoxazole (TMP-SMX) NOT be used?",
+      "options": [
+        "TMP-SMX is NOT effective for Group A Streptococcus (GAS) — treatment failures occur",
+        "TMP-SMX is inactivated by pulmonary surfactant",
+        "TMP-SMX covers only anaerobes",
+        "TMP-SMX turns urine orange"
+      ],
+      "answerIndex": 0,
+      "remediation": "TMP-SMX fails in GAS pharyngitis and also misses Pseudomonas aeruginosa. First-line PJP prophylaxis/treatment in cancer patients!"
+    },
+    {
+      "id": "pebc-u3-014",
+      "skillId": "PEBC-U3-S04",
+      "difficulty": "L2",
+      "type": "mcq",
+      "timeLimitSec": 45,
+      "status": "Reviewed",
+      "stem": "A 65-year-old man with prosthetic-valve staphylococcal Infective Endocarditis (IE) starts rifampin 300 mg PO/IV Q8H × 6 weeks. Which counselling/interaction is CRITICAL?",
+      "options": [
+        "Stop all other antibiotics so rifampin works as monotherapy",
+        "NEVER monotherapy (rapid resistance); potent CYP inducer (warfarin, OCPs, anticonvulsants, ARVs); harmless ORANGE urine/tears/sweat",
+        "Separate from calcium by 6 hours",
+        "Monitor weekly CPK for rhabdomyolysis"
+      ],
+      "answerIndex": 1,
+      "remediation": "Rifampin = ALWAYS combination, potent CYP inducer, orange discoloration of urine/tears/sweat (stains contact lenses!)."
+    },
+    {
+      "id": "pebc-u3-015",
+      "skillId": "PEBC-U3-S04",
+      "difficulty": "L3",
+      "type": "mcq",
+      "timeLimitSec": 60,
+      "status": "Reviewed",
+      "stem": "A patient with Glucose-6-Phosphate Dehydrogenase (G6PD) deficiency develops uncomplicated cystitis. Which TWO oral urinary agents carry haemolysis risk in G6PD deficiency?",
+      "options": [
+        "Cefixime and amoxicillin",
+        "Doxycycline and azithromycin",
+        "TMP-SMX (Trimethoprim-Sulfamethoxazole) and nitrofurantoin",
+        "Linezolid and daptomycin"
+      ],
+      "answerIndex": 2,
+      "remediation": "Both TMP-SMX and nitrofurantoin risk haemolysis in G6PD deficiency and avoid near-term pregnancy (kernicterus/neonatal haemolysis)."
+    },
+    {
+      "id": "pebc-u3-016",
+      "skillId": "PEBC-U3-S04",
+      "difficulty": "L4",
+      "type": "mcq",
+      "timeLimitSec": 60,
+      "status": "Reviewed",
+      "stem": "Which single-dose long-acting lipoglycopeptide in the CPS Skin chapter has a half-life of ~14 days and costs ~$3,000/vial?",
+      "options": [
+        "Vancomycin",
+        "Clindamycin",
+        "Mupirocin",
+        "Dalbavancin (1,500 mg Intravenous [IV] single dose)"
+      ],
+      "answerIndex": 3,
+      "remediation": "Dalbavancin = 1,500 mg IV single dose for acute bacterial skin infections (Gram-positive incl. MRSA, t½ ~14 days, $3,000/vial in CPS)."
+    }
+  ]
+}

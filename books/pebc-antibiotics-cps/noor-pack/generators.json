@@ -1,0 +1,90 @@
+{
+  "bookSlug": "pebc-antibiotics-cps",
+  "generators": [
+    {
+      "generatorId": "gen-pebc-vanco-osteo",
+      "skillId": "PEBC-U3-S01",
+      "difficulty": "L2",
+      "templateAr": "An adult patient weighing {wt} kg requires Intravenous (IV) vancomycin at {dose_per_kg} mg/kg per dose every 12 hours (Q12H) for acute Methicillin-Resistant Staphylococcus aureus (MRSA) osteomyelitis. What is the unrounded single dose in mg (before rounding to the nearest 250 mg, max 1,500 mg)?",
+      "variables": {
+        "wt": [
+          60,
+          70,
+          80,
+          90
+        ],
+        "dose_per_kg": [
+          15
+        ]
+      },
+      "formula": "wt * dose_per_kg",
+      "unit": "mg",
+      "stepsAr": "Multiply patient weight ({wt} kg) by {dose_per_kg} mg/kg per CPS (Compendium of Pharmaceuticals and Specialties) Acute Osteomyelitis table."
+    },
+    {
+      "generatorId": "gen-pebc-gentamicin-daily",
+      "skillId": "PEBC-U2-S04",
+      "difficulty": "L2",
+      "templateAr": "An adult patient with Ideal Body Weight (IBW) of {ibw} kg is ordered once-daily Intravenous (IV) gentamicin at {mg_kg} mg/kg/day for complicated Urinary Tract Infection (UTI). Calculate the total daily gentamicin dose in mg.",
+      "variables": {
+        "ibw": [
+          55,
+          60,
+          65,
+          70,
+          75
+        ],
+        "mg_kg": [
+          3,
+          4,
+          5
+        ]
+      },
+      "formula": "ibw * mg_kg",
+      "unit": "mg/day",
+      "stepsAr": "Aminoglycosides are dosed by Ideal Body Weight (IBW): {ibw} kg × {mg_kg} mg/kg/day."
+    },
+    {
+      "generatorId": "gen-pebc-amikacin-daily",
+      "skillId": "PEBC-U2-S04",
+      "difficulty": "L3",
+      "templateAr": "A patient with Ideal Body Weight (IBW) of {ibw} kg requires once-daily Intravenous (IV) amikacin at {mg_kg} mg/kg/day for gentamicin-resistant Gram-Negative Bacilli (GNB). Calculate the total daily amikacin dose in mg.",
+      "variables": {
+        "ibw": [
+          60,
+          65,
+          70,
+          75
+        ],
+        "mg_kg": [
+          15,
+          20
+        ]
+      },
+      "formula": "ibw * mg_kg",
+      "unit": "mg/day",
+      "stepsAr": "Amikacin CPS adult once-daily dose is 15–20 mg/kg/day by Ideal Body Weight (IBW): {ibw} kg × {mg_kg} mg/kg/day."
+    },
+    {
+      "generatorId": "gen-pebc-tmp-meningitis",
+      "skillId": "PEBC-U3-S03",
+      "difficulty": "L3",
+      "templateAr": "A penicillin-allergic adult weighing {wt} kg requires Intravenous (IV) Trimethoprim-Sulfamethoxazole (TMP-SMX) for Listeria monocytogenes meningitis at {mg_kg} mg/kg/day of the trimethoprim (TMP) component (divided Q6H). Calculate the total daily trimethoprim (TMP) dose in mg.",
+      "variables": {
+        "wt": [
+          60,
+          70,
+          80
+        ],
+        "mg_kg": [
+          10,
+          15,
+          20
+        ]
+      },
+      "formula": "wt * mg_kg",
+      "unit": "mg TMP/day",
+      "stepsAr": "CPS meningitis alternative for Listeria: TMP 10–20 mg/kg/day divided Q6H IV ({wt} × {mg_kg})."
+    }
+  ]
+}

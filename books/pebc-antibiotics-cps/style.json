@@ -1,0 +1,38 @@
+{
+  "slug": "pebc-antibiotics-cps",
+  "title": "Antibiotics — CPS Summary (PEBC Part I)",
+  "titleAr": "المضادات الحيوية — ملخص مرجع CPS (معادلة الصيادلة الكندية PEBC Part I)",
+  "language": "en",
+  "dir": "ltr",
+  "tier": "lessons",
+  "track": "pebc",
+  "units": 3,
+  "chapters": 6,
+  "source": "CPS (Compendium of Pharmaceuticals and Specialties) Therapeutic Choices — 9 Infectious Diseases chapters (checked Nov 22, 2026)",
+  "palette": {
+    "page": "#071318",
+    "board": "#0d1f26",
+    "panel": "#132c36",
+    "edge": "#214857",
+    "chalk": "#f0fdfa",
+    "dim": "#99c5cc",
+    "faint": "#5d8b94",
+    "quiz": "#14b8a6",
+    "task": "#f59e0b",
+    "good": "#38bdf8",
+    "bad": "#fb7185"
+  },
+  "voices": {
+    "en": "en-US-JennyNeural",
+    "en-m": "en-US-GuyNeural"
+  },
+  "geminiTtsUpgrade": {
+    "script": "tools/pebc-antibiotics-cps/gemini_tts.py",
+    "model": "gemini-2.5-flash-preview-tts",
+    "voices": {
+      "en": "Kore",
+      "en-m": "Charon"
+    }
+  },
+  "standard": "noor-edu-studio v1.3.0 + PEBC Part I MCQ vignette standard"
+}

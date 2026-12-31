@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-book-slug="pebc-antibiotics-cps">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Exam-Night Stickers — Antibiotics CPS Summary (PEBC Part I)</title>
+<meta name="description" content="Rapid PEBC Part I exam-night revision stickers for CPS Therapeutic Choices Antibiotics: 90 cards including 18 high-yield clinical traps, PK/PD, dosing, pregnancy notes, and full abbreviation expansions.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071318'/%3E%3Crect x='14' y='24' width='36' height='16' rx='8' transform='rotate(-35 32 32)' fill='none' stroke='%2314b8a6' stroke-width='4'/%3E%3Cpath d='M26 24l12 16' stroke='%23f59e0b' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lib/student-card.css">
+<link rel="stylesheet" href="stickers.css">
+</head>
+<body>
+  <header class="st-top">
+    <div class="st-top-row">
+      <a class="st-home-back" href="../index.html#contents">← Contents</a>
+      <div class="st-brand">
+        <strong>✨ Exam-Night Stickers — PEBC Antibiotics (CPS)</strong>
+        <span id="stSubCount">Full 6-Chapter Rapid Review</span>
+      </div>
+      <div class="st-top-acts">
+        <a class="st-pill-btn" href="../mindmaps/">🧠 Mind Maps</a>
+        <a class="st-pill-btn" href="../assessments/">📋 PEBC Cases &amp; Abbr</a>
+        <button type="button" class="st-pill-btn is-active" id="btnViewReel">📱 Reels</button>
+        <button type="button" class="st-pill-btn" id="btnViewWall">🧩 Wall</button>
+        <button type="button" class="st-pill-btn" id="btnQuizMode" title="Hide answers to quiz yourself first">👁️ Quiz Mode</button>
+        <button type="button" class="st-pill-btn st-hide-sm" id="btnPrint">🖨️ Print</button>
+        <button type="button" class="sc-btn st-sc-trigger" id="btnStudentCard">🏅 My Card</button>
+      </div>
+    </div>
+
+    <div class="st-filters">
+      <div class="st-filter-strip" id="unitStrip" role="group" aria-label="Filter by unit"></div>
+      <div class="st-filter-strip st-filter-row2">
+        <select class="st-select" id="chapterSelect" aria-label="Filter by chapter"></select>
+        <div class="st-type-strip" id="typeStrip" role="group" aria-label="Filter by category"></div>
+        <button type="button" class="st-mini-btn" id="btnShuffle">🔀 Shuffle</button>
+      </div>
+    </div>
+
+    <div class="st-prog-bar">
+      <div class="st-prog-track"><div class="st-prog-fill" id="masteryFill"></div></div>
+      <span class="st-prog-txt" id="masteryTxt">Mastered 0 of 0</span>
+    </div>
+  </header>
+
+  <main class="st-main">
+    <div class="reel-nav-pill" id="reelCounter" hidden>1 / 1</div>
+    <section id="reelStage" class="reel-stage" aria-label="Stickers Reel View"></section>
+    <section id="wallStage" class="wall-stage" hidden aria-label="Printable Stickers Wall"></section>
+    <div id="emptyState" class="st-empty" hidden>
+      <div class="st-empty-ico">💊</div>
+      <p>No stickers match the current filter.</p>
+      <button type="button" class="st-pill-btn is-active" id="btnResetFilters">Show All Chapters</button>
+    </div>
+  </main>
+
+  <div class="st-reel-arrows" id="reelArrows" aria-hidden="false">
+    <button type="button" id="btnPrevReel" title="Previous sticker (↑)">▲</button>
+    <button type="button" id="btnNextReel" title="Next sticker (↓)">▼</button>
+  </div>
+
+  <div class="st-toast" id="stToast" role="status" aria-live="polite"></div>
+
+  <script src="stickers-data.js"></script>
+  <script src="../lib/student-card.js"></script>
+  <script src="stickers.js"></script>
+</body>
+</html>

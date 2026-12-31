@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-book-slug="pebc-antibiotics-cps">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 3: Macrolides & Tetracyclines (50S & 30S Inhibitors) | PEBC Part I</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071318'/%3E%3Crect x='14' y='24' width='36' height='16' rx='8' transform='rotate(-35 32 32)' fill='none' stroke='%2314b8a6' stroke-width='4'/%3E%3Cpath d='M26 24l12 16' stroke='%23f59e0b' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+<style>
+  /* Ensure PEBC clinical vignette stems and 4 options wrap cleanly with high readability */
+  :root .card.band {
+    grid-template-columns: auto minmax(340px, 1.3fr) auto auto;
+    max-height: 46vh;
+    overflow-y: auto;
+  }
+  :root .card .prompt, :root .card p { line-height: 1.48; }
+  :root .opts button { text-align: left; white-space: normal; line-height: 1.35; padding: 10px 14px; }
+  @media (max-width: 720px) {
+    :root .card.band { grid-template-columns: 1fr; max-height: 58vh; }
+  }
+</style>
+</head>
+<body>
+<script src="../lib/voice-picker.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/study-kit.js"></script>
+<script src="../lib/student-card.js"></script>
+<script src="../lib/noor-bridge.js"></script>
+<script src="audio/en/timings.js"></script>
+<script>window.TIMINGS_EN = window.TIMINGS;</script>
+<script src="audio/en-m/timings.js"></script>
+<script>window.TIMINGS_ENM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'en-m') ? window.TIMINGS_ENM : window.TIMINGS_EN;</script>
+<script>
+'use strict';
+const CHAPTER = { number: 3, title: "Macrolides & Tetracyclines (50S & 30S Inhibitors)", minutes: 10, language: 'en', next: '../ch04/' };
+const EC = { main: "#38bdf8", acc: '#f59e0b', sec: '#38bdf8', pink: '#fb7185', vio: '#a78bfa', bad: '#fb7185' };
+
+const et = (p, str, x, y, t0, { size = 28, fill = COL.chalk, anchor = 'middle', weight = 700, dur = 0.42 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
+  if (t0 !== null) show(e, t0, dur);
+  return e;
+};
+const en_card = (p, x, y, w, h, colr, t0, { fill = '#0f252e', rx = 20, sw = 2.6 } = {}) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx, fill, stroke: colr, 'stroke-width': sw }, g);
+  if (t0 !== null) show(g, t0, 0.42);
+  return g;
+};
+const epill = (p, label, x, y, w, colr, t0, size = 18) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -w / 2, y: -19, width: w, height: 38, rx: 19, fill: colr, 'fill-opacity': 0.18, stroke: colr, 'stroke-width': 2 }, g);
+  T(g, label, { x: 0, y: 7, size, fill: colr, weight: 800, anchor: 'middle' });
+  if (t0 !== null) show(g, t0, 0.38);
+  return g;
+};
+const ewrap = (s, n) => {
+  const w = String(s || '').split(' ');
+  const out = []; let cur = '';
+  for (const x of w) {
+    if ((cur + ' ' + x).trim().length <= n) cur = (cur + ' ' + x).trim();
+    else { if (cur) out.push(cur); cur = x; }
+  }
+  if (cur) out.push(cur);
+  return out;
+};
+const ebox = (p, x, y, w, h, tag, head, body, colr, t0) => {
+  const g = en_card(p, x, y, w, h, colr, t0);
+  const tw = Math.min(w - 48, Math.max(150, tag.length * 9.8 + 34));
+  mk('rect', { x: -w / 2 + 18, y: -h / 2 + 14, width: tw, height: 28, rx: 14, fill: colr, 'fill-opacity': 0.2, stroke: colr, 'stroke-width': 1.5 }, g);
+  T(g, tag, { x: -w / 2 + 18 + tw / 2, y: -h / 2 + 34, size: 14.5, fill: colr, weight: 800, anchor: 'middle' });
+  const hl = ewrap(head, Math.floor((w - 42) / 11.2));
+  hl.slice(0, 1).forEach(ln => T(g, ln, { x: -w / 2 + 20, y: -h / 2 + 72, size: 21, fill: COL.chalk, weight: 800, anchor: 'start' }));
+  const lines = ewrap(body, Math.floor((w - 44) / 9.2));
+  lines.slice(0, h > 165 ? 4 : 3).forEach((ln, i) => T(g, ln, { x: -w / 2 + 20, y: -h / 2 + 102 + i * 22, size: 16.5, fill: COL.dim, weight: 600, anchor: 'start' }));
+  return g;
+};
+
+BOOK_STUDY.configure({
+  slug: 'pebc-antibiotics-cps',
+  labTag: "🧪 Pregnancy & CYP3A4 Lab",
+  tabLabels: { terms: 'Terms & Abbr', laws: 'Dosing & PK/PD', comparisons: 'Spectrum Tables', why: 'Clinical Why' },
+});
+
+BOOK_STUDY.register({
+  title: "Chapter 3: Macrolides & Tetracyclines (50S & 30S Inhibitors)",
+  subtitle: "Unit 2 · Chapter 3 — PDF Sections §5 & §6 (Atypicals, CYP3A4 & Pregnancy)",
+  terms: [["50S Ribosomal Subunit", "Macrolide binding site", "Blocks translocation (bacteriostatic; high concentrations bactericidal vs. some streptococci)."], ["30S Ribosomal Subunit", "Tetracycline binding site", "Blocks tRNA (transfer Ribonucleic Acid) binding. Bacteriostatic; broad incl. community MRSA (Methicillin-Resistant Staphylococcus aureus), Lyme, Rickettsia."], ["CYP3A4 (Cytochrome P450 3A4)", "Major interaction enzyme", "Clarithromycin is a POTENT CYP3A4 inhibitor (statins, CCBs, benzodiazepines, warfarin INR ↑). Azithromycin has fewer CYP interactions."], ["QT (QT Interval) Prolongation", "Cardiac arrhythmia risk", "Class warning for macrolides (azithromycin, clarithromycin) — monitor with other QT-prolonging drugs."], ["Doxycycline Renal Advantage", "Tetracycline of choice", "No renal dose adjustment required! Note: doxycycline is NOT a Urinary Tract Infection (UTI) drug in CPS."]],
+  laws: [["Macrolides (§5)", "Azithro 500 d1 → 250 d2–5 · Chlam 1 g PO", "CAP inpatient: azithro 500 mg IV/PO daily + ceftriaxone. Gonorrhoea alt: gentamicin + azithro 2 g PO single. Clarithro 500 mg PO BID. Erythro 500 mg PO Q6H."], ["Tetracyclines (§6)", "Doxy 100 mg PO BID (Chlamydia ×7 d)", "Chlamydia FIRST-LINE (non-pregnant) = doxy 100 mg PO BID × 7 d (preferred over azithro in CPS STI!). LGV × 3 wk; PID (w/ ceftriaxone) × 14 d; syphilis alt 14 d (early)/28 d (late)."], ["Cation & Upright Counselling", "Separate cations 2 h · Upright 30 min", "Doxycycline: full glass of water, stay upright ≥30 min (esophageal injury!). Aluminium, bismuth, iron, magnesium ↓ absorption — separate by 2 hours."]],
+  comparisons: [{"title": "Azithromycin vs. Clarithromycin vs. Doxycycline", "headers": ["Feature", "Azithromycin", "Clarithromycin", "Doxycycline"], "rows": [["Ribosomal target", "50S subunit", "50S subunit", "30S subunit"], ["Pregnancy safety", "SAFE (preferred)", "AVOID (teratogenic in animals)", "CONTRAINDICATED (<8 yrs too)"], ["CYP3A4 inhibition", "Minimal / fewer interactions", "POTENT inhibitor (statins, CCB)", "Inducers ↓ doxy levels"], ["Chlamydia (non-preg)", "Alternative (1 g PO single)", "Not used", "FIRST-LINE (100 mg BID × 7 d)"], ["Pseudomonas / Proteus", "NO", "NO", "NO (intrinsically resistant)"]]}],
+  whyList: [["Why is doxycycline preferred over azithromycin for non-pregnant chlamydia?", "Per CPS (Compendium of Pharmaceuticals and Specialties) Sexually Transmitted Infections (STI) chapter, doxycycline 100 mg PO BID × 7 days is first-line because of higher efficacy; if azithromycin 1 g single dose is used and the patient vomits, re-dose!"], ["Why avoid clarithromycin in a patient on simvastatin?", "Clarithromycin is a potent CYP3A4 (Cytochrome P450 3A4) inhibitor that markedly increases statin exposure and rhabdomyolysis risk; prefer azithromycin."], ["Why must patients stay upright 30 minutes after doxycycline?", "Tetracyclines cause pill esophagitis/esophageal ulceration; take with a full glass of water and remain upright ≥30 minutes."], ["Why is doxycycline chosen in renal impairment?", "Unlike other tetracyclines that increase azotaemia, doxycycline requires no renal dose adjustment."]],
+});
+
+const LAB_ITEMS = [{"label": "Pregnant + Chlamydia", "meta": "24F, 14 wk gestation", "out": "CHOICE: AZITHROMYCIN 1 g PO (Per Os) single dose (re-dose if vomiting!) OR amoxicillin 500 mg PO TID × 7 d.", "note": "CONTRAINDICATED: doxycycline (fetal teeth/bone) & clarithromycin (avoid in pregnancy)."}, {"label": "Non-Preg + Chlamydia", "meta": "26M, urethritis, no allergies", "out": "CHOICE: DOXYCYCLINE 100 mg PO BID (twice daily) × 7 days (FIRST-LINE per CPS STI chapter).", "note": "Counsel: full glass of water, upright ≥30 min, separate iron/antacids/calcium by 2 h, sunscreen."}, {"label": "CAP + Simvastatin", "meta": "67F on simvastatin + warfarin", "out": "CHOICE: Avoid CLARITHROMYCIN (potent CYP3A4 inhibitor + INR ↑). Use azithromycin (if macrolide indicated).", "note": "Also check QT interval and whether antibiotics were used in the prior 3 months."}, {"label": "CAP Monotherapy Trap", "meta": "COPD + abx 2 months ago", "out": "WARNING: Do NOT use macrolide monotherapy! High resistance risk in S. pneumoniae + comorbidities + prior abx.", "note": "Use combination or alternate class per CPS (Compendium of Pharmaceuticals and Specialties) CAP chapter."}];
+const labState = { idx: 0, g: null };
+function renderLab(s) {
+  const g = labState.g;
+  if (!g) return;
+  g.replaceChildren();
+  const it = LAB_ITEMS[s.idx] || LAB_ITEMS[0];
+  const box = en_card(g, 800, 355, 1260, 360, EC.main, null);
+  epill(box, it.label, 0, -130, Math.min(500, Math.max(280, it.label.length * 11 + 44)), EC.main, null, 19);
+  T(box, it.meta, { x: 0, y: -66, size: 23, fill: EC.acc, anchor: 'middle', weight: 700 });
+  const lines = ewrap(it.out, 72);
+  lines.slice(0, 3).forEach((ln, i) => T(box, ln, { x: 0, y: -8 + i * 36, size: 24, fill: COL.chalk, anchor: 'middle', weight: 800 }));
+  ewrap(it.note, 86).slice(0, 2).forEach((ln, i) => T(box, ln, { x: 0, y: 112 + i * 25, size: 18, fill: EC.sec, anchor: 'middle', weight: 600 }));
+}
+
+const BEATS = [
+  ['intro', "Macrolides & Tetracyclines (50S & 30S Inhibitors)", (m) => {
+    const p = panel(0);
+    epill(p, "PEBC Part I · Unit 2 · Chapter 3", 800, 200, 420, EC.main, 0.1, 18);
+    const tl = ewrap("Macrolides & Tetracyclines (50S & 30S Inhibitors)", 34);
+    tl.forEach((ln, i) => et(p, ln, 800, 295 + i * 60, 0.2, { size: 46, fill: COL.chalk, weight: 800 }));
+    et(p, "Key CPS (Compendium of Pharmaceuticals and Specialties) Adult Doses (§5–§6)", 800, 455, 0.35, { size: 24, fill: EC.acc });
+    ewrap("50S vs. 30S binding, atypicals, clarithromycin CYP3A4, doxycycline chlamydia & <8 yr/pregnancy rules", 78).slice(0, 2).forEach((ln, i) => et(p, ln, 800, 520 + i * 30, m('sub'), { size: 21, fill: COL.dim, weight: 600 }));
+  }],
+
+  ['hook', 'Core Clinical Rule', (m) => {
+    const p = panel(0);
+    et(p, "Protein Synthesis: Macrolides (50S) vs. Tetracyclines (30S)", 800, 120, 0.1, { size: 34, fill: EC.main, weight: 800 });
+    const g = en_card(p, 800, 360, 1280, 290, EC.main, 0.2);
+    ewrap("Bacteriostatic Intracellular  →  Atypicals (Mycoplasma, Chlamydia, Legionella)", 64).forEach((ln, i) => T(g, ln, { x: 0, y: -56 + i * 38, size: 26, fill: COL.chalk, anchor: 'middle', weight: 800 }));
+    show(T(g, "Azithromycin = SAFE in pregnancy  |  Clarithromycin & Doxycycline = AVOID!", { x: 0, y: 66, size: 28, fill: EC.acc, anchor: 'middle', weight: 800, o: 0 }), m('hit'), 0.5);
+    epill(p, 'CPS (Compendium of Pharmaceuticals and Specialties) · PEBC Part I', 800, 595, 680, EC.sec, m('hit') + 0.25, 18);
+  }],
+
+  ['vocab', 'Terms & Abbreviations', (m) => {
+    const p = panel(0);
+    et(p, 'Key Clinical Terms & Abbreviations (Expanded)', 800, 76, 0.1, { size: 32, fill: EC.sec, weight: 800 });
+    const items = [["50S Ribosomal Subunit", "Macrolide binding site", "Blocks translocation (bacteriostatic; high concentrations bactericidal vs. some streptococci)."], ["30S Ribosomal Subunit", "Tetracycline binding site", "Blocks tRNA (transfer Ribonucleic Acid) binding. Bacteriostatic; broad incl. community MRSA (Methicillin-Resistant Staphylococcus aureus), Lyme, Rickettsia."], ["CYP3A4 (Cytochrome P450 3A4)", "Major interaction enzyme", "Clarithromycin is a POTENT CYP3A4 inhibitor (statins, CCBs, benzodiazepines, warfarin INR ↑). Azithromycin has fewer CYP interactions."], ["QT (QT Interval) Prolongation", "Cardiac arrhythmia risk", "Class warning for macrolides (azithromycin, clarithromycin) — monitor with other QT-prolonging drugs."], ["Doxycycline Renal Advantage", "Tetracycline of choice", "No renal dose adjustment required! Note: doxycycline is NOT a Urinary Tract Infection (UTI) drug in CPS."]];
+    items.forEach((v, i) => {
+      const col = i < 3 ? 425 : 1175;
+      const row = i < 3 ? (212 + i * 182) : (300 + (i - 3) * 182);
+      ebox(p, col, row, 710, 166, v[1], v[0], v[2], EC.main, m('v' + (i + 1)));
+    });
+  }],
+
+  ['grammar', 'Mechanism & CPS Doses', (m) => {
+    const p = panel(0);
+    et(p, "Key CPS (Compendium of Pharmaceuticals and Specialties) Adult Doses (§5–§6)", 800, 84, 0.1, { size: 32, fill: EC.acc, weight: 800 });
+    const laws = [["Macrolides (§5)", "Azithro 500 d1 → 250 d2–5 · Chlam 1 g PO", "CAP inpatient: azithro 500 mg IV/PO daily + ceftriaxone. Gonorrhoea alt: gentamicin + azithro 2 g PO single. Clarithro 500 mg PO BID. Erythro 500 mg PO Q6H."], ["Tetracyclines (§6)", "Doxy 100 mg PO BID (Chlamydia ×7 d)", "Chlamydia FIRST-LINE (non-pregnant) = doxy 100 mg PO BID × 7 d (preferred over azithro in CPS STI!). LGV × 3 wk; PID (w/ ceftriaxone) × 14 d; syphilis alt 14 d (early)/28 d (late)."], ["Cation & Upright Counselling", "Separate cations 2 h · Upright 30 min", "Doxycycline: full glass of water, stay upright ≥30 min (esophageal injury!). Aluminium, bismuth, iron, magnesium ↓ absorption — separate by 2 hours."]];
+    laws.forEach((lw, i) => {
+      ebox(p, 800, 224 + i * 186, 1300, 168, 'RULE ' + (i + 1) + ' — ' + lw[0], lw[1], lw[2], i === 1 ? EC.sec : EC.acc, m('r' + (i + 1)));
+    });
+  }],
+
+  ['examples', 'Clinical Pearls in Practice', (m) => {
+    const p = panel(0);
+    et(p, 'High-Yield Clinical Scenarios (CPS)', 800, 84, 0.1, { size: 32, fill: EC.main, weight: 800 });
+    const ex = [["PREGNANCY CHLAMYDIA", "Doxycycline Is CONTRAINDICATED", "Never use doxycycline in pregnancy or children <8 years (teeth discoloration, bone growth inhibition). Use AZITHROMYCIN 1 g PO single dose (re-dose if vomits!) or AMOXICILLIN 500 mg PO TID × 7 d."], ["CANADIAN CAP RESISTANCE", "Avoid Macrolide Monotherapy", "Macrolide resistance in S. pneumoniae & S. pyogenes is rising in Canada. Do NOT use macrolide monotherapy for CAP if high local resistance, comorbidities, or antibiotics in prior 3 months."], ["INTRINSIC GAPS", "Pseudomonas & Proteus Resistance", "Tetracyclines do NOT cover Pseudomonas aeruginosa, Proteus spp., Serratia, or Providencia. Macrolides do NOT cover most G− enterics, Pseudomonas, anaerobes, or MRSA."]];
+    ex.forEach((e, i) => {
+      ebox(p, 800, 224 + i * 186, 1300, 168, e[0], e[1], e[2], [EC.main, EC.sec, EC.acc][i % 3], m('e' + (i + 1)));
+    });
+  }],
+
+  ['check1', 'PEBC Quick Case', () => {
+    const p = panel(0);
+    et(p, 'PEBC (Pharmacy Examining Board of Canada) Quick Case', 800, 145, 0.1, { size: 34, fill: EC.sec, weight: 800 });
+    const g = en_card(p, 800, 275, 1180, 140, EC.sec, 0.2);
+    T(g, "26-year-old pregnant woman (16 wk) · Chlamydia trachomatis · normal renal function", { x: 0, y: -12, size: 25, fill: EC.acc, anchor: 'middle', weight: 800 });
+    T(g, 'Read the full clinical vignette & 4 options below', { x: 0, y: 28, size: 20, fill: COL.dim, anchor: 'middle', weight: 600 });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'ch03-q1',
+      prompt: ["A 26-year-old woman who is 16 weeks pregnant tests positive for uncomplicated urogenital Chlamydia trachomatis infection. She has no known drug allergies. Which of the following is the MOST appropriate regimen per CPS (Compendium of Pharmaceuticals and Specialties) Sexually Transmitted Infections (STI) guidelines?"],
+      build: choice([["Doxycycline 100 mg Per Os (PO, by mouth) Twice Daily (BID) for 7 days"], ["Clarithromycin 500 mg Per Os (PO, by mouth) Twice Daily (BID) for 7 days"], ["Azithromycin 1 g Per Os (PO, by mouth) single dose (re-dose if vomiting occurs)"], ["Ciprofloxacin 500 mg Per Os (PO, by mouth) Twice Daily (BID) for 7 days"]], 2, "Correct! Although doxycycline 100 mg Per Os (PO) Twice Daily (BID) × 7 days is first-line in NON-pregnant adults, it is CONTRAINDICATED in pregnancy (fetal teeth discoloration/bone growth inhibition). Azithromycin 1 g PO single dose (or amoxicillin 500 mg PO TID × 7 days) is safe and preferred in pregnancy. Clarithromycin should be avoided in pregnancy (animal teratogenicity), and fluoroquinolones are avoided in pregnancy (cartilage toxicity).", ["Incorrect: Doxycycline is first-line for non-pregnant adults only; it is CONTRAINDICATED in pregnancy.", "Incorrect: Clarithromycin should be AVOIDED in pregnancy due to animal teratogenicity data.", null, "Incorrect: Fluoroquinolones lack chlamydia efficacy here and are avoided in pregnancy (cartilage toxicity)."]),
+    }], done, 'PEBC Quick Case'),
+  }],
+
+  ['skills', 'Red Flags & Spectrum Traps', (m) => {
+    const p = panel(0);
+    et(p, "Drug Interactions & Toxicities", 800, 90, 0.1, { size: 33, fill: EC.pink, weight: 800 });
+    const sc = [["MACROLIDE ADVERSE EFFECTS", "GI, QT, Ototoxicity", "Erythromycin causes worst Gastrointestinal (GI) upset and high-dose IV ototoxicity; clarithromycin causes taste disturbance, hepatotoxicity & strong CYP3A4 inhibition."], ["DOXYCYCLINE INTERACTIONS", "Inducers & Warfarin", "Ethanol, carbamazepine, phenytoin, and phenobarbital may ↓ doxycycline levels. May ↑ INR (International Normalized Ratio) with warfarin & ↑ digoxin levels."], ["TIGECYCLINE NOTE", "Outlier Derivative (§17)", "Evades efflux/ribosomal protection (covers MRSA/VRE/ESBL), but NO Pseudomonas/Proteus, NO bacteraemia/UTI, black-box mortality warning, NO CPS dose."]];
+    sc.forEach((c, i) => {
+      const g = en_card(p, 305 + i * 495, 385, 455, 355, [EC.main, EC.sec, EC.acc][i % 3], m('s' + (i + 1)));
+      epill(g, c[0], 0, -125, 360, [EC.main, EC.sec, EC.acc][i % 3], null, 15.5);
+      ewrap(c[1], 24).slice(0, 2).forEach((ln, li) => T(g, ln, { x: 0, y: -56 + li * 30, size: 23, fill: COL.chalk, anchor: 'middle', weight: 800 }));
+      ewrap(c[2], 34).slice(0, 6).forEach((ln, li) => T(g, ln, { x: 0, y: 18 + li * 25, size: 17.5, fill: COL.dim, anchor: 'middle', weight: 600 }));
+    });
+  }],
+
+  ['lab', "Pregnancy, CYP3A4 & STI Selection Lab", () => {
+    const p = panel(0);
+    et(p, "Pregnancy, CYP3A4 & STI Selection Lab", 800, 78, 0.1, { size: 33, fill: EC.main, weight: 800 });
+    et(p, "Pick a patient case to see the CPS-recommended macrolide or tetracycline choice.", 800, 122, 0.2, { size: 20, fill: COL.dim });
+    labState.g = G(p, {});
+    labState.idx = 0;
+    renderLab(labState);
+  }, {
+    ask: BOOK_STUDY.labAsk({
+      title: "Pregnancy, CYP3A4 & STI Selection Lab",
+      prompt: "Pick a patient case to see the CPS-recommended macrolide or tetracycline choice.",
+      initial: { idx: 0 },
+      controls: [
+        { type: 'pills', key: 'idx', label: 'Clinical Case:', options: LAB_ITEMS.map((it, i) => [i, it.label, EC.main]) },
+      ],
+      readout: s => (LAB_ITEMS[s.idx] || LAB_ITEMS[0]).out,
+      onChange: s => { labState.idx = s.idx; renderLab(s); },
+      onLock: () => { labState.g = null; },
+    }),
+  }],
+
+  ['why_apply', 'Clinical Why & PEBC Traps', (m) => {
+    const p = panel(0);
+    et(p, 'PEBC (Pharmacy Examining Board of Canada) Clinical Why', 800, 78, 0.1, { size: 31, fill: EC.acc, weight: 800 });
+    const wh = [["Why is doxycycline preferred over azithromycin for non-pregnant chlamydia?", "Per CPS (Compendium of Pharmaceuticals and Specialties) Sexually Transmitted Infections (STI) chapter, doxycycline 100 mg PO BID × 7 days is first-line because of higher efficacy; if azithromycin 1 g single dose is used and the patient vomits, re-dose!"], ["Why avoid clarithromycin in a patient on simvastatin?", "Clarithromycin is a potent CYP3A4 (Cytochrome P450 3A4) inhibitor that markedly increases statin exposure and rhabdomyolysis risk; prefer azithromycin."], ["Why must patients stay upright 30 minutes after doxycycline?", "Tetracyclines cause pill esophagitis/esophageal ulceration; take with a full glass of water and remain upright ≥30 minutes."], ["Why is doxycycline chosen in renal impairment?", "Unlike other tetracyclines that increase azotaemia, doxycycline requires no renal dose adjustment."]];
+    wh.forEach((w, i) => {
+      const col = i % 2 === 0 ? 425 : 1175;
+      const row = i < 2 ? 268 : 495;
+      ebox(p, col, row, 710, 198, 'WHY #' + (i + 1), w[0], w[1], i % 2 === 0 ? EC.sec : EC.acc, m('t' + (i + 1)));
+    });
+  }],
+
+  ['final1', 'PEBC Part I Clinical Cases', () => {
+    const p = panel(0);
+    et(p, "PEBC Part I Cases — Chapter 3", 800, 165, 0.1, { size: 38, fill: EC.main, weight: 800 });
+    et(p, '6 Clinical Vignettes · Full Abbreviation Expansions · Distractor Rationales', 800, 230, 0.2, { size: 22, fill: COL.dim });
+  }, {
+    ask: done => quiz(BAND, [
+
+      {
+        id: 'ch03-f1',
+        prompt: ["A 69-year-old man taking simvastatin, amlodipine, and warfarin is prescribed a macrolide for Community-Acquired Pneumonia (CAP). Which macrolide presents the GREATEST risk of severe drug-drug interactions via potent Cytochrome P450 3A4 (CYP3A4) inhibition?"],
+        build: choice([["Nitrofurantoin (not a macrolide)"], ["Azithromycin"], ["Doxycycline (tetracycline, not a macrolide)"], ["Clarithromycin"]], 3, "Correct! Clarithromycin is a potent Cytochrome P450 3A4 (CYP3A4) inhibitor causing major interactions with statins (simvastatin → myopathy), calcium-channel blockers (amlodipine), benzodiazepines, theophylline, and warfarin (↑ International Normalized Ratio [INR]). Azithromycin causes far fewer CYP interactions.", ["Nitrofurantoin is a urinary-only antibiotic without CYP3A4 inhibition.", "Azithromycin has minimal Cytochrome P450 (CYP) inhibition compared with clarithromycin.", "Doxycycline is a tetracycline (not a potent CYP3A4 inhibitor; watch inducers & warfarin).", null]),
+      },
+      {
+        id: 'ch03-f2',
+        prompt: ["A 23-year-old non-pregnant woman is prescribed doxycycline 100 mg Per Os (PO) Twice Daily (BID) for 7 days for Chlamydia trachomatis. She also takes an iron supplement and a magnesium-containing antacid every morning. Which counselling point is MOST accurate?"],
+        build: choice([["Separate doxycycline from iron and magnesium by at least 2 hours, take with a full glass of water, and stay upright for 30 minutes"], ["Take doxycycline together with the antacid to protect the esophagus, then lie down immediately"], ["Double the dose if taken with iron to overcome chelation"], ["Discontinue doxycycline immediately if her Creatinine Clearance (CrCl) is 40 mL/min (millilitres per minute)"]], 0, "Correct! Aluminium, bismuth, iron, and magnesium reduce doxycycline absorption — separate by 2 hours. Take with a full glass of water and remain upright ≥30 minutes to prevent esophageal injury. Doxycycline requires NO renal dose adjustment (tetracycline of choice in renal impairment).", [null, "Taking with antacids blocks absorption, and lying down increases esophageal ulceration risk.", "Doubling the dose is unsafe; separate timing by 2 hours instead.", "Doxycycline is the tetracycline of choice in renal impairment (no dose adjustment needed)."]),
+      },
+      {
+        id: 'ch03-f3',
+        prompt: ["A 6-year-old child requires oral antibiotic therapy. Which drug class should be AVOIDED in children under 8 years of age unless no other oral option exists, due to tooth discoloration and inhibition of bone growth?"],
+        build: choice([["Penicillins (amoxicillin)"], ["Tetracyclines (doxycycline)"], ["Macrolides (azithromycin)"], ["First-generation cephalosporins (cephalexin)"]], 1, "Correct! Tetracyclines (doxycycline, tetracycline, minocycline) are contraindicated/avoided in pregnancy and children <8 years due to permanent tooth discoloration and inhibition of bone growth. Amoxicillin, azithromycin, and cephalexin do not cause these defects.", ["Penicillins are safe and first-line in young children.", null, "Macrolides like azithromycin are safe in children under 8 years.", "Cephalexin is safe in children under 8 years."]),
+      },
+      {
+        id: 'ch03-f4',
+        prompt: ["A 58-year-old man with Chronic Obstructive Pulmonary Disease (COPD) who took amoxicillin 6 weeks ago presents with outpatient Community-Acquired Pneumonia (CAP). Why should azithromycin MONOTHERAPY be avoided?"],
+        build: choice([["Azithromycin has zero activity against Mycoplasma pneumoniae or Chlamydia pneumoniae"], ["Azithromycin is inactivated by pulmonary surfactant"], ["Rising Canadian Streptococcus pneumoniae resistance, comorbidities, and antibiotics in the prior 3 months contraindicate macrolide monotherapy"], ["Macrolides are strictly contraindicated in patients over age 50"]], 2, "Correct! Per CPS (Compendium of Pharmaceuticals and Specialties), macrolide resistance in Streptococcus pneumoniae and Streptococcus pyogenes is rising in Canada — NEVER use macrolide monotherapy for CAP in patients with comorbidities, high local resistance, or antibiotics received within the previous 3 months. Pulmonary surfactant inactivates daptomycin (not azithromycin).", ["Azithromycin DOES cover Mycoplasma pneumoniae and Chlamydia pneumoniae excellently.", "Pulmonary surfactant inactivates daptomycin, NOT macrolides.", null, "Age >50 alone is not a contraindication to macrolides."]),
+      },
+      {
+        id: 'ch03-f5',
+        prompt: ["Which pathogen is INTRINSICALLY resistant to tetracyclines (including doxycycline)?"],
+        build: choice([["Mycoplasma pneumoniae"], ["Chlamydia trachomatis"], ["Borrelia burgdorferi (Lyme disease)"], ["Pseudomonas aeruginosa (and Proteus spp., Serratia, Providencia)"]], 3, "Correct! Tetracyclines do NOT cover Pseudomonas aeruginosa, Proteus spp., Serratia, or Providencia (intrinsically resistant). They strongly cover atypicals (Mycoplasma, Chlamydia, Rickettsia) and Borrelia (Lyme disease).", ["Mycoplasma pneumoniae is an atypical pathogen covered by doxycycline.", "Doxycycline is first-line for Chlamydia trachomatis in non-pregnant adults.", "Borrelia (Lyme) is covered by doxycycline.", null]),
+      },
+      {
+        id: 'ch03-f6',
+        prompt: ["A 30-year-old man treated with azithromycin 1 g Per Os (PO) single dose for chlamydia vomits 20 minutes after swallowing the tablets. What is the MOST appropriate pharmacist action per CPS (Compendium of Pharmaceuticals and Specialties)?"],
+        build: choice([["Re-dose the azithromycin 1 g Per Os (PO) single dose"], ["Reassure him that sufficient drug is already absorbed and no action is needed"], ["Switch to intravenous (IV) clarithromycin monotherapy"], ["Start nitrofurantoin 100 mg Per Os (PO) Twice Daily (BID) for 5 days"]], 0, "Correct! CPS (Compendium of Pharmaceuticals and Specialties) Sexually Transmitted Infections (STI) chapter explicitly states: if a patient vomits after receiving azithromycin 1 g single dose for chlamydia, RE-DOSE. Nitrofurantoin is a lower urinary tract-only drug and does not treat chlamydia.", [null, "Vomiting shortly after the single 1 g dose risks treatment failure; CPS instructs to re-dose.", "Intravenous (IV) clarithromycin is inappropriate for uncomplicated outpatient chlamydia.", "Nitrofurantoin has NO activity against Chlamydia trachomatis."]),
+      }
+    ], done, 'PEBC Part I Cases'),
+  }],
+
+  ['finish', 'Chapter Complete', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+if (window.VOICE_PICK) window.VOICE_PICK.apply(CHAPTER);
+boot();
+</script>
+</body>
+</html>

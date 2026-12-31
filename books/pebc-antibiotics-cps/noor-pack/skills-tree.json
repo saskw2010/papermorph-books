@@ -1,0 +1,206 @@
+{
+  "bookSlug": "pebc-antibiotics-cps",
+  "subject": "PEBC Part I — Antibiotics (CPS Therapeutic Choices)",
+  "grade": "Canadian Pharmacy Licensing Exam Preparation",
+  "version": "1.0.0",
+  "units": [
+    {
+      "unitId": "u01",
+      "title": "Unit 1: Antimicrobial Principles & Beta-Lactams",
+      "chapters": [
+        {
+          "chapterId": "ch01",
+          "title": "General Principles, PK/PD, Renal Dosing & Beta-Lactam Allergy",
+          "skills": [
+            {
+              "skillId": "PEBC-U1-S01",
+              "title": "Cultures, Antibiograms & CPS Durations",
+              "chapterId": "ch01",
+              "beatId": "grammar",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            {
+              "skillId": "PEBC-U1-S02",
+              "title": "PK/PD Targets, Renal Limits & Beta-Lactam Allergy",
+              "chapterId": "ch01",
+              "beatId": "lab",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterId": "ch02",
+          "title": "Penicillins, Cephalosporins (1–5), Carbapenems & Aztreonam",
+          "skills": [
+            {
+              "skillId": "PEBC-U1-S03",
+              "title": "Penicillins & Cephalosporins Generations 1–5",
+              "chapterId": "ch02",
+              "beatId": "grammar",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            {
+              "skillId": "PEBC-U1-S04",
+              "title": "Carbapenems, Valproic Acid & Aztreonam Gaps",
+              "chapterId": "ch02",
+              "beatId": "lab",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "u02",
+      "title": "Unit 2: Ribosomal & DNA-Synthesis Inhibitors",
+      "chapters": [
+        {
+          "chapterId": "ch03",
+          "title": "Macrolides (50S) & Tetracyclines (30S)",
+          "skills": [
+            {
+              "skillId": "PEBC-U2-S01",
+              "title": "Macrolides: CYP3A4, QT & Pregnancy",
+              "chapterId": "ch03",
+              "beatId": "examples",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            {
+              "skillId": "PEBC-U2-S02",
+              "title": "Tetracyclines: Chlamydia, Cations & Pediatrics",
+              "chapterId": "ch03",
+              "beatId": "lab",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterId": "ch04",
+          "title": "Fluoroquinolones & Aminoglycosides",
+          "skills": [
+            {
+              "skillId": "PEBC-U2-S03",
+              "title": "Fluoroquinolones: Spectrum Swap & Reserved Warnings",
+              "chapterId": "ch04",
+              "beatId": "examples",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            {
+              "skillId": "PEBC-U2-S04",
+              "title": "Aminoglycosides: O₂-Dependent Synergy & IBW",
+              "chapterId": "ch04",
+              "beatId": "lab",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "u03",
+      "title": "Unit 3: Gram-Positive Reserve, UTI/Anaerobe & Master Matrix",
+      "chapters": [
+        {
+          "chapterId": "ch05",
+          "title": "Vancomycin, Clindamycin, Linezolid & Daptomycin",
+          "skills": [
+            {
+              "skillId": "PEBC-U3-S01",
+              "title": "Vancomycin & Clindamycin (AUC, Red Man, D-Test)",
+              "chapterId": "ch05",
+              "beatId": "grammar",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            {
+              "skillId": "PEBC-U3-S02",
+              "title": "Linezolid & Daptomycin (CBC, CPK, Surfactant)",
+              "chapterId": "ch05",
+              "beatId": "lab",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterId": "ch06",
+          "title": "TMP-SMX, Metronidazole, Urinary & Special Agents",
+          "skills": [
+            {
+              "skillId": "PEBC-U3-S03",
+              "title": "TMP-SMX & Metronidazole (K⁺, G6PD, Pregnancy)",
+              "chapterId": "ch06",
+              "beatId": "examples",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            {
+              "skillId": "PEBC-U3-S04",
+              "title": "Urinary-Only, Special Agents & CPS Gaps Matrix",
+              "chapterId": "ch06",
+              "beatId": "lab",
+              "difficultyRange": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
