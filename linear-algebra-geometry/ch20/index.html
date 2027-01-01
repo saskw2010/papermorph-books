@@ -171,7 +171,7 @@ const BEATS = [
       title: 'Make a saddle with a > 0 and c > 0', prompt: 'b is half of the coefficient of xy.',
       initial: { a: 2, b: 0, c: 1 },
       controls: [{ type: 'range', key: 'a', label: 'a', min: -2, max: 2, step: .5 }, { type: 'range', key: 'b', label: 'b', min: -2, max: 2, step: .5 }, { type: 'range', key: 'c', label: 'c', min: -2, max: 2, step: .5 }],
-      readout: s => kind(eigs(+s.a, +s.b, +s.c)),
+      readout: s => `a = ${s.a}, b = ${s.b}, c = ${s.c}:  ${kind(eigs(+s.a, +s.b, +s.c))}`.replace(/-/g, '−'),
       onChange: drawLab, onLock: () => { LAB.g = null; },
     }),
   }],

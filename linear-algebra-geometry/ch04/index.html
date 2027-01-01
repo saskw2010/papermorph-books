@@ -213,7 +213,7 @@ const BEATS = [
       title: 'Turn the orange vector', prompt: 'Blue is v, orange is w, yellow is the combination you choose.',
       initial: { a: 75, x: 1, y: 1 },
       controls: [{ type: 'range', key: 'a', label: 'angle of w', min: 0, max: 180, step: 15, unit: '°' }, { type: 'range', key: 'x', label: 'λ', min: -2, max: 2, step: .5 }, { type: 'range', key: 'y', label: 'μ', min: -2, max: 2, step: .5 }],
-      readout: s => s.a % 180 === 0 ? 'Span{v, w} is a line' : 'Span{v, w} = ℝ²',
+      readout: s => `w at ${s.a}°:  ${s.a % 180 === 0 ? 'Span{v, w} is a line' : 'Span{v, w} = ℝ²'}`,
       onChange: drawLab, onLock: () => { LAB.g = null; },
     }),
   }],
