@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-book-slug="linear-algebra-geometry">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 8: Subspaces, bases and dimension | Linear Algebra and Geometry</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314122b'/%3E%3Cpath d='M14 50L50 14M50 14H34M50 14V30' fill='none' stroke='%23fbbf24' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M14 50H52' stroke='%2360a5fa' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/voice-picker.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/linalg.js"></script>
+<script src="../lib/study-kit.js"></script>
+<script src="../lib/student-card.js"></script>
+<script src="../lib/noor-bridge.js"></script>
+<script src="audio/en/timings.js"></script>
+<script>window.TIMINGS_EN = window.TIMINGS;</script>
+<script src="audio/en-m/timings.js"></script>
+<script>window.TIMINGS_ENM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'en-m') ? window.TIMINGS_ENM : window.TIMINGS_EN;</script>
+<script>
+'use strict';
+// Built from content/linear-algebra-geometry/ch08/chapter.txt by tools/linear-algebra-geometry/make.py: change that file, then build again.
+const CHAPTER = { number: 8, title: "Subspaces, bases and dimension", minutes: 12, language: 'en', next: '../ch09/' };
+const { C, tx, mx, para, pill, matrix, system, plane, space, expr, warp, sets, mat, colv, f } = LA;
+BOOK_STUDY.configure({ slug: 'linear-algebra-geometry', labTag: "🧪 Subspace lab", tabLabels: { terms: 'Definitions', laws: 'Rules', comparisons: 'Comparisons', why: 'Why & what if' } });
+BOOK_STUDY.register({ title: "Chapter 8: Subspaces, bases and dimension", subtitle: "Unit 3 · Linear transformations", ...{
+  terms: [
+    ['Subspace', 'W ⊆ ℝⁿ', 'A set that contains 0 and is closed under sums and multiples.'],
+    ['Basis', 'independent + spanning', 'A list of vectors of W that are independent and whose span is W.'],
+    ['Coordinates', 'w = λ₁ w₁ + … + λₖ wₖ', 'The amounts of the basis vectors. For a given basis they are unique.'],
+    ['Dimension', 'dim(W)', 'The number of vectors in any basis of W.'],
+  ],
+  laws: [
+    ['Subspace test', '0 ∈ W,   x + y ∈ W,   λ x ∈ W', 'For all x, y in W and every number λ.'],
+    ['Same number', 'all bases of W have the same number of vectors', 'This number is the dimension.'],
+    ['Counting', 'independent: k ≤ d      spanning: k ≥ d', 'For k vectors in a subspace of dimension d.'],
+    ['Shortcut', 'd vectors + independent ⇒ basis', 'With exactly d vectors of W, one of the two properties is enough.'],
+  ],
+  comparisons: [
+    { title: 'Subspaces of ℝ³', headers: ['Dimension', 'Subspace'], rows: [
+      ['0', 'only the origin'], ['1', 'a line through the origin'], ['2', 'a plane through the origin'], ['3', 'the whole space'] ] },
+    { title: 'Subspace or not?', headers: ['Set', 'Answer'], rows: [
+      ['x + 2y = 0', 'yes: a line through 0'],
+      ['x + 2y = 3', 'no: 0 is not inside'],
+      ['x ≥ 0, y ≥ 0', 'no: multiply by −1'],
+      ['y = x²', 'no: (1, 1) + (2, 4) = (3, 5) is outside'],
+      ['any Span, any kernel, any image', 'yes'] ] },
+  ],
+  whyList: [
+    ['Why must a subspace contain 0?', 'Multiply any of its vectors by 0.'],
+    ['Why are the coordinates unique?', 'Subtract two ways of writing w. You get a relation equal to 0, and the basis is independent, so all the differences are 0.'],
+    ['Why does {0} have dimension 0?', 'The only vector, 0, is not independent. So the basis is the empty list, with no vectors.'],
+    ['Is a list of 3 vectors of ℝ³ always a basis?', 'No. They must also be independent: three vectors in one plane are not a basis.'],
+  ],
+} });
+
+const LAB = { g: null, state: { set: 'line', s: 1, t: 2, k: 2 } };
+const SETS = {
+  line: { name: 'the line x = 2y', at: s => [s, s / 2], has: (x, y) => Math.abs(x - 2 * y) < 1e-9 },
+  off: { name: 'the line x = 2y − 2', at: s => [s, s / 2 + 1], has: (x, y) => Math.abs(x - 2 * y + 2) < 1e-9 },
+  quad: { name: 'x ≥ 0 and y ≥ 0', at: (s, i) => i ? [1, (s + 3) / 2] : [(s + 3) / 2, .5], has: (x, y) => x > -1e-9 && y > -1e-9 },
+  par: { name: 'the curve y = x²', at: s => [s / 2, s * s / 4], has: (x, y) => Math.abs(y - x * x) < 1e-9 },
+};
+function drawLab(s) {
+  LAB.state = { ...s };
+  const g = LAB.g; if (!g) return;
+  g.replaceChildren();
+  const S0 = SETS[s.set], u = S0.at(+s.s, 0), v = S0.at(+s.t, 1), w = [u[0] + v[0], u[1] + v[1]], z = [+s.k * u[0], +s.k * u[1]];
+  const P = plane(g, { cx: 480, cy: 400, u: 56, x0: -7, x1: 7, y0: -4, y1: 4.2, t0: null, labels: false });
+  const st = { stroke: C.free, 'stroke-width': 6, 'stroke-opacity': .8, fill: 'none' };
+  if (s.set === 'line') path(P.layer, P.cut(1, -2, 0), st);
+  if (s.set === 'off') path(P.layer, P.cut(1, -2, -2), st);
+  if (s.set === 'quad') mk('rect', { x: P.X(0), y: P.Y(4.2), width: 7 * 56, height: 4.2 * 56, fill: C.free, 'fill-opacity': .3 }, P.layer);
+  if (s.set === 'par') { let d = ''; for (let x = -2.04; x <= 2.045; x += .06) d += (d ? 'L' : 'M') + P.X(x) + ' ' + P.Y(x * x); path(P.layer, d, st); }
+  const inside = ([x, y]) => S0.has(x, y), clip = ([x, y]) => { const q = Math.max(1, Math.abs(x) / 7, y / 4.2, -y / 4); return [x / q, y / q]; };
+  const arrow = (q, col, k) => { const [x, y] = clip(q); path(P.layer, P.arrowPath(0, 0, x, y), { stroke: col, 'stroke-width': k }); };
+  arrow(z, C.c, 8); arrow(w, C.pivot, 6); arrow(u, C.a, 4); arrow(v, C.b, 4);
+  tx(g, S0.name, 1260, 205, null, { size: 31, weight: 700, fill: C.free });
+  const row = (y, t, ok, col) => { const c = LA.card(g, 1260, y, 560, 86, ok ? C.c : C.bad, null); T(c, t, { x: -250, y: 10, size: 27, fill: col, weight: 700 }); T(c, ok ? 'inside ✓' : 'outside ✗', { x: 250, y: 10, size: 27, fill: ok ? C.c : C.bad, weight: 700, anchor: 'end' }); };
+  row(300, 'zero', inside([0, 0]), COL.chalk); row(400, 'yellow: u + v', inside(w), C.pivot); row(500, `green: ${LA.str(+s.k)} u`, inside(z), C.c);
+}
+
+const BEATS = [
+  ['intro', "Subspaces, bases and dimension", (m, D) => {
+    const p = panel(0);
+    LA.intro(p, m, { unit: 'Unit 3 · Chapter 8', title: 'Subspaces, bases and dimension', sub: 'The smallest list of arrows that builds a whole world.',
+      art: g => { path(g, 'M200 700L640 420H1480L1040 700Z', { stroke: C.free, 'stroke-width': 3, fill: C.free, 'fill-opacity': .12 }); path(g, 'M760 600L1010 560M988 552L1010 560L992 574M760 600L860 480M842 488L860 480L862 502', { stroke: C.pivot, 'stroke-width': 5, 'stroke-opacity': .7 }); } });
+  }],
+
+  ['def', "A world that closes on itself", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Subspace: add, stretch, stay inside');
+    [['z', '0 ∈ W', C.c], ['s', 'x, y ∈ W  ⇒  x + y ∈ W', C.a], ['k', 'x ∈ W  ⇒  λ x ∈ W', C.b]].forEach(([k, s, col], i) => { const g = LA.card(p, 430, 250 + i * 145, 640, 118, col, m(k) - .2); M(g, [s], { y: 15, size: 46, fill: col }); });
+    const V = space(p, { cx: 1130, cy: 560, u: 88, yaw: 24, pitch: 20, len: 3, t0: .2 });
+    V.sheet([0, 0, 0], [1, 0, 1], [0, 1, 1], { s: [-.5, 1.9], t: [-.6, 2.1], col: C.free, t0: .6, op: .2 });
+    V.vec(1.5, 0, 1.5, { t0: m('pic') + .4, col: C.a, label: 'x' }); V.vec(0, 1.6, 1.6, { t0: m('pic') + .9, col: C.b, label: 'y' });
+    V.seg([1.5, 0, 1.5], [1.5, 1.6, 3.1], { t0: m('pic') + 3, dash: '7 7', col: C.b }); V.seg([0, 1.6, 1.6], [1.5, 1.6, 3.1], { t0: m('pic') + 3, dash: '7 7', col: C.a });
+    V.vec(1.5, 1.6, 3.1, { t0: m('pic') + 3.5, col: C.pivot, w: 6, label: 'x + y' });
+  }],
+
+  ['yes', "Where subspaces come from", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'You already know many of them');
+    [['l', 'lines through 0', C.a, g => path(g, 'M-110 46L110 -46', { stroke: C.a, 'stroke-width': 5 })], ['p', 'planes through 0', C.free, g => path(g, 'M-120 40L-50 -40H120L50 40Z', { stroke: C.free, 'stroke-width': 3, fill: C.free, 'fill-opacity': .2 })], ['e', '{0}  and  ℝⁿ', C.c, g => mk('rect', { x: -110, y: -48, width: 220, height: 96, rx: 10, fill: C.c, 'fill-opacity': .15, stroke: C.c, 'stroke-width': 2.5 }, g)]].forEach(([k, t, col, art], i) => {
+      const g = LA.card(p, 290 + i * 510, 300, 460, 240, col, m(k) - .2); const a = G(g, { y: -28 }); art(a); mk('circle', { r: 8, fill: C.pivot }, a); M(g, [t], { y: 90, size: 32, fill: col });
+    });
+    [['s', 'Span{v₁, …, vₖ}', C.b, 290], ['t', 'Ker(T)', C.free, 800], ['t', 'Im(T)', C.c, 1310]].forEach(([k, t, col, x], i) => pill(p, t, x, 520, col, m(k) + (i ? i * .8 : 0), { size: 38, math: true }));
+    pill(p, 'all of them contain the origin', 800, 650, C.pivot, m('t') + 4, { size: 29 });
+  }],
+
+  ['no', "Sets that fail the test", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'One failure is enough');
+    const box = (x, k, name, col) => { const g = G(p, { o: 0 }); show(g, m(k) - .2, .4); const P = plane(g, { cx: x, cy: 440, u: 48, x0: -4, x1: 4, y0: -3, y1: 4, t0: null, labels: false }); M(g, [name], { x, y: 650, size: 32, fill: col }); return P; };
+    const A = box(290, 'a', 'x = 2y − 2', C.a); A.line(1, -2, -2, { t0: m('a') + .3, w: 5 }); A.pt(0, 0, { t0: m('a') + 1.6, col: C.bad, r: 12 });
+    const B = box(800, 'b', 'x ≥ 0,  y ≥ 0', C.b); B.poly([[0, 0], [4, 0], [4, 4], [0, 4]], { t0: m('b') + .3, col: C.b, op: .25 }); B.vec(2, 1.5, { t0: m('b') + 2, col: C.a }); B.vec(-2, -1.5, { t0: m('b') + 5, col: C.bad });
+    const Q = box(1310, 'c', 'y = x²', C.free); let d = ''; for (let x = -2; x <= 2.001; x += .1) d += (d ? 'L' : 'M') + Q.X(x) + ' ' + Q.Y(x * x); draw(path(Q.layer, d, { stroke: C.free, 'stroke-width': 5 }, { d: 0 }), m('c') + .3, 1);
+    Q.pt(1, 1, { t0: m('c') + 2, col: C.a }); Q.pt(2, 4, { t0: m('c') + 3.6, col: C.a });
+    pill(Q.layer, '(3, 5) is outside', 1310, 712, C.bad, m('c') + 6, { size: 25 });
+  }],
+
+  ['q1', "Quick check: find the subspace", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Which one is a subspace?');
+    S.pick = ['x + y = 1', 'y = 3x', 'y = x³', 'x ≥ 0'].map((s, i) => { const x = 250 + i * 367, g = LA.card(p, x, 350, 330, 150, C.line, .2 + i * .12); M(g, [s], { y: 17, size: 50 }); return { el: g, box: [x - 165, 275, 330, 150], label: s }; });
+  }, {
+    ask: done => quiz(BAND, [{ id: 'c-sub', prompt: ['Click the subspace.'],
+      build: pickEls(S.pick, 1, 'A line through the origin: sums and multiples stay on it.', i => ['Zero is not inside: 0 + 0 is not 1.', '', '(1, 1) is inside, but 2 (1, 1) = (2, 2) is not.', '(1, 0) is inside, but −1 (1, 0) is not.'][i]) }], done),
+  }],
+
+  ['basis', "Not too few, not too many", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'A basis: nothing missing, nothing wasted');
+    const box = (x, k, t, col, vs) => { const g = LA.card(p, x, 340, 460, 330, col, m(k) - .2); path(g, 'M-190 70L-90 -90H190L90 70Z', { stroke: C.free, 'stroke-width': 2, fill: C.free, 'fill-opacity': .15 });
+      vs.forEach(([a, b, c]) => { const L = Math.hypot(a, b), u = a / L, v = b / L; path(g, `M-30 20L${a - 30} ${b + 20}m${-u * 15 - v * 9} ${-v * 15 + u * 9}l${u * 15 + v * 9} ${v * 15 - u * 9}l${-u * 15 + v * 9} ${-v * 15 - u * 9}`, { stroke: c, 'stroke-width': 5 }); }); T(g, t, { y: 135, size: 28, weight: 700, anchor: 'middle', fill: col }); };
+    box(290, 'few', 'too few: only a line', C.bad, [[130, 10, C.a]]);
+    box(800, 'many', 'too many: dependent', C.bad, [[130, 10, C.a], [50, -80, C.b], [-90, -20, C.bad]]);
+    box(1310, 'two', 'just right', C.c, [[130, 10, C.a], [50, -80, C.b]]);
+    pill(p, 'basis of W  =  independent  +  spans W', 800, 610, C.pivot, m('def') + .6, { size: 36 });
+  }],
+
+  ['coord', "A basis gives addresses", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Every vector has exactly one address');
+    const P = plane(p, { cx: 530, cy: 510, u: 78, x0: -3, x1: 6, y0: -2, y1: 4, t0: .1, labels: false });
+    const W = warp(P, { fig: null, t0: m('grid') + .6, from: [[2, -1], [1, 1]], n: 7, basis: false });
+    P.vec(2, 1, { t0: m('grid') + .2, col: C.a, label: 'w₁', ly: 30, lx: -24 }); P.vec(-1, 1, { t0: m('grid') + .5, col: C.b, label: 'w₂' });
+    P.vec(3, 3, { t0: m('v'), col: C.pivot, label: 'w', w: 6 });
+    P.vec(4, 2, { t0: m('v') + 1.4, col: C.a, w: 7, dur: 1.2 }); P.vec(-1, 1, { from: [4, 2], t0: m('mu'), col: C.b, w: 7 });
+    expr(p, [{ s: 'w =' }, { m: [[3], [3]], col: C.pivot }, '=', { s: '2', col: C.a }, { m: [[2], [1]], col: C.a }, '+', { s: '1', col: C.b }, { m: [[-1], [1]], col: C.b }], { x: 1260, y: 280, size: 40, t0: m('mu') + .6 });
+    pill(p, 'coordinates of w:  (2, 1)', 1260, 420, C.pivot, m('co') + .6, { size: 32 });
+    para(p, 'Two ways would give a relation equal to 0. An independent list has none.', 1290, 530, m('uni') + 1, { w: 470, size: 27, anchor: 'middle' });
+  }],
+
+  ['q2', "Quick check: find the coordinates", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'What is the address?');
+    expr(p, ['w₁ =', { m: [[1], [1]], col: C.a }, ',   w₂ =', { m: [[1], [-1]], col: C.b }, ',   w =', { m: [[5], [1]], col: C.pivot }], { x: 800, y: 340, size: 60, t0: .2 });
+  }, {
+    ask: done => quiz(BAND, [{ id: 'c-coord', prompt: ['w = λ w₁ + μ w₂'],
+      build: blanks([{ parts: ['λ = ', { box: '3' }, ',   μ = ', { box: '2' }], why: '3 (1, 1) + 2 (1, −1) = (5, 1).', hint: 'λ + μ = 5 and λ − μ = 1. Add the two equations.' }]) }], done),
+  }],
+
+  ['dim', "The number never changes", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'All bases have the same number of vectors');
+    [['b1', [1, 0], [0, 1]], ['b2', [1.4, .6], [-.6, 1.3]], ['b3', [.5, 1.5], [1.6, -.4]]].forEach(([k, a, b], i) => { const P = plane(p, { cx: 290 + i * 510, cy: 330, u: 68, x0: -2, x1: 2.6, y0: -1.2, y1: 2, t0: m(k) - .2, labels: false }); P.vec(...a, { t0: m(k) + .2, col: C.a }); P.vec(...b, { t0: m(k) + .5, col: C.b }); });
+    pill(p, 'dim(W) = number of vectors in any basis of W', 800, 530, C.pivot, m('def') + .2, { size: 34 });
+    mx(p, 'dim(ℝⁿ) = n      dim({0}) = 0', 800, 640, m('def') + 2, { size: 42, fill: COL.dim });
+  }],
+
+  ['table', "Every subspace of space", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'The subspaces of ℝ³');
+    [[0, 'the origin'], [1, 'lines through 0'], [2, 'planes through 0'], [3, 'all of ℝ³']].forEach(([n, t], i) => {
+      const col = [C.c, C.a, C.free, C.b][i], g = LA.card(p, 230 + i * 380, 400, 350, 420, col, m('d' + n) - .2), V = space(g, { cx: 0, cy: 20, u: 56, yaw: 24, pitch: 22, len: 2.1, t0: null });
+      if (n === 1) V.seg([-1, -1.6, -1], [1.2, 2, 1.25], { t0: null, col, w: 6 });
+      if (n === 2) V.sheet([0, 0, 0], [1, 0, .5], [0, 1, .4], { s: [-1.4, 1.8], t: [-1.4, 2], col, t0: null, op: .28 });
+      if (n === 3) { const c = [[0, 0, 0], [1.8, 0, 0], [1.8, 1.8, 0], [0, 1.8, 0]], u = c.map(([x, y]) => [x, y, 1.8]); V.poly(c, { t0: null, col, op: .12 }); V.poly(u, { t0: null, col, op: .12 }); c.forEach((q, j) => V.seg(q, u[j], { t0: null, col, w: 2 })); }
+      mk('circle', { cx: 0, cy: 20, r: n ? 6 : 12, fill: C.pivot }, g);
+      T(g, 'dimension ' + n, { y: -165, size: 27, weight: 700, fill: col, anchor: 'middle' }); T(g, t, { y: 175, size: 25, anchor: 'middle' });
+    });
+  }],
+
+  ['count', "Count first", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Count the vectors first');
+    const ax = path(p, 'M200 300H1400m-16 -11l16 11l-16 11', { stroke: COL.dim, 'stroke-width': 4 }, { d: 0 }); draw(ax, .2, .8);
+    mk('path', { d: 'M800 270V330', stroke: C.pivot, 'stroke-width': 5 }, p); mx(p, 'd = dim(W)', 800, 245, .9, { size: 38, fill: C.pivot });
+    pill(p, 'independent:  k ≤ d', 480, 370, C.a, m('a') + .6, { size: 30 }); pill(p, 'spanning:  k ≥ d', 1120, 370, C.b, m('b') + .6, { size: 30 });
+    expr(p, [{ m: [[1], [0], [1]], col: C.a }, ',', { m: [[0], [1], [1]], col: C.b }, ',', { m: [[1], [1], [2]], col: C.bad }], { x: 420, y: 530, size: 44, t0: m('c') + .8 });
+    pill(p, 'three vectors, but not a basis of ℝ³', 420, 665, C.bad, m('c') + 4.5, { size: 26 });
+    pill(p, 'd vectors  +  independent  ⇒  basis', 1120, 540, C.c, m('d') + 2, { size: 31 });
+  }],
+
+  ['find', "How to find a basis", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Two ways to give W, two methods');
+    const L = LA.card(p, 420, 400, 690, 480, C.a, m('sp') - .2), R = LA.card(p, 1180, 400, 690, 480, C.b, m('eq') - .2);
+    T(L, 'W is a span', { y: -185, size: 30, weight: 700, fill: C.a, anchor: 'middle' }); T(R, 'W is given by equations', { y: -185, size: 30, weight: 700, fill: C.b, anchor: 'middle' });
+    mx(L, 'W = Span{v₁, v₂, v₃}', 0, -100, null, { size: 42 }); const Q = matrix(L, [['●', '∗', '∗'], [0, 0, '●'], [0, 0, 0]], { x: 0, y: 40, size: 50, cw: 96, o: 1 }); Q.colBox(0, 0, C.c, m('sp') + 3); Q.colBox(2, 2, C.c, m('sp') + 3.3); tx(L, 'basis: v₁ and v₃', 0, 200, m('sp') + 4, { size: 27, fill: C.c, weight: 700 });
+    mx(R, 'x + y + z = 0', 0, -100, m('eq') + .4, { size: 42 }); mx(R, 'y = s,   z = t,   x = −s − t', 0, -30, m('ex') + 1, { size: 36, fill: COL.dim });
+    expr(R, ['W = Span {', { m: [[-1], [1], [0]], col: C.c }, ',', { m: [[-1], [0], [1]], col: C.c }, '}'], { x: 0, y: 85, size: 40, t0: m('v') }); mx(R, 'dim(W) = 2', 0, 212, m('d'), { size: 38, fill: C.pivot });
+  }],
+
+  ['q3', "Quick check: what is the dimension?", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'What is the dimension?');
+    expr(p, ['W = Span {', { m: [[1], [2], [0]], col: C.a }, ',', { m: [[2], [4], [0]], col: C.b }, ',', { m: [[0], [0], [1]], col: C.c }, '}'], { x: 800, y: 350, size: 60, t0: .2 });
+  }, {
+    ask: done => quiz(BAND, [{ id: 'c-dim', prompt: ['Find dim(W).'],
+      build: blanks([{ parts: ['dim(W) = ', { box: '2' }], why: 'The second vector is twice the first. The first and the third are independent.', hint: 'Look at the first two vectors.' }]) }], done),
+  }],
+
+  ['lab', "Subspace lab", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Try to escape');
+    LAB.g = G(p); drawLab(LAB.state);
+  }, {
+    ask: BOOK_STUDY.labAsk({
+      title: 'Can you leave the set?', prompt: 'Blue u and orange v are always inside. Look at the yellow sum and at the green multiple.',
+      initial: { set: 'line', s: 1, t: 2, k: 2 },
+      controls: [{ type: 'pills', key: 'set', label: 'Set:', options: [['line', 'Line through 0', C.c], ['off', 'Other line', C.a], ['quad', 'Quadrant', C.b], ['par', 'Curve', C.free]] },
+        { type: 'range', key: 's', label: 'move u', min: -2, max: 2, step: 1 }, { type: 'range', key: 't', label: 'move v', min: -2, max: 2, step: 1 }, { type: 'range', key: 'k', label: 'multiple', min: -2, max: 2, step: 1 }],
+      readout: s => s.set === 'line' ? 'a subspace: no escape' : 'not a subspace: find a way out',
+      onChange: drawLab, onLock: () => { LAB.g = null; },
+    }),
+  }],
+
+  ['why_apply', "Exam corner", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Four ideas examiners like');
+    LA.exam(p, m, [
+      ['Why?', 'Why are the coordinates unique?', 'The difference of two ways is a relation equal to 0. The basis is independent.'],
+      ['What if?', 'Are three vectors of ℝ³ always a basis?', 'No. They must be independent: three pivots.'],
+      ['Compare', 'Independent or spanning?', 'Independent: at most d vectors. Spanning: at least d. A basis: both, exactly d.'],
+      ['Method', 'How do I show “not a subspace”?', 'First check 0. Then look for one sum or one multiple that leaves the set.'],
+    ]);
+  }],
+
+  ['wrap', "Summary", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Four things to keep');
+    LA.wrap(p, m, [['A subspace contains 0, sums and multiples.', null], ['A basis is independent and spans W.', null], ['Each vector has exactly one list of coordinates.', 'w = λ₁ w₁ + … + λₖ wₖ'], ['The dimension is the number of vectors in a basis.', 'dim(ℝⁿ) = n']]);
+  }],
+
+  ['final1', "Chapter practice", () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      { id: 'p-sub', prompt: ['Is it a subspace?'],
+        build: grid([
+          { parts: [f('2x − y + z = 0'), ' in ', f('ℝ³')], ans: ['y'], why: 'The kernel of a 1 × 3 matrix: a plane through 0.' },
+          { parts: [f('x + y + z = 4'), ' in ', f('ℝ³')], ans: ['n'], why: '0 is not inside.' },
+          { parts: [f('x y = 0'), ' in ', f('ℝ²')], ans: ['n'], why: '(1, 0) + (0, 1) = (1, 1) is outside.' },
+          { parts: ['the image of a linear map'], ans: ['y'], why: 'An image is a span.' },
+        ], [['y', 'yes', C.c], ['n', 'no', C.bad]], { multi: false, text: true }) },
+      { id: 'p-basis', prompt: ['Which list is a basis of ', f('ℝ²'), '?'],
+        build: choice([[mat([[1], [2]]), ' , ', mat([[2], [4]])], [mat([[1], [0]]), ' , ', mat([[0], [1]]), ' , ', mat([[1], [1]])], [mat([[3], [1]]), ' , ', mat([[1], [1]])], [mat([[1], [2]])]], 2, 'Two vectors that are not parallel.', ['These are parallel.', 'Three vectors in ℝ² are dependent.', null, 'One vector spans only a line.']) },
+      { id: 'p-dimker', prompt: ['Find the dimension of the plane ', f('x − 2y + 5z = 0'), '.'],
+        build: blanks([{ parts: ['dimension = ', { box: '2' }], why: 'One equation, three variables: two free variables.', hint: 'Count the free variables.' }]) },
+      { id: 'p-four', prompt: ['W has dimension 3. You have 4 vectors of W. They are …'],
+        build: choice([['always a basis'], ['always a spanning list'], ['independent if none is zero'], ['always dependent']], 3, 'Independent lists in W have at most 3 vectors.', ['A basis of W has exactly 3 vectors.', 'They might all lie on one line.', 'Four vectors are too many, whatever they are.', null]) },
+      { id: 'p-coord', prompt: ['In the basis ', mat([[1], [0]]), ' , ', mat([[1], [1]]), ', find the coordinates of ', mat([[2], [5]]), '.'],
+        build: blanks([{ parts: ['(  ', { box: '-3' }, '  ,  ', { box: '5' }, '  )'], why: '−3 (1, 0) + 5 (1, 1) = (2, 5).', hint: 'The second entry gives the second coordinate at once.' }]) },
+      { id: 'p-short', prompt: ['You have 3 independent vectors in ', f('ℝ³'), '. What must you still check to call them a basis?'],
+        build: choice([['Nothing'], ['That they span ℝ³'], ['That they have length 1'], ['That none of them is e₁']], 0, 'd independent vectors in dimension d are always a basis.', [null, 'With 3 pivots every row has a pivot, so they already span ℝ³.', 'Lengths do not matter.', 'e₁ can be part of a basis.']) },
+    ], done, 'Chapter practice'),
+  }],
+
+  ['finish', "Chapter complete", () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+if (window.VOICE_PICK) window.VOICE_PICK.apply(CHAPTER);
+boot();
+</script>
+</body>
+</html>

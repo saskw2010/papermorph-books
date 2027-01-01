@@ -1,0 +1,201 @@
+%% meta
+{ "number": 13, "title": "Using determinants", "minutes": 12, "unit": "Unit 4 · The algebra of matrices", "lab": "🧪 Area lab" }
+%% study
+{
+  terms: [
+    ['Binet’s theorem', 'det(A B) = det(A) · det(B)', 'The determinant of a product is the product of the determinants.'],
+    ['Cofactor matrix', '(Cᵢⱼ)', 'The table of all the cofactors. Its transpose appears in the inverse.'],
+    ['Cramer’s rule', 'xᵢ = det(Aᵢ(b)) / det(A)', 'Aᵢ(b) is A with column i replaced by b.'],
+    ['Minor of order r', 'an r × r determinant inside A', 'Choose r rows and r columns.'],
+  ],
+  laws: [
+    ['Area', 'area = |det(a | b)|', 'The parallelogram of two vectors of ℝ². The triangle has half of it.'],
+    ['Volume', 'volume = |det(a | b | c)|', 'The box of three vectors of ℝ³. The tetrahedron has one sixth.'],
+    ['Inverse', 'det(A⁻¹) = 1/det(A)', 'From det(A) · det(A⁻¹) = det(I) = 1.'],
+    ['Powers', 'det(Aᵏ) = det(A)ᵏ', 'Use Binet k − 1 times.'],
+    ['Inverse by cofactors', 'A⁻¹ = (1/det(A)) · (Cᵢⱼ)ᵀ', 'Do not forget the transpose.'],
+    ['Rank by minors', 'rk(A) = r', 'Some minor of order r is not zero, and all those of order r + 1 that contain it are zero.'],
+  ],
+  comparisons: [
+    { title: 'How to solve A x = b', headers: ['Method', 'Good when'], rows: [
+      ['row reduction', 'always'], ['A⁻¹ b', 'the same A, many vectors b'], ['Cramer', 'small matrices, or only one unknown is needed, or there is a parameter'] ] },
+    { title: 'Figures and determinants', headers: ['Figure', 'Size'], rows: [
+      ['parallelogram', '|det|'], ['triangle', '½ |det|'], ['box (parallelepiped)', '|det|'], ['tetrahedron', '⅙ |det|'] ] },
+  ],
+  whyList: [
+    ['Why is the determinant 0 when the vectors are dependent?', 'The figure is flat: no area, or no volume.'],
+    ['What does the sign mean?', 'Positive: from a to b you turn anticlockwise. Negative: clockwise.'],
+    ['Why det(A B) = det(A) det(B)?', 'det is the factor by which areas grow. Two maps in a row multiply the two factors.'],
+    ['When can I not use Cramer’s rule?', 'When A is not square, or det(A) = 0.'],
+  ],
+}
+%% helpers
+const LAB = { g: null, state: { a: 3, b: 1, c: 1, d: 2 } };
+function drawLab(s) {
+  LAB.state = { ...s };
+  const g = LAB.g; if (!g) return;
+  g.replaceChildren();
+  const u = [+s.a, +s.b], v = [+s.c, +s.d], d = u[0] * v[1] - u[1] * v[0], col = d > 0 ? C.c : d < 0 ? C.rhs : C.bad, P = plane(g, { cx: 480, cy: 405, u: 54, x0: -7, x1: 7, y0: -4, y1: 4.2, t0: null, labels: false });
+  path(P.layer, 'M' + [[0, 0], u, [u[0] + v[0], u[1] + v[1]], v].map(q => `${P.X(q[0])} ${P.Y(q[1])}`).join('L') + 'Z', { stroke: col, 'stroke-width': 2, fill: col, 'fill-opacity': .28 });
+  path(P.layer, P.arrowPath(0, 0, ...u), { stroke: C.a, 'stroke-width': 6 }); path(P.layer, P.arrowPath(0, 0, ...v), { stroke: C.b, 'stroke-width': 6 });
+  expr(g, ['det', { m: [[u[0], v[0]], [u[1], v[1]]], colors: [C.a, C.b] }, { s: '= ' + LA.str(d), col }], { x: 1250, y: 270, size: 52 });
+  pill(g, `area = ${Math.abs(d)}`, 1250, 410, C.pivot, null, { size: 36 });
+  tx(g, d > 0 ? 'from blue to orange: anticlockwise' : d < 0 ? 'from blue to orange: clockwise' : 'the figure is flat', 1250, 500, null, { size: 26, fill: col, weight: 700 });
+}
+
+=== intro | Using determinants
+> Chapter thirteen. Using determinants. [[sub]]Areas, volumes, systems and rank, from one number.
+LA.intro(p, m, { unit: 'Unit 4 · Chapter 13', title: 'Using determinants', sub: 'Areas, volumes, systems and rank, from one number.',
+  art: g => { path(g, 'M330 720L520 580H800L610 720Z', { stroke: C.a, 'stroke-width': 3, fill: C.a, 'fill-opacity': .12 }); path(g, 'M900 720L990 640H1230L1140 720ZM900 720L930 600L1020 520L990 640M1020 520H1260L1230 640M930 600H1170L1140 720M1170 600L1260 520', { stroke: C.b, 'stroke-width': 3 }); } });
+
+=== area | Determinant as area
+> Take two vectors of the plane. [[par]]They build a parallelogram. [[th]]Its area is the absolute value of the determinant. Why? [[sl]]Slide the top side along itself, until the figure is a rectangle. Sliding is adding a multiple of one vector to the other. So neither the area nor the determinant changes. [[re]]For a rectangle, both are base times height. [[tri]]Cut the parallelogram in two: a triangle has half of this area.
+LA.title(p, 'Area = |det(a | b)|');
+const P = plane(p, { cx: 260, cy: 590, u: 96, x0: -1, x1: 6, y0: -.4, y1: 4, t0: .1, labels: false });
+const shape = path(P.layer, '', { stroke: C.c, 'stroke-width': 2, fill: C.c, 'fill-opacity': .25 }, { o: 0 }), ea = path(P.layer, '', { stroke: C.a, 'stroke-width': 6 }, { o: 0 }), eb = path(P.layer, '', { stroke: C.b, 'stroke-width': 6 }, { o: 0 });
+const at = q => { const u = [4, 0], v = [1.5 * (1 - q), 2.5]; shape.setAttribute('d', 'M' + [[0, 0], u, [u[0] + v[0], v[1]], v].map(c => `${P.X(c[0])} ${P.Y(c[1])}`).join('L') + 'Z'); ea.setAttribute('d', P.arrowPath(0, 0, ...u)); eb.setAttribute('d', P.arrowPath(0, 0, ...v)); };
+at(0); show(ea, .6, .3); show(eb, .9, .3); show(shape, m('par'), .5); prog(at, m('sl') + .6, 2.6);
+const diag = P.seg(4, 0, 0, 2.5, { t0: m('tri') + 1.2, col: COL.chalk, w: 4 });
+expr(p, [{ s: 'area  =  |det' }, { m: [['a₁', 'b₁'], ['a₂', 'b₂']], colors: [C.a, C.b] }, { s: '|' }], { x: 1230, y: 270, size: 52, t0: m('th') });
+pill(p, 'b → b + λ a :  same area, same det', 1230, 420, C.c, m('sl') + 3, { size: 31, math: true }); mx(p, 'rectangle:  base · height', 1230, 510, m('re'), { size: 38 }); pill(p, 'triangle:  ½ |det|', 1230, 620, C.pivot, m('tri') + 1.5, { size: 38, math: true });
+
+=== sign | What does the sign say?
+> And the sign? [[pos]]If you turn from the first vector to the second one anticlockwise, the determinant is positive. [[neg]]Clockwise, it is negative. [[sw]]That is why swapping two columns changes the sign. [[zero]]And if the two vectors are on the same line, the figure is flat. The area is zero, and so is the determinant.
+LA.title(p, 'The sign gives the direction of the turn');
+const box = (x, k, t, col, u, v, flip) => { const P = plane(p, { cx: x, cy: 430, u: 62, x0: -1.6, x1: 4.4, y0: -1, y1: 3.4, t0: m(k) - .2, labels: false }); P.poly([[0, 0], u, [u[0] + v[0], u[1] + v[1]], v], { t0: m(k) + .8, col, op: .25 }); P.vec(...u, { t0: m(k) + .1, col: C.a, label: 'a', w: 6, lx: flip ? 0 : -24, ly: flip ? 0 : -22 }); P.vec(...v, { t0: m(k) + .4, col: C.b, label: 'b', w: 6 });
+  if (flip) { const a = Math.atan2(u[1], u[0]), b = Math.atan2(v[1], v[0]), r = 1.15, e = path(P.layer, `M${P.X(r * Math.cos(a))} ${P.Y(r * Math.sin(a))}A${r * 62} ${r * 62} 0 0 ${b > a ? 0 : 1} ${P.X(r * Math.cos(b))} ${P.Y(r * Math.sin(b))}`, { stroke: C.pivot, 'stroke-width': 4 }, { d: 0 }); draw(e, m(k) + 1.2, .8); } pill(p, t, x + 90, 560, col, m(k) + 1.6, { size: 30, math: true }); };
+box(200, 'pos', 'det > 0', C.c, [2.6, .4], [.6, 2], 1); box(710, 'neg', 'det < 0', C.rhs, [.6, 2], [2.6, .4], 1); box(1220, 'zero', 'det = 0', C.bad, [1.2, .9], [2.8, 2.1], 0);
+
+=== volume | Volume in space
+> In space, three vectors build a box: a parallelepiped. [[v]]Its volume is the absolute value of the determinant of the three columns. [[flat]]If the three vectors lie in one plane, the box is flat, and the determinant is zero. [[tet]]Inside the box there is a tetrahedron, with the same three edges. [[six]]Six of them fill the box. So its volume is one sixth of the determinant.
+LA.title(p, 'Volume = |det(a | b | c)|');
+const V = space(p, { cx: 360, cy: 560, u: 84, yaw: 35, pitch: 20, len: 3.6, t0: .1 }), a = [2.4, .4, 0], b = [.3, 2.8, .2], c = [.5, .6, 2.4], add = (...v) => v.reduce((x, y) => x.map((q, i) => q + y[i]), [0, 0, 0]), z = [0, 0, 0];
+[[z, a, add(a, b), b], [z, a, add(a, c), c], [z, b, add(b, c), c], [c, add(c, a), add(a, b, c), add(c, b)], [b, add(b, a), add(a, b, c), add(b, c)], [a, add(a, b), add(a, b, c), add(a, c)]].forEach(f => V.poly(f, { t0: 1.6, col: C.free, op: .09 }));
+V.vec(...a, { t0: .5, col: C.a, label: 'a', w: 6 }); V.vec(...b, { t0: .8, col: C.b, label: 'b', w: 6 }); V.vec(...c, { t0: 1.1, col: C.c, label: 'c', w: 6 });
+[[z, a, b], [z, a, c], [z, b, c], [a, b, c]].forEach(f => V.poly(f, { t0: m('tet') + .6, col: C.pivot, op: .28 }));
+pill(p, 'volume = |det(a | b | c)|', 1150, 250, C.free, m('v') + .6, { size: 42, math: true }); mx(p, 'det = 0  ⇔  flat:  a, b, c in one plane', 1150, 370, m('flat') + 1.4, { size: 36, fill: C.bad }); pill(p, 'tetrahedron = ⅙ |det(a | b | c)|', 1150, 500, C.pivot, m('six') + 1.6, { size: 38, math: true });
+
+=== q1 | Quick check: area of a triangle
+> Quick check. Find the area of the triangle.
+LA.title(p, 'Half of the determinant');
+const P = plane(p, { cx: 480, cy: 520, u: 84, x0: -.6, x1: 5.4, y0: -.4, y1: 4, t0: .1 }); P.poly([[0, 0], [4, 1], [1, 3]], { t0: .6, col: C.pivot, op: .25 }); P.vec(4, 1, { t0: .4, label: '(4, 1)', lx: 44, w: 6 }); P.vec(1, 3, { t0: .7, col: C.b, label: '(1, 3)', lx: 40, w: 6 });
+--- ask
+quiz(BAND, [{ id: 'c-triangle', prompt: ['The corners are ', f('(0, 0), (4, 1), (1, 3)'), '.'],
+  build: blanks([{ parts: ['area = ', { box: '5.5' }], why: '|4·3 − 1·1| / 2 = 11/2.', hint: 'The determinant of the two vectors, divided by 2. Write a decimal.' }]) }], done)
+--- answers
+["=5.5"]
+
+=== binet | Binet’s theorem
+> A matrix stretches areas. The determinant is the factor. [[a]]B multiplies every area by its determinant. Here, by two. [[b]]Then A multiplies by its determinant. Here, by three. [[ab]]Together: two times three. Six. [[th]]So the determinant of a product is the product of the determinants. This is Binet's theorem. [[no]]It is a wonderful rule, because sums do not behave like this at all.
+LA.title(p, 'Factors of area multiply');
+const P = [300, 760, 1220].map((cx, i) => plane(p, { cx: cx - 60, cy: 480, u: 40, x0: -1, x1: 8, y0: -1, y1: 6, t0: .1 + i * .1, labels: false })), sq = [[0, 0], [1, 0], [1, 1], [0, 1]];
+warp(P[0], { fig: sq, t0: .4, grid: false, basis: false, ghost: false, op: .5 }); const W = warp(P[1], { fig: sq, t0: m('a') - .2, grid: false, basis: false, ghost: false, op: .5, col: C.b }); W.to([[2, 0], [0, 1]], m('a') + .3, 1.2); const Z = warp(P[2], { fig: sq, t0: m('b') - .2, grid: false, basis: false, ghost: false, op: .5, col: C.c, from: [[2, 0], [0, 1]] }); Z.to([[2, 1], [0, 3]], m('b') + .3, 1.4);
+[['area 1', 380, .6, C.free], ['area 2', 840, m('a') + 2, C.b], ['area 6', 1300, m('b') + 2, C.c]].forEach(([s, x, t, col]) => tx(p, s, x, 565, t, { size: 28, weight: 700, fill: col }));
+mx(p, '× det(B) = 2', 560, 215, m('a') + .6, { size: 32, fill: C.b }); mx(p, '× det(A) = 3', 1020, 215, m('b') + .6, { size: 32, fill: C.c });
+pill(p, 'det(A B) = det(A) · det(B)', 800, 660, C.pivot, m('th') + .6, { size: 46, math: true });
+
+=== after | What follows from Binet
+> Three quick consequences. [[i]]The inverse: determinant of A, times determinant of the inverse, is one. So the inverse has one over the determinant. [[p]]Powers: the determinant of A cubed is the cube of the determinant. [[c]]And A B and B A are different matrices, but they have the same determinant. [[w]]Be careful with the number in front: two A is not a product of two numbers. It gives two to the n.
+LA.title(p, 'Three quick consequences');
+[['i', 'det(A⁻¹) = 1 / det(A)', C.c], ['p', 'det(Aᵏ) = det(A)ᵏ', C.a], ['c', 'det(A B) = det(B A)', C.free], ['w', 'det(2A) = 2ⁿ det(A),   not 2 det(A)', C.bad]].forEach(([k, s, col], i) => { const g = LA.card(p, 800, 210 + i * 130, 980, 108, col, m(k) - .1); M(g, [s], { y: 15, size: 46, fill: col }); });
+
+=== q2 | Quick check: use Binet
+> Quick check. Use the rules, one after the other.
+LA.title(p, 'Multiply the factors');
+mx(p, 'det(A) = 2      det(B) = 5', 800, 300, .2, { size: 62 }); mx(p, 'det(A³ B) = ?', 800, 430, .7, { size: 62, fill: C.pivot });
+--- ask
+quiz(BAND, [{ id: 'c-binet', prompt: ['Find the determinant of A³ B.'],
+  build: blanks([{ parts: ['det = ', { box: '40' }], why: '2³ · 5 = 8 · 5 = 40.', hint: 'First the power, then the product.' }]) }], done)
+--- answers
+["=40"]
+
+=== adj | The inverse from cofactors
+> Determinants also give a formula for the inverse. [[c]]Compute all the cofactors, and put them in a table. [[t]]Transpose the table. [[d]]Divide by the determinant. [[two]]For a two by two matrix, this is exactly the formula you know. [[why]]Why does it work? Row one of A times the first column of the result is an expansion of the determinant. Row one times another column is the expansion of a matrix with two equal rows, so it is zero.
+LA.title(p, 'Cofactors, transpose, divide');
+pill(p, 'A⁻¹ = (1 / det(A)) · (Cᵢⱼ)ᵀ', 800, 215, C.pivot, m('d') + .6, { size: 46, math: true });
+expr(p, ['A =', { m: [['a', 'b'], ['c', 'd']] }], { x: 240, y: 390, size: 50, t0: .3 });
+expr(p, [{ s: 'cofactors' , col: COL.dim, size: 32 }, { m: [['d', '−c'], ['−b', 'a']], col: C.a }], { x: 640, y: 390, size: 50, t0: m('c') }); expr(p, [{ s: 'transpose', col: COL.dim, size: 32 }, { m: [['d', '−b'], ['−c', 'a']], col: C.c }], { x: 1160, y: 390, size: 50, t0: m('t') });
+mx(p, 'row 1 · column 1:   a d − b c = det(A)', 800, 560, m('why') + 2, { size: 38, fill: C.c }); mx(p, 'row 1 · column 2:   −a b + b a = 0', 800, 640, m('why') + 7, { size: 38, fill: C.b });
+
+=== cramer | Cramer’s rule
+> Cramer's rule gives the unknowns of a system directly. [[d]]First, the determinant of A. Here, ten. [[x]]For x, replace the first column by the constants. [[x2]]Twenty, divided by ten. x is two. [[y]]For y, replace the second column by the constants. [[y2]]Thirty, divided by ten. y is three. [[when]]The rule works only if A is square, and its determinant is not zero.
+LA.title(p, 'Replace a column by b');
+system(p, [['4x', '− y', '= 5'], ['2x', '+ 2y', '= 10']], { x: 290, y: 250, size: 50, cw: [90, 110, 130] }).show(.2);
+expr(p, [{ s: 'det(A) =' }, { m: [[4, -1], [2, 2]], det: true, colors: [C.a, C.b] }, '= 10'], { x: 1080, y: 250, size: 48, t0: m('d') });
+expr(p, [{ s: 'x =', col: C.a }, { m: [[5, -1], [10, 2]], det: true, colors: [C.rhs, C.b] }, { s: '/ 10' }, { s: '= 20 / 10 = 2', t: m('x2'), col: C.pivot }], { x: 420, y: 460, size: 46, t0: m('x') }); expr(p, [{ s: 'y =', col: C.b }, { m: [[4, 5], [2, 10]], det: true, colors: [C.a, C.rhs] }, { s: '/ 10' }, { s: '= 30 / 10 = 3', t: m('y2'), col: C.pivot }], { x: 1180, y: 460, size: 46, t0: m('y') });
+tx(p, 'straight bars mean: the determinant', 800, 570, m('x') + 1, { size: 25, fill: COL.dim }); pill(p, 'only if A is square and det(A) ≠ 0', 800, 660, C.bad, m('when') + .6, { size: 31 });
+
+=== q3 | Quick check: Cramer
+> Quick check. Find only x. You do not need y.
+LA.title(p, 'Only one unknown');
+system(p, [['3x', '+ y', '= 7'], ['x', '+ 2y', '= 4']], { x: 560, y: 340, size: 64, cw: [110, 130, 150] }).show(.2); mx(p, 'det(A) = 5', 1120, 360, .8, { size: 50, fill: C.pivot });
+--- ask
+quiz(BAND, [{ id: 'c-cramer', prompt: ['Use Cramer’s rule.'],
+  build: blanks([{ parts: ['x = ', { box: '2' }], why: '(7·2 − 1·4) / 5 = 10 / 5 = 2.', hint: 'Replace the first column by (7, 4).' }]) }], done)
+--- answers
+["=2"]
+
+=== rank | Rank from small determinants
+> Determinants find the rank too, even for matrices that are not square. [[sub]]Choose some rows, and the same number of columns. You get a small square matrix. [[two]]If its determinant is not zero, the rank is at least its size. Here, at least two. [[big]]Now add one more row and one more column, in all possible ways. [[zero]]If all these larger determinants are zero, stop. The rank is two. [[good]]You only need to try the matrices that contain the first one.
+LA.title(p, 'Find the largest non-zero minor');
+const A = matrix(p, [[1, 2, 0, 1], [2, 1, 3, 2], [3, 3, 3, 3]], { x: 410, y: 320, size: 62, cw: 112, o: 1 });
+const r = mk('rect', { x: A.cx(0) - 52, y: A.ry(0) - 44, width: 216, height: 180, rx: 18, fill: C.c, 'fill-opacity': .16, stroke: C.c, 'stroke-width': 3.5 }, A.g); put(r, { o: 0 }); show(r, m('sub') + 1, .4);
+expr(p, ['det', { m: [[1, 2], [2, 1]], col: C.c }, '= −3 ≠ 0'], { x: 1150, y: 230, size: 46, t0: m('two') - .6 }); pill(p, 'rk(A) ≥ 2', 1150, 345, C.c, m('two') + 2.4, { size: 36, math: true });
+expr(p, ['det', { m: [[1, 2, 0], [2, 1, 3], [3, 3, 3]], rh: 42 }, '= 0'], { x: 940, y: 490, size: 36, t0: m('zero') - .5 }); expr(p, ['det', { m: [[1, 2, 1], [2, 1, 2], [3, 3, 3]], rh: 42 }, '= 0'], { x: 1370, y: 490, size: 36, t0: m('zero') });
+A.colBox(2, 2, C.b, m('big') + 1); A.colBox(3, 3, C.b, m('big') + 1.6); pill(p, 'rk(A) = 2', 1150, 650, C.pivot, m('zero') + 2.6, { size: 42, math: true });
+
+=== lab | Area lab
+> Your turn. Move the two vectors. Find a figure with area six, then a flat one.
+LA.title(p, 'Area and sign');
+LAB.g = G(p); drawLab(LAB.state);
+--- ask
+ask = BOOK_STUDY.labAsk({
+  title: 'Build an area of 6', prompt: 'Blue is the first column, orange is the second column.',
+  initial: { a: 3, b: 1, c: 1, d: 2 },
+  controls: [{ type: 'range', key: 'a', label: 'a₁', min: -3, max: 3, step: 1 }, { type: 'range', key: 'b', label: 'a₂', min: -2, max: 2, step: 1 }, { type: 'range', key: 'c', label: 'b₁', min: -3, max: 3, step: 1 }, { type: 'range', key: 'd', label: 'b₂', min: -2, max: 2, step: 1 }],
+  readout: s => { const d = s.a * s.d - s.b * s.c; return Math.abs(d) === 6 ? 'area 6: well done' : d === 0 ? 'flat: the vectors are dependent' : `area ${Math.abs(d)}`; },
+  onChange: drawLab, onLock: () => { LAB.g = null; },
+})
+
+=== why_apply | Exam corner
+> Four ideas that examiners like. [[t1]]Why is the determinant of the inverse one over the determinant? Use Binet with the identity. [[t2]]What if the determinant is zero? Then Cramer's rule says nothing: use row reduction. [[t3]]A parallelogram or a triangle? The triangle has half the area. [[t4]]For the area of a triangle with any corners, subtract one corner from the others first.
+LA.title(p, 'Four ideas examiners like');
+LA.exam(p, m, [
+  ['Why?', 'Why is det(A⁻¹) = 1 / det(A)?', 'Binet: det(A) · det(A⁻¹) = det(I) = 1.'],
+  ['What if?', 'det(A) = 0, and I need A x = b?', 'Cramer’s rule does not apply. Use row reduction: none, or infinitely many solutions.'],
+  ['Compare', 'Parallelogram or triangle?', 'The triangle is half: ½ |det|. In space: box |det|, tetrahedron ⅙ |det|.'],
+  ['Method', 'A triangle with corners P, Q, R?', 'Use the vectors Q − P and R − P. Then ½ |det|.'],
+]);
+
+=== wrap | Summary
+> Four things to keep. [[w1]]The determinant measures area and volume, with a sign. [[w2]]The determinant of a product is the product of the determinants. [[w3]]Cramer: replace a column by b. [[w4]]The rank is the size of the largest minor that is not zero.
+LA.title(p, 'Four things to keep');
+LA.wrap(p, m, [['Area and volume, with a sign.', '|det(a | b)|'], ['Binet: a product of determinants.', 'det(A B) = det(A) det(B)'], ['Cramer: replace column i by b.', 'xᵢ = det(Aᵢ(b)) / det(A)'], ['Rank: the size of the largest non-zero minor.', 'rk(A)']]);
+
+=== final1 | Chapter practice
+> Chapter practice. Six questions on using determinants.
+--- ask
+quiz(SCREEN, [
+  { id: 'p-area', prompt: ['Find the area of the parallelogram built by ', mat([[3], [1]]), ' and ', mat([[2], [4]]), '.'],
+    build: blanks([{ parts: ['area = ', { box: '10' }], why: '|3·4 − 2·1| = 10.', hint: 'Put the two vectors in the columns.' }]) },
+  { id: 'p-corner', prompt: ['Find the area of the triangle with corners ', f('(1, 1), (4, 1), (2, 5)'), '.'],
+    build: blanks([{ parts: ['area = ', { box: '6' }], why: 'The vectors are (3, 0) and (1, 4). ½ · 12 = 6.', hint: 'Subtract (1, 1) from the other two corners.' }]) },
+  { id: 'p-rules', prompt: ['A and B are 3 × 3, ', f('det(A) = 2, det(B) = −1'), '. Match.'],
+    build: grid([
+      { parts: [f('det(A B)')], ans: ['a'], why: '2 · (−1) = −2.' },
+      { parts: [f('det(A⁻¹)')], ans: ['b'], why: '1 / 2.' },
+      { parts: [f('det(2B)')], ans: ['c'], why: '2³ · (−1) = −8.' },
+      { parts: [f('det(Bᵀ A)')], ans: ['a'], why: 'det(Bᵀ) = −1, and −1 · 2 = −2.' },
+    ], [['a', '−2', C.a], ['b', '1/2', C.b], ['c', '−8', C.c]], { multi: false, text: true }) },
+  { id: 'p-cramer', prompt: ['Cramer’s rule gives ', f('y = det(M) / det(A)'), ' for ', f('2x + 5y = 1, 3x + 4y = 6'), '. Which matrix is M?'],
+    build: choice([[mat([[1, 5], [6, 4]])], [mat([[2, 5], [3, 4]])], [mat([[2, 1], [3, 6]])], [mat([[2, 3], [1, 6]])]], 2, 'The second column is replaced by (1, 6).', ['This one gives x.', 'This one is A itself.', null, 'Keep the columns as columns.']) },
+  { id: 'p-sum', prompt: [f('det(A) = 3'), ' and ', f('det(B) = 4'), '. What is ', f('det(A + B)'), '?'],
+    build: choice([['7'], ['12'], ['1'], ['It cannot be known']], 3, 'There is no rule for sums.', ['The determinant of a sum is not the sum.', 'That is det(A B).', 'That is a difference, and there is no such rule.', null]) },
+  { id: 'p-minor', prompt: ['A is 3 × 5. All minors of order 3 are zero, and one minor of order 2 is not zero. The rank is …'],
+    build: choice([['1'], ['2'], ['3'], ['5']], 1, 'The largest non-zero minor has order 2.', ['A minor of order 2 is not zero, so the rank is at least 2.', null, 'All minors of order 3 are zero.', 'The rank is at most 3.']) },
+], done, 'Chapter practice')
+--- answers
+["=10", "=6", "#1;2;3;1", "3", "4", "2"]
+
+=== finish | Chapter complete
+> Well done. Chapter thirteen, and unit four, are complete.

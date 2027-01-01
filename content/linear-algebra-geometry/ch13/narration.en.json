@@ -1,0 +1,23 @@
+{
+  "voice": "en-US-JennyNeural",
+  "rate": "-4%",
+  "beats": {
+    "intro": "Chapter thirteen. Using determinants. [[sub]]Areas, volumes, systems and rank, from one number.",
+    "area": "Take two vectors of the plane. [[par]]They build a parallelogram. [[th]]Its area is the absolute value of the determinant. Why? [[sl]]Slide the top side along itself, until the figure is a rectangle. Sliding is adding a multiple of one vector to the other. So neither the area nor the determinant changes. [[re]]For a rectangle, both are base times height. [[tri]]Cut the parallelogram in two: a triangle has half of this area.",
+    "sign": "And the sign? [[pos]]If you turn from the first vector to the second one anticlockwise, the determinant is positive. [[neg]]Clockwise, it is negative. [[sw]]That is why swapping two columns changes the sign. [[zero]]And if the two vectors are on the same line, the figure is flat. The area is zero, and so is the determinant.",
+    "volume": "In space, three vectors build a box: a parallelepiped. [[v]]Its volume is the absolute value of the determinant of the three columns. [[flat]]If the three vectors lie in one plane, the box is flat, and the determinant is zero. [[tet]]Inside the box there is a tetrahedron, with the same three edges. [[six]]Six of them fill the box. So its volume is one sixth of the determinant.",
+    "q1": "Quick check. Find the area of the triangle.",
+    "binet": "A matrix stretches areas. The determinant is the factor. [[a]]B multiplies every area by its determinant. Here, by two. [[b]]Then A multiplies by its determinant. Here, by three. [[ab]]Together: two times three. Six. [[th]]So the determinant of a product is the product of the determinants. This is Binet's theorem. [[no]]It is a wonderful rule, because sums do not behave like this at all.",
+    "after": "Three quick consequences. [[i]]The inverse: determinant of A, times determinant of the inverse, is one. So the inverse has one over the determinant. [[p]]Powers: the determinant of A cubed is the cube of the determinant. [[c]]And A B and B A are different matrices, but they have the same determinant. [[w]]Be careful with the number in front: two A is not a product of two numbers. It gives two to the n.",
+    "q2": "Quick check. Use the rules, one after the other.",
+    "adj": "Determinants also give a formula for the inverse. [[c]]Compute all the cofactors, and put them in a table. [[t]]Transpose the table. [[d]]Divide by the determinant. [[two]]For a two by two matrix, this is exactly the formula you know. [[why]]Why does it work? Row one of A times the first column of the result is an expansion of the determinant. Row one times another column is the expansion of a matrix with two equal rows, so it is zero.",
+    "cramer": "Cramer's rule gives the unknowns of a system directly. [[d]]First, the determinant of A. Here, ten. [[x]]For x, replace the first column by the constants. [[x2]]Twenty, divided by ten. x is two. [[y]]For y, replace the second column by the constants. [[y2]]Thirty, divided by ten. y is three. [[when]]The rule works only if A is square, and its determinant is not zero.",
+    "q3": "Quick check. Find only x. You do not need y.",
+    "rank": "Determinants find the rank too, even for matrices that are not square. [[sub]]Choose some rows, and the same number of columns. You get a small square matrix. [[two]]If its determinant is not zero, the rank is at least its size. Here, at least two. [[big]]Now add one more row and one more column, in all possible ways. [[zero]]If all these larger determinants are zero, stop. The rank is two. [[good]]You only need to try the matrices that contain the first one.",
+    "lab": "Your turn. Move the two vectors. Find a figure with area six, then a flat one.",
+    "why_apply": "Four ideas that examiners like. [[t1]]Why is the determinant of the inverse one over the determinant? Use Binet with the identity. [[t2]]What if the determinant is zero? Then Cramer's rule says nothing: use row reduction. [[t3]]A parallelogram or a triangle? The triangle has half the area. [[t4]]For the area of a triangle with any corners, subtract one corner from the others first.",
+    "wrap": "Four things to keep. [[w1]]The determinant measures area and volume, with a sign. [[w2]]The determinant of a product is the product of the determinants. [[w3]]Cramer: replace a column by b. [[w4]]The rank is the size of the largest minor that is not zero.",
+    "final1": "Chapter practice. Six questions on using determinants.",
+    "finish": "Well done. Chapter thirteen, and unit four, are complete."
+  }
+}

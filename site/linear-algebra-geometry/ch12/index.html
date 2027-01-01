@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-book-slug="linear-algebra-geometry">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 12: Determinants | Linear Algebra and Geometry</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314122b'/%3E%3Cpath d='M14 50L50 14M50 14H34M50 14V30' fill='none' stroke='%23fbbf24' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M14 50H52' stroke='%2360a5fa' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/voice-picker.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/linalg.js"></script>
+<script src="../lib/study-kit.js"></script>
+<script src="../lib/student-card.js"></script>
+<script src="../lib/noor-bridge.js"></script>
+<script src="audio/en/timings.js"></script>
+<script>window.TIMINGS_EN = window.TIMINGS;</script>
+<script src="audio/en-m/timings.js"></script>
+<script>window.TIMINGS_ENM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'en-m') ? window.TIMINGS_ENM : window.TIMINGS_EN;</script>
+<script>
+'use strict';
+// Built from content/linear-algebra-geometry/ch12/chapter.txt by tools/linear-algebra-geometry/make.py: change that file, then build again.
+const CHAPTER = { number: 12, title: "Determinants", minutes: 12, language: 'en', next: '../ch13/' };
+const { C, tx, mx, para, pill, matrix, system, plane, space, expr, warp, sets, mat, colv, f } = LA;
+BOOK_STUDY.configure({ slug: 'linear-algebra-geometry', labTag: "🧪 Row-operation lab", tabLabels: { terms: 'Definitions', laws: 'Rules', comparisons: 'Comparisons', why: 'Why & what if' } });
+BOOK_STUDY.register({ title: "Chapter 12: Determinants", subtitle: "Unit 4 · The algebra of matrices", ...{
+  terms: [
+    ['Determinant', 'det(A) or |A|', 'One number attached to a square matrix. It is zero exactly when A is not invertible.'],
+    ['Minor', 'Mᵢⱼ', 'The determinant that remains when you delete row i and column j.'],
+    ['Cofactor', 'Cᵢⱼ = (−1)^(i+j) Mᵢⱼ', 'The minor with its sign from the chessboard.'],
+    ['Triangular matrix', 'zeros below (or above) the diagonal', 'Its determinant is the product of the diagonal.'],
+  ],
+  laws: [
+    ['Key fact', 'det(A) ≠ 0 ⇔ A is invertible', 'Also ⇔ rk(A) = n ⇔ the rows (and the columns) are independent.'],
+    ['Swap two rows', 'the sign changes', 'So two equal rows give 0.'],
+    ['Multiply a row by λ', 'det is multiplied by λ', 'For the whole n × n matrix: det(λ A) = λⁿ det(A).'],
+    ['Add a multiple of another row', 'det does not change', 'This is the operation to use most.'],
+    ['Laplace expansion', 'det(A) = aᵢ₁ Cᵢ₁ + … + aᵢₙ Cᵢₙ', 'Along any row, or any column. Choose the one with most zeros.'],
+    ['Transpose', 'det(Aᵀ) = det(A)', 'All the row rules are true for columns too.'],
+  ],
+  comparisons: [
+    { title: 'What a row operation does to the determinant', headers: ['Operation', 'Determinant'], rows: [
+      ['Rᵢ ↔ Rⱼ', 'changes sign'], ['Rᵢ → λ Rᵢ', 'multiplied by λ'], ['Rᵢ → Rᵢ + λ Rⱼ', 'does not change'] ] },
+    { title: 'Which method?', headers: ['Matrix', 'Method'], rows: [
+      ['2 × 2', 'ad − bc'], ['a row or column with many zeros', 'Laplace along it'], ['triangular', 'multiply the diagonal'], ['large, with few zeros', 'reduce first'] ] },
+  ],
+  whyList: [
+    ['Why do two equal rows give 0?', 'Swap them: the matrix is the same, but the sign changes. Only 0 is equal to its opposite.'],
+    ['Why is det(2A) not 2 det(A)?', 'Every one of the n rows is multiplied by 2, so the factor is 2ⁿ.'],
+    ['Is det(A + B) = det(A) + det(B)?', 'No. With B = −A the left side is 0, and the right side usually is not.'],
+    ['Does a non-square matrix have a determinant?', 'No.'],
+  ],
+} });
+
+const LAB = { g: null, state: { op: 'add', k: 1 } };
+const area = (g, cx, u, v, col, title, d) => {
+  const P = plane(g, { cx, cy: 450, u: 50, x0: -3, x1: 7, y0: -2, y1: 5, t0: null, labels: false }), c = q => [Math.max(-3, Math.min(7, q[0])), Math.max(-2, Math.min(5, q[1]))];
+  path(P.layer, 'M' + [[0, 0], u, [u[0] + v[0], u[1] + v[1]], v].map(q => c(q)).map(q => `${P.X(q[0])} ${P.Y(q[1])}`).join('L') + 'Z', { stroke: 'none', fill: col, 'fill-opacity': .3 });
+  path(P.layer, P.arrowPath(0, 0, ...c(u)), { stroke: C.a, 'stroke-width': 6 }); path(P.layer, P.arrowPath(0, 0, ...c(v)), { stroke: C.b, 'stroke-width': 6 });
+  tx(g, title, cx + 100, 160, null, { size: 25, weight: 700, fill: COL.dim }); pill(g, 'det = ' + LA.str(d), cx + 100, 600, col, null, { size: 30, math: true }); return P;
+};
+function drawLab(s) {
+  LAB.state = { ...s };
+  const g = LAB.g; if (!g) return;
+  g.replaceChildren();
+  const u = [2, 0], v = [1, 2], k = +s.k, U = s.op === 'swap' ? v : s.op === 'mul' ? u.map(x => x * k) : u, V = s.op === 'swap' ? u : s.op === 'add' ? v.map((x, i) => x + k * u[i]) : v, d = U[0] * V[1] - U[1] * V[0];
+  area(g, 230, u, v, C.c, 'before', 4); area(g, 1060, U, V, d === 4 ? C.c : d === 0 ? C.bad : C.pivot, 'after', d);
+  tx(g, { swap: 'R₁ ↔ R₂', mul: `R₁ → ${LA.str(k)} R₁`, add: k ? `R₂ → R₂ ${k < 0 ? '−' : '+'} ${Math.abs(k) > 1 ? Math.abs(k) : ''}R₁` : 'R₂ → R₂' }[s.op], 805, 330, null, { size: 34, weight: 700, fill: C.pivot });
+  path(g, 'M745 370H865m-18 -12l18 12l-18 12', { stroke: COL.dim, 'stroke-width': 4 });
+  tx(g, { swap: 'the sign changes', mul: 'det is multiplied too', add: 'nothing changes' }[s.op], 805, 440, null, { size: 24, fill: COL.dim });
+}
+
+const BEATS = [
+  ['intro', "Determinants", (m, D) => {
+    const p = panel(0);
+    LA.intro(p, m, { unit: 'Unit 4 · Chapter 12', title: 'Determinants', sub: 'One number that knows if a matrix can be undone.',
+      art: g => { path(g, 'M560 740L720 560H1100L940 740Z', { stroke: C.pivot, 'stroke-width': 4, fill: C.pivot, 'fill-opacity': .15 }); path(g, 'M560 740L720 560M700 592L720 560L690 574M560 740H940M912 726L940 740L912 754', { stroke: C.a, 'stroke-width': 6 }); } });
+  }],
+
+  ['idea', "A number that decides", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Zero, or not zero?');
+    expr(p, [{ s: 'det' }, { m: [['a', 'b'], ['c', 'd']], colors: [C.a, C.b] }, '= ad − bc'], { x: 480, y: 270, size: 64, t0: m('two') });
+    expr(p, [{ s: 'det' }, { m: [['∗', '∗', '∗'], ['∗', '∗', '∗'], ['∗', '∗', '∗']] }, { s: '= ?', col: C.pivot }], { x: 1190, y: 270, size: 54, t0: m('want') });
+    const L = LA.card(p, 480, 520, 640, 150, C.c, m('key') - .1), R = LA.card(p, 1150, 520, 640, 150, C.bad, m('key') + 1.6);
+    M(L, ['det(A) ≠ 0'], { y: -12, size: 48, fill: C.c }); T(L, 'invertible', { y: 48, size: 28, weight: 700, anchor: 'middle' }); M(R, ['det(A) = 0'], { y: -12, size: 48, fill: C.bad }); T(R, 'not invertible', { y: 48, size: 28, weight: 700, anchor: 'middle' });
+  }],
+
+  ['ops', "Three operations, three effects", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'What row operations do to det');
+    const box = (x, k, a, b, col, u, v, u2, v2) => { const g = LA.card(p, x, 370, 470, 400, col, m(k) - .2), P = plane(g, { cx: -130, cy: 90, u: 46, x0: -1, x1: 6, y0: -.5, y1: 3.6, t0: null, labels: false });
+      const shape = path(P.layer, '', { stroke: 'none', fill: col, 'fill-opacity': .28 }), e = path(P.layer, '', { stroke: C.a, 'stroke-width': 5 }), f2 = path(P.layer, '', { stroke: C.b, 'stroke-width': 5 });
+      const at = q => { const z = (A, B) => A.map((n, i) => n + (B[i] - n) * q), U = z(u, u2), V = z(v, v2); shape.setAttribute('d', 'M' + [[0, 0], U, [U[0] + V[0], U[1] + V[1]], V].map(c => `${P.X(c[0])} ${P.Y(c[1])}`).join('L') + 'Z'); e.setAttribute('d', P.arrowPath(0, 0, ...U)); f2.setAttribute('d', P.arrowPath(0, 0, ...V)); };
+      at(0); prog(at, m(k) + 1, 1.6); M(g, [a], { y: -155, size: 34, fill: col }); T(g, b, { y: 165, size: 27, weight: 700, anchor: 'middle', fill: col }); };
+    box(290, 'sw', 'R₁ ↔ R₂', 'the sign changes', C.bad, [2, 0], [1, 2], [1, 2], [2, 0]); box(800, 'mu', 'R₁ → 2 R₁', 'multiplied by 2', C.pivot, [2, 0], [1, 2], [4, 0], [1, 2]); box(1310, 'ad', 'R₂ → R₂ + R₁', 'no change', C.c, [2, 0], [1, 2], [2, 0], [3, 2]);
+    pill(p, 'adding a multiple of another row is free', 800, 650, C.c, m('best') + .6, { size: 31 });
+  }],
+
+  ['zero', "When is it zero?", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Free consequences');
+    const box = (x, k, A, t, col, colors) => { const g = LA.card(p, x, 330, 350, 320, col, m(k) - .2); matrix(g, A, { x: 0, y: -35, size: 42, cw: 78, o: 1, colors }); T(g, t, { y: 125, size: 25, weight: 700, anchor: 'middle', fill: col }); };
+    box(215, 'eq', [[1, 2, 5], [1, 2, 5], [0, 3, 1]], 'equal rows: 0', C.bad, (j, i) => i < 2 ? C.bad : COL.dim); box(600, 'ro', [[4, 1, 2], [0, 0, 0], [3, 7, 1]], 'a zero row: 0', C.bad, (j, i) => i === 1 ? C.bad : COL.dim); box(985, 'dep', [[1, 0, 2], [0, 1, 3], [1, 1, 5]], 'R₃ = R₁ + R₂: 0', C.bad, (j, i) => i === 2 ? C.bad : COL.dim); box(1370, 'tri', [[2, 7, 1], [0, 3, 8], [0, 0, 5]], '2 · 3 · 5 = 30', C.c, (j, i) => i === j ? C.c : COL.dim);
+    pill(p, 'det(A) = 0   ⇔   the rows are dependent', 560, 620, C.bad, m('dep') + 4, { size: 32 }); pill(p, 'det(I) = 1', 1290, 620, C.c, m('id') + .8, { size: 38, math: true });
+  }],
+
+  ['q1', "Quick check: triangular", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Look at the zeros');
+    expr(p, ['det', { m: [[2, 9, -4], [0, 3, 8], [0, 0, -1]] }, '= ?'], { x: 800, y: 340, size: 66, t0: .2 });
+  }, {
+    ask: done => quiz(BAND, [{ id: 'c-tri', prompt: ['Find the determinant.'],
+      build: blanks([{ parts: ['det = ', { box: '-6' }], why: '2 · 3 · (−1) = −6.', hint: 'The matrix is triangular. Multiply the diagonal.' }]) }], done),
+  }],
+
+  ['reduce', "Method one: reduce", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Reduce, and remember the swaps');
+    const A = matrix(p, [[0, 2, 1], [1, 1, 2], [2, 1, 1]], { x: 440, y: 320, size: 64, cw: 130 }); A.show(.2);
+    A.swap(0, 1, m('sw') + 1.8); pill(p, 'one swap: × (−1)', 1180, 225, C.bad, m('sw') + 2.8, { size: 30 });
+    A.op(2, 'R₃ − 2R₁', m('r1'), { until: m('r2') - .1, size: 28 }); A.setRow(2, [0, -1, -3], m('r1') + 1.2); A.op(2, 'R₃ + ½R₂', m('r2'), { until: m('pr') - .1, size: 28 }); A.setRow(2, [0, 0, '-5/2'], m('r2') + 1.4);
+    pill(p, 'adding multiples: no change', 1180, 320, C.c, m('r1') + 1.5, { size: 30 });
+    [0, 1, 2].forEach(i => A.tint([[i, i]], C.c, m('pr') + i * .3)); mx(p, '1 · 2 · (−5/2) = −5', 1180, 440, m('pr') + 2, { size: 46, fill: C.c });
+    pill(p, 'det(A) = −(−5) = 5', 800, 620, C.pivot, m('si') + 1.5, { size: 46, math: true });
+  }],
+
+  ['laplace', "Method two: expand", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Expand along a row');
+    const O = [[2, 0, 1], [3, 1, 4], [1, 0, 2]], A = matrix(p, O, { x: 330, y: 280, size: 64, cw: 112, o: 1, colors: (j, i) => i ? COL.chalk : [C.a, C.b, C.c][j] });
+    const cross = (j, k, until) => { const g = G(A.g, { o: 0 }); mk('rect', { x: -A.W / 2, y: A.ry(0) - 3, width: A.W, height: 6, fill: COL.dim, 'fill-opacity': .7 }, g); mk('rect', { x: A.cx(j) - 3, y: -A.H / 2, width: 6, height: A.H, fill: COL.dim, 'fill-opacity': .7 }, g); show(g, m(k) + .8, .3); hide(g, until, .3); };
+    cross(0, 'a', m('b') - .2); cross(1, 'b', m('c') - .2); cross(2, 'c', m('sg'));
+    expr(p, [{ s: '+ 2', col: C.a, t: m('a') + 1.5 }, { m: [[1, 4], [0, 2]], det: true, t: m('a') + 2 }, { s: '− 0', col: C.b, t: m('b') + .8 }, { m: [[3, 4], [1, 2]], det: true, t: m('b') + 1 }, { s: '+ 1', col: C.c, t: m('c') + .5 }, { m: [[3, 1], [1, 0]], det: true, t: m('c') + .7 }], { x: 1060, y: 280, size: 48, t0: .2 });
+    const S3 = matrix(p, [['+', '−', '+'], ['−', '+', '−'], ['+', '−', '+']], { x: 330, y: 560, size: 46, cw: 84, rh: 62, colors: (j, i) => (i + j) % 2 ? C.bad : C.c }); S3.show(m('sg'));
+    mx(p, '= 2 · 2 − 0 + 1 · (−1)', 1060, 470, m('sum'), { size: 46 }); pill(p, 'det(A) = 3', 1060, 590, C.pivot, m('sum') + 3, { size: 46, math: true });
+  }],
+
+  ['smart', "Choose the line with zeros", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Look for zeros first');
+    const A = matrix(p, [[2, 0, 1], [3, 1, 4], [1, 0, 2]], { x: 420, y: 310, size: 70, cw: 124, o: 1 }); A.colBox(1, 1, C.b, m('col') + 1.5);
+    A.ring(1, 1, m('one'), { col: C.b }); expr(p, ['det(A) =', { s: '+ 1', col: C.b }, { m: [[2, 1], [1, 2]], det: true }], { x: 1120, y: 270, size: 58, t0: m('one') + .4 });
+    mx(p, '= 2 · 2 − 1 · 1 = 3', 1120, 420, m('res'), { size: 54, fill: C.pivot }); pill(p, 'first create zeros, then expand', 800, 620, C.c, m('tip') + .6, { size: 33 });
+  }],
+
+  ['q2', "Quick check: expand", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Where are the zeros?');
+    expr(p, ['det', { m: [[1, 5, 2], [0, 3, 0], [4, 7, 6]] }, '= ?'], { x: 800, y: 340, size: 66, t0: .2 });
+  }, {
+    ask: done => quiz(BAND, [{ id: 'c-laplace', prompt: ['Find the determinant.'],
+      build: blanks([{ parts: ['det = ', { box: '-6' }], why: 'Second row: +3 · (1·6 − 2·4) = 3 · (−2) = −6.', hint: 'The second row has only one entry that is not zero.' }]) }], done),
+  }],
+
+  ['more', "Columns, multiples and sums", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Three remarks');
+    [['t', 'det(Aᵀ) = det(A)', 'rules for rows = rules for columns', C.c], ['l', 'det(λ A) = λⁿ det(A)', 'one λ for each row', C.pivot], ['s', 'det(A + B) ≠ det(A) + det(B)', 'in general', C.bad]].forEach(([k, a, b, col], i) => { const g = LA.card(p, 800, 220 + i * 140, 1240, 120, col, m(k) - .1); M(g, [a], { x: -580, y: 15, size: 44, fill: col, anchor: 'start' }); T(g, b, { x: 580, y: 10, size: 27, fill: COL.dim, weight: 600, anchor: 'end' }); });
+    expr(p, [{ s: 'det(I) + det(−I) = 1 + 1 = 2' }, { s: '     det(I − I) = 0', col: C.bad }], { x: 800, y: 640, size: 42, t0: m('ex') });
+  }],
+
+  ['param', "Determinant with a parameter", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'For which k is A invertible?');
+    const A = matrix(p, [[1, 2, 'k'], [0, 'k', 1], [1, 2, 3]], { x: 340, y: 310, size: 64, cw: 112, o: 1 }); A.colBox(0, 0, C.a, m('ex') + .6);
+    expr(p, ['det(A) =', { s: '1', col: C.a }, { m: [['k', 1], [2, 3]], det: true }, { s: '+ 1', col: C.a }, { m: [[2, 'k'], ['k', 1]], det: true }], { x: 1080, y: 240, size: 48, t0: m('ex') + 1 });
+    mx(p, '(3k − 2)', 1010, 360, m('a') + .3, { size: 44, fill: C.b }); mx(p, '+ (2 − k²)', 1300, 360, m('b') + .3, { size: 44, fill: C.b }); mx(p, '= 3k − k² = k (3 − k)', 1120, 450, m('sum') + .4, { size: 50, fill: C.pivot });
+    pill(p, 'invertible  ⇔  k ≠ 0  and  k ≠ 3', 800, 620, C.c, m('ans') + 1, { size: 40, math: true });
+  }],
+
+  ['q3', "Quick check: use the rules", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Use the rules');
+    mx(p, 'A  is 3 × 3,   det(A) = 5', 800, 300, .2, { size: 58 }); mx(p, 'First swap two rows, then double one row.', 800, 420, .7, { size: 44, fill: C.pivot });
+  }, {
+    ask: done => quiz(BAND, [{ id: 'c-rules', prompt: ['What is the new determinant?'],
+      build: choice([['10'], ['−10'], ['−5'], ['40']], 1, 'The swap changes the sign, the doubled row gives a factor 2.', ['The swap changes the sign.', null, 'One row was also multiplied by 2.', 'Only one row is doubled, not all three.']) }], done),
+  }],
+
+  ['lab', "Row-operation lab", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Watch the area and the sign');
+    LAB.g = G(p); drawLab(LAB.state);
+  }, {
+    ask: BOOK_STUDY.labAsk({
+      title: 'Which operation is free?', prompt: 'Blue is the first row, orange is the second row. The number is used by the last two operations.',
+      initial: { op: 'add', k: 1 },
+      controls: [{ type: 'pills', key: 'op', label: 'Operation:', options: [['swap', 'Swap rows', C.bad], ['mul', 'Multiply row 1', C.pivot], ['add', 'Add to row 2', C.c]] }, { type: 'range', key: 'k', label: 'number', min: -1, max: 2, step: 1 }],
+      readout: s => ({ swap: 'det: 4 → −4', mul: `det: 4 → ${4 * +s.k}`, add: 'det: 4 → 4' })[s.op].replace('-', '−'),
+      onChange: drawLab, onLock: () => { LAB.g = null; },
+    }),
+  }],
+
+  ['why_apply', "Exam corner", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Four ideas examiners like');
+    LA.exam(p, m, [
+      ['Why?', 'Why do two equal rows give 0?', 'Swap them: the sign changes, but the matrix does not.'],
+      ['What if?', 'A is 3 × 3. What is det(2A)?', '2³ det(A) = 8 det(A). The factor comes out once for each row.'],
+      ['Compare', 'Expansion or reduction?', 'Expansion: few rows or many zeros. Reduction: large matrices.'],
+      ['Method', 'And with a parameter?', 'Compute det, factor it, and read where it is zero. Then treat those values one by one.'],
+    ]);
+  }],
+
+  ['wrap', "Summary", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Four things to keep');
+    LA.wrap(p, m, [['Not zero means invertible.', 'det(A) ≠ 0'], ['A swap changes the sign. Adding a multiple changes nothing.', null], ['Triangular: multiply the diagonal.', 'a₁₁ a₂₂ … aₙₙ'], ['Expand along the line with most zeros.', '+ − +']]);
+  }],
+
+  ['final1', "Chapter practice", () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      { id: 'p-two', prompt: [f('det '), mat([[4, 3], [2, 5]]), f(' = ?')],
+        build: blanks([{ parts: ['det = ', { box: '14' }], why: '4·5 − 3·2 = 14.', hint: 'For a 2 × 2 matrix: a d − b c, so 4 · 5 − 3 · 2.' }]) },
+      { id: 'p-three', prompt: [f('det '), mat([[1, 2, 0], [3, 1, 1], [0, 2, 1]]), f(' = ?')],
+        build: blanks([{ parts: ['det = ', { box: '-7' }], why: '1 · (1 − 2) − 2 · (3 − 0) = −1 − 6 = −7.', hint: 'Expand along the first row: it has a zero.' }]) },
+      { id: 'p-effect', prompt: [f('det(A) = 6'), '. What is the determinant after each operation?'],
+        build: grid([
+          { parts: [f('R₂ → R₂ + 5R₁')], ans: ['a'], why: 'Adding a multiple of another row is free.' },
+          { parts: [f('R₁ ↔ R₃')], ans: ['b'], why: 'One swap: the sign changes.' },
+          { parts: [f('R₂ → 3R₂')], ans: ['c'], why: 'One row multiplied by 3.' },
+          { parts: ['two swaps'], ans: ['a'], why: 'The sign changes twice.' },
+        ], [['a', '6', C.c], ['b', '−6', C.bad], ['c', '18', C.pivot]], { multi: false, text: true }) },
+      { id: 'p-k', prompt: ['For which k > 0 is ', mat([['k', 2], [8, 'k']]), ' not invertible?'],
+        build: blanks([{ parts: ['k = ', { box: '4' }], why: 'k² − 16 = 0, and k > 0.', hint: 'Set the determinant equal to zero.' }]) },
+      { id: 'p-scale', prompt: ['A is 4 × 4 and ', f('det(A) = 3'), '. Then ', f('det(−A) = …')],
+        build: choice([['−3'], ['−12'], ['3'], ['81']], 2, '(−1)⁴ · 3 = 3.', ['The factor −1 comes out once for each of the 4 rows.', 'The size is an exponent, not a factor.', null, '3⁴ would be det(A)⁴.']) },
+      { id: 'p-true', prompt: ['A is n × n and ', f('det(A) = 0'), '. What is always true?'],
+        build: choice([['The columns of A are dependent'], ['A has a zero row'], ['A has two equal rows'], ['A is the zero matrix']], 0, 'det(A) = 0 ⇔ rk(A) < n.', [null, 'Not always: (1, 2) and (2, 4) have no zero row.', 'Not always: one row can be a mix of the others.', 'Many other matrices have determinant 0.']) },
+    ], done, 'Chapter practice'),
+  }],
+
+  ['finish', "Chapter complete", () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+if (window.VOICE_PICK) window.VOICE_PICK.apply(CHAPTER);
+boot();
+</script>
+</body>
+</html>

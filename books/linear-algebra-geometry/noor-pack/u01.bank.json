@@ -1,0 +1,450 @@
+{
+ "questions": [
+  {
+   "id": "lag1-u1-001",
+   "skillId": "LAG1-C01-S1",
+   "difficulty": "L2",
+   "type": "tf",
+   "timeLimitSec": 40,
+   "status": "Draft",
+   "stem": "Swapping two equations never changes the solutions.",
+   "answer": true,
+   "remediation": "The equations are the same; only their order is different."
+  },
+  {
+   "id": "lag1-u1-002",
+   "skillId": "LAG1-C01-S1",
+   "difficulty": "L3",
+   "type": "mcq",
+   "timeLimitSec": 120,
+   "status": "Draft",
+   "stem": "Solve the system x + 2y = −5, 3x + y = 5.",
+   "remediation": "Use R₂ → R₂ − 3R₁: −5y = 20, so y = −4, and then x = 3. Put the values back to check.",
+   "options": [
+    "x = −4, y = 3",
+    "x = −3, y = −4",
+    "x = 3, y = −4",
+    "x = 3, y = 4"
+   ],
+   "answerIndex": 2
+  },
+  {
+   "id": "lag1-u1-003",
+   "skillId": "LAG1-C01-S1",
+   "difficulty": "L2",
+   "type": "mcq",
+   "timeLimitSec": 75,
+   "status": "Draft",
+   "stem": "Start with [1, −2 | −2 ; 3, −1 | −3] and do R₂ → R₂ − 3R₁. What is the new second row? (In a matrix, “;” starts a new row.)",
+   "remediation": "Take 3 times the first row away from the second row, entry by entry, also in the last column: (0, 5, 3).",
+   "options": [
+    "(6, −7, −9)",
+    "(0, 5, −3)",
+    "(0, 5, 3)",
+    "(0, −5, −3)"
+   ],
+   "answerIndex": 2
+  },
+  {
+   "id": "lag1-u1-004",
+   "skillId": "LAG1-C01-S1",
+   "difficulty": "L1",
+   "type": "mcq",
+   "timeLimitSec": 45,
+   "status": "Draft",
+   "stem": "Which complete matrix belongs to the system 2x − y = −1, 4x + 5y = 2? (In a matrix, “;” starts a new row.)",
+   "remediation": "One row for each equation. The signs belong to the coefficients, and the last column holds the right-hand sides.",
+   "options": [
+    "[2, −1 | 2 ; 4, 5 | −1]",
+    "[2, −1 | −1 ; 4, 5 | 2]",
+    "[2, 4 | −1 ; −1, 5 | 2]",
+    "[2, 1 | −1 ; 4, 5 | 2]"
+   ],
+   "answerIndex": 1
+  },
+  {
+   "id": "lag1-u1-005",
+   "skillId": "LAG1-C01-S1",
+   "difficulty": "L3",
+   "type": "mcq",
+   "timeLimitSec": 120,
+   "status": "Draft",
+   "stem": "Solve the system x + y = −5, 4x + y = −8.",
+   "remediation": "Use R₂ → R₂ − 4R₁: −3y = 12, so y = −4, and then x = −1. Put the values back to check.",
+   "options": [
+    "x = −4, y = −1",
+    "x = −1, y = 4",
+    "x = 1, y = −4",
+    "x = −1, y = −4"
+   ],
+   "answerIndex": 3
+  },
+  {
+   "id": "lag1-u1-006",
+   "skillId": "LAG1-C01-S1",
+   "difficulty": "L2",
+   "type": "mcq",
+   "timeLimitSec": 75,
+   "status": "Draft",
+   "stem": "Start with [1, 2 | −4 ; 4, 5 | 6] and do R₂ → R₂ − 4R₁. What is the new second row? (In a matrix, “;” starts a new row.)",
+   "remediation": "Take 4 times the first row away from the second row, entry by entry, also in the last column: (0, −3, 22).",
+   "options": [
+    "(0, −3, 22)",
+    "(8, 13, −10)",
+    "(0, 3, −22)",
+    "(0, −3, 6)"
+   ],
+   "answerIndex": 0
+  },
+  {
+   "id": "lag1-u1-007",
+   "skillId": "LAG1-C01-S1",
+   "difficulty": "L1",
+   "type": "mcq",
+   "timeLimitSec": 45,
+   "status": "Draft",
+   "stem": "Which complete matrix belongs to the system 5x − 3y = 2, x + 6y = 9? (In a matrix, “;” starts a new row.)",
+   "remediation": "One row for each equation. The signs belong to the coefficients, and the last column holds the right-hand sides.",
+   "options": [
+    "[5, 3 | 2 ; 1, 6 | 9]",
+    "[5, −3 | 2 ; 1, 6 | 9]",
+    "[5, 1 | 2 ; −3, 6 | 9]",
+    "[5, −3 | 9 ; 1, 6 | 2]"
+   ],
+   "answerIndex": 1
+  },
+  {
+   "id": "lag1-u1-008",
+   "skillId": "LAG1-C01-S2",
+   "difficulty": "L2",
+   "type": "tf",
+   "timeLimitSec": 40,
+   "status": "Draft",
+   "stem": "The reduced echelon form of a matrix is unique.",
+   "answer": true,
+   "remediation": "Different ways of working always end in the same reduced echelon form."
+  },
+  {
+   "id": "lag1-u1-009",
+   "skillId": "LAG1-C01-S2",
+   "difficulty": "L3",
+   "type": "mcq",
+   "timeLimitSec": 120,
+   "status": "Draft",
+   "stem": "The echelon form is [1, 3, −1 | −9 ; 0, 1, −3 | 0 ; 0, 0, 2 | −2]. Find x. (In a matrix, “;” starts a new row.)",
+   "remediation": "From the bottom: z = −1, then y = −3, then x = −1.",
+   "options": [
+    "−9",
+    "−10",
+    "1",
+    "−1"
+   ],
+   "answerIndex": 3
+  },
+  {
+   "id": "lag1-u1-010",
+   "skillId": "LAG1-C01-S2",
+   "difficulty": "L2",
+   "type": "mcq",
+   "timeLimitSec": 75,
+   "status": "Draft",
+   "stem": "The pivot of row 1 is 2. Below it, in row 2, there is −2. For which k does R₂ → R₂ + kR₁ create a zero?",
+   "remediation": "We need −2 + 2k = 0, so k = 1.",
+   "options": [
+    "k = 1",
+    "k = 3",
+    "k = 2",
+    "k = −1"
+   ],
+   "answerIndex": 0
+  },
+  {
+   "id": "lag1-u1-011",
+   "skillId": "LAG1-C01-S2",
+   "difficulty": "L1",
+   "type": "mcq",
+   "timeLimitSec": 45,
+   "status": "Draft",
+   "stem": "How many pivots does this echelon matrix have? [1, 3, 3, 3 ; 0, 5, −3, 2 ; 0, 0, 0, 2] (In a matrix, “;” starts a new row.)",
+   "remediation": "A pivot is the first non-zero entry of a row. Count the rows that are not zero.",
+   "options": [
+    "4",
+    "2",
+    "3",
+    "0"
+   ],
+   "answerIndex": 2
+  },
+  {
+   "id": "lag1-u1-012",
+   "skillId": "LAG1-C01-S2",
+   "difficulty": "L3",
+   "type": "fill",
+   "timeLimitSec": 120,
+   "status": "Draft",
+   "stem": "The echelon form is [1, −3, 2 | 17 ; 0, 1, −2 | −8 ; 0, 0, 4 | 12]. Find x. (In a matrix, “;” starts a new row.)",
+   "remediation": "From the bottom: z = 3, then y = −2, then x = 5.",
+   "answer": "5"
+  },
+  {
+   "id": "lag1-u1-013",
+   "skillId": "LAG1-C01-S2",
+   "difficulty": "L2",
+   "type": "mcq",
+   "timeLimitSec": 75,
+   "status": "Draft",
+   "stem": "The pivot of row 1 is 2. Below it, in row 2, there is 2. For which k does R₂ → R₂ + kR₁ create a zero?",
+   "remediation": "We need 2 + 2k = 0, so k = −1.",
+   "options": [
+    "k = 0",
+    "k = −1",
+    "k = −2",
+    "k = 1"
+   ],
+   "answerIndex": 1
+  },
+  {
+   "id": "lag1-u1-014",
+   "skillId": "LAG1-C01-S2",
+   "difficulty": "L1",
+   "type": "mcq",
+   "timeLimitSec": 45,
+   "status": "Draft",
+   "stem": "How many pivots does this echelon matrix have? [4, −2, −1, −4 ; 0, 1, 3, −4 ; 0, 0, 0, 0] (In a matrix, “;” starts a new row.)",
+   "remediation": "A pivot is the first non-zero entry of a row. Count the rows that are not zero.",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "0"
+   ],
+   "answerIndex": 0
+  },
+  {
+   "id": "lag1-u1-015",
+   "skillId": "LAG1-C02-S1",
+   "difficulty": "L2",
+   "type": "tf",
+   "timeLimitSec": 40,
+   "status": "Draft",
+   "stem": "A linear system over ℝ can have exactly two solutions.",
+   "answer": false,
+   "remediation": "Two solutions give a whole line of solutions, so there are infinitely many."
+  },
+  {
+   "id": "lag1-u1-016",
+   "skillId": "LAG1-C02-S1",
+   "difficulty": "L3",
+   "type": "mcq",
+   "timeLimitSec": 120,
+   "status": "Draft",
+   "stem": "For which k is the system x + 4y = 3, 2x + 8y = k consistent?",
+   "remediation": "The left-hand side of the second equation is 2 times the first one. So the right-hand side must be 2 times 3.",
+   "options": [
+    "for every k",
+    "only for k = 3",
+    "only for k = 6",
+    "for every k ≠ 6"
+   ],
+   "answerIndex": 2
+  },
+  {
+   "id": "lag1-u1-017",
+   "skillId": "LAG1-C02-S1",
+   "difficulty": "L2",
+   "type": "mcq",
+   "timeLimitSec": 75,
+   "status": "Draft",
+   "stem": "A consistent system has 6 unknowns and 2 pivots. How many free variables are there?",
+   "remediation": "Each unknown is either a pivot variable or a free variable: 6 − 2 = 4.",
+   "options": [
+    "2",
+    "8",
+    "4",
+    "6"
+   ],
+   "answerIndex": 2
+  },
+  {
+   "id": "lag1-u1-018",
+   "skillId": "LAG1-C02-S1",
+   "difficulty": "L1",
+   "type": "mcq",
+   "timeLimitSec": 45,
+   "status": "Draft",
+   "stem": "How many solutions does this system have? [1, 3, 1 | 2 ; 0, 3, 1 | 2 ; 0, 0, 0 | 0] (In a matrix, “;” starts a new row.)",
+   "remediation": "No impossible row, and the third column has no pivot: one free variable.",
+   "options": [
+    "exactly two solutions",
+    "exactly one solution",
+    "infinitely many solutions",
+    "no solution"
+   ],
+   "answerIndex": 2
+  },
+  {
+   "id": "lag1-u1-019",
+   "skillId": "LAG1-C02-S1",
+   "difficulty": "L3",
+   "type": "mcq",
+   "timeLimitSec": 120,
+   "status": "Draft",
+   "stem": "For which k is the system x − 2y = −5, 2x − 4y = k consistent?",
+   "remediation": "The left-hand side of the second equation is 2 times the first one. So the right-hand side must be 2 times −5.",
+   "options": [
+    "only for k = −5",
+    "only for k = −10",
+    "for every k",
+    "for every k ≠ −10"
+   ],
+   "answerIndex": 1
+  },
+  {
+   "id": "lag1-u1-020",
+   "skillId": "LAG1-C02-S1",
+   "difficulty": "L2",
+   "type": "mcq",
+   "timeLimitSec": 75,
+   "status": "Draft",
+   "stem": "A consistent system has 7 unknowns and 4 pivots. How many free variables are there?",
+   "remediation": "Each unknown is either a pivot variable or a free variable: 7 − 4 = 3.",
+   "options": [
+    "7",
+    "4",
+    "11",
+    "3"
+   ],
+   "answerIndex": 3
+  },
+  {
+   "id": "lag1-u1-021",
+   "skillId": "LAG1-C02-S1",
+   "difficulty": "L1",
+   "type": "mcq",
+   "timeLimitSec": 45,
+   "status": "Draft",
+   "stem": "How many solutions does this system have? [1, −1, 2 | 5 ; 0, 3, 1 | 2 ; 0, 0, 0 | 3] (In a matrix, “;” starts a new row.)",
+   "remediation": "The last row says 0 = 3. This is impossible.",
+   "options": [
+    "infinitely many solutions",
+    "no solution",
+    "exactly two solutions",
+    "exactly one solution"
+   ],
+   "answerIndex": 1
+  },
+  {
+   "id": "lag1-u1-022",
+   "skillId": "LAG1-C02-S2",
+   "difficulty": "L2",
+   "type": "tf",
+   "timeLimitSec": 40,
+   "status": "Draft",
+   "stem": "A homogeneous system always has at least one solution.",
+   "answer": true,
+   "remediation": "The zero vector always works."
+  },
+  {
+   "id": "lag1-u1-023",
+   "skillId": "LAG1-C02-S2",
+   "difficulty": "L4",
+   "type": "mcq",
+   "timeLimitSec": 180,
+   "status": "Draft",
+   "stem": "For which k does the system x + ky = 1, kx + 49y = 7 have infinitely many solutions?",
+   "remediation": "The determinant 49 − k² is 0 for k = ±7. For k = 7 the second equation is 7 times the first one. For k = −7 the two equations contradict each other.",
+   "options": [
+    "k ≠ ±7",
+    "k = −7",
+    "k = 7",
+    "k = 7 and k = −7"
+   ],
+   "answerIndex": 2
+  },
+  {
+   "id": "lag1-u1-024",
+   "skillId": "LAG1-C02-S2",
+   "difficulty": "L2",
+   "type": "mcq",
+   "timeLimitSec": 75,
+   "status": "Draft",
+   "stem": "A homogeneous system has 2 equations and 4 unknowns. What is always true?",
+   "remediation": "There are at most 2 pivots, so at least 4 − 2 = 2 free. The zero solution always exists.",
+   "options": [
+    "there are at least 2 free variables",
+    "it can have no solution",
+    "it has only the zero solution",
+    "there are exactly 2 free variables"
+   ],
+   "answerIndex": 0
+  },
+  {
+   "id": "lag1-u1-025",
+   "skillId": "LAG1-C02-S2",
+   "difficulty": "L1",
+   "type": "mcq",
+   "timeLimitSec": 45,
+   "status": "Draft",
+   "stem": "What is the rank of [−2, −2, 2, 3 ; 0, 0, 0, 0 ; 0, 0, 0, 0]? (In a matrix, “;” starts a new row.)",
+   "remediation": "The matrix is in echelon form. The rank is the number of pivots, that is the number of non-zero rows.",
+   "options": [
+    "4",
+    "2",
+    "1",
+    "0"
+   ],
+   "answerIndex": 2
+  },
+  {
+   "id": "lag1-u1-026",
+   "skillId": "LAG1-C02-S2",
+   "difficulty": "L4",
+   "type": "mcq",
+   "timeLimitSec": 180,
+   "status": "Draft",
+   "stem": "For which k does the system x + ky = 1, kx + 36y = 6 have infinitely many solutions?",
+   "remediation": "The determinant 36 − k² is 0 for k = ±6. For k = 6 the second equation is 6 times the first one. For k = −6 the two equations contradict each other.",
+   "options": [
+    "k = 6",
+    "k = −6",
+    "k ≠ ±6",
+    "k = 6 and k = −6"
+   ],
+   "answerIndex": 0
+  },
+  {
+   "id": "lag1-u1-027",
+   "skillId": "LAG1-C02-S2",
+   "difficulty": "L2",
+   "type": "mcq",
+   "timeLimitSec": 75,
+   "status": "Draft",
+   "stem": "A homogeneous system has 4 equations and 5 unknowns. What is always true?",
+   "remediation": "There are at most 4 pivots, so at least 5 − 4 = 1 free. The zero solution always exists.",
+   "options": [
+    "it can have no solution",
+    "there is at least 1 free variable",
+    "there are exactly 4 free variables",
+    "it has only the zero solution"
+   ],
+   "answerIndex": 1
+  },
+  {
+   "id": "lag1-u1-028",
+   "skillId": "LAG1-C02-S2",
+   "difficulty": "L1",
+   "type": "mcq",
+   "timeLimitSec": 45,
+   "status": "Draft",
+   "stem": "What is the rank of [−2, −2, 1, 1 ; 0, 0, 1, 2 ; 0, 0, 0, 3]? (In a matrix, “;” starts a new row.)",
+   "remediation": "The matrix is in echelon form. The rank is the number of pivots, that is the number of non-zero rows.",
+   "options": [
+    "4",
+    "2",
+    "0",
+    "3"
+   ],
+   "answerIndex": 3
+  }
+ ]
+}

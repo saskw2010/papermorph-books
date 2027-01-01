@@ -1,0 +1,22 @@
+{
+  "voice": "en-US-JennyNeural",
+  "rate": "-4%",
+  "beats": {
+    "intro": "Chapter nineteen. The spectral theorem. [[sub]]Symmetric matrices have perpendicular eigenvectors.",
+    "recap": "First, a short reminder about lengths and angles. [[s]]The scalar product of two vectors: multiply entry by entry, and add. [[z]]If it is zero, the vectors are orthogonal: they make a right angle. [[l]]The length of v is the square root of v times v. [[n]]Divide v by its length, and the new vector has length one. [[o]]A basis is orthonormal if all its vectors have length one, and any two of them are orthogonal.",
+    "gs": "Often two vectors are not orthogonal. The Gram Schmidt method repairs this. [[pr]]Take the part of w that goes along u. This is the projection. [[sub]]Subtract it from w. What is left is orthogonal to u. [[ex]]An example. w times u is one, and u times u is two. So we subtract one half of u. [[res]]The result is minus one half, one half, one. We may multiply it by two. [[n]]At the end, divide each vector by its length.",
+    "q1": "Quick check. Find k, so that the two vectors are orthogonal.",
+    "orth": "Put an orthonormal basis in the columns of a matrix P. Then P is called an orthogonal matrix. [[t]]Multiply P transposed by P. Each entry is a scalar product of two columns: one on the diagonal, and zero outside. [[i]]So the inverse of P is simply its transpose. [[g]]Such a map keeps all lengths and angles. In the plane there are only two kinds: rotations and reflections. [[d]]The determinant is one for rotations, and minus one for reflections.",
+    "q2": "Quick check. Look at the columns: length one, and a right angle.",
+    "thm": "Now the main theorem. Let A be a real symmetric matrix: it is equal to its transpose. [[r]]Then all its eigenvalues are real. [[b]]And there is an orthonormal basis made of eigenvectors. [[p]]So with an orthogonal matrix P, P transposed A P is diagonal. [[c]]The converse is also true. If a matrix has an orthonormal basis of eigenvectors, then it is symmetric. [[u]]So there is nothing to test. Look at the matrix: if it is symmetric, the answer is yes.",
+    "why": "Why are the eigenvectors orthogonal? [[m]]For a symmetric matrix, A can jump from one side of the scalar product to the other. [[l]]Let v belong to lambda, and w to mu. On the left we get lambda times v w. On the right, mu times v w. [[d]]Lambda and mu are different. So v times w must be zero. [[t]]And why are the eigenvalues real? For two by two, look at the number under the root: a sum of two squares. It is never negative.",
+    "two": "Let us diagonalize a symmetric matrix. [[e]]The trace is seven and the determinant is six. So the eigenvalues are six and one. [[v]]For six, the eigenvector is two, one. For one, it is minus one, two. [[o]]Look: they are orthogonal. No Gram Schmidt is needed. [[n]]Both have length root five. Divide by it, and put them in P. [[r]]P is a rotation. In the turned axes, the map only stretches: by six, and by one.",
+    "three": "And with a repeated eigenvalue? [[e]]This matrix has the eigenvalues five, and two, and two. [[l]]For five, we get a line. [[p]]For two, we get a plane, x minus y plus z equals zero. The plane is orthogonal to the line. [[b]]Choose two vectors in the plane. They are not orthogonal, so use Gram Schmidt. We did it already. [[n]]Divide each vector by its length. These are the columns of P.",
+    "q3": "Quick check. A is symmetric, with two different eigenvalues. You know one eigenvector.",
+    "lab": "Your turn. Change the two numbers outside the diagonal. When do the two lines of eigenvectors make a right angle?",
+    "why_apply": "Four ideas that examiners like. [[t1]]Why is P easy to invert? Because its inverse is its transpose. [[t2]]What if the exam asks for an orthonormal basis of eigenvectors, with a parameter? Do not compute eigenvalues: ask when the matrix is symmetric. [[t3]]Diagonalizable, or symmetric? Symmetric is stronger. [[t4]]The method: eigenvalues, a basis of each eigenspace, Gram Schmidt inside each one, and divide by the lengths.",
+    "wrap": "Four things to keep. [[w1]]Orthogonal matrix: the inverse is the transpose. [[w2]]Symmetric matrices have real eigenvalues. [[w3]]Their eigenspaces are perpendicular. [[w4]]So there is an orthogonal P that makes A diagonal.",
+    "final1": "Chapter practice. Six questions on the spectral theorem.",
+    "finish": "Well done. Chapter nineteen is complete."
+  }
+}

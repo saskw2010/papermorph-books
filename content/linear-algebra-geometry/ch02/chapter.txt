@@ -1,0 +1,280 @@
+%% meta
+{ "number": 2, "title": "How many solutions? Consistency, rank and parameters", "minutes": 11, "unit": "Unit 1 · Linear systems", "lab": "🧪 Two-parameter lab" }
+%% study
+{
+  terms: [
+    ['Consistent', 'at least one solution', 'A system that has one solution or infinitely many.'],
+    ['Inconsistent', 'no solution', 'Some equation has become 0 = c, with c different from zero.'],
+    ['Rank', 'r', 'The number of pivots in an echelon form of the matrix.'],
+    ['Free variables', 'n − r', 'The variables whose columns have no pivot, when the system is consistent.'],
+    ['Infinity to the k', '∞ᵏ solutions', 'A short way to say: infinitely many solutions, with k free parameters.'],
+    ['Parameter', 'k, h, …', 'A letter in the system itself. Each value gives a different system.'],
+    ['Homogeneous system', 'A x = 0', 'All the constant terms are zero.'],
+    ['Zero solution', 'x = 0', 'Every variable equal to zero. It solves every homogeneous system.'],
+  ],
+  laws: [
+    ['Consistency test', 'no pivot in the last column', 'Reduce (A | b) to echelon form and look to the right of the line.'],
+    ['Number of solutions', 'consistent: ∞ⁿ⁻ʳ', 'If r = n there are no free variables, so there is exactly one solution.'],
+    ['Bounds on the rank', 'r ≤ m   and   r ≤ n', 'At most one pivot in each row and in each column.'],
+    ['Homogeneous systems', 'always consistent', 'There are non-zero solutions exactly when r < n.'],
+    ['Discussing a parameter', 'first ask when the pivot is zero', 'Never divide by an expression with k before you treat the value that makes it zero.'],
+  ],
+  comparisons: [
+    { title: 'One, none, or infinitely many', headers: ['', 'Pivots', 'Two lines in the plane'], rows: [
+      ['No solution', 'one in the last column', 'parallel and different'],
+      ['One solution', 'one in every variable column', 'they cross'],
+      ['Infinitely many', 'some variable column has none', 'the same line'] ] },
+    { title: 'Equations and variables', headers: ['', 'What can happen'], rows: [
+      ['m < n', 'never exactly one solution'],
+      ['m = n', 'one solution if r = n'],
+      ['m > n', 'one, none, or infinitely many'] ] },
+  ],
+  whyList: [
+    ['Why can a linear system never have exactly two solutions?', 'If two points solve it, every point of the line through them solves it too.'],
+    ['Why is r ≤ n?', 'Each pivot needs its own column.'],
+    ['Why is a homogeneous system always consistent?', 'Put zero in place of every variable: every equation becomes 0 = 0.'],
+    ['What if there are more equations than variables?', 'Nothing is decided yet. Some equations may repeat the others. Reduce and count the pivots.'],
+    ['What if the pivot contains a parameter?', 'Split the work: the values that make it non-zero, and the value that makes it zero.'],
+  ],
+}
+%% helpers
+// the lines of a small plane, with a caption under it
+const trio = (p, x, t0, l1, l2, pt, word, col) => {
+  const P = plane(p, { cx: x - 150, cy: 440, u: 50, x0: 0, x1: 6, y0: 0, y1: 5, t0, labels: false });
+  P.line(...l1, { col: C.a, t0: t0 + .3 }); const b = P.line(...l2.slice(0, 3), { col: C.b, t0: t0 + .7, w: l2[3] || 4, dash: l2[3] ? '14 12' : undefined });
+  if (pt) P.pt(...pt, { t0: t0 + 1.4, r: 11 });
+  pill(p, word, x, 590, col, t0 + 1.5, { size: 27 });
+  return P;
+};
+// an echelon form drawn with dots (pivots), stars and zeros
+const shape = (p, rows, x, y, t0, size = 46) => {
+  const A = matrix(p, rows.map(r => r.map(v => v === 'P' ? '●' : v === '*' ? '∗' : '0')), { x, y, size, cw: size * 1.35, rh: size * 1.3, bar: rows[0].length - 1, colors: COL.dim });
+  rows.forEach((r, i) => r.forEach((v, j) => A.cell[i][j].querySelectorAll('text').forEach(t => t.setAttribute('fill', v === 'P' ? C.pivot : v === '*' ? COL.dim : COL.faint))));
+  A.show(t0);
+  return A;
+};
+const LAB = { g: null, state: { k: 1, h: 4 } };
+const n2 = v => LA.str(Number(v.toFixed(2)));
+function drawLab(s) {
+  LAB.state = { ...s };
+  const g = LAB.g; if (!g) return;
+  g.replaceChildren();
+  const k = Number(s.k), h = Number(s.h), P = plane(g, { cx: 400, cy: 400, u: 50, x0: -5, x1: 5, y0: -5, y1: 5, t0: null });
+  const raw = (e, col, dash) => path(P.layer, P.cut(...e), { stroke: col, 'stroke-width': 4.5, ...(dash ? { 'stroke-dasharray': '14 12' } : {}) });
+  const d = 6 - 2 * k, e = h - 2, same = Math.abs(d) < 1e-9 && Math.abs(e) < 1e-9;
+  raw([1, k, 1], C.a); raw([2, 6, h], C.b, same);
+  matrix(g, [[1, n2(k), 1], [2, 6, n2(h)]], { x: 1130, y: 190, size: 42, cw: 92, bar: 2, colors: [COL.chalk, COL.chalk, C.rhs], o: 1 });
+  mx(g, 'R₂ → R₂ − 2 R₁', 1130, 306, null, { size: 27, fill: C.pivot });
+  matrix(g, [[1, n2(k), 1], [0, n2(d), n2(e)]], { x: 1130, y: 400, size: 42, cw: 92, bar: 2, colors: [COL.chalk, COL.chalk, C.rhs], o: 1 });
+  const [msg, col] = Math.abs(d) > 1e-9 ? [`k ≠ 3: one solution (${n2(1 - k * e / d)}, ${n2(e / d)})`, C.c] : same ? ['k = 3, h = 2: infinitely many solutions', C.free] : ['k = 3, h ≠ 2: no solution', C.bad];
+  if (Math.abs(d) > 1e-9) { const y = e / d, x = 1 - k * y; if (Math.abs(x) <= 5 && Math.abs(y) <= 5) mk('circle', { cx: P.X(x), cy: P.Y(y), r: 10, fill: C.pivot, stroke: COL.board, 'stroke-width': 3 }, P.layer); }
+  pill(g, msg, 1130, 540, col, null, { size: 26 });
+}
+
+=== intro | How many solutions?
+> Chapter two. How many solutions? [[sub]]The pivots answer before you solve anything.
+LA.intro(p, m, { unit: 'Unit 1 · Chapter 2', title: 'How many solutions?', sub: 'The pivots answer before you solve anything.',
+  art: g => { path(g, 'M80 700L620 140M80 560L620 0', { stroke: C.a, 'stroke-width': 3, 'stroke-opacity': .5 }); path(g, 'M980 780L1540 250', { stroke: C.b, 'stroke-width': 7, 'stroke-opacity': .25 }); path(g, 'M980 780L1540 250', { stroke: C.a, 'stroke-width': 2.5, 'stroke-opacity': .7 }); } });
+
+=== three | One, none, or infinitely many
+> Two lines in the plane can do only three things. [[one]]They cross at one point: the system has one solution. [[none]]They are parallel and different: no common point, so no solution. [[many]]Or both equations draw the same line, and every point of it is a solution. This is true for every linear system, of any size. [[never]]One solution, none, or infinitely many. Never exactly two, never seven.
+LA.title(p, 'Only three things can happen');
+trio(p, 290, m('one') - .3, [1, 1, 5], [1, -1, 1], [3, 2], 'one solution', C.c);
+trio(p, 800, m('none') - .3, [1, 1, 5], [1, 1, 2.5], null, 'no solution', C.bad);
+trio(p, 1310, m('many') - .3, [1, 1, 5], [1, 1, 5, 9], null, 'infinitely many', C.free);
+tx(p, 'Never exactly two. Never seven.', 800, 675, m('never'), { size: 29, fill: C.pivot });
+
+=== zero | The equation 0 = 1
+> How do we see that there is no solution, without a picture? Reduce this matrix. [[s1]]Clear the first column. Row two, minus two times row one. [[s2]]Row three, minus row one. [[s3]]Then row three, minus row two. Read the last line as an equation. [[read]]Zero x plus zero y plus zero z equals one. [[imp]]No numbers can do that. The system is inconsistent: it has no solution.
+LA.title(p, 'A row that cannot be satisfied');
+const A = matrix(p, [[1, 2, 1, 3], [2, 4, 3, 8], [1, 2, 2, 6]], { x: 620, y: 330, size: 60, cw: 116, bar: 3, colors: j => j === 3 ? C.rhs : COL.chalk });
+A.show(.1); A.ring(0, 0, m('s1') - 1);
+A.op(1, 'R₂ → R₂ − 2R₁', m('s1'), { until: m('s2') - .3 });
+A.add(1, 0, [-2, -4, -2, -6], [0, 0, 1, 2], m('s1') + .1);
+A.op(2, 'R₃ → R₃ − R₁', m('s2'), { until: m('s3') - .2 });
+A.add(2, 0, [-1, -2, -1, -3], [0, 0, 1, 3], m('s2') + .1, { dur: 2 });
+A.op(2, 'R₃ → R₃ − R₂', m('s3'), { until: m('read') - .2 });
+A.add(2, 1, [0, 0, -1, -2], [0, 0, 0, 1], m('s3') + .1, { dur: 1.9 });
+A.ring(1, 2, m('read') - 1);
+mx(p, '0x + 0y + 0z = 1', 620, 555, m('read'), { size: 48, fill: C.bad });
+A.ring(2, 3, m('imp'), { col: C.bad });
+pill(p, 'inconsistent: no solution', 620, 645, C.bad, m('imp') + .4, { size: 28 });
+
+=== test | The consistency test
+> So the rule is simple. Reduce the complete matrix to echelon form, and look at the last column. [[good]]If every pivot is to the left of the line, the system is consistent: it has at least one solution. [[bad]]If there is a pivot in the last column, to the right of the line, it is inconsistent. You do not need the values of the other entries. [[look]]The places of the pivots tell the whole story.
+LA.title(p, 'Look at the last column');
+shape(p, [['P', '*', '*', '*', '*'], [0, 0, 'P', '*', '*'], [0, 0, 0, 'P', '*'], [0, 0, 0, 0, 0]], 420, 350, m('good') - .4);
+pill(p, 'consistent', 420, 560, C.c, m('good') + 2.4, { size: 30 });
+const B = shape(p, [['P', '*', '*', '*', '*'], [0, 0, 'P', '*', '*'], [0, 0, 0, 'P', '*'], [0, 0, 0, 0, 'P']], 1180, 350, m('bad') - .4);
+B.colBox(4, 4, C.bad, m('bad') + 1.4);
+pill(p, 'inconsistent', 1180, 560, C.bad, m('bad') + 3.2, { size: 30 });
+tx(p, 'consistent  ⇔  no pivot in the last column', 800, 668, m('look'), { size: 32, fill: C.pivot });
+
+=== rank | The rank counts the pivots
+> The number of pivots has a name: [[def]]the rank, written r. Here there are three rows, four variables, and two pivots. The rank is two. [[bas]]Every pivot gives one basic variable. [[fre]]The other variables are free: n minus r of them. Here, four minus two is two. [[inf]]We say that there are infinity to the two solutions: infinitely many, with two free choices. [[bound]]A pivot needs its own row and its own column. So the rank is never larger than m, and never larger than n.
+LA.title(p, 'Rank = number of pivots');
+const A = matrix(p, [[1, 3, 0, 2, 4], [0, 0, 1, 5, 1], [0, 0, 0, 0, 0]], { x: 440, y: 320, size: 56, cw: 104, bar: 4, colors: j => j === 4 ? C.rhs : COL.chalk });
+A.show(.1);
+A.ring(0, 0, m('def') + .2); A.ring(1, 2, m('def') + .5);
+['x₁', 'x₂', 'x₃', 'x₄'].forEach((v, j) => mx(A.g, v, A.cx(j), -A.H / 2 - 30, .5, { size: 32, fill: j % 2 ? C.free : C.pivot }));
+pill(p, 'm = 3 rows     n = 4 variables     r = 2', 440, 515, COL.dim, m('def') + 2.5, { size: 27, math: true });
+A.tint([[0, 1], [1, 1], [0, 3], [1, 3]], C.free, m('fre'));
+const line = (y, a, b, col, t0) => { const g = LA.card(p, 1210, y, 560, 104, col, t0); T(g, a, { x: -250, y: 10, size: 27, weight: 700 }); M(g, [b], { x: 250, y: 12, size: 34, fill: col, anchor: 'end' }); };
+line(230, 'basic variables', 'r = 2', C.pivot, m('bas'));
+line(352, 'free variables', 'n − r = 2', C.free, m('fre'));
+line(474, 'solutions', '∞ⁿ⁻ʳ = ∞²', C.c, m('inf'));
+line(596, 'always', 'r ≤ m,   r ≤ n', C.a, m('bound'));
+
+=== q1 | Quick check: count the solutions
+> Quick check. Look at the pivots. How many solutions does this system have?
+LA.title(p, 'How many solutions?');
+const A = matrix(p, [[1, 0, 2, 5], [0, 1, 4, 1], [0, 0, 0, 0]], { x: 800, y: 350, size: 62, cw: 116, bar: 3, colors: j => j === 3 ? C.rhs : COL.chalk });
+A.show(.2);
+--- ask
+quiz(BAND, [{
+  id: 'c-count', prompt: ['Three equations, three variables. How many solutions?'],
+  build: choice([['None: there is a row of zeros'], ['Infinitely many, with one free variable'], ['Exactly one'], ['Infinitely many, with two free variables']], 1,
+    'Two pivots, none in the last column. n − r = 3 − 2 = 1 free variable.', [
+      'The last row says 0 = 0. That is always true, so it takes nothing away.', null,
+      'For one solution every variable column needs a pivot. The third has none.',
+      'Count again: three variables minus two pivots.']),
+}], done)
+--- answers
+["2"]
+
+=== sizes | Equations against variables
+> Compare the number of equations, m, with the number of variables, n. [[less]]Fewer equations than variables: there are not enough pivots for every column. So there is always a free variable, and never exactly one solution. [[same]]As many equations as variables: if the rank is n, there is a pivot on every step of the diagonal, and the solution is unique. [[more]]More equations than variables: anything can happen. [[rest]]Extra equations may repeat the others, or contradict them. Only the pivots can say.
+LA.title(p, 'Does counting equations help?');
+const box = (x, mark, head, rows, say, col) => {
+  const g = LA.card(p, x, 390, 470, 430, col, m(mark) - .3);
+  M(g, [head], { x: 0, y: -160, size: 44, fill: col });
+  shape(g, rows, 0, -10, m(mark) + .4, 36);
+  say.forEach((s, i) => T(g, s, { x: 0, y: 142 + i * 34, size: 24, weight: 600, anchor: 'middle' }));
+};
+box(280, 'less', 'm < n', [['P', '*', '*', '*'], [0, 'P', '*', '*']], ['a free variable, always:', 'never exactly one solution'], C.free);
+box(800, 'same', 'm = n', [['P', '*', '*', '*'], [0, 'P', '*', '*'], [0, 0, 'P', '*']], ['if r = n:', 'exactly one solution'], C.c);
+box(1320, 'more', 'm > n', [['P', '*', '*'], [0, 'P', '*'], [0, 0, '*'], [0, 0, 0]], ['one, none,', 'or infinitely many'], C.b);
+tx(p, 'Only the pivots can say.', 800, 675, m('rest') + 2.4, { size: 29, fill: C.pivot });
+
+=== param | A system with parameters
+> Sometimes a coefficient is a letter. [[sys]]This system depends on two parameters, k and h. Each choice gives a different system. When is it consistent, and how many solutions does it have? [[red]]Row two, minus two times row one. [[key]]Now everything depends on this entry: six minus two k. [[ne]]If k is not three, it is a pivot. There are two pivots for two variables, so exactly one solution. [[eq]]If k is three, the entry is zero, and the last row reads: zero equals h minus two.
+LA.title(p, 'When the pivot contains a letter');
+system(p, [['x', '+ k y', '= 1'], ['2x', '+ 6y', '= h']], { x: 330, y: 220, size: 46, cw: [90, 130, 120], colors: [C.a, C.b] }).show(m('sys') - .3);
+const A = matrix(p, [[1, 'k', 1], [2, 6, 'h']], { x: 850, y: 220, size: 52, cw: 120, bar: 2, colors: [COL.chalk, COL.chalk, C.rhs] });
+A.show(m('sys') + 1.5);
+mx(p, 'R₂ → R₂ − 2R₁', 1290, 232, m('red'), { size: 36, fill: C.pivot });
+const B = matrix(p, [[1, 'k', 1], [0, '6 − 2k', 'h − 2']], { x: 800, y: 420, size: 52, cw: 190, bar: 2, colors: [COL.chalk, COL.chalk, C.rhs] });
+B.show(m('red') + 1);
+const hot = mk('rect', { x: B.cx(1) - 92, y: B.ry(1) - 36, width: 184, height: 72, rx: 36, fill: C.pivot, 'fill-opacity': .14, stroke: C.pivot, 'stroke-width': 3 }, B.g);
+put(hot, { o: 0 }); show(hot, m('key'), .4);
+const g1 = LA.card(p, 430, 620, 600, 120, C.c, m('ne') - .2); M(g1, ['k ≠ 3'], { x: -210, y: 13, size: 40, fill: C.c }); T(g1, 'two pivots: one solution', { x: -90, y: 10, size: 26, weight: 700 });
+const g2 = LA.card(p, 1170, 620, 600, 120, C.b, m('eq') - .2); M(g2, ['k = 3'], { x: -210, y: 13, size: 40, fill: C.b }); M(g2, ['0 = h − 2'], { x: 60, y: 13, size: 40 });
+
+=== tree | The full discussion
+> Now finish the case k equals three. [[h2]]If h is two, the last row is zero equals zero. One pivot, two variables: infinity to the one solutions. [[hn]]If h is not two, it says zero equals something that is not zero: no solution. [[all]]This tree is the complete answer. [[warn]]Notice the order of the questions. First ask when the pivot is zero. Only then may you divide by it.
+LA.title(p, 'Discussion of the system');
+const node = (x, y, s, col, t0, w = 250) => { const g = LA.card(p, x, y, w, 84, col, t0); M(g, [s], { y: 13, size: 38, fill: col }); };
+const leaf = (x, y, a, b, col, t0) => { const g = LA.card(p, x, y, 400, 110, col, t0); T(g, a, { y: -8, size: 27, weight: 700, anchor: 'middle' }); T(g, b, { y: 30, size: 22, fill: COL.dim, anchor: 'middle' }); };
+const arm = (d, t0) => { const e = path(p, d, { stroke: COL.faint, 'stroke-width': 3 }, { d: 0 }); draw(e, t0, .6); };
+node(800, 190, '6 − 2k', C.pivot, .2, 300);
+arm('M700 235L440 300', .6); arm('M900 235L1100 300', .6);
+node(420, 342, 'k ≠ 3', C.c, .9); node(1120, 342, 'k = 3', C.b, .9);
+arm('M420 386V470', 1.2); leaf(420, 530, 'one solution', 'two pivots, no free variable', C.c, 1.5);
+arm('M1060 386L930 440', m('h2') - .6); arm('M1180 386L1310 440', m('hn') - .6);
+node(900, 482, 'h = 2', C.free, m('h2') - .2, 210); node(1330, 482, 'h ≠ 2', C.bad, m('hn') - .2, 210);
+arm('M900 526V560', m('h2') + 1.4); leaf(900, 622, 'infinitely many', '0 = 0, one free variable', C.free, m('h2') + 1.6);
+arm('M1330 526V560', m('hn') + 1.4); leaf(1330, 622, 'no solution', 'a pivot in the last column', C.bad, m('hn') + 1.6);
+pill(p, 'first ask: when is the pivot zero?', 330, 660, C.pivot, m('warn') + 1, { size: 23 });
+
+=== q2 | Quick check: find the special value
+> Quick check. Reduce, and find the value of k for which there is no solution.
+LA.title(p, 'Which k leaves no solution?');
+system(p, [['x', '+ 2y', '= 3'], ['2x', '+ k y', '= 7']], { x: 800, y: 340, size: 62, cw: [100, 160, 150], colors: [C.a, C.b] }).show(.2);
+--- ask
+quiz(BAND, [{
+  id: 'c-special', prompt: ['For which k is the system inconsistent?'],
+  build: blanks([{ parts: ['k = ', { box: '4' }], why: 'R₂ − 2R₁ gives (0, k − 4 | 1). With k = 4 it reads 0 = 1.', hint: 'Subtract twice the first equation. Which k makes the coefficient of y zero?' }]),
+}], done)
+--- answers
+["=4"]
+
+=== homog | Homogeneous systems
+> When all the constants are zero, the system is called [[hom]]homogeneous. It is always consistent, because putting zero everywhere always works. [[zer]]That is the zero solution. The real question is: are there others? [[two]]Here are two equations in three variables. Each one is a plane through the origin. [[lin]]They meet along a line: z is t, y is two t, x is t. [[rule]]There are non-zero solutions exactly when the rank is smaller than the number of variables.
+LA.title(p, 'All the constants are zero');
+system(p, [['x', '− y', '+ z', '= 0'], ['', 'y', '− 2z', '= 0']], { x: 390, y: 235, size: 48, cw: [70, 110, 130, 110], colors: [C.a, C.b] }).show(.2);
+pill(p, 'homogeneous:  A x = 0', 390, 350, C.a, m('hom'), { size: 27 });
+pill(p, 'x = 0, y = 0, z = 0  always works', 390, 430, C.c, m('zer'), { size: 27 });
+const V = space(p, { cx: 1110, cy: 410, u: 62, yaw: 14, pitch: 25, len: 3.6, t0: m('two') - .8 });
+V.sheet([0, 0, 0], [1, 2, 1], [-1, 0, 1], { s: [-1.1, 1.1], t: [-1.5, 1.5], col: C.a, t0: m('two') + 1.5, op: .22 });
+V.sheet([0, 0, 0], [1, 2, 1], [.91, -.36, -.18], { s: [-1.1, 1.1], t: [-2.2, 2.2], col: C.b, t0: m('two') + 2.2, op: .22 });
+V.seg([-1.35, -2.7, -1.35], [1.35, 2.7, 1.35], { col: C.pivot, t0: m('lin'), w: 6, dur: 1.2 });
+V.pt([0, 0, 0], { t0: m('lin') + .8, r: 8, col: C.c });
+pill(p, '(x, y, z) = (t, 2t, t)', 390, 530, C.pivot, m('lin') + 1, { size: 32, math: true });
+mx(p, 'non-zero solutions  ⇔  r < n', 390, 640, m('rule'), { size: 36, fill: C.pivot });
+
+=== q3 | Quick check: free variables
+> Quick check. Use the rank to count the free variables.
+LA.title(p, 'How many parameters?');
+tx(p, 'A homogeneous system: 3 equations, 5 variables, rank 3', 800, 330, .3, { size: 36 });
+--- ask
+quiz(BAND, [{
+  id: 'c-free', prompt: ['How many free variables does it have?'],
+  build: blanks([{ parts: ['free variables = ', { box: '2' }], why: 'n − r = 5 − 3 = 2.', hint: 'Variables minus pivots. The number of equations does not matter here.' }]),
+}], done)
+--- answers
+["=2"]
+
+=== lab | Two-parameter lab
+> Your turn. Change k and h, and watch the two lines. Find the value of k that makes them parallel. Then choose h so that they become the same line.
+LA.title(p, 'x + k y = 1,   2x + 6y = h');
+LAB.g = G(p); drawLab(LAB.state);
+--- ask
+ask = BOOK_STUDY.labAsk({
+  title: 'Parallel, equal, or crossing?', prompt: 'First find the k that makes the lines parallel. Then find the h that makes them equal.',
+  initial: { k: 1, h: 4 },
+  controls: [{ type: 'range', key: 'k', label: 'k', min: -1, max: 5, step: .5 }, { type: 'range', key: 'h', label: 'h', min: -4, max: 8, step: 1 }],
+  readout: s => `second pivot:  6 − 2k = ${n2(6 - 2 * s.k)}     last entry:  h − 2 = ${n2(s.h - 2)}`,
+  onChange: drawLab, onLock: () => { LAB.g = null; },
+})
+
+=== why_apply | Exam corner
+> Four ideas that examiners like. [[t1]]Why never exactly two solutions? Because the whole line through two solutions is made of solutions. [[t2]]What if a row of zeros appears, the constant included? It says zero equals zero. It changes nothing. [[t3]]Rank of A, or rank of the complete matrix? If they are equal, the system is consistent. [[t4]]With a parameter, do not divide too early. First treat the value that makes the pivot zero.
+LA.title(p, 'Four ideas examiners like');
+LA.exam(p, m, [
+  ['Why?', 'Why never exactly two solutions?', 'If two points solve the system, so does every point of the line through them.'],
+  ['What if?', 'What if a full row of zeros appears?', 'It says 0 = 0. It changes nothing, and it does not mean “no solution”.'],
+  ['Compare', 'Rank of A, or of (A | b)?', 'Equal: consistent. If (A | b) has one more, its pivot is in the last column.'],
+  ['Method', 'Dividing by an expression with k?', 'Only after you have treated the value of k that makes it zero.'],
+]);
+
+=== wrap | Summary
+> Four things to keep. [[w1]]A pivot in the last column means no solution. [[w2]]The rank is the number of pivots. [[w3]]A consistent system has n minus r free variables. [[w4]]A homogeneous system always has the zero solution.
+LA.title(p, 'Four things to keep');
+LA.wrap(p, m, [['A pivot in the last column: no solution.', '0 = 1'], ['The rank is the number of pivots.', 'r ≤ m,   r ≤ n'], ['A consistent system has n − r free variables.', '∞ⁿ⁻ʳ'], ['A homogeneous system always has the zero solution.', 'A x = 0']]);
+
+=== final1 | Chapter practice
+> Chapter practice. Six questions. Look at the pivots first.
+--- ask
+quiz(SCREEN, [
+  { id: 'p-kinds', prompt: ['How many solutions does each system have?'],
+    build: grid([
+      { parts: [mat([[1, 2, 3], [0, 0, 4]], { bar: 2 })], ans: ['0'], why: 'The last row says 0 = 4.' },
+      { parts: [mat([[1, 2, 3], [0, 5, 10]], { bar: 2 })], ans: ['1'], why: 'A pivot in every variable column.' },
+      { parts: [mat([[1, 2, 3], [0, 0, 0]], { bar: 2 })], ans: ['i'], why: 'The second column has no pivot: y is free.' },
+    ], [['0', 'none', C.bad], ['1', 'exactly one', C.c], ['i', 'infinitely many', C.free]], { multi: false, text: true }) },
+  { id: 'p-rank', prompt: ['What is the rank of ', mat([[1, 2, 0, 3], [0, 0, 4, 1], [0, 0, 0, 0]]), '?'],
+    build: choice([['1'], ['3'], ['4'], ['2']], 3, 'There are two pivots: 1 and 4.', ['There is a second pivot, in the third column.', 'The third row is zero, so it has no pivot.', 'That is the number of columns.', null]) },
+  { id: 'p-inf', prompt: ['A consistent system has 3 equations, 7 variables and rank 3. How many solutions?'],
+    build: choice([[f('∞⁴')], [f('∞³')], ['exactly one'], [f('∞⁷')]], 0, 'n − r = 7 − 3 = 4 free variables.', [null, '3 is the rank. Count the variables that are left.', 'That needs r = n = 7.', 'The three basic variables are not free.']) },
+  { id: 'p-k', prompt: ['The system ', f('x + 2y = 1'), ',  ', f('3x + k y = 5'), ' has exactly one solution for every k except one value. Which one?'],
+    build: blanks([{ parts: ['k = ', { box: '6' }], why: 'R₂ − 3R₁ gives (0, k − 6 | 2). With k = 6 there is no second pivot.', hint: 'Subtract three times the first equation, then look at the coefficient of y.' }]) },
+  { id: 'p-hom', prompt: ['Which sentence is true for every homogeneous system?'],
+    build: choice([['It has exactly one solution'], ['It has infinitely many solutions'], ['It has at least one solution'], ['It may have no solution']], 2, 'Zero everywhere always works. There may or may not be others.', ['Only if the rank equals the number of variables.', 'Only if the rank is smaller than the number of variables.', null, 'The zero solution is always there.']) },
+  { id: 'p-max', prompt: ['A matrix of coefficients has 5 rows and 3 columns. Which rank is impossible?'],
+    build: choice([['0'], ['4'], ['1'], ['3']], 1, 'Each pivot needs its own column, so r ≤ 3.', ['The zero matrix has rank 0.', null, 'One pivot is possible.', 'Three pivots fit in three columns.']) },
+], done, 'Chapter practice')
+--- answers
+["#1;2;3", "4", "1", "=6", "3", "2"]
+
+=== finish | Chapter complete
+> Well done. Chapter two is complete.

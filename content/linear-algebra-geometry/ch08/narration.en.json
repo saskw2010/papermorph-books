@@ -1,0 +1,24 @@
+{
+  "voice": "en-US-JennyNeural",
+  "rate": "-4%",
+  "beats": {
+    "intro": "Chapter eight. Subspaces, bases and dimension. [[sub]]The smallest list of arrows that builds a whole world.",
+    "def": "Some sets of vectors are special. You can add, and you can stretch, and you never leave them. Such a set is called a subspace. [[z]]Zero is inside. [[s]]If x and y are inside, their sum is inside. [[k]]If x is inside, every multiple of x is inside. [[pic]]A plane through the origin is a good picture. Add two arrows that lie in the plane. The result still lies in the plane.",
+    "yes": "You already know many subspaces. [[l]]Lines through the origin. [[p]]Planes through the origin. [[e]]The two extremes: the origin alone, and the whole space. [[s]]Every span is a subspace: that is what closed meant in chapter four. [[t]]And for a linear map, the kernel and the image are subspaces. So spans, kernels, images: they are all the same kind of object.",
+    "no": "And now sets that are not subspaces. [[a]]A line that misses the origin. Zero is not inside. [[b]]The first quadrant: both coordinates positive or zero. Sums are fine, but multiply by minus one, and you are outside. [[c]]The curve y equals x squared. One, one is inside, and two, four is inside. Their sum, three, five, is not. [[d]]One failure is enough.",
+    "q1": "Quick check. Only one of these sets is a subspace of the plane.",
+    "basis": "How do we describe a whole plane with a short list? [[few]]One vector is not enough: it gives only a line. [[many]]Three vectors are too many: one of them is not needed. [[two]]Two independent vectors are exactly right. [[def]]Such a list is called a basis. It is independent, and it spans the subspace. Nothing is missing, and nothing is wasted.",
+    "coord": "A basis works like a system of streets. [[grid]]Take w one and w two, and draw their grid. [[v]]Here is a vector w. Walk two steps along w one, [[mu]]and one step along w two. [[co]]The numbers two and one are the coordinates of w in this basis. [[uni]]They are unique. If there were two different ways, their difference would be a relation that gives zero. And the basis is independent, so there is none.",
+    "q2": "Quick check. Find the coordinates of w in this basis.",
+    "dim": "A subspace has many different bases. [[b1]]Here is one basis of the plane. [[b2]]Here is another. [[b3]]And another. But they all have two vectors. [[th]]This is a theorem: all the bases of a subspace have the same number of vectors. [[def]]That number is called the dimension. [[why]]Why? If d vectors span the subspace, then more than d vectors inside it are always dependent: too many unknowns, too few equations.",
+    "table": "In three dimensional space the list is short. [[d0]]Dimension zero: the origin alone. [[d1]]Dimension one: the lines through the origin. [[d2]]Dimension two: the planes through the origin. [[d3]]Dimension three: the whole space. There is nothing else. Dimension is the number of independent directions in which you can move.",
+    "count": "Counting gives quick answers. [[a]]In a subspace of dimension d, independent vectors are at most d. [[b]]And vectors that span it are at least d. [[c]]But be careful: having d vectors is not enough. These three vectors of R three are not a basis, because the third is the sum of the others. [[d]]If you have exactly d vectors, and they are independent, then they are a basis. You do not need to check the span.",
+    "find": "Two situations, two methods. [[sp]]If W is given as a span, put the vectors in the columns, reduce, and keep the pivot columns. [[eq]]If W is given by equations, it is a kernel. Solve the system. [[ex]]Here one equation in three variables. y is s, z is t, and x is minus s minus t. [[v]]One vector for each free variable. [[d]]Two vectors, so the dimension is two. This is a plane.",
+    "q3": "Quick check. Count independent vectors, not just vectors.",
+    "lab": "Your turn. Choose a set. Move u and v inside it, and try to escape by adding, or by multiplying.",
+    "why_apply": "Four ideas that examiners like. [[t1]]Why are coordinates unique? Because the basis is independent. [[t2]]What if I have three vectors in R three? Check that they are independent. [[t3]]Independent lists are short, spanning lists are long. A basis is where they meet. [[t4]]To show that a set is not a subspace, one example is enough.",
+    "wrap": "Four things to keep. [[w1]]A subspace contains zero, sums and multiples. [[w2]]A basis is independent and spans. [[w3]]Each vector has one list of coordinates. [[w4]]The dimension is the number of vectors in a basis.",
+    "final1": "Chapter practice. Six questions on subspaces and bases.",
+    "finish": "Well done. Chapter eight is complete."
+  }
+}

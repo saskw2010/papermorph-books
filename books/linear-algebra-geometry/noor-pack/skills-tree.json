@@ -1,0 +1,644 @@
+{
+ "bookSlug": "linear-algebra-geometry",
+ "subject": "Linear Algebra and Geometry",
+ "grade": "University, year 1",
+ "version": "1.0.0",
+ "units": [
+  {
+   "unitId": "u01",
+   "title": "Linear systems",
+   "chapters": [
+    {
+     "chapterId": "ch01",
+     "title": "Linear systems and row reduction",
+     "skills": [
+      {
+       "skillId": "LAG1-C01-S1",
+       "title": "Write the complete matrix and use row operations",
+       "chapterId": "ch01",
+       "beatId": "moves",
+       "difficultyRange": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+       ]
+      },
+      {
+       "skillId": "LAG1-C01-S2",
+       "title": "Recognise an echelon form and solve from the bottom up",
+       "chapterId": "ch01",
+       "beatId": "echelon",
+       "difficultyRange": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+       ]
+      }
+     ]
+    },
+    {
+     "chapterId": "ch02",
+     "title": "How many solutions? Consistency, rank and parameters",
+     "skills": [
+      {
+       "skillId": "LAG1-C02-S1",
+       "title": "Decide how many solutions a system has",
+       "chapterId": "ch02",
+       "beatId": "test",
+       "difficultyRange": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+       ]
+      },
+      {
+       "skillId": "LAG1-C02-S2",
+       "title": "Use the rank and discuss a parameter",
+       "chapterId": "ch02",
+       "beatId": "param",
+       "difficultyRange": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unitId": "u02",
+   "title": "Vectors in ℝⁿ",
+   "chapters": [
+    {
+     "chapterId": "ch03",
+     "title": "Vectors and parametric solutions",
+     "skills": [
+      {
+       "skillId": "LAG1-C03-S1",
+       "title": "Compute with vectors and test a solution",
+       "chapterId": "ch03",
+       "beatId": "vec",
+       "difficultyRange": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+       ]
+      },
+      {
+       "skillId": "LAG1-C03-S2",
+       "title": "Write the solutions as a point plus directions",
+       "chapterId": "ch03",
+       "beatId": "general",
+       "difficultyRange": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+       ]
+      }
+     ]
+    },
+    {
+     "chapterId": "ch04",
+     "title": "Linear combinations and span",
+     "skills": [
+      {
+       "skillId": "LAG1-C04-S1",
+       "title": "Write a vector as a linear combination",
+       "chapterId": "ch04",
+       "beatId": "combo",
+       "difficultyRange": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+       ]
+      },
+      {
+       "skillId": "LAG1-C04-S2",
+       "title": "Describe a span and test if it fills the space",
+       "chapterId": "ch04",
+       "beatId": "many",
+       "difficultyRange": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+       ]
+      }
+     ]
+    },
+    {
+     "chapterId": "ch05",
+     "title": "Linear independence",
+     "skills": [
+      {
+       "skillId": "LAG1-C05-S1",
+       "title": "Test if vectors are independent",
+       "chapterId": "ch05",
+       "beatId": "test2",
+       "difficultyRange": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+       ]
+      },
+      {
+       "skillId": "LAG1-C05-S2",
+       "title": "Use pivots and dependence relations",
+       "chapterId": "ch05",
+       "beatId": "pivots",
+       "difficultyRange": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unitId": "u03",
+   "title": "Linear transformations",
+   "chapters": [
+    {
+     "chapterId": "ch06",
+     "title": "Matrix times vector",
+     "skills": [
+      {
+       "skillId": "LAG1-C06-S1",
+       "title": "Multiply a matrix by a vector",
+       "chapterId": "ch06",
+       "beatId": "prod",
+       "difficultyRange": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+       ]
+      },
+      {
+       "skillId": "LAG1-C06-S2",
+       "title": "Recognise and use linearity",
+       "chapterId": "ch06",
+       "beatId": "rules",
+       "difficultyRange": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+       ]
+      }
+     ]
+    },
+    {
+     "chapterId": "ch07",
+     "title": "The matrix of a map, kernel and image",
+     "skills": [
+      {
+       "skillId": "LAG1-C07-S1",
+       "title": "Write the matrix of a linear map",
+       "chapterId": "ch07",
+       "beatId": "matrix",
+       "difficultyRange": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+       ]
+      },
+      {
+       "skillId": "LAG1-C07-S2",
+       "title": "Kernel, injective and surjective maps",
+       "chapterId": "ch07",
+       "beatId": "inj",
+       "difficultyRange": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+       ]
+      }
+     ]
+    },
+    {
+     "chapterId": "ch08",
+     "title": "Subspaces, bases and dimension",
+     "skills": [
+      {
+       "skillId": "LAG1-C08-S1",
+       "title": "Recognise subspaces, bases and coordinates",
+       "chapterId": "ch08",
+       "beatId": "def",
+       "difficultyRange": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+       ]
+      },
+      {
+       "skillId": "LAG1-C08-S2",
+       "title": "Find bases and dimensions of kernel and image",
+       "chapterId": "ch08",
+       "beatId": "find",
+       "difficultyRange": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+       ]
+      }
+     ]
+    },
+    {
+     "chapterId": "ch09",
+     "title": "Rank and the dimension theorem",
+     "skills": [
+      {
+       "skillId": "LAG1-C09-S1",
+       "title": "Use the rank and the dimension theorem",
+       "chapterId": "ch09",
+       "beatId": "theorem",
+       "difficultyRange": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+       ]
+      },
+      {
+       "skillId": "LAG1-C09-S2",
+       "title": "Apply Rouché–Capelli, also with a parameter",
+       "chapterId": "ch09",
+       "beatId": "rc",
+       "difficultyRange": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unitId": "u04",
+   "title": "The algebra of matrices",
+   "chapters": [
+    {
+     "chapterId": "ch10",
+     "title": "Matrix product and transpose",
+     "skills": [
+      {
+       "skillId": "LAG1-C10-S1",
+       "title": "Multiply two matrices",
+       "chapterId": "ch10",
+       "beatId": "cols",
+       "difficultyRange": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+       ]
+      },
+      {
+       "skillId": "LAG1-C10-S2",
+       "title": "Rules of the product and of the transpose",
+       "chapterId": "ch10",
+       "beatId": "rules",
+       "difficultyRange": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+       ]
+      }
+     ]
+    },
+    {
+     "chapterId": "ch11",
+     "title": "The inverse matrix",
+     "skills": [
+      {
+       "skillId": "LAG1-C11-S1",
+       "title": "Find an inverse and solve with it",
+       "chapterId": "ch11",
+       "beatId": "gauss",
+       "difficultyRange": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+       ]
+      },
+      {
+       "skillId": "LAG1-C11-S2",
+       "title": "Rules of the inverse and matrix equations",
+       "chapterId": "ch11",
+       "beatId": "socks",
+       "difficultyRange": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+       ]
+      }
+     ]
+    },
+    {
+     "chapterId": "ch12",
+     "title": "Determinants",
+     "skills": [
+      {
+       "skillId": "LAG1-C12-S1",
+       "title": "Compute a determinant",
+       "chapterId": "ch12",
+       "beatId": "laplace",
+       "difficultyRange": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+       ]
+      },
+      {
+       "skillId": "LAG1-C12-S2",
+       "title": "How row operations change the determinant",
+       "chapterId": "ch12",
+       "beatId": "ops",
+       "difficultyRange": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+       ]
+      }
+     ]
+    },
+    {
+     "chapterId": "ch13",
+     "title": "Using determinants",
+     "skills": [
+      {
+       "skillId": "LAG1-C13-S1",
+       "title": "Areas, volumes and Cramer’s rule",
+       "chapterId": "ch13",
+       "beatId": "area",
+       "difficultyRange": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+       ]
+      },
+      {
+       "skillId": "LAG1-C13-S2",
+       "title": "Binet, the inverse and minors",
+       "chapterId": "ch13",
+       "beatId": "binet",
+       "difficultyRange": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unitId": "u05",
+   "title": "Spaces and coordinates",
+   "chapters": [
+    {
+     "chapterId": "ch14",
+     "title": "Vector spaces and change of basis",
+     "skills": [
+      {
+       "skillId": "LAG1-C14-S1",
+       "title": "Dimensions of spaces and the Grassmann formula",
+       "chapterId": "ch14",
+       "beatId": "grass",
+       "difficultyRange": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+       ]
+      },
+      {
+       "skillId": "LAG1-C14-S2",
+       "title": "Coordinates and change of basis",
+       "chapterId": "ch14",
+       "beatId": "change",
+       "difficultyRange": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+       ]
+      }
+     ]
+    },
+    {
+     "chapterId": "ch15",
+     "title": "Complex numbers",
+     "skills": [
+      {
+       "skillId": "LAG1-C15-S1",
+       "title": "Compute with complex numbers and powers",
+       "chapterId": "ch15",
+       "beatId": "calc",
+       "difficultyRange": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+       ]
+      },
+      {
+       "skillId": "LAG1-C15-S2",
+       "title": "Modulus, equations and roots",
+       "chapterId": "ch15",
+       "beatId": "roots",
+       "difficultyRange": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+       ]
+      }
+     ]
+    },
+    {
+     "chapterId": "ch16",
+     "title": "Matrices of linear transformations",
+     "skills": [
+      {
+       "skillId": "LAG1-C16-S1",
+       "title": "Write the matrix of a map in given bases",
+       "chapterId": "ch16",
+       "beatId": "matrix",
+       "difficultyRange": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+       ]
+      },
+      {
+       "skillId": "LAG1-C16-S2",
+       "title": "Change the basis, similar matrices",
+       "chapterId": "ch16",
+       "beatId": "rule",
+       "difficultyRange": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unitId": "u06",
+   "title": "Diagonalization",
+   "chapters": [
+    {
+     "chapterId": "ch17",
+     "title": "Eigenvalues and eigenvectors",
+     "skills": [
+      {
+       "skillId": "LAG1-C17-S1",
+       "title": "Test and find eigenvectors",
+       "chapterId": "ch17",
+       "beatId": "def",
+       "difficultyRange": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+       ]
+      },
+      {
+       "skillId": "LAG1-C17-S2",
+       "title": "Characteristic polynomial, trace and determinant",
+       "chapterId": "ch17",
+       "beatId": "poly",
+       "difficultyRange": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+       ]
+      }
+     ]
+    },
+    {
+     "chapterId": "ch18",
+     "title": "Diagonalization",
+     "skills": [
+      {
+       "skillId": "LAG1-C18-S1",
+       "title": "Decide if a matrix is diagonalizable",
+       "chapterId": "ch18",
+       "beatId": "crit",
+       "difficultyRange": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+       ]
+      },
+      {
+       "skillId": "LAG1-C18-S2",
+       "title": "Powers of a matrix and parameters",
+       "chapterId": "ch18",
+       "beatId": "power",
+       "difficultyRange": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+       ]
+      }
+     ]
+    },
+    {
+     "chapterId": "ch19",
+     "title": "The spectral theorem",
+     "skills": [
+      {
+       "skillId": "LAG1-C19-S1",
+       "title": "Scalar product and Gram–Schmidt",
+       "chapterId": "ch19",
+       "beatId": "gs",
+       "difficultyRange": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+       ]
+      },
+      {
+       "skillId": "LAG1-C19-S2",
+       "title": "Use the spectral theorem",
+       "chapterId": "ch19",
+       "beatId": "thm",
+       "difficultyRange": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+       ]
+      }
+     ]
+    },
+    {
+     "chapterId": "ch20",
+     "title": "Quadratic forms",
+     "skills": [
+      {
+       "skillId": "LAG1-C20-S1",
+       "title": "Matrix and sign of a quadratic form",
+       "chapterId": "ch20",
+       "beatId": "sign",
+       "difficultyRange": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+       ]
+      },
+      {
+       "skillId": "LAG1-C20-S2",
+       "title": "Canonical form, sign changes, parameters",
+       "chapterId": "ch20",
+       "beatId": "change",
+       "difficultyRange": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

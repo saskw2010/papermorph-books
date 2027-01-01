@@ -1,0 +1,23 @@
+{
+  "voice": "en-US-GuyNeural",
+  "rate": "-4%",
+  "beats": {
+    "intro": "Chapter eleven. The inverse matrix. [[sub]]Going back exactly to where you started.",
+    "undo": "A matrix moves the plane. Can we go back? [[f]]Here is a shear: it pushes the top of the letter to the right. [[b]]And here is the map that undoes it: it pushes back to the left, by the same amount. [[i]]Together they change nothing. The product is the identity. [[def]]A matrix that undoes A is called the inverse of A. We write A to the minus one.",
+    "when": "Not every matrix has an inverse. [[c]]This one presses the plane onto a line. Many points land in the same place. Nobody can tell where they came from. [[no]]There is no way back. [[need]]We need a map that is injective and surjective. [[rk]]So A must be square, and its rank must be n. [[full]]A pivot in every row, and in every column.",
+    "two": "For a two by two matrix there is a short formula. [[sw]]Swap a and d. [[sg]]Change the signs of b and c. [[dv]]And divide everything by a d minus b c. [[z]]If a d minus b c is zero, you cannot divide, and there is no inverse. This number has a name: the determinant. We will meet it in the next chapter. [[ex]]An example. Three times two, minus five times one, is one. So the inverse is two, minus one, minus five, three.",
+    "q1": "Quick check. Use the formula.",
+    "gauss": "For larger matrices we use row reduction. [[w]]Write A, and beside it the identity. [[r1]]Row two minus row one. [[r2]]Row three minus row two. [[r3]]Row one minus row three. [[i]]Now the identity is on the left. [[a]]And on the right, we read the inverse. [[why]]Why does this work? The columns of the inverse solve A x equals e one, e two, e three. We solved the three systems together.",
+    "fail": "What if you do not know whether A is invertible? Start anyway. [[r]]If a row of zeros appears on the left, stop. [[no]]There are fewer than n pivots, so the matrix has no inverse. [[ok]]If you reach the identity, you have the answer. The method decides, and computes, at the same time.",
+    "solve": "An inverse solves systems in one line. [[a]]A x equals b. Multiply both sides by the inverse, from the left. [[x]]Then x is A inverse times b. [[ex]]Here is an example. We know the inverse from before. [[mul]]Multiply it by the vector seven, twelve. [[res]]We get two, one. [[many]]This is useful when you must solve many systems with the same A, and different b.",
+    "q2": "Quick check. The inverse is already known. Solve the system.",
+    "socks": "In the morning you put on your socks, then your shoes. In the evening, you take off the shoes first. [[ab]]The same happens with products. The inverse of A B is B inverse times A inverse. [[chk]]Check it: in the middle, A inverse meets A, and they disappear. Then B inverse meets B. [[oth]]Three more rules. The inverse of the inverse is A. [[tr]]Transpose and inverse can change places. [[lam]]And a number comes out as its reciprocal.",
+    "list": "Everything we learned comes together here. Let A be a square matrix. [[a]]A has an inverse. [[b]]The rank is n. [[c]]The kernel contains only zero. [[d]]The image is the whole space. [[e]]The columns are a basis. [[f]]Every system A x equals b has exactly one solution. [[all]]These sentences all say the same thing. If one is true, they are all true. If one is false, they are all false.",
+    "q3": "Quick check. Only one of these matrices has an inverse.",
+    "lab": "Your turn. The matrix A has moved the letter F. Find the matrix that brings it back.",
+    "why_apply": "Four ideas that examiners like. [[t1]]Why must an invertible matrix be square? Because n and m are both equal to the rank. [[t2]]What if A B is the identity, and both are square? Then B is the inverse, and you do not need to check B A. [[t3]]The inverse of a product reverses the order, like the transpose. [[t4]]Always check your inverse with one multiplication.",
+    "wrap": "Four things to keep. [[w1]]The inverse undoes A. [[w2]]It exists when A is square and has rank n. [[w3]]Reduce A beside I until I is on the left. [[w4]]The inverse of a product reverses the order.",
+    "final1": "Chapter practice. Six questions on inverses.",
+    "finish": "Well done. Chapter eleven is complete."
+  }
+}

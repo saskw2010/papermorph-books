@@ -1,0 +1,23 @@
+{
+  "voice": "en-US-GuyNeural",
+  "rate": "-4%",
+  "beats": {
+    "intro": "Chapter four. Linear combinations and span. [[sub]]Everything you can reach with a few vectors.",
+    "combo": "Take two vectors. Multiply each one by a number, and add. [[mix]]The result is called a linear combination. The numbers are its coefficients. Here we take [[two]]two times the first vector, [[neg]]and minus one times the second. [[sum]]We arrive at minus one, three. Any numbers are allowed: large, small, negative, even zero.",
+    "fill": "Now let the coefficients run through all numbers. [[int]]With whole numbers, the combinations form a grid. [[half]]Use halves as well, and the grid is finer. [[all]]With all real numbers, every point of the plane is reached. These two vectors, and nothing else, produce the whole plane. [[sp]]The set of all combinations has a name: the span of the two vectors.",
+    "span": "Four things are true for every span. [[z]]It contains the zero vector: take all the coefficients equal to zero. [[v]]It contains each of the vectors: take one of it, and none of the others. [[s]]If two vectors are in the span, so is their sum. [[k]]And so is any multiple. So you cannot leave a span by adding or by stretching. Spans are closed worlds.",
+    "one": "Start with a single vector. [[line]]Its multiples fill a line through the origin. That line is its span. It does not matter how long the vector is: [[other]]any other non-zero vector on the line has the same span. [[zero]]There is one exception. The multiples of the zero vector are all zero. So its span is just one point, the origin.",
+    "q1": "Quick check. Compute this linear combination.",
+    "two": "With two vectors, one question decides everything. Are they parallel? [[no]]If they are not, their span is a plane through the origin. In R two, that is the whole plane. In space, it is a flat sheet. [[yes]]If they are parallel, the second one adds nothing new. Everything stays on the same line. [[rule]]So two vectors do not always give a plane. First check if one is a multiple of the other.",
+    "test": "Here is the question you will meet again and again. Is b a combination of a one and a two? [[w]]Write it as an equation: x a one plus y a two equals b. That is a linear system. [[sys]]The vectors are the columns, and b goes after the line. [[r1]]Reduce. Row two minus row one, and row three minus two times row one. [[r2]]Then row three minus row two. [[c]]The system is consistent only if the last entry is zero. So b is in the span only when k is three.",
+    "pic": "Look at it in space. The two vectors span [[sheet]]a plane through the origin. [[b]]Change k, and the point b moves up and down along a vertical line. [[out]]Most of the time it is above the plane, or below it: no mix of the two vectors can reach it. [[in]]At k equals three it lands exactly on the plane. There, and only there, b is one a one plus one a two.",
+    "q2": "Quick check. Choose k so that the vector is in the span.",
+    "many": "If b is in the span, is there only one way to write it? [[sys]]Count the solutions of the system. One solution, one way. A free variable, infinitely many ways. [[ex]]Look at these two parallel vectors, and b equal to three, three. [[w1]]Three times the first. [[w2]]Or one and one. [[w3]]Or minus one and two. All correct. [[gen]]In general: three minus two t of the first, and t of the second.",
+    "q3": "Quick check. Look carefully at the two vectors before you answer.",
+    "lab": "Your turn. Turn the second vector and watch the dots. Find the two angles where the plane collapses to a line.",
+    "why_apply": "Four ideas that examiners like. [[t1]]Why does every span contain the origin? Because all coefficients may be zero. [[t2]]What if b is in the span of a one and a two: is a one in the span of b and a two? Not always. Its coefficient may be zero. [[t3]]Two vectors give a plane, or a line? Check if they are parallel. [[t4]]Is b in the span? Turn the question into a system, and reduce.",
+    "wrap": "Four things to keep. [[w1]]A linear combination is a mix of vectors. [[w2]]The span is the set of all the mixes. [[w3]]b is in the span when the system is consistent. [[w4]]One vector gives a line, two vectors that are not parallel give a plane.",
+    "final1": "Chapter practice. Six questions on spans.",
+    "finish": "Well done. Chapter four is complete."
+  }
+}

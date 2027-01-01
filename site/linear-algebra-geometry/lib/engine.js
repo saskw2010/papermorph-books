@@ -554,7 +554,7 @@ function syncLinks() {
 }
 const ctx2d = document.createElement('canvas').getContext('2d');
 function textW(str, size, italic = false) { ctx2d.font = `${italic ? 'italic ' : ''}${size}px ${MATH}`; return ctx2d.measureText(str).width; }
-const VAR = /(^|[^A-Za-z°])((?:(?!(?:of|in|is|to|or|at|on|by|as|an|if|it|be|no|so|up|we|my)(?![A-Za-z]))[a-z]{1,2}|(?!(?:If|In|It|Is|On|At|No|So|Or|An|As|To|By|Up)(?![A-Za-z]))[a-z]?[A-Z]{1,3}[a-z]?))(?![A-Za-z])/g;   // the letter before is matched, not looked behind at (Safari before 16.4 cannot parse that); capitals: A, PV, nRT   // short lowercase runs are variables (a, x, ab), except short English words
+const VAR = /(^|[^A-Za-z°])((?:(?!(?:of|in|is|to|or|at|on|by|as|an|if|it|be|no|so|up|we|my|rk|tr)(?![A-Za-z]))[a-z]{1,2}|(?!(?:If|In|It|Is|On|At|No|So|Or|An|As|To|By|Up|Im|Re)(?![A-Za-z]))[a-z]?[A-Z]{1,3}[a-z]?)\u0304?)(?![A-Za-z\u0304])/g;   // the letter before is matched, not looked behind at (Safari before 16.4 cannot parse that); capitals: A, PV, nRT   // short lowercase runs are variables (a, x, ab), except short English words
 const F = (n, d) => ({ f: [String(n), String(d)] });   // fraction
 const R = (x, i) => ({ r: x && x.f ? x : String(x), i: i && String(i) });   // root of a number or of F(n, d); i = index, e.g. 3 for a cube root
 const E = x => ({ sup: String(x) });                    // exponent, raised after the part before it
@@ -607,7 +607,8 @@ function M(parent, parts, { x = 0, y = 0, size = 36, fill = COL.chalk, anchor = 
   const g = G(parent, { x, y, o, s });
   const inner = mk('g', {}, g);
   const lw = size * .05;
-  const text = (str, tx, ty, sz) => {
+  const text = (raw, tx, ty, sz) => {
+    const str = raw.replace(/([A-Zdfiklb])(?=[ᵀᵏⁿᵈ²³⁴⁵⁶⁷⁸⁹⁻])/g, '$1\u200a');   // a leaning letter and its exponent do not touch
     const t = mk('text', { x: tx, y: ty, 'font-size': sz, 'font-family': MATH, fill }, inner);
     t.style.whiteSpace = 'pre';
     let w = 0, last = 0;

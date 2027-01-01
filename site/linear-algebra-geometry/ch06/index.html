@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-book-slug="linear-algebra-geometry">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 6: Matrix times vector | Linear Algebra and Geometry</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314122b'/%3E%3Cpath d='M14 50L50 14M50 14H34M50 14V30' fill='none' stroke='%23fbbf24' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M14 50H52' stroke='%2360a5fa' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/voice-picker.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/linalg.js"></script>
+<script src="../lib/study-kit.js"></script>
+<script src="../lib/student-card.js"></script>
+<script src="../lib/noor-bridge.js"></script>
+<script src="audio/en/timings.js"></script>
+<script>window.TIMINGS_EN = window.TIMINGS;</script>
+<script src="audio/en-m/timings.js"></script>
+<script>window.TIMINGS_ENM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'en-m') ? window.TIMINGS_ENM : window.TIMINGS_EN;</script>
+<script>
+'use strict';
+// Built from content/linear-algebra-geometry/ch06/chapter.txt by tools/linear-algebra-geometry/make.py: change that file, then build again.
+const CHAPTER = { number: 6, title: "Matrix times vector", minutes: 11, language: 'en', next: '../ch07/' };
+const { C, tx, mx, para, pill, matrix, system, plane, space, expr, warp, sets, mat, colv, f } = LA;
+BOOK_STUDY.configure({ slug: 'linear-algebra-geometry', labTag: "🧪 Map lab", tabLabels: { terms: 'Definitions', laws: 'Rules', comparisons: 'Comparisons', why: 'Why & what if' } });
+BOOK_STUDY.register({ title: "Chapter 6: Matrix times vector", subtitle: "Unit 3 · Linear transformations", ...{
+  terms: [
+    ['Matrix times vector', 'A x = x₁ a₁ + … + xₙ aₙ', 'A combination of the columns of A. The entries of x are the amounts.'],
+    ['Matrix form', 'A x = b', 'A whole linear system in three letters.'],
+    ['Linear transformation', 'T : ℝⁿ → ℝᵐ', 'A function that respects sums and multiples: T(x + y) = T(x) + T(y), T(λ x) = λ T(x).'],
+    ['Identity matrix', 'I x = x', 'Ones on the diagonal, zeros elsewhere. It changes nothing.'],
+    ['Image', 'Im(T)', 'All the vectors that T produces. Also called the range.'],
+  ],
+  laws: [
+    ['Row by column', 'entry i of A x = row i of A times x', 'Multiply place by place, then add.'],
+    ['Two rules', 'A (x + y) = A x + A y      A (λ x) = λ (A x)', 'This is why x ↦ A x is a linear transformation.'],
+    ['All the solutions', 'solutions of A x = b  =  x₀ + solutions of A x = 0', 'x₀ is one solution of A x = b. It must exist.'],
+    ['Image', 'Im(T) = Span{a₁, …, aₙ} = Span{pivot columns}', 'A x = b is consistent exactly when b is in the image.'],
+  ],
+  comparisons: [
+    { title: 'Three ways to write the same system', headers: ['Form', 'Looks like'], rows: [
+      ['system', 'x + 2y = 4,  3x − y = 5'],
+      ['vector form', 'x (1, 3) + y (2, −1) = (4, 5)'],
+      ['matrix form', 'A x = b'] ] },
+    { title: 'Four maps of the plane', headers: ['Map', 'What happens to (x, y)'], rows: [
+      ['quarter turn, anticlockwise', '(−y, x)'],
+      ['reflection in the y axis', '(−x, y)'],
+      ['stretch by 2 along x', '(2x, y)'],
+      ['identity', '(x, y)'] ] },
+  ],
+  whyList: [
+    ['Why must x have as many entries as A has columns?', 'Each column needs its own amount.'],
+    ['Why does a linear transformation always send 0 to 0?', 'T(0) = T(0 · x) = 0 · T(x) = 0. So if T(0) ≠ 0, T is not linear.'],
+    ['Is it enough to check that T(0) = 0?', 'No. T(x, y) = (x², y) sends 0 to 0 but is not linear.'],
+    ['Why do the solutions of A x = b look like those of A x = 0?', 'If A x₀ = b and A y = 0, then A (x₀ + y) = b + 0 = b. One set is the other one, moved by x₀.'],
+  ],
+} });
+
+const LAB = { g: null, state: { goal: 'turn', a: 1, b: 0, c: 0, d: 1 } };
+const GOALS = { turn: [[0, -1], [1, 0]], mirror: [[-1, 0], [0, 1]], stretch: [[2, 0], [0, 1]], lean: [[1, 1], [0, 1]] };
+const SMALL = LA.FLAG.map(([x, y]) => [x * .7, y * .7]);
+function drawLab(s) {
+  LAB.state = { ...s };
+  const g = LAB.g; if (!g) return;
+  g.replaceChildren();
+  const A = [[+s.a, +s.b], [+s.c, +s.d]], R = GOALS[s.goal], ok = A.every((r, i) => r.every((v, j) => v === R[i][j]));
+  const P = plane(g, { cx: 430, cy: 400, u: 82, x0: -4, x1: 4, y0: -3, y1: 3.2, t0: null, labels: false });
+  const pts = SMALL.map(([x, y]) => [R[0][0] * x + R[0][1] * y, R[1][0] * x + R[1][1] * y]);
+  path(P.layer, 'M' + pts.map(q => `${P.X(q[0])} ${P.Y(q[1])}`).join('L') + 'Z', { stroke: C.rhs, 'stroke-width': 4, 'stroke-dasharray': '9 7', fill: 'none' });
+  warp(P, { fig: SMALL, t0: null, from: A, n: 6, ghost: false, col: ok ? C.c : C.free });
+  matrix(g, [[s.a, s.b], [s.c, s.d]], { x: 1180, y: 250, size: 62, cw: 120, colors: [C.a, C.b], o: 1 });
+  tx(g, 'blue: image of (1, 0)     orange: image of (0, 1)', 1180, 375, null, { size: 24, fill: COL.dim });
+  pill(g, ok ? 'You found the matrix' : 'Cover the pink dashed shape', 1180, 470, ok ? C.c : C.rhs, null, { size: 30 });
+}
+
+const BEATS = [
+  ['intro', "Matrix times vector", (m, D) => {
+    const p = panel(0);
+    LA.intro(p, m, { unit: 'Unit 3 · Chapter 6', title: 'Matrix times vector', sub: 'How a table of numbers moves the whole plane.',
+      art: g => { const P = plane(g, { cx: 800, cy: 460, u: 90, x0: -8, x1: 8, y0: -4, y1: 4, t0: null, labels: false }); warp(P, { fig: null, t0: null, from: [[1, .5], [.25, 1]], n: 12, basis: false }); } });
+  }],
+
+  ['prod', "The entries of x are amounts", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'A x: a mix of the columns of A');
+    expr(p, [{ m: [[1, 2, 0], [3, -1, 1]], colors: [C.a, C.b, C.c] }, { m: [[2], [1], [3]], col: C.pivot }], { x: 420, y: 250, size: 54, t0: m('a') });
+    mx(p, 'A', 340, 385, m('a') + .3, { size: 38, fill: COL.dim }); mx(p, 'x', 590, 385, m('a') + .3, { size: 38, fill: COL.dim });
+    expr(p, ['=', { s: '2', col: C.pivot }, { m: [[1], [3]], col: C.a }, '+', { s: '1', col: C.pivot }, { m: [[2], [-1]], col: C.b }, '+', { s: '3', col: C.pivot }, { m: [[0], [1]], col: C.c }], { x: 1130, y: 250, size: 50, t0: m('mix') });
+    expr(p, ['=', { m: [[2 + 2 + 0], [6 - 1 + 3]], col: C.rhs }], { x: 860, y: 450, size: 54, t0: m('add') + .6 });
+    pill(p, 'A x = x₁ a₁ + x₂ a₂ + … + xₙ aₙ', 800, 620, C.pivot, m('name') + .4, { size: 42, math: true });
+  }],
+
+  ['rows', "The fast way: row by column", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Row by column');
+    const E = expr(p, [{ m: [[1, 2, 0], [3, -1, 1]] }, { m: [[2], [1], [3]], col: C.pivot }, '=', { m: [['', ''].slice(0, 1), ['']], cw: 110 }], { x: 800, y: 270, size: 64, t0: .1 });
+    const A = E.items[0].A, X = E.items[1].A, Z = E.items[3].A;
+    const bar = (Q, i, t, t2) => { const e = mk('rect', { x: -Q.W / 2 + 6, y: Q.ry(i) - 36, width: Q.W - 12, height: 72, rx: 14, fill: C.a, 'fill-opacity': .18, stroke: C.a, 'stroke-width': 2 }, Q.g); put(e, { o: 0 }); show(e, t, .3); if (t2) hide(e, t2, .3); };
+    bar(A, 0, m('r1'), m('r2') - .2); bar(A, 1, m('r2'));
+    Z.set(0, 0, 4, m('r1') + 5.2, { col: C.rhs }); Z.set(1, 0, 8, m('r2') + 6, { col: C.rhs });
+    mx(p, '1 · 2 + 2 · 1 + 0 · 3 = 4', 800, 450, m('r1') + 1, { size: 44, fill: C.a });
+    mx(p, '3 · 2 + (−1) · 1 + 1 · 3 = 8', 800, 530, m('r2') + 1, { size: 44, fill: C.a });
+    pill(p, '(2 × 3) times (3 × 1)  gives  (2 × 1)', 800, 650, C.pivot, m('size') + .6, { size: 32 });
+  }],
+
+  ['q1', "Quick check: multiply", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Row by column');
+    expr(p, [{ m: [[2, 1], [0, 3]] }, { m: [[1], [4]], col: C.pivot }, '=', { m: [['?'], ['?']], col: C.rhs }], { x: 800, y: 350, size: 80, t0: .2 });
+  }, {
+    ask: done => quiz(BAND, [{ id: 'c-mult', prompt: ['Write the two entries.'],
+      build: blanks([{ parts: ['(  ', { box: '6' }, '  ,  ', { box: '12' }, '  )'], why: '2·1 + 1·4 = 6 and 0·1 + 3·4 = 12.', hint: 'First row times the vector, then second row times the vector.' }]) }], done),
+  }],
+
+  ['forms', "One system, three costumes", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'One system, written in three ways');
+    const row = (y, k, name, col) => { const g = LA.card(p, 800, y, 1240, 158, col, m(k) - .2); T(g, name, { x: -575, y: 10, size: 27, fill: col, weight: 700 }); return g; };
+    system(row(230, 's', 'system', C.a), [['x', '+ 2y', '= 4'], ['3x', '− y', '= 5']], { x: 170, y: 0, size: 42, cw: [80, 110, 110], o: 1 });
+    expr(row(412, 'v', 'vector form', C.b), [{ s: 'x', col: C.pivot }, { m: [[1], [3]] }, { s: '+ y', col: C.pivot }, { m: [[2], [-1]] }, '=', { m: [[4], [5]], col: C.rhs }], { x: 170, y: 0, size: 42 });
+    expr(row(594, 'x', 'matrix form', C.c), [{ m: [[1, 2], [3, -1]] }, { m: [['x'], ['y']], col: C.pivot }, '=', { m: [[4], [5]], col: C.rhs }, { s: 'A x = b', col: C.c, t: m('short') }], { x: 190, y: 0, size: 42, gap: 26 });
+  }],
+
+  ['rules', "Two rules that A respects", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Sums stay sums, multiples stay multiples');
+    mx(p, 'A (x + y) = A x + A y', 400, 280, m('sum'), { size: 46, fill: C.pivot });
+    mx(p, 'A (λ x) = λ (A x)', 400, 380, m('mul'), { size: 46, fill: C.pivot });
+    const P = plane(p, { cx: 1120, cy: 450, u: 66, x0: -5, x1: 5.4, y0: -3.2, y1: 4.2, t0: .1, labels: false });
+    const W = warp(P, { fig: [[0, 0], [2, 0], [3, 2], [1, 2]], t0: .3, basis: false, ghost: false });
+    W.vec([2, 0], { col: C.a, label: 'x', ly: 26 }); W.vec([1, 2], { col: C.b, label: 'y', lx: -18 }); W.vec([3, 2], { col: C.pivot, label: 'x + y', lx: 14 });
+    W.to([[1, .5], [-.5, 1.4]], m('go'), 2.6);
+    tx(p, 'straight lines stay straight, parallels stay parallel', 400, 500, m('still'), { size: 25, fill: COL.dim });
+  }],
+
+  ['shift', "All the solutions of A x = b", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'One solution, plus the homogeneous ones');
+    expr(p, [{ m: [[1, -1], [2, -2]] }, { m: [['x'], ['y']], col: C.pivot }, '=', { m: [[2], [4]], col: C.rhs }], { x: 400, y: 240, size: 52, t0: .2 });
+    const P = plane(p, { cx: 1090, cy: 440, u: 76, x0: -4, x1: 5, y0: -3.4, y1: 3.4, t0: .2 });
+    P.line(1, -1, 0, { t0: m('hom'), col: C.free, w: 4 });
+    const L = P.line(1, -1, 0, { t0: m('slide') - .1, col: C.rhs, w: 5, dur: .1 }); P.turn(L, [1, -1, 2], m('slide') + .2, 2);
+    P.vec(2, 0, { t0: m('part') + .6, col: C.c, label: 'x₀', ly: -34, lx: -52 });
+    mx(p, 'A x = 0 :   x = y', 400, 400, m('hom') + .6, { size: 40, fill: C.free });
+    mx(p, 'x₀ = (2, 0)', 400, 480, m('part') + 1, { size: 40, fill: C.c });
+    mx(p, 'A (x₀ + y) = A x₀ + A y = b + 0 = b', 430, 620, m('why'), { size: 42, fill: C.pivot });
+  }],
+
+  ['q2', "Quick check: the difference", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Subtract two solutions');
+    mx(p, 'A x₁ = b      A x₂ = b', 800, 300, .2, { size: 64 });
+    mx(p, 'A (x₁ − x₂) = ?', 800, 430, .8, { size: 64, fill: C.pivot });
+  }, {
+    ask: done => quiz(BAND, [{ id: 'c-diff', prompt: ['What do you get?'],
+      build: choice([['b'], ['0: the difference solves A x = 0'], ['2b'], ['It depends on A']], 1, 'A x₁ − A x₂ = b − b = 0.', ['Use the rule for sums: A x₁ − A x₂.', null, 'That would be the sum of the two solutions.', 'The rule works for every matrix.']) }], done),
+  }],
+
+  ['map', "A machine for vectors", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Multiplying by A is a function');
+    const box = LA.card(p, 800, 290, 380, 200, C.free, .3); M(box, ['x ↦ A x'], { y: 16, size: 56, fill: C.free });
+    const ar = (x0, x1, t) => draw(path(p, `M${x0} 290H${x1}m-18 -12l18 12l-18 12`, { stroke: COL.dim, 'stroke-width': 4 }, { d: 0 }), t, .6);
+    mx(p, 'x ∈ ℝⁿ', 250, 306, m('in'), { size: 50, fill: C.pivot }); ar(380, 590, m('in') + .4);
+    ar(1010, 1210, m('out')); mx(p, 'A x ∈ ℝᵐ', 1350, 306, m('out') + .5, { size: 50, fill: C.rhs });
+    const g = LA.card(p, 800, 520, 1060, 150, C.pivot, m('lin')); T(g, 'T is linear if', { x: -490, y: 10, size: 28, weight: 700, fill: C.pivot });
+    M(g, ['T(x + y) = T(x) + T(y)'], { x: 110, y: -16, size: 42 }); M(g, ['T(λ x) = λ T(x)'], { x: 110, y: 48, size: 42 });
+    pill(p, 'every matrix gives a linear transformation', 800, 670, C.c, m('so') + .6, { size: 29 });
+  }],
+
+  ['gallery', "Three maps to know", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Watch what each matrix does');
+    const P = plane(p, { cx: 560, cy: 440, u: 66, x0: -6, x1: 6, y0: -3.6, y1: 4, t0: .1, labels: false });
+    const I = [[1, 0], [0, 1]], W = warp(P, { t0: .4 });
+    W.to([[0, -1], [1, 0]], m('rot') + .6, 2, { turn: 90 }); W.to(I, m('ref') - .5, .8, { turn: -90 });
+    W.to([[-1, 0], [0, 1]], m('ref') + 1, 2); W.to(I, m('str') - .5, .8);
+    W.to([[2, 0], [0, 1]], m('str') + 1, 1.8); W.to(I, m('id') + .2, 1.2);
+    [['rot', [[0, -1], [1, 0]], 'quarter turn', C.a, 'ref'], ['ref', [[-1, 0], [0, 1]], 'reflection', C.b, 'str'], ['str', [[2, 0], [0, 1]], 'stretch', C.c, 'id'], ['id', I, 'identity', C.pivot, null]].forEach(([k, A, s, col, z], i) => {
+      const g = LA.card(p, 1290, 196 + i * 140, 420, 126, col, m(k) - .2); matrix(g, A, { x: -95, y: 0, size: 38, cw: 72, o: 1 }); T(g, s, { x: 20, y: 9, size: 27, weight: 700, fill: col });
+    });
+  }],
+
+  ['test', "Is it linear?", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Linear, or not?');
+    [['zero', 'T(x, y) = (x + 1, y)', 'T(0, 0) = (1, 0)', C.bad, 'not linear'], ['sq', 'T(x, y) = (x², y)', 'T(2, 0) = (4, 0) ≠ 2 T(1, 0)', C.bad, 'not linear'], ['ok', 'T(x, y) = (x + 2y, 3x)', 'only multiples of x and y', C.c, 'linear']].forEach(([k, a, b, col, v], i) => {
+      const g = LA.card(p, 800, 220 + i * 145, 1320, 126, col, m(k) - .2); M(g, [a], { x: -620, y: 14, size: 42, anchor: 'start' });
+      const s = M(g, [b], { x: 120, y: 12, size: 34, fill: COL.dim }); put(s, { o: 0 }); show(s, m(k) + 3, .4); pill(g, v, 530, 0, col, m(k) + 4.2, { size: 26 });
+    });
+    expr(p, [{ m: [['x + 2y'], ['3x']], cw: 170 }, '=', { m: [[1, 2], [3, 0]], col: C.c }, { m: [['x'], ['y']], col: C.pivot }], { x: 800, y: 640, size: 46, t0: m('mat') + .4 });
+  }],
+
+  ['q3', "Quick check: find the one that is not linear", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Which one is not linear?');
+    S.pick = ['(x − y, 2y)', '(0, 0)', '(x + y, 3)', '(y, x)'].map((s, i) => { const x = 250 + i * 367, g = LA.card(p, x, 350, 340, 170, C.line, .2 + i * .12); M(g, ['T(x, y) ='], { y: -22, size: 34, fill: COL.dim }); M(g, [s], { y: 42, size: 42 }); return { el: g, box: [x - 170, 265, 340, 170], label: 'T(x, y) = ' + s }; });
+  }, {
+    ask: done => quiz(BAND, [{ id: 'c-lin', prompt: ['Click the map that is not linear.'],
+      build: pickEls(S.pick, 2, 'T(0, 0) = (0, 3). A linear map must send 0 to 0.', i => i === 1 ? 'Sending everything to zero is linear: it is the zero matrix.' : 'Here every entry is a mix of x and y, so there is a matrix for it.') }], done),
+  }],
+
+  ['image', "Everything the map can reach", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'The image is the span of the columns');
+    expr(p, ['A =', { m: [[1, 2], [1, 2]], colors: [C.a, C.b] }], { x: 380, y: 250, size: 54, t0: .2 });
+    mx(p, 'Im(T) = { A x }', 380, 380, m('def') + .4, { size: 44 }); mx(p, 'Im(T) = Span{a₁, …, aₙ}', 380, 460, m('sp') + .3, { size: 44, fill: C.c });
+    const P = plane(p, { cx: 1090, cy: 440, u: 70, x0: -5, x1: 5, y0: -3.6, y1: 3.8, t0: .1, labels: false });
+    const W = warp(P, { fig: null, t0: .3, n: 6 }); W.to([[1, 2], [1, 2]], m('flat') + 1.6, 2.6);
+    P.line(1, -1, 0, { t0: m('flat') + 4, col: C.c, w: 5 });
+    P.pt(3, 3, { t0: m('yes'), col: C.c, label: 'b', lx: -24 }); P.pt(3, -1, { t0: m('no'), col: C.bad, label: 'c', lx: 26, ly: 10 });
+    pill(p, 'A x = b  is consistent  ⇔  b ∈ Im(T)', 400, 600, C.pivot, m('yes') + 1.4, { size: 33, math: true });
+  }],
+
+  ['lab', "Map lab", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Find the matrix');
+    LAB.g = G(p); drawLab(LAB.state);
+  }, {
+    ask: BOOK_STUDY.labAsk({
+      title: 'Cover the pink F', prompt: 'The first column is where (1, 0) goes. The second column is where (0, 1) goes.',
+      initial: { goal: 'turn', a: 1, b: 0, c: 0, d: 1 },
+      controls: [{ type: 'pills', key: 'goal', label: 'Target:', options: [['turn', 'Quarter turn', C.a], ['mirror', 'Mirror', C.b], ['stretch', 'Stretch', C.c], ['lean', 'Shear', C.free]] },
+        { type: 'range', key: 'a', label: 'a₁₁', min: -2, max: 2, step: 1 }, { type: 'range', key: 'b', label: 'a₁₂', min: -2, max: 2, step: 1 }, { type: 'range', key: 'c', label: 'a₂₁', min: -2, max: 2, step: 1 }, { type: 'range', key: 'd', label: 'a₂₂', min: -2, max: 2, step: 1 }],
+      readout: s => `(1, 0) → (${s.a}, ${s.c})     (0, 1) → (${s.b}, ${s.d})`.replace(/-/g, '−'),
+      onChange: drawLab, onLock: () => { LAB.g = null; },
+    }),
+  }],
+
+  ['why_apply', "Exam corner", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Four ideas examiners like');
+    LA.exam(p, m, [
+      ['Why?', 'Why must T(0) = 0?', 'T(0) = T(0 · x) = 0 · T(x) = 0.'],
+      ['What if?', 'T(0) = 0. Is T linear?', 'Not always. T(x, y) = (x², y) is not. Check sums and multiples.'],
+      ['Compare', 'A x = b and A x = 0', 'The same shape, moved by one solution x₀. But A x = b may have no solution at all.'],
+      ['Method', 'Is b in the image?', 'Reduce (A | b). Consistent: yes. The image is the span of the pivot columns of A.'],
+    ]);
+  }],
+
+  ['wrap', "Summary", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Four things to keep');
+    LA.wrap(p, m, [['A x is a mix of the columns of A.', 'x₁ a₁ + … + xₙ aₙ'], ['Linear: it respects sums and multiples.', 'T(0) = 0'], ['All solutions: one solution plus the homogeneous ones.', 'x₀ + y'], ['The image is the span of the columns.', 'Im(T)']]);
+  }],
+
+  ['final1', "Chapter practice", () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      { id: 'p-mult', prompt: ['Compute ', mat([[1, 0, 2], [0, 3, 1]]), mat([[1], [2], [-1]]), '.'],
+        build: blanks([{ parts: ['(  ', { box: '-1' }, '  ,  ', { box: '5' }, '  )'], why: '1 + 0 − 2 = −1 and 0 + 6 − 1 = 5.', hint: 'Row by column: multiply place by place, then add.' }]) },
+      { id: 'p-size', prompt: ['A has 4 rows and 3 columns. Which sizes are right?'],
+        build: choice([['x has 4 entries, A x has 3'], ['x has 3 entries, A x has 3'], ['x has 4 entries, A x has 4'], ['x has 3 entries, A x has 4']], 3, 'One amount for each column. One result for each row.', ['It is the other way round.', 'The result has one entry for each row.', 'x needs one amount for each column.', null]) },
+      { id: 'p-lin', prompt: ['Linear or not?'],
+        build: grid([
+          { parts: [f('T(x, y) = (2x, x + y)')], ans: ['y'], why: 'Only multiples of x and y.' },
+          { parts: [f('T(x, y) = (x y, 0)')], ans: ['n'], why: 'Doubling both makes the result four times larger.' },
+          { parts: [f('T(x, y) = (x, y + 2)')], ans: ['n'], why: 'T(0, 0) = (0, 2).' },
+          { parts: [f('T(x, y) = (−y, −x)')], ans: ['y'], why: 'Its matrix has rows (0, −1) and (−1, 0).' },
+        ], [['y', 'linear', C.c], ['n', 'not linear', C.bad]], { multi: false, text: true }) },
+      { id: 'p-sol', prompt: [f('A x₀ = b'), ' and ', f('A y = 0'), '. What is ', f('A (x₀ + 5y)'), '?'],
+        build: choice([['b'], ['5b'], ['0'], ['b + 5']], 0, 'A x₀ + 5 A y = b + 5 · 0 = b.', [null, 'The 5 multiplies A y, and that is 0.', 'A x₀ is not 0.', 'A y is the zero vector, not 1.']) },
+      { id: 'p-which', prompt: ['Which matrix is the reflection ', f('(x, y) ↦ (x, −y)'), '?'],
+        build: choice([[mat([[-1, 0], [0, 1]])], [mat([[0, 1], [1, 0]])], [mat([[1, 0], [0, -1]])], [mat([[-1, 0], [0, -1]])]], 2, 'The first entry is 1·x + 0·y, the second is 0·x − 1·y.', ['This one gives (−x, y).', 'This one gives (y, x).', null, 'This one gives (−x, −y).']) },
+      { id: 'p-img', prompt: ['The image of ', mat([[1, 3], [2, 6]]), ' is …'],
+        build: choice([['the whole plane'], ['the line through (1, 2) and the origin'], ['the line through (1, 3) and the origin'], ['only the origin']], 1, 'The columns are (1, 2) and (3, 6) = 3 (1, 2). Their span is a line.', ['The columns are parallel.', null, 'Use the columns, not the rows.', 'The columns are not zero.']) },
+    ], done, 'Chapter practice'),
+  }],
+
+  ['finish', "Chapter complete", () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+if (window.VOICE_PICK) window.VOICE_PICK.apply(CHAPTER);
+boot();
+</script>
+</body>
+</html>

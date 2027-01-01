@@ -1,0 +1,472 @@
+{
+ "questions": [
+  {
+   "id": "lag1-u5-001",
+   "skillId": "LAG1-C14-S1",
+   "difficulty": "L2",
+   "type": "tf",
+   "timeLimitSec": 40,
+   "status": "Draft",
+   "stem": "The polynomials of degree at most 2 form a space of dimension 3.",
+   "answer": true,
+   "remediation": "A basis is 1, x, x²."
+  },
+  {
+   "id": "lag1-u5-002",
+   "skillId": "LAG1-C14-S1",
+   "difficulty": "L3",
+   "type": "mcq",
+   "timeLimitSec": 120,
+   "status": "Draft",
+   "stem": "U and V are subspaces of ℝ⁶ with dimensions 5 and 3. What is the smallest possible dimension of U ∩ V?",
+   "remediation": "dim(U + V) ≤ 6, so dim(U ∩ V) ≥ 5 + 3 − 6.",
+   "options": [
+    "1",
+    "0",
+    "2",
+    "3"
+   ],
+   "answerIndex": 2
+  },
+  {
+   "id": "lag1-u5-003",
+   "skillId": "LAG1-C14-S1",
+   "difficulty": "L2",
+   "type": "mcq",
+   "timeLimitSec": 75,
+   "status": "Draft",
+   "stem": "dim(U) = 4, dim(V) = 3 and dim(U ∩ V) = 1. Find dim(U + V).",
+   "remediation": "4 + 3 − 1 = 6: the common part is counted once.",
+   "options": [
+    "8",
+    "4",
+    "6",
+    "7"
+   ],
+   "answerIndex": 2
+  },
+  {
+   "id": "lag1-u5-004",
+   "skillId": "LAG1-C14-S1",
+   "difficulty": "L1",
+   "type": "mcq",
+   "timeLimitSec": 45,
+   "status": "Draft",
+   "stem": "What is the dimension of the space of 3 × 4 matrices?",
+   "remediation": "One number for each entry: 3 · 4.",
+   "options": [
+    "12",
+    "13",
+    "7",
+    "4"
+   ],
+   "answerIndex": 0
+  },
+  {
+   "id": "lag1-u5-005",
+   "skillId": "LAG1-C14-S1",
+   "difficulty": "L3",
+   "type": "fill",
+   "timeLimitSec": 120,
+   "status": "Draft",
+   "stem": "U and V are subspaces of ℝ⁷ with dimensions 5 and 5. What is the smallest possible dimension of U ∩ V?",
+   "remediation": "dim(U + V) ≤ 7, so dim(U ∩ V) ≥ 5 + 5 − 7.",
+   "answer": "3"
+  },
+  {
+   "id": "lag1-u5-006",
+   "skillId": "LAG1-C14-S2",
+   "difficulty": "L2",
+   "type": "tf",
+   "timeLimitSec": 40,
+   "status": "Draft",
+   "stem": "The coordinates of a vector depend on the basis.",
+   "answer": true,
+   "remediation": "The vector is the same. Only its description changes."
+  },
+  {
+   "id": "lag1-u5-007",
+   "skillId": "LAG1-C14-S2",
+   "difficulty": "L3",
+   "type": "mcq",
+   "timeLimitSec": 120,
+   "status": "Draft",
+   "stem": "The new basis is w₁ = (1, 2), w₂ = (3, 7). Which matrix turns usual coordinates into new coordinates? (In a matrix, “;” starts a new row.)",
+   "remediation": "The matrix W with columns w₁, w₂ turns new coordinates into usual ones. So we need its inverse.",
+   "options": [
+    "[7, −2 ; −3, 1]",
+    "[7, −3 ; −2, 1]",
+    "[1, 2 ; 3, 7]",
+    "[1, 3 ; 2, 7]"
+   ],
+   "answerIndex": 1
+  },
+  {
+   "id": "lag1-u5-008",
+   "skillId": "LAG1-C14-S2",
+   "difficulty": "L2",
+   "type": "mcq",
+   "timeLimitSec": 75,
+   "status": "Draft",
+   "stem": "Find the coordinates of (0, −1) in the basis w₁ = (2, 1), w₂ = (1, 1).",
+   "remediation": "(0, −1) = w₁ − 2w₂.",
+   "options": [
+    "(1, −2)",
+    "(1, 2)",
+    "(−1, −1)",
+    "(−2, 1)"
+   ],
+   "answerIndex": 0
+  },
+  {
+   "id": "lag1-u5-009",
+   "skillId": "LAG1-C14-S2",
+   "difficulty": "L1",
+   "type": "mcq",
+   "timeLimitSec": 45,
+   "status": "Draft",
+   "stem": "Find the coordinates of p = −4x² + 6x + 2 in the basis 1, x, x².",
+   "remediation": "The order of the basis decides: first the constant, then x, then x².",
+   "options": [
+    "(−4, 6, 2)",
+    "(2, −4, 6)",
+    "(6, 2, −4)",
+    "(2, 6, −4)"
+   ],
+   "answerIndex": 3
+  },
+  {
+   "id": "lag1-u5-010",
+   "skillId": "LAG1-C14-S2",
+   "difficulty": "L3",
+   "type": "mcq",
+   "timeLimitSec": 120,
+   "status": "Draft",
+   "stem": "The new basis is w₁ = (1, −1), w₂ = (2, −1). Which matrix turns usual coordinates into new coordinates? (In a matrix, “;” starts a new row.)",
+   "remediation": "The matrix W with columns w₁, w₂ turns new coordinates into usual ones. So we need its inverse.",
+   "options": [
+    "[−1, −2 ; 1, 1]",
+    "[1, −1 ; 2, −1]",
+    "[−1, 1 ; −2, 1]",
+    "[1, 2 ; −1, −1]"
+   ],
+   "answerIndex": 0
+  },
+  {
+   "id": "lag1-u5-011",
+   "skillId": "LAG1-C15-S1",
+   "difficulty": "L2",
+   "type": "tf",
+   "timeLimitSec": 40,
+   "status": "Draft",
+   "stem": "When you multiply two complex numbers, the angles are added.",
+   "answer": true,
+   "remediation": "And the moduli are multiplied."
+  },
+  {
+   "id": "lag1-u5-012",
+   "skillId": "LAG1-C15-S1",
+   "difficulty": "L3",
+   "type": "mcq",
+   "timeLimitSec": 120,
+   "status": "Draft",
+   "stem": "Compute (1 + i)¹⁰.",
+   "remediation": "The modulus is (√2)¹⁰ = 32, and the angle is 10 · (45°) = 450°.",
+   "options": [
+    "−32",
+    "32i",
+    "32",
+    "−32i"
+   ],
+   "answerIndex": 1
+  },
+  {
+   "id": "lag1-u5-013",
+   "skillId": "LAG1-C15-S1",
+   "difficulty": "L2",
+   "type": "mcq",
+   "timeLimitSec": 75,
+   "status": "Draft",
+   "stem": "Compute (7 − 9i) / (3 − 2i).",
+   "remediation": "Multiply above and below by the conjugate 3 + 2i. Below you get 13.",
+   "options": [
+    "3 − i",
+    "3 + i",
+    "−1 + 3i",
+    "−3 − i"
+   ],
+   "answerIndex": 0
+  },
+  {
+   "id": "lag1-u5-014",
+   "skillId": "LAG1-C15-S1",
+   "difficulty": "L1",
+   "type": "mcq",
+   "timeLimitSec": 45,
+   "status": "Draft",
+   "stem": "Compute (2 + i)(−3 + 3i).",
+   "remediation": "Every term by every term, and i² = −1.",
+   "options": [
+    "−9 + 3i",
+    "−6 + 3i",
+    "−3 + 3i",
+    "−9 − 3i"
+   ],
+   "answerIndex": 0
+  },
+  {
+   "id": "lag1-u5-015",
+   "skillId": "LAG1-C15-S1",
+   "difficulty": "L3",
+   "type": "mcq",
+   "timeLimitSec": 120,
+   "status": "Draft",
+   "stem": "Compute (1 − i)¹⁰.",
+   "remediation": "The modulus is (√2)¹⁰ = 32, and the angle is 10 · (−45°) = −450°.",
+   "options": [
+    "32",
+    "32i",
+    "−32",
+    "−32i"
+   ],
+   "answerIndex": 3
+  },
+  {
+   "id": "lag1-u5-016",
+   "skillId": "LAG1-C15-S2",
+   "difficulty": "L2",
+   "type": "tf",
+   "timeLimitSec": 40,
+   "status": "Draft",
+   "stem": "Every polynomial of degree n ≥ 1 has n complex roots, counted with multiplicity.",
+   "answer": true,
+   "remediation": "This is the fundamental theorem of algebra."
+  },
+  {
+   "id": "lag1-u5-017",
+   "skillId": "LAG1-C15-S2",
+   "difficulty": "L3",
+   "type": "mcq",
+   "timeLimitSec": 120,
+   "status": "Draft",
+   "stem": "The solutions of z⁴ = 81 are on a circle. What is its radius, and what is the angle between two neighbours?",
+   "remediation": "The radius is the real root of order 4. The 4 roots divide the full turn into 4 equal parts.",
+   "options": [
+    "radius 81, angle 90°",
+    "radius 3, angle 45°",
+    "radius 3, angle 120°",
+    "radius 3, angle 90°"
+   ],
+   "answerIndex": 3
+  },
+  {
+   "id": "lag1-u5-018",
+   "skillId": "LAG1-C15-S2",
+   "difficulty": "L2",
+   "type": "mcq",
+   "timeLimitSec": 75,
+   "status": "Draft",
+   "stem": "Solve x² + 2x + 26 = 0 over ℂ.",
+   "remediation": "The number under the root is 4 − 104 = −100, with the square roots ±10i.",
+   "options": [
+    "1 ± 5i",
+    "there is no solution",
+    "−1 ± 10i",
+    "−1 ± 5i"
+   ],
+   "answerIndex": 3
+  },
+  {
+   "id": "lag1-u5-019",
+   "skillId": "LAG1-C15-S2",
+   "difficulty": "L1",
+   "type": "mcq",
+   "timeLimitSec": 45,
+   "status": "Draft",
+   "stem": "Find the modulus of −8 + 15i.",
+   "remediation": "√(64 + 225) = 17.",
+   "options": [
+    "23",
+    "289",
+    "7",
+    "17"
+   ],
+   "answerIndex": 3
+  },
+  {
+   "id": "lag1-u5-020",
+   "skillId": "LAG1-C15-S2",
+   "difficulty": "L3",
+   "type": "mcq",
+   "timeLimitSec": 120,
+   "status": "Draft",
+   "stem": "The solutions of z⁴ = 16 are on a circle. What is its radius, and what is the angle between two neighbours?",
+   "remediation": "The radius is the real root of order 4. The 4 roots divide the full turn into 4 equal parts.",
+   "options": [
+    "radius 2, angle 120°",
+    "radius 2, angle 90°",
+    "radius 2, angle 45°",
+    "radius 16, angle 90°"
+   ],
+   "answerIndex": 1
+  },
+  {
+   "id": "lag1-u5-021",
+   "skillId": "LAG1-C16-S1",
+   "difficulty": "L2",
+   "type": "tf",
+   "timeLimitSec": 40,
+   "status": "Draft",
+   "stem": "The matrix of a linear map depends on the bases that we choose.",
+   "answer": true,
+   "remediation": "The map is the same. Its table of numbers changes."
+  },
+  {
+   "id": "lag1-u5-022",
+   "skillId": "LAG1-C16-S1",
+   "difficulty": "L3",
+   "type": "mcq",
+   "timeLimitSec": 120,
+   "status": "Draft",
+   "stem": "T has the matrix [−1, 3 ; 0, −2]. The new basis is in the columns of W = [1, 1 ; 2, 3]. What is the new matrix of T? (In a matrix, “;” starts a new row.)",
+   "remediation": "W⁻¹AW: read it from the right. New coordinates to usual ones, then the map, then back.",
+   "options": [
+    "[5, 8 ; −4, −6]",
+    "[−5, 2 ; −6, 2]",
+    "[19, −14 ; 30, −22]",
+    "[19, 30 ; −14, −22]"
+   ],
+   "answerIndex": 3
+  },
+  {
+   "id": "lag1-u5-023",
+   "skillId": "LAG1-C16-S1",
+   "difficulty": "L2",
+   "type": "mcq",
+   "timeLimitSec": 75,
+   "status": "Draft",
+   "stem": "On the polynomials of degree at most 3, T(p) = 2p′. In the basis 1, x, x², x³, what is the image of x, in coordinates?",
+   "remediation": "T(x) = 2.",
+   "options": [
+    "(2, 0, 0, 0)",
+    "(1, 0, 0, 0)",
+    "(0, 0, 0, 0)",
+    "(0, 2, 0, 0)"
+   ],
+   "answerIndex": 0
+  },
+  {
+   "id": "lag1-u5-024",
+   "skillId": "LAG1-C16-S1",
+   "difficulty": "L1",
+   "type": "mcq",
+   "timeLimitSec": 45,
+   "status": "Draft",
+   "stem": "T goes from the polynomials of degree at most 4 to the polynomials of degree at most 2. What is the size of its matrix?",
+   "remediation": "Columns: dim V = 5. Rows: dim W = 3.",
+   "options": [
+    "4 × 2",
+    "2 × 4",
+    "5 × 3",
+    "3 × 5"
+   ],
+   "answerIndex": 3
+  },
+  {
+   "id": "lag1-u5-025",
+   "skillId": "LAG1-C16-S1",
+   "difficulty": "L3",
+   "type": "mcq",
+   "timeLimitSec": 120,
+   "status": "Draft",
+   "stem": "T has the matrix [2, 0 ; 1, −1]. The new basis is in the columns of W = [1, 1 ; −1, 0]. What is the new matrix of T? (In a matrix, “;” starts a new row.)",
+   "remediation": "W⁻¹AW: read it from the right. New coordinates to usual ones, then the map, then back.",
+   "options": [
+    "[2, 2 ; 2, 1]",
+    "[−1, −4 ; 0, 2]",
+    "[−2, 4 ; −1, 3]",
+    "[−2, −1 ; 4, 3]"
+   ],
+   "answerIndex": 3
+  },
+  {
+   "id": "lag1-u5-026",
+   "skillId": "LAG1-C16-S2",
+   "difficulty": "L2",
+   "type": "tf",
+   "timeLimitSec": 40,
+   "status": "Draft",
+   "stem": "Similar matrices have the same determinant.",
+   "answer": true,
+   "remediation": "The factors det(W⁻¹) and det(W) cancel."
+  },
+  {
+   "id": "lag1-u5-027",
+   "skillId": "LAG1-C16-S2",
+   "difficulty": "L3",
+   "type": "mcq",
+   "timeLimitSec": 120,
+   "status": "Draft",
+   "stem": "T is linear, T(1, 0) = (3, 1) and T(1, 1) = (4, 4). Find T(0, 1).",
+   "remediation": "(0, 1) = (1, 1) − (1, 0), so take T(1, 1) − T(1, 0).",
+   "options": [
+    "(4, 4)",
+    "(7, 5)",
+    "(−1, −3)",
+    "(1, 3)"
+   ],
+   "answerIndex": 3
+  },
+  {
+   "id": "lag1-u5-028",
+   "skillId": "LAG1-C16-S2",
+   "difficulty": "L1",
+   "type": "mcq",
+   "timeLimitSec": 45,
+   "status": "Draft",
+   "stem": "B is similar to [5, −2 ; −2, 4]. What are its determinant and its trace? (In a matrix, “;” starts a new row.)",
+   "remediation": "Similar matrices have the same determinant and the same trace.",
+   "options": [
+    "det = −16, trace = 9",
+    "det = 16, trace = 9",
+    "det = 16, trace = −9",
+    "det = 9, trace = 16"
+   ],
+   "answerIndex": 1
+  },
+  {
+   "id": "lag1-u5-029",
+   "skillId": "LAG1-C16-S2",
+   "difficulty": "L2",
+   "type": "mcq",
+   "timeLimitSec": 75,
+   "status": "Draft",
+   "stem": "T(v₁) = −4v₁ + 2v₂ and T(v₂) = 4v₁ − 3v₂. What is the matrix of T in the basis v₁, v₂? (In a matrix, “;” starts a new row.)",
+   "remediation": "The coordinates of T(v₁) are the first column, and those of T(v₂) the second one.",
+   "options": [
+    "[−4, 4 ; 2, −3]",
+    "[2, −3 ; −4, 4]",
+    "[−4, 2 ; 4, −3]",
+    "[4, −4 ; −3, 2]"
+   ],
+   "answerIndex": 0
+  },
+  {
+   "id": "lag1-u5-030",
+   "skillId": "LAG1-C16-S2",
+   "difficulty": "L3",
+   "type": "mcq",
+   "timeLimitSec": 120,
+   "status": "Draft",
+   "stem": "T is linear, T(1, 0) = (5, −1) and T(1, 1) = (3, 4). Find T(0, 1).",
+   "remediation": "(0, 1) = (1, 1) − (1, 0), so take T(1, 1) − T(1, 0).",
+   "options": [
+    "(−2, 5)",
+    "(2, −5)",
+    "(8, 3)",
+    "(3, 4)"
+   ],
+   "answerIndex": 0
+  }
+ ]
+}

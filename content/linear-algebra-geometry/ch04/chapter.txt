@@ -1,0 +1,230 @@
+%% meta
+{ "number": 4, "title": "Linear combinations and span", "minutes": 10, "unit": "Unit 2 · Vectors in ℝⁿ", "lab": "🧪 Span lab" }
+%% study
+{
+  terms: [
+    ['Linear combination', 'λ₁ v₁ + … + λₘ vₘ', 'A mix of the vectors: each one multiplied by a number, then everything added.'],
+    ['Coefficients', 'λ₁, …, λₘ', 'The numbers in the mix. They can be zero or negative. Also called scalars or weights.'],
+    ['Span', 'Span{v₁, …, vₘ}', 'The set of all linear combinations of the vectors: everything you can reach with them.'],
+    ['Parallel vectors', 'v = λ w', 'One is a multiple of the other.'],
+  ],
+  laws: [
+    ['Always inside', '0 and v₁, …, vₘ ∈ Span{v₁, …, vₘ}', 'Take all coefficients zero, or a single 1.'],
+    ['Closed', 'v, w ∈ Span ⇒ v + w ∈ Span and λ v ∈ Span', 'You cannot leave a span by adding or stretching.'],
+    ['Span and systems', 'b ∈ Span{a₁, …, aₙ} ⇔ x₁ a₁ + … + xₙ aₙ = b is consistent', 'Put the vectors in the columns, b after the line, and reduce.'],
+    ['Uniqueness', 'one way to write b ⇔ no free variables', 'With a free variable there are infinitely many ways.'],
+  ],
+  comparisons: [
+    { title: 'What a span looks like', headers: ['Vectors', 'Span'], rows: [
+      ['only the zero vector', 'the origin'],
+      ['one non-zero vector', 'a line through the origin'],
+      ['two parallel vectors, not both zero', 'the same line'],
+      ['two vectors that are not parallel', 'a plane through the origin (all of ℝ² in the plane)'] ] },
+  ],
+  whyList: [
+    ['Why does every span contain the origin?', 'Take all the coefficients equal to zero.'],
+    ['Why does adding a vector sometimes not make the span bigger?', 'If the new vector is already a combination of the others, it brings nothing new.'],
+    ['If b is in Span{a₁, a₂}, is a₁ in Span{b, a₂}?', 'Not always. If the coefficient of a₁ is zero, a₁ cannot be recovered. Example: a₁ ≠ 0, a₂ = 0, b = 0.'],
+    ['What if the question contains a parameter?', 'Reduce as usual. The pivot in the last column must disappear: that gives the values of the parameter.'],
+  ],
+}
+%% helpers
+const LAB = { g: null, state: { a: 75, x: 1, y: 1 } };
+const n2 = v => LA.str(Number(v.toFixed(2)));
+function drawLab(s) {
+  LAB.state = { ...s };
+  const g = LAB.g; if (!g) return;
+  g.replaceChildren();
+  const r = s.a * Math.PI / 180, v = [2, 0], w = [1.5 * Math.cos(r), 1.5 * Math.sin(r)], x = Number(s.x), y = Number(s.y), P = plane(g, { cx: 430, cy: 395, u: 56, x0: -6, x1: 6, y0: -4, y1: 4, t0: null, labels: false });
+  const flat = Math.abs(Math.sin(r)) < 1e-9;
+  for (let i = -6; i <= 6; i++) for (let j = -8; j <= 8; j++) { const q = [i * v[0] / 2 + j * w[0] / 2, i * v[1] / 2 + j * w[1] / 2]; if (Math.abs(q[0]) <= 6 && Math.abs(q[1]) <= 4) mk('circle', { cx: P.X(q[0]), cy: P.Y(q[1]), r: 4.5, fill: C.free, 'fill-opacity': .55 }, P.layer); }
+  const arrow = (fx, fy, a, b, col, k = 5) => path(P.layer, P.arrowPath(fx, fy, fx + a, fy + b), { stroke: col, 'stroke-width': k });
+  arrow(0, 0, x * v[0], x * v[1], C.a); arrow(x * v[0], x * v[1], y * w[0], y * w[1], C.b); arrow(0, 0, x * v[0] + y * w[0], x * v[1] + y * w[1], C.pivot, 6);
+  const k = LA.card(g, 1180, 290, 560, 250, flat ? C.bad : C.c, null);
+  T(k, flat ? 'The two vectors are parallel' : 'The two vectors are not parallel', { y: -50, size: 29, weight: 700, anchor: 'middle' });
+  T(k, flat ? 'Their span is only a line.' : 'Their span is the whole plane.', { y: 0, size: 27, fill: flat ? C.bad : C.c, weight: 700, anchor: 'middle' });
+  M(k, [`${n2(x)} v ${y < 0 ? '−' : '+'} ${n2(Math.abs(y))} w`], { y: 72, size: 42, fill: C.pivot });
+  tx(g, 'purple dots: some of the combinations', 1180, 470, null, { size: 23, fill: C.free });
+}
+
+=== intro | Linear combinations and span
+> Chapter four. Linear combinations and span. [[sub]]Everything you can reach with a few vectors.
+LA.intro(p, m, { unit: 'Unit 2 · Chapter 4', title: 'Linear combinations and span', sub: 'Everything you can reach with a few vectors.',
+  art: g => { for (let i = 0; i < 9; i++) for (let j = 0; j < 6; j++) mk('circle', { cx: 120 + i * 170 + j * 30, cy: 120 + j * 125, r: 6, fill: i % 2 ? C.a : C.b, 'fill-opacity': .5 }, g); } });
+
+=== combo | A mix of vectors
+> Take two vectors. Multiply each one by a number, and add. [[mix]]The result is called a linear combination. The numbers are its coefficients. Here we take [[two]]two times the first vector, [[neg]]and minus one times the second. [[sum]]We arrive at minus one, three. Any numbers are allowed: large, small, negative, even zero.
+LA.title(p, 'Multiply, then add');
+expr(p, [{ s: 'λ₁', col: C.a }, { s: 'v₁ +' }, { s: 'λ₂', col: C.b }, { s: 'v₂' }], { x: 370, y: 215, size: 60, t0: m('mix') });
+expr(p, [{ s: '2', col: C.a }, { m: [[1], [2]], col: C.a }, { s: '− 1', col: C.b }, { m: [[3], [1]], col: C.b }, { s: '=', t: m('sum') }, { m: [[-1], [3]], col: C.pivot, t: m('sum') }], { x: 370, y: 390, size: 54, t0: m('two') - .5 });
+const P = plane(p, { cx: 1080, cy: 580, u: 82, x0: -2, x1: 4, y0: -1, y1: 5, t0: .2 });
+P.vec(1, 2, { t0: .8, label: 'v₁', lx: 28, ly: 10 }); P.vec(3, 1, { t0: 1.3, col: C.b, label: 'v₂', ly: 12, lx: 10 });
+P.vec(2, 4, { t0: m('two') + .2, col: C.a, w: 7 }); P.vec(-3, -1, { from: [2, 4], t0: m('neg') + .2, col: C.b, w: 7 });
+P.vec(-1, 3, { t0: m('sum') + .2, col: C.pivot, w: 7 });
+
+=== fill | All the combinations
+> Now let the coefficients run through all numbers. [[int]]With whole numbers, the combinations form a grid. [[half]]Use halves as well, and the grid is finer. [[all]]With all real numbers, every point of the plane is reached. These two vectors, and nothing else, produce the whole plane. [[sp]]The set of all combinations has a name: the span of the two vectors.
+LA.title(p, 'Let the coefficients run');
+const P = plane(p, { cx: 800, cy: 420, u: 74, x0: -7, x1: 7, y0: -3.4, y1: 3.4, t0: .1, labels: false });
+const a = [1, .5], b = [-.5, 1], ok = q => Math.abs(q[0]) <= 7 && Math.abs(q[1]) <= 3.4;
+const sea = P.poly([[-7, -3.4], [7, -3.4], [7, 3.4], [-7, 3.4]], { col: C.free, t0: m('all'), op: .2 });
+for (let i = -16; i <= 16; i++) for (let j = -16; j <= 16; j++) {
+  const q = [i / 2 * a[0] + j / 2 * b[0], i / 2 * a[1] + j / 2 * b[1]]; if (!ok(q)) continue;
+  const whole = i % 2 === 0 && j % 2 === 0, e = mk('circle', { cx: P.X(q[0]), cy: P.Y(q[1]), r: whole ? 8 : 5, fill: C.free }, P.layer);
+  put(e, { o: 0 }); show(e, (whole ? m('int') : m('half')) + Math.hypot(...q) * .16, .25);
+}
+P.vec(...a, { t0: .5, col: C.a, w: 7 }); P.vec(...b, { t0: .9, col: C.b, w: 7 });
+mx(pill(p, '                                                      ', 800, 714, C.pivot, m('sp'), { size: 30 }), 'Span{v, w} = { λ v + μ w }', 0, 12, null, { size: 36, fill: C.pivot });
+
+=== span | What is always inside a span
+> Four things are true for every span. [[z]]It contains the zero vector: take all the coefficients equal to zero. [[v]]It contains each of the vectors: take one of it, and none of the others. [[s]]If two vectors are in the span, so is their sum. [[k]]And so is any multiple. So you cannot leave a span by adding or by stretching. Spans are closed worlds.
+LA.title(p, 'Span{v₁, …, vₘ}: a closed world');
+[['z', 'the zero vector is inside', '0 v₁ + … + 0 vₘ = 0', C.c], ['v', 'each vector is inside', '1 v₁ + 0 v₂ + … = v₁', C.a], ['s', 'sums stay inside', 'v, w ∈ Span  ⇒  v + w ∈ Span', C.b], ['k', 'multiples stay inside', 'v ∈ Span  ⇒  λ v ∈ Span', C.free]].forEach(([k, a, b, col], i) => {
+  const g = LA.card(p, 800, 218 + i * 124, 1160, 104, col, m(k) - .2);
+  T(g, a, { x: -540, y: 10, size: 29, weight: 700 }); M(g, [b], { x: 540, y: 13, size: 38, fill: col, anchor: 'end' });
+});
+
+=== one | The span of one vector
+> Start with a single vector. [[line]]Its multiples fill a line through the origin. That line is its span. It does not matter how long the vector is: [[other]]any other non-zero vector on the line has the same span. [[zero]]There is one exception. The multiples of the zero vector are all zero. So its span is just one point, the origin.
+LA.title(p, 'One vector: a line through the origin');
+const P = plane(p, { cx: 560, cy: 430, u: 70, x0: -6, x1: 6, y0: -3, y1: 3.6, t0: .1, labels: false });
+P.line(1, -2, 0, { t0: m('line') - .2, col: C.free, w: 4, dur: 1.5 });
+P.vec(2, 1, { t0: .6, label: 'v', ly: -30, lx: -16 }); P.vec(-4, -2, { t0: m('other'), col: C.b, label: 'w', ly: 24 });
+mx(p, 'Span{v} = { λ v }', 1310, 300, m('line') + .8, { size: 44, fill: C.free });
+mx(p, 'Span{w} = Span{v}', 1310, 400, m('other') + 1, { size: 44, fill: C.b });
+mx(p, 'Span{0} = {0}', 1310, 560, m('zero'), { size: 44, fill: C.c });
+P.pt(0, 0, { t0: m('zero') + .3, col: C.c, r: 13 });
+
+=== q1 | Quick check: compute a combination
+> Quick check. Compute this linear combination.
+LA.title(p, 'Multiply, then add');
+expr(p, ['3', { m: [[1], [0]], col: C.a }, '− 2', { m: [[-1], [4]], col: C.b }, '=', { m: [['?'], ['?']], col: C.pivot }], { x: 800, y: 350, size: 78, t0: .2 });
+--- ask
+quiz(BAND, [{ id: 'c-combo', prompt: ['Write the two entries.'],
+  build: blanks([{ parts: ['(  ', { box: '5' }, '  ,  ', { box: '-8' }, '  )'], why: '3·1 − 2·(−1) = 5 and 3·0 − 2·4 = −8.', hint: 'Mind the signs: minus two times minus one is plus two.' }]) }], done)
+--- answers
+["=5,-8"]
+
+=== two | The span of two vectors
+> With two vectors, one question decides everything. Are they parallel? [[no]]If they are not, their span is a plane through the origin. In R two, that is the whole plane. In space, it is a flat sheet. [[yes]]If they are parallel, the second one adds nothing new. Everything stays on the same line. [[rule]]So two vectors do not always give a plane. First check if one is a multiple of the other.
+LA.title(p, 'Are they parallel?');
+const V = space(p, { cx: 420, cy: 430, u: 78, yaw: 24, pitch: 20, len: 3, t0: .1 });
+V.sheet([0, 0, 0], [1, 0, .75], [0, 1, .75], { s: [-.9, 2.1], t: [-.9, 2.1], col: C.free, t0: m('no') + 1, op: .25 });
+V.vec(1.7, 0, 1.275, { t0: .6, col: C.a, label: 'v' }); V.vec(0, 1.7, 1.275, { t0: 1, col: C.b, label: 'w' });
+pill(p, 'not parallel: a plane', 420, 625, C.free, m('no') + .4, { size: 29 });
+const W = space(p, { cx: 1180, cy: 430, u: 78, yaw: 24, pitch: 20, len: 3, t0: m('yes') - .8 });
+W.seg([-.5, -1.5, -1.25], [1, 3, 2.5], { t0: m('yes') + 1.2, col: C.free, w: 4 });
+W.vec(.8, 2.4, 2, { t0: m('yes') + .5, col: C.b, label: 'w' }); W.vec(.4, 1.2, 1, { t0: m('yes') + .1, col: C.a, w: 7, label: 'v' });
+pill(p, 'parallel: only a line', 1180, 625, C.bad, m('yes') + 1.8, { size: 29 });
+mx(p, 'w = λ v ?', 800, 690, m('rule'), { size: 40, fill: C.pivot });
+
+=== test | Is b in the span?
+> Here is the question you will meet again and again. Is b a combination of a one and a two? [[w]]Write it as an equation: x a one plus y a two equals b. That is a linear system. [[sys]]The vectors are the columns, and b goes after the line. [[r1]]Reduce. Row two minus row one, and row three minus two times row one. [[r2]]Then row three minus row two. [[c]]The system is consistent only if the last entry is zero. So b is in the span only when k is three.
+LA.title(p, 'Is b a mix of a₁ and a₂?');
+expr(p, [{ s: 'x', col: C.pivot }, { m: [[1], [1], [2]], col: C.a }, { s: '+ y', col: C.pivot }, { m: [[0], [1], [1]], col: C.b }, '=', { m: [[1], [2], ['k']], col: C.rhs }], { x: 380, y: 290, size: 46, t0: m('w') });
+const A = matrix(p, [[1, 0, 1], [1, 1, 2], [2, 1, 'k']], { x: 1060, y: 290, size: 54, cw: 116, bar: 2, colors: [C.a, C.b, C.rhs] });
+A.show(m('sys'));
+A.op(1, 'R₂ − R₁', m('r1'), { until: m('r2') - .3, size: 27 }); A.op(2, 'R₃ − 2R₁', m('r1') + 2, { until: m('r2') - .3, size: 27 });
+A.setRow(1, [0, 1, 1], m('r1') + 1.2); A.setRow(2, [0, 1, 'k − 2'], m('r1') + 3.2);
+A.op(2, 'R₃ − R₂', m('r2'), { size: 27 }); A.setRow(2, [0, 0, 'k − 3'], m('r2') + 1.2);
+A.ring(0, 0, m('r1') - .5); A.ring(1, 1, m('r2') - .2);
+mx(p, '0 = k − 3', 1060, 500, m('c'), { size: 46, fill: C.pivot });
+pill(p, 'b ∈ Span{a₁, a₂}   ⇔   k = 3', 800, 620, C.c, m('c') + 2.5, { size: 38, math: true });
+
+=== pic | The same answer in space
+> Look at it in space. The two vectors span [[sheet]]a plane through the origin. [[b]]Change k, and the point b moves up and down along a vertical line. [[out]]Most of the time it is above the plane, or below it: no mix of the two vectors can reach it. [[in]]At k equals three it lands exactly on the plane. There, and only there, b is one a one plus one a two.
+LA.title(p, 'On the plane, or off it');
+const V = space(p, { cx: 720, cy: 500, u: 84, yaw: 24, pitch: 20, len: 3.6, t0: .1 });
+V.sheet([0, 0, 0], [1, 0, 1], [0, 1, 1], { s: [-.7, 1.7], t: [-.7, 2.5], col: C.free, t0: m('sheet'), op: .22 });
+V.vec(1, 1, 2, { t0: m('sheet') + .8, col: C.a, label: 'a₁' }); V.vec(0, 1, 1, { t0: m('sheet') + 1.3, col: C.b, label: 'a₂' });
+V.seg([1, 2, -.6], [1, 2, 4.6], { t0: m('b') - .2, col: COL.dim, dash: '8 8', w: 2.5 });
+const dot = V.pt([1, 2, 4.4], { t0: m('b') + .2, r: 13, col: C.rhs });
+const lab = mk('text', { x: 1290, y: 330, 'text-anchor': 'middle', 'font-size': 52, 'font-family': MATH, fill: C.rhs }, p); put(lab, { o: 0 }); show(lab, m('b') + .2, .3);
+const T1 = m('b') + .6, T2 = m('in') + 1;
+prog(q => { const t = T1 + q * (T2 - T1), k = q >= 1 ? 3 : 3 + 1.5 * Math.cos((t - T1) * 1.1) * Math.min(1, (T2 - t) / 1.6); dot.move([1, 2, k]); lab.textContent = 'k = ' + LA.str(+k.toFixed(1)); dot.setAttribute('fill', q >= 1 ? C.c : C.rhs); }, T1, T2 - T1, x => x);
+hide(pill(p, 'off the plane: no solution', 1290, 430, C.bad, m('out'), { size: 27 }), m('in') + .6, .4);
+pill(p, 'k = 3:   b = 1 a₁ + 1 a₂', 1290, 530, C.c, m('in') + 1.4, { size: 34, math: true });
+
+=== q2 | Quick check: reach the vector
+> Quick check. Choose k so that the vector is in the span.
+LA.title(p, 'Which k works?');
+expr(p, [{ m: [[2], ['k']], col: C.rhs }, '∈ Span {', { m: [[1], [3]], col: C.a }, '}'], { x: 800, y: 350, size: 74, t0: .2 });
+--- ask
+quiz(BAND, [{ id: 'c-span', prompt: ['Find k.'],
+  build: blanks([{ parts: ['k = ', { box: '6' }], why: 'The first entry gives λ = 2, so k = 2·3 = 6.', hint: 'The vector must be λ (1, 3). The first entry tells you λ.' }]) }], done)
+--- answers
+["=6"]
+
+=== many | One way, or many ways?
+> If b is in the span, is there only one way to write it? [[sys]]Count the solutions of the system. One solution, one way. A free variable, infinitely many ways. [[ex]]Look at these two parallel vectors, and b equal to three, three. [[w1]]Three times the first. [[w2]]Or one and one. [[w3]]Or minus one and two. All correct. [[gen]]In general: three minus two t of the first, and t of the second.
+LA.title(p, 'Is there only one way to write b?');
+pill(p, 'no free variable: one way', 470, 200, C.c, m('sys') + 1.5, { size: 28 }); pill(p, 'a free variable: infinitely many ways', 1120, 200, C.free, m('sys') + 4, { size: 28 });
+expr(p, ['a₁ =', { m: [[1], [1]], col: C.a }, ',   a₂ =', { m: [[2], [2]], col: C.b }, ',   b =', { m: [[3], [3]], col: C.rhs }], { x: 800, y: 320, size: 48, t0: m('ex') });
+[['w1', 'b = 3 a₁ + 0 a₂'], ['w2', 'b = 1 a₁ + 1 a₂'], ['w3', 'b = −1 a₁ + 2 a₂']].forEach(([k, s], i) => { const g = LA.card(p, 300 + i * 500, 480, 460, 110, C.line, m(k) - .1); M(g, [s], { y: 14, size: 42 }); });
+mx(p, 'b = (3 − 2t) a₁ + t a₂', 800, 640, m('gen'), { size: 50, fill: C.free });
+
+=== q3 | Quick check: what does it look like?
+> Quick check. Look carefully at the two vectors before you answer.
+LA.title(p, 'Describe the span');
+expr(p, ['Span {', { m: [[1], [2]], col: C.a }, ',', { m: [[-2], [-4]], col: C.b }, '}'], { x: 800, y: 350, size: 78, t0: .2 });
+--- ask
+quiz(BAND, [{ id: 'c-look', prompt: ['What is this span?'],
+  build: choice([['The whole plane ℝ²'], ['Only the origin'], ['A line through the origin'], ['Two separate lines']], 2, 'The second vector is −2 times the first, so it adds nothing new.', ['Check first: is one vector a multiple of the other?', 'The vectors are not zero, so there is more than the origin.', null, 'Sums must stay inside. Here both vectors are on the same line.']) }], done)
+--- answers
+["3"]
+
+=== lab | Span lab
+> Your turn. Turn the second vector and watch the dots. Find the two angles where the plane collapses to a line.
+LA.title(p, 'When does the span collapse?');
+LAB.g = G(p); drawLab(LAB.state);
+--- ask
+ask = BOOK_STUDY.labAsk({
+  title: 'Turn the orange vector', prompt: 'Blue is v, orange is w, yellow is the combination you choose.',
+  initial: { a: 75, x: 1, y: 1 },
+  controls: [{ type: 'range', key: 'a', label: 'angle of w', min: 0, max: 180, step: 15, unit: '°' }, { type: 'range', key: 'x', label: 'λ', min: -2, max: 2, step: .5 }, { type: 'range', key: 'y', label: 'μ', min: -2, max: 2, step: .5 }],
+  readout: s => s.a % 180 === 0 ? 'Span{v, w} is a line' : 'Span{v, w} = ℝ²',
+  onChange: drawLab, onLock: () => { LAB.g = null; },
+})
+
+=== why_apply | Exam corner
+> Four ideas that examiners like. [[t1]]Why does every span contain the origin? Because all coefficients may be zero. [[t2]]What if b is in the span of a one and a two: is a one in the span of b and a two? Not always. Its coefficient may be zero. [[t3]]Two vectors give a plane, or a line? Check if they are parallel. [[t4]]Is b in the span? Turn the question into a system, and reduce.
+LA.title(p, 'Four ideas examiners like');
+LA.exam(p, m, [
+  ['Why?', 'Why does every span contain the origin?', 'All the coefficients may be zero.'],
+  ['What if?', 'If b ∈ Span{a₁, a₂}, is a₁ ∈ Span{b, a₂}?', 'Not always. With a₂ = 0 and b = 0, a non-zero a₁ cannot be recovered.'],
+  ['Compare', 'Two vectors: a plane or a line?', 'A plane if they are not parallel. A line if one is a multiple of the other.'],
+  ['Method', 'How do I test if b is in a span?', 'Vectors in the columns, b after the line, reduce. Consistent means yes.'],
+]);
+
+=== wrap | Summary
+> Four things to keep. [[w1]]A linear combination is a mix of vectors. [[w2]]The span is the set of all the mixes. [[w3]]b is in the span when the system is consistent. [[w4]]One vector gives a line, two vectors that are not parallel give a plane.
+LA.title(p, 'Four things to keep');
+LA.wrap(p, m, [['A linear combination is a mix of vectors.', 'λ₁ v₁ + … + λₘ vₘ'], ['The span is the set of all the mixes.', 'Span{v₁, …, vₘ}'], ['b is in the span when the system is consistent.', 'x₁ a₁ + … + xₙ aₙ = b'], ['One vector: a line. Two that are not parallel: a plane.', null]]);
+
+=== final1 | Chapter practice
+> Chapter practice. Six questions on spans.
+--- ask
+quiz(SCREEN, [
+  { id: 'p-combo', prompt: ['Compute ', f('2 '), mat([[1], [0], [3]]), f(' − '), mat([[0], [1], [1]]), '.'],
+    build: blanks([{ parts: ['(  ', { box: '2' }, '  ,  ', { box: '-1' }, '  ,  ', { box: '5' }, '  )'], why: '2 − 0 = 2,  0 − 1 = −1,  6 − 1 = 5.', hint: 'Double the first vector, then subtract entry by entry.' }]) },
+  { id: 'p-coef', prompt: ['Find the coefficients: ', mat([[5], [4]]), f(' = λ '), mat([[1], [2]]), f(' + μ '), mat([[3], [0]]), '.'],
+    build: blanks([{ parts: ['λ = ', { box: '2' }, ',   μ = ', { box: '1' }], why: 'The second entry gives 2λ = 4. Then 2 + 3μ = 5.', hint: 'Start with the second entry: only λ appears there.' }]) },
+  { id: 'p-look', prompt: ['In ', f('ℝ³'), ', what does each span look like?'],
+    build: grid([
+      { parts: [mat([[1], [2], [0]])], ans: ['l'], why: 'One non-zero vector: a line.' },
+      { parts: [mat([[1], [0], [0]]), ' , ', mat([[0], [1], [0]])], ans: ['f'], why: 'Not parallel: a plane.' },
+      { parts: [mat([[1], [1], [1]]), ' , ', mat([[2], [2], [2]])], ans: ['l'], why: 'Parallel: still a line.' },
+      { parts: [mat([[0], [0], [0]])], ans: ['p'], why: 'Multiples of zero are zero.' },
+    ], [['p', 'the origin', C.c], ['l', 'a line', C.a], ['f', 'a plane', C.free]], { multi: false, text: true }) },
+  { id: 'p-in', prompt: ['Which vector is in ', f('Span { '), mat([[1], [0], [1]]), f(' , '), mat([[0], [1], [1]]), f(' }'), '?'],
+    build: choice([[mat([[1], [1], [1]])], [mat([[1], [2], [3]])], [mat([[0], [0], [1]])], [mat([[2], [1], [1]])]], 1, 'x = 1 and y = 2 give the third entry 1 + 2 = 3.', ['The first two entries give x = 1, y = 1, so the third must be 2.', null, 'The first two entries give x = y = 0, so the third must be 0.', 'x = 2 and y = 1, so the third entry must be 3.']) },
+  { id: 'p-sys', prompt: [f('b'), ' is in ', f('Span{a₁, …, aₙ}'), ' exactly when …'],
+    build: choice([['the system has exactly one solution'], ['the system is homogeneous'], ['there is a pivot in the last column'], ['the system x₁ a₁ + … + xₙ aₙ = b is consistent']], 3, 'A solution is a list of coefficients that produces b.', ['One solution is enough, but there may be many.', 'Homogeneous means b = 0. That is only one case.', 'That would mean: no solution, so b is not in the span.', null]) },
+  { id: 'p-ways', prompt: [f('b ∈ Span{a₁, a₂}'), ', and the system has one free variable. In how many ways can you write b?'],
+    build: choice([['None'], ['One'], ['Infinitely many'], ['Two']], 2, 'Each value of the free variable gives different coefficients.', ['b is in the span, so there is at least one way.', 'One way means no free variable.', null, 'A linear system never has exactly two solutions.']) },
+], done, 'Chapter practice')
+--- answers
+["=2,-1,5", "=2,1", "#2;3;2;1", "2", "4", "3"]
+
+=== finish | Chapter complete
+> Well done. Chapter four is complete.

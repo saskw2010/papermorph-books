@@ -1,0 +1,356 @@
+{
+ "generators": [
+  {
+   "generatorId": "gen-lag1-free-variables",
+   "skillId": "LAG1-C02-S1",
+   "difficulty": "L2",
+   "templateAr": "A consistent linear system has {n} unknowns and {r} pivots. How many parameters do its solutions have?",
+   "variables": {
+    "n": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "r": [
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "formula": "n - r",
+   "unit": "parameters",
+   "stepsAr": "Parameters = unknowns − pivots = {n} − {r}"
+  },
+  {
+   "generatorId": "gen-lag1-row-operation",
+   "skillId": "LAG1-C01-S1",
+   "difficulty": "L2",
+   "templateAr": "Row 1 is (1, {b}) and row 2 is ({k}, {d}). After R2 → R2 − {k} R1, what is the last entry of row 2?",
+   "variables": {
+    "b": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "k": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "d": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   "formula": "d - k * b",
+   "unit": "number",
+   "stepsAr": "New entry = {d} − {k} × {b}"
+  },
+  {
+   "generatorId": "gen-lag1-combination-entry",
+   "skillId": "LAG1-C03-S1",
+   "difficulty": "L1",
+   "templateAr": "Let u = ({a}, {b}) and v = ({c}, {d}). What is the first entry of 2u + 3v?",
+   "variables": {
+    "a": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "b": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "c": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "d": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "formula": "2 * a + 3 * c",
+   "unit": "number",
+   "stepsAr": "First entries: 2 × {a} + 3 × {c}"
+  },
+  {
+   "generatorId": "gen-lag1-max-independent",
+   "skillId": "LAG1-C05-S2",
+   "difficulty": "L2",
+   "templateAr": "The {n} columns of a matrix with {m} rows are independent. What is the rank of the matrix?",
+   "variables": {
+    "n": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "m": [
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   "formula": "n",
+   "unit": "pivots",
+   "stepsAr": "Independent columns: a pivot in each of the {n} columns"
+  },
+  {
+   "generatorId": "gen-lag1-matrix-vector-entry",
+   "skillId": "LAG1-C06-S1",
+   "difficulty": "L1",
+   "templateAr": "A row of a matrix is ({a}, {b}, {c}) and x = ({p}, {q}, 1). What is this entry of the product?",
+   "variables": {
+    "a": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "b": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "c": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "p": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "q": [
+     2,
+     3,
+     4
+    ]
+   },
+   "formula": "a * p + b * q + c",
+   "unit": "number",
+   "stepsAr": "{a} × {p} + {b} × {q} + {c} × 1"
+  },
+  {
+   "generatorId": "gen-lag1-kernel-dimension",
+   "skillId": "LAG1-C09-S1",
+   "difficulty": "L2",
+   "templateAr": "A linear map from a space of dimension {n} has an image of dimension {r}. What is the dimension of its kernel?",
+   "variables": {
+    "n": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "r": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   "formula": "n - r",
+   "unit": "dimension",
+   "stepsAr": "dim Ker = {n} − {r}"
+  },
+  {
+   "generatorId": "gen-lag1-det-two-by-two",
+   "skillId": "LAG1-C12-S1",
+   "difficulty": "L1",
+   "templateAr": "Find the determinant of the matrix with the rows ({a}, {b}) and ({c}, {d}).",
+   "variables": {
+    "a": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "b": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "c": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "d": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   "formula": "a * d - b * c",
+   "unit": "number",
+   "stepsAr": "ad − bc = {a} × {d} − {b} × {c}"
+  },
+  {
+   "generatorId": "gen-lag1-det-of-multiple",
+   "skillId": "LAG1-C12-S2",
+   "difficulty": "L3",
+   "templateAr": "A is a 3 × 3 matrix with determinant {d}. Find the determinant of {k}A.",
+   "variables": {
+    "d": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "k": [
+     2,
+     3,
+     4
+    ]
+   },
+   "formula": "k ** 3 * d",
+   "unit": "number",
+   "stepsAr": "The factor comes out of each of the three rows: {k}³ × {d}"
+  },
+  {
+   "generatorId": "gen-lag1-grassmann",
+   "skillId": "LAG1-C14-S1",
+   "difficulty": "L2",
+   "templateAr": "dim U = {u}, dim V = {v} and dim(U ∩ V) = {i}. Find dim(U + V).",
+   "variables": {
+    "u": [
+     4,
+     5,
+     6,
+     7
+    ],
+    "v": [
+     3,
+     4,
+     5,
+     6
+    ],
+    "i": [
+     1,
+     2,
+     3
+    ]
+   },
+   "formula": "u + v - i",
+   "unit": "dimension",
+   "stepsAr": "{u} + {v} − {i}"
+  },
+  {
+   "generatorId": "gen-lag1-matrix-space",
+   "skillId": "LAG1-C14-S1",
+   "difficulty": "L1",
+   "templateAr": "What is the dimension of the space of {m} × {n} matrices?",
+   "variables": {
+    "m": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "n": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   "formula": "m * n",
+   "unit": "dimension",
+   "stepsAr": "One number for each entry: {m} × {n}"
+  },
+  {
+   "generatorId": "gen-lag1-second-eigenvalue",
+   "skillId": "LAG1-C17-S2",
+   "difficulty": "L3",
+   "templateAr": "A 2 × 2 matrix has trace {t}, and one of its eigenvalues is {l}. Find its determinant.",
+   "variables": {
+    "t": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "l": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "formula": "l * (t - l)",
+   "unit": "number",
+   "stepsAr": "The other eigenvalue is {t} − {l}. The determinant is the product of the two."
+  },
+  {
+   "generatorId": "gen-lag1-canonical-sum",
+   "skillId": "LAG1-C20-S2",
+   "difficulty": "L3",
+   "templateAr": "φ = {a}x² + {d}xy + {a}y². What is the larger eigenvalue of its matrix?",
+   "variables": {
+    "a": [
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "d": [
+     2,
+     4,
+     6
+    ]
+   },
+   "formula": "a + d / 2",
+   "unit": "number",
+   "stepsAr": "The eigenvalues are {a} ± {d}/2; take the larger one"
+  }
+ ]
+}

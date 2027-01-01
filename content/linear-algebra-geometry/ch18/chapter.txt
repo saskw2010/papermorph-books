@@ -1,0 +1,188 @@
+%% meta
+{ "number": 18, "title": "Diagonalization", "minutes": 13, "unit": "Unit 6 · Diagonalization", "lab": "🧪 Two-lines lab" }
+%% study
+{
+  terms: [
+    ['Diagonalizable', 'C⁻¹ A C = D', 'There is a basis of eigenvectors. They are the columns of C, and D has the eigenvalues on the diagonal.'],
+    ['Algebraic multiplicity', 'ma(λ)', 'How many times λ is a root of the characteristic polynomial.'],
+    ['Geometric multiplicity', 'mg(λ)', 'The dimension of the eigenspace: n − rk(A − λI).'],
+    ['Spectrum', 'Spec(A)', 'The set of all eigenvalues, each written once.'],
+  ],
+  laws: [
+    ['Always', '1 ≤ mg(λ) ≤ ma(λ)', 'For every eigenvalue λ.'],
+    ['Test over ℝ', 'all roots real, and mg(λ) = ma(λ) for every λ', 'Both conditions are needed.'],
+    ['Test over ℂ', 'mg(λ) = ma(λ) for every λ', 'The roots are always there.'],
+    ['Fast yes', 'n different eigenvalues', 'Then A is diagonalizable, with no more work.'],
+    ['Powers', 'Aᵏ = C D ᵏ C⁻¹', 'D ᵏ: take the power of each diagonal entry.'],
+  ],
+  comparisons: [
+    { title: 'Same polynomial, different answer', headers: ['', 'rows (2, 0), (0, 2)', 'rows (2, 1), (0, 2)'], rows: [
+      ['p(λ)', '(λ − 2)²', '(λ − 2)²'], ['ma(2)', '2', '2'], ['mg(2)', '2', '1'], ['Diagonalizable?', 'yes', 'no'] ] },
+  ],
+  whyList: [
+    ['Why must C be invertible?', 'Its columns must be a basis. So we need n independent eigenvectors.'],
+    ['Why is a simple eigenvalue never a problem?', 'If ma(λ) = 1, then 1 ≤ mg(λ) ≤ 1, so they are equal.'],
+    ['Why does the order of the columns matter?', 'Column j of C and entry j of D must belong to the same eigenvalue.'],
+    ['Why can a real matrix be diagonalizable only over ℂ?', 'Its polynomial may have roots that are not real. Over ℝ some eigenvalues are missing.'],
+  ],
+}
+%% helpers
+const LAB = { g: null, state: { b: 1, d: 3.5 } };
+const kind = s => +s.d !== 2 ? 'two' : +s.b === 0 ? 'all' : 'one';
+function drawLab(s) {
+  LAB.state = { ...s };
+  const g = LAB.g; if (!g) return;
+  g.replaceChildren();
+  const b = +s.b, d = +s.d, k = kind(s), P = plane(g, { cx: 450, cy: 420, u: 78, x0: -4, x1: 4, y0: -2.8, y1: 3.2, t0: null, labels: false });
+  const ln = (x, y, col) => path(P.layer, P.cut(y, -x, 0), { stroke: col, 'stroke-width': 6 });
+  if (k === 'all') { mk('rect', { x: P.X(-4), y: P.Y(3.2), width: 8 * 78, height: 6 * 78, fill: C.c, 'fill-opacity': .16 }, P.layer); }
+  else { if (k === 'two') ln(b, d - 2, C.b); ln(1, 0, C.a); }
+  expr(g, ['A =', { m: [[2, b], [0, d]] }], { x: 1190, y: 215, size: 54 });
+  mx(g, k === 'two' ? `λ = 2,   λ = ${LA.str(d)}` : 'λ = 2, 2', 1190, 350, null, { size: 44 });
+  mx(g, k === 'two' ? 'two lines of eigenvectors' : k === 'one' ? 'ma(2) = 2    mg(2) = 1' : 'ma(2) = 2    mg(2) = 2', 1190, 440, null, { size: 36, fill: COL.dim });
+  pill(g, k === 'one' ? 'not diagonalizable' : 'diagonalizable', 1190, 550, k === 'one' ? C.bad : C.c, null, { size: 32 });
+  tx(g, k === 'all' ? 'every vector is an eigenvector' : k === 'one' ? 'only one line is left' : 'blue: λ = 2     orange: the other λ', 1190, 645, null, { size: 25, fill: COL.dim });
+}
+
+=== intro | Diagonalization
+> Chapter eighteen. Diagonalization. [[sub]]In a basis of eigenvectors, the matrix becomes diagonal.
+LA.intro(p, m, { unit: 'Unit 6 · Chapter 18', title: 'Diagonalization', sub: 'In a basis of eigenvectors, the matrix becomes diagonal.',
+  art: g => { expr(g, [{ m: [[4, -2], [1, 1]], col: C.a }, '→', { m: [[2, 0], [0, 3]], col: C.c }], { x: 800, y: 660, size: 66, gap: 50 }); } });
+
+=== diag | A basis of eigenvectors
+> In the last chapter, this matrix had two eigenvectors. One, one for lambda equals two, and two, one for lambda equals three. [[c]]Put them in the columns of a matrix C. [[d]]Then C inverse, times A, times C, is the matrix of the map in the new basis. It is diagonal. [[why]]Why? T of v one is two v one. So the first column is two, zero. [[ord]]The order matters: the first column of C goes with the first number in D. [[def]]A matrix that can be made diagonal in this way is called diagonalizable.
+LA.title(p, 'C⁻¹ A C = D');
+expr(p, ['A =', { m: [[4, -2], [1, 1]] }], { x: 300, y: 240, size: 52, t0: .4 }); expr(p, [{ s: 'λ = 2 :', col: C.a }, { m: [[1], [1]], col: C.a }, { s: '      λ = 3 :', col: C.b }, { m: [[2], [1]], col: C.b }], { x: 1060, y: 240, size: 50, t0: 2.5 });
+expr(p, ['C =', { m: [[1, 2], [1, 1]], colors: [C.a, C.b] }, { s: '       D =', t: m('d') + 4 }, { m: [[2, 0], [0, 3]], colors: (j, i) => i === j ? [C.a, C.b][j] : COL.dim, t: m('d') + 4 }], { x: 800, y: 430, size: 62, t0: m('c') + .6 });
+mx(p, 'T(v₁) = 2 v₁ + 0 v₂   →   column (2, 0)', 800, 590, m('why') + .8, { size: 42, fill: COL.dim });
+pill(p, 'same order in C and in D', 480, 690, C.pivot, m('ord') + .5, { size: 28 }); pill(p, 'C⁻¹ A C = D :  diagonalizable', 1110, 690, C.c, m('def') + 1.5, { size: 32, math: true });
+
+=== q1 | Quick check: the matching order
+> Quick check. Look at the order of the columns.
+LA.title(p, 'Which D goes with this C?');
+mx(p, 'A v₁ = 5 v₁       A v₂ = −v₂', 800, 290, .2, { size: 58 }); mx(p, 'C = (v₁  v₂)', 800, 400, .6, { size: 58, fill: C.pivot });
+--- ask
+quiz(BAND, [{ id: 'c-order', prompt: [f('C⁻¹ A C'), ' is …'],
+  build: choice([[mat([[-1, 0], [0, 5]])], [mat([[5, 0], [0, -1]])], [mat([[0, 5], [-1, 0]])], [mat([[5, -1], [0, 0]])]], 1, 'First column v₁, first entry 5.', ['This D goes with C = (v₂ v₁).', null, 'The eigenvalues must be on the main diagonal.', 'Column 2 holds the coordinates of A v₂ = −v₂: (0, −1).']) }], done)
+--- answers
+["2"]
+
+=== mult | Two ways to count
+> Not every matrix is diagonalizable. Compare these two. [[p]]They have the same characteristic polynomial: lambda minus two, squared. [[ma]]So two is a double root. This is the algebraic multiplicity. [[mg]]Now count independent eigenvectors: the dimension of the eigenspace. This is the geometric multiplicity. [[one]]For the first matrix it is two. For the second, only one. [[no]]One eigenvector is missing, so there is no basis of eigenvectors.
+LA.title(p, 'Count the root, and count the vectors');
+[[420, [[2, 0], [0, 2]], C.c, 'mg(2) = 2', 'A − 2I has rank 0', 'diagonalizable'], [1180, [[2, 1], [0, 2]], C.bad, 'mg(2) = 1', 'A − 2I has rank 1', 'not diagonalizable']].forEach(([x, A, col, g1, t1, t2], i) => { expr(p, [{ m: A }], { x, y: 230, size: 58, t0: .4 + i * .4 }); mx(p, 'p(λ) = (λ − 2)²', x, 360, m('p') + 1 + i * .3, { size: 40, fill: COL.dim }); mx(p, 'ma(2) = 2', x, 430, m('ma') + 1 + i * .3, { size: 44, fill: C.pivot });
+  mx(p, g1, x, 530, m('one') + .8 + i * 1.8, { size: 50, fill: col }); tx(p, t1, x, 580, m('one') + 1.2 + i * 1.8, { size: 25, fill: COL.dim }); pill(p, t2, x, 670, col, (i ? m('no') : m('one')) + 1.4, { size: 30 }); });
+tx(p, 'algebraic', 800, 428, m('ma') + 2.5, { size: 27, weight: 700, fill: C.pivot }); tx(p, 'geometric', 800, 528, m('mg') + 3, { size: 27, weight: 700, fill: C.free });
+
+=== crit | The test
+> Here is the rule. The geometric multiplicity is at least one, and never larger than the algebraic one. [[c]]So A is diagonalizable over the real numbers, exactly when two things are true. [[one]]First: all the roots of the polynomial are real. [[two]]Second: for every eigenvalue, the two multiplicities are equal. [[fast]]If the n eigenvalues are all different, the answer is yes, with no more work. [[how]]To find the geometric multiplicity, you do not need the vectors. It is n minus the rank of A minus lambda I.
+LA.title(p, 'When is A diagonalizable?');
+pill(p, '1 ≤ mg(λ) ≤ ma(λ)', 800, 205, C.pivot, 1.5, { size: 48, math: true });
+[['one', '1', 'all the roots of p(λ) are real', C.a], ['two', '2', 'mg(λ) = ma(λ)   for every eigenvalue', C.b]].forEach(([k, n, s, col], i) => { const g = LA.card(p, 800, 340 + i * 120, 1060, 100, col, m(k) - .1); mk('circle', { cx: -450, cy: 0, r: 30, fill: col, 'fill-opacity': .25, stroke: col, 'stroke-width': 2.5 }, g); M(g, [n], { x: -450, y: 12, size: 34, fill: col }); M(g, [s], { x: 40, y: 14, size: 40 }); });
+pill(p, 'n  different eigenvalues:  yes', 440, 600, C.c, m('fast') + 1.5, { size: 30 }); pill(p, 'mg(λ) = n − rk(A − λI)', 1110, 600, C.free, m('how') + 2.5, { size: 38, math: true });
+
+=== q2 | Quick check: count with the rank
+> Quick check. Use the rank to find the geometric multiplicity.
+LA.title(p, 'Free variables');
+mx(p, 'A  is  5 × 5        rk(A − 3I) = 3', 800, 350, .2, { size: 62 });
+--- ask
+quiz(BAND, [{ id: 'c-geo', prompt: ['How many independent eigenvectors does λ = 3 have?'],
+  build: blanks([{ parts: ['mg(3) = ', { box: '2' }], why: 'n − rk(A − 3I) = 5 − 3.', hint: 'The dimension of the kernel is n minus the rank.' }]) }], done)
+--- answers
+["=2"]
+
+=== test | The method on an example
+> Let us test a three by three matrix. [[e]]It is triangular, so the eigenvalues are three, three, and one. [[s]]One is a simple root: no problem there. [[d]]Check the double root. Compute A minus three I. [[r]]Two rows are independent, so the rank is two. [[g]]Three minus two is one. The geometric multiplicity is one, smaller than two. [[n]]So A is not diagonalizable. We did not need a single eigenvector.
+LA.title(p, 'Check only the repeated roots');
+expr(p, ['A =', { m: [[3, 1, 0], [0, 3, 0], [0, 0, 1]], colors: (j, i) => i === j ? (i < 2 ? C.a : C.b) : COL.chalk }], { x: 380, y: 290, size: 58, t0: .4 });
+mx(p, 'ma(3) = 2', 1000, 230, m('e') + 1.8, { size: 46, fill: C.a }); mx(p, 'ma(1) = 1', 1000, 320, m('e') + 3, { size: 46, fill: C.b }); tx(p, 'simple root: always fine', 1310, 317, m('s') + 1, { size: 26, weight: 700, fill: C.c });
+expr(p, ['A − 3I =', { m: [[0, 1, 0], [0, 0, 0], [0, 0, -2]] }], { x: 400, y: 540, size: 54, t0: m('d') + 1.5 });
+mx(p, 'rk(A − 3I) = 2', 1080, 480, m('r') + 1, { size: 44 }); mx(p, 'mg(3) = 3 − 2 = 1 < 2', 1080, 560, m('g') + .8, { size: 44, fill: C.bad }); pill(p, 'not diagonalizable', 1080, 665, C.bad, m('n') + .8, { size: 32 });
+
+=== param | With a parameter
+> A typical exam question: for which k is this matrix diagonalizable? [[e]]The eigenvalues are one, two, and k. [[a]]If k is different from one and two, there are three different eigenvalues. Yes. [[b]]If k is two, the double root is two. A minus two I has rank one, so the geometric multiplicity is two. Yes. [[c]]If k is one, A minus I has rank two, so the geometric multiplicity is only one. No. [[r]]So the answer is: for every k different from one.
+LA.title(p, 'For which k is A diagonalizable?');
+expr(p, ['A =', { m: [[1, 0, 'k'], [0, 2, 0], [0, 0, 'k']] }], { x: 400, y: 260, size: 56, t0: .4 }); mx(p, 'λ = 1,  2,  k', 1130, 272, m('e') + .6, { size: 52, fill: C.pivot });
+[['a', 'k ≠ 1, 2', 'three different eigenvalues', 'yes', C.c], ['b', 'k = 2', 'rk(A − 2I) = 1,   mg(2) = 2 = ma(2)', 'yes', C.c], ['c', 'k = 1', 'rk(A − I) = 2,   mg(1) = 1 < 2', 'no', C.bad]].forEach(([k, s, t, r, col], i) => { const g = LA.card(p, 800, 430 + i * 84, 1260, 72, col, m(k)); M(g, [s], { x: -600, y: 13, size: 38, fill: C.pivot, anchor: 'start' }); M(g, [t], { x: 20, y: 12, size: 33 }); T(g, r, { x: 590, y: 11, size: 31, weight: 700, fill: col, anchor: 'end' }); });
+pill(p, 'diagonalizable  ⇔  k ≠ 1', 800, 700, C.pivot, m('r') + 1, { size: 34, math: false });
+
+=== q3 | Quick check: the one that fails
+> Quick check. Three of these matrices are diagonalizable over the real numbers. One is not.
+LA.title(p, 'Which one is not diagonalizable?');
+S.pick = [[[2, 1], [0, 3]], [[2, 0], [0, 2]], [[2, 1], [0, 2]], [[1, 2], [2, 1]]].map((A, i) => { const x = 250 + i * 367, g = LA.card(p, x, 350, 320, 200, C.line, .2 + i * .12); expr(g, [{ m: A }], { x: 0, y: 0, size: 56 }); return { el: g, box: [x - 160, 250, 320, 200], label: 'matrix with rows ' + A.map(r => r.join(' ')).join(' and ') }; });
+--- ask
+quiz(BAND, [{ id: 'c-fail', prompt: ['Click the matrix that is not diagonalizable.'],
+  build: pickEls(S.pick, 2, 'λ = 2 is a double root, but A − 2I has rank 1, so mg(2) = 1.', i => ['The eigenvalues 2 and 3 are different.', 'It is already diagonal.', '', 'The eigenvalues are 3 and −1: they are different.'][i]) }], done)
+--- answers
+["@3"]
+
+=== complex | When the roots are not real
+> Now the other obstacle: roots that are not real. [[p]]This matrix has the polynomial lambda squared, minus two lambda, plus two. [[r]]Its roots are one plus i, and one minus i. So over the real numbers there are no eigenvectors at all. [[why]]No wonder: this matrix turns the plane by forty-five degrees. [[c]]But over the complex numbers, there are two different eigenvalues. So it is diagonalizable, with complex eigenvectors. [[t]]Always say over which numbers you work.
+LA.title(p, 'Over ℝ or over ℂ?');
+expr(p, ['A =', { m: [[1, -1], [1, 1]] }], { x: 330, y: 250, size: 58, t0: .4 }); mx(p, 'p(λ) = λ² − 2λ + 2', 1080, 225, m('p') + .8, { size: 46 }); mx(p, 'λ = 1 ± i', 1080, 305, m('r') + .6, { size: 50, fill: C.pivot });
+const P = plane(p, { cx: 330, cy: 610, u: 88, x0: -1.6, x1: 2.4, y0: -.6, y1: 2.3, t0: m('r') + 2, labels: false }), W = warp(P, { t0: m('why') - .2, grid: false, basis: false, op: .3, fig: [[0, 0], [1, 0], [1, 1], [0, 1]] }); W.vec([1, 0], { col: C.a }); W.to([[1, -1], [1, 1]], m('why') + .6, 1.8);
+const g = LA.card(p, 1080, 480, 860, 210, C.c, m('c')); expr(g, [{ s: '1 + i :', col: C.a }, { m: [[1], ['−i']], col: C.a }, { s: '      1 − i :', col: C.b }, { m: [[1], ['i']], col: C.b }], { x: 0, y: -25, size: 44 }); T(g, 'two different eigenvalues over ℂ', { y: 80, size: 26, weight: 700, fill: C.c, anchor: 'middle' });
+pill(p, 'over ℝ: no', 880, 665, C.bad, m('t') + .3, { size: 30 }); pill(p, 'over ℂ: yes', 1280, 665, C.c, m('t') + .9, { size: 30 });
+
+=== power | What is it good for?
+> Why do we want a diagonal matrix? Because powers become easy. [[a]]A is C D C inverse. Multiply A by itself: the C inverse and the C in the middle cancel. [[k]]So A to the k is C, D to the k, C inverse. [[d]]And the power of a diagonal matrix is trivial: take the power of each entry. [[ex]]For our matrix, A to the five uses thirty-two, and two hundred and forty-three. Only two products are left. [[use]]This is how we study things that repeat step after step.
+LA.title(p, 'Powers without pain');
+mx(p, 'A² = C D C⁻¹ · C D C⁻¹ = C D ² C⁻¹', 800, 225, m('a') + 1, { size: 46 }); pill(p, 'Aᵏ = C D ᵏ C⁻¹', 800, 325, C.pivot, m('k') + .8, { size: 50, math: true });
+expr(p, ['A⁵ =', { m: [[1, 2], [1, 1]], colors: [C.a, C.b] }, { m: [['2⁵', 0], [0, '3⁵']], col: C.c }, { m: [[-1, 2], [1, -1]] }, { s: '=', t: m('ex') + 4 }, { m: [[454, -422], [211, -179]], col: C.free, cw: 120, t: m('ex') + 4 }], { x: 800, y: 490, size: 48, t0: m('d') + 1 });
+pill(p, 'growth, populations, repeated steps', 800, 655, C.c, m('use') + .8, { size: 29 });
+
+=== lab | Two-lines lab
+> Your turn. Move the two numbers, and watch the lines of eigenvectors. When do the two lines become one?
+LA.title(p, 'When do the lines meet?');
+LAB.g = G(p); drawLab(LAB.state);
+--- ask
+ask = BOOK_STUDY.labAsk({
+  title: 'Find a matrix that is not diagonalizable', prompt: 'b is the entry above the diagonal. d is the last entry.',
+  initial: { b: 1, d: 3.5 },
+  controls: [{ type: 'range', key: 'b', label: 'b', min: -2, max: 2, step: .5 }, { type: 'range', key: 'd', label: 'd', min: -1, max: 4, step: .5 }],
+  readout: s => kind(s) === 'one' ? 'not diagonalizable' : 'diagonalizable',
+  onChange: drawLab, onLock: () => { LAB.g = null; },
+})
+
+=== why_apply | Exam corner
+> Four ideas that examiners like. [[t1]]Why do we only check repeated roots? For a simple root, the two multiplicities are both one. [[t2]]What if the polynomial has roots that are not real? Then the matrix is not diagonalizable over R. [[t3]]Diagonalizable and invertible are two different things. A diagonal zero matrix is diagonalizable, but not invertible. [[t4]]To write the answer, give C and D in the same order.
+LA.title(p, 'Four ideas examiners like');
+LA.exam(p, m, [
+  ['Why?', 'Why check only repeated roots?', 'If ma(λ) = 1, then mg(λ) = 1 too.'],
+  ['What if?', 'Some roots are not real?', 'Over ℝ: not diagonalizable. Over ℂ: compare the multiplicities.'],
+  ['Compare', 'Diagonalizable or invertible?', 'Two different questions. Invertible only means that 0 is not an eigenvalue.'],
+  ['Method', 'What do I write at the end?', 'C with the eigenvectors, D with the eigenvalues, in the same order.'],
+]);
+
+=== wrap | Summary
+> Four things to keep. [[w1]]The columns of C are eigenvectors, and D holds the eigenvalues. [[w2]]Compare the two multiplicities, for every eigenvalue. [[w3]]n different eigenvalues: yes, at once. [[w4]]Powers: only D changes.
+LA.title(p, 'Four things to keep');
+LA.wrap(p, m, [['C: eigenvectors. D: eigenvalues.', 'C⁻¹ A C = D'], ['Compare the two multiplicities.', 'mg(λ) = ma(λ)'], ['All eigenvalues different: yes.', 'λᵢ ≠ λⱼ'], ['Powers are easy.', 'Aᵏ = C D ᵏ C⁻¹']]);
+
+=== final1 | Chapter practice
+> Chapter practice. Six questions on diagonalization.
+--- ask
+quiz(SCREEN, [
+  { id: 'p-three', prompt: ['A is a 3 × 3 matrix with eigenvalues 1, 4 and 6. Is it diagonalizable?'],
+    build: choice([['yes, always'], ['only if it is symmetric'], ['only if it is triangular'], ['we cannot know without the eigenvectors']], 0, 'Three different eigenvalues give three independent eigenvectors.', [null, 'Symmetry is not needed here.', 'The shape of the matrix does not matter.', 'Different eigenvalues always give independent eigenvectors.']) },
+  { id: 'p-multi', prompt: ['A is 3 × 3, ', f('p(λ) = −(λ − 2)²(λ − 7)'), ' and ', f('rk(A − 2I) = 1'), '. Find the two multiplicities of λ = 2.'],
+    build: blanks([{ parts: ['algebraic: ', { box: '2' }, '    geometric: ', { box: '2' }], why: 'A double root, and 3 − 1 = 2. So A is diagonalizable.', hint: 'Algebraic: the exponent of (λ − 2). Geometric: 3 minus the rank.' }]) },
+  { id: 'p-form', prompt: ['If ', f('C⁻¹ A C = D'), ', then A is …'],
+    build: choice([[f('C⁻¹ D C')], [f('C D C⁻¹')], [f('D C')], [f('C D')]], 1, 'Multiply by C on the left and by C⁻¹ on the right.', ['To remove C⁻¹ on the left, multiply by C on the left.', null, 'You must remove both C⁻¹ and C.', 'You must also remove C on the right.']) },
+  { id: 'p-which', prompt: ['Which matrices are diagonalizable over ', f('ℝ'), '?'],
+    build: grid([
+      { parts: [mat([[1, 0], [0, 1]])], ans: ['y'], why: 'It is already diagonal.' },
+      { parts: [mat([[0, 1], [0, 0]])], ans: ['n'], why: 'λ = 0 is double, but the rank is 1.' },
+      { parts: [mat([[0, -1], [1, 0]])], ans: ['n'], why: 'λ² + 1 has no real root.' },
+      { parts: [mat([[1, 5], [0, 2]])], ans: ['y'], why: 'Two different eigenvalues.' },
+    ], [['y', 'yes', C.c], ['n', 'no', C.bad]], { multi: false, text: true }) },
+  { id: 'p-power', prompt: ['A is similar to ', mat([[1, 0], [0, 2]]), '. Find the determinant and the trace of ', f('A⁴'), '.'],
+    build: blanks([{ parts: ['det = ', { box: '16' }, '    trace = ', { box: '17' }], why: 'A⁴ is similar to the diagonal matrix with 1 and 16.', hint: 'The eigenvalues of A⁴ are 1⁴ and 2⁴. Take their product and their sum.' }]) },
+  { id: 'p-param', prompt: ['For which k is ', mat([['k', 1], [0, 3]]), ' diagonalizable?'],
+    build: choice([['for every k'], ['only for k = 3'], ['for no k'], ['for every k ≠ 3']], 3, 'If k ≠ 3 the eigenvalues are different. If k = 3, mg(3) = 1 < 2.', ['Look at k = 3: how many independent eigenvectors are there?', 'For k = 3 the matrix A − 3I has rank 1, so mg(3) = 1.', 'Take k = 0: the eigenvalues are 0 and 3.', null]) },
+], done, 'Chapter practice')
+--- answers
+["1", "=2,2", "2", "#1;2;2;1", "=16,17", "4"]
+
+=== finish | Chapter complete
+> Well done. Chapter eighteen is complete.

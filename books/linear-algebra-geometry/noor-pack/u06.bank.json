@@ -1,0 +1,500 @@
+{
+ "questions": [
+  {
+   "id": "lag1-u6-001",
+   "skillId": "LAG1-C17-S1",
+   "difficulty": "L2",
+   "type": "tf",
+   "timeLimitSec": 40,
+   "status": "Draft",
+   "stem": "The zero vector is an eigenvector of every matrix.",
+   "answer": false,
+   "remediation": "An eigenvector must be different from 0. The number 0 can be an eigenvalue."
+  },
+  {
+   "id": "lag1-u6-002",
+   "skillId": "LAG1-C17-S1",
+   "difficulty": "L3",
+   "type": "mcq",
+   "timeLimitSec": 120,
+   "status": "Draft",
+   "stem": "Which vector is an eigenvector of [−3, 4 ; −2, 3] for λ = 1? (In a matrix, “;” starts a new row.)",
+   "remediation": "Solve (A − λI)v = 0, or multiply to check: Av = (1, 1).",
+   "options": [
+    "(1, 0)",
+    "(1, −1)",
+    "(−2, −1)",
+    "(1, 1)"
+   ],
+   "answerIndex": 3
+  },
+  {
+   "id": "lag1-u6-003",
+   "skillId": "LAG1-C17-S1",
+   "difficulty": "L2",
+   "type": "mcq",
+   "timeLimitSec": 75,
+   "status": "Draft",
+   "stem": "What is the characteristic polynomial of [6, −3 ; 2, 1]? (In a matrix, “;” starts a new row.)",
+   "remediation": "For 2 × 2: λ² − tr(A)λ + det(A), with trace 7 and determinant 12.",
+   "options": [
+    "λ² − 7λ + 12",
+    "λ² + 7λ + 12",
+    "λ² − 7λ − 12",
+    "λ² − 12λ + 7"
+   ],
+   "answerIndex": 0
+  },
+  {
+   "id": "lag1-u6-004",
+   "skillId": "LAG1-C17-S1",
+   "difficulty": "L1",
+   "type": "mcq",
+   "timeLimitSec": 45,
+   "status": "Draft",
+   "stem": "(1, 2) is an eigenvector of [7, −2 ; 4, 1]. What is its eigenvalue? (In a matrix, “;” starts a new row.)",
+   "remediation": "Multiply: the result is (3, 6), that is 3 times the vector.",
+   "options": [
+    "−3",
+    "8",
+    "5",
+    "3"
+   ],
+   "answerIndex": 3
+  },
+  {
+   "id": "lag1-u6-005",
+   "skillId": "LAG1-C17-S2",
+   "difficulty": "L2",
+   "type": "tf",
+   "timeLimitSec": 40,
+   "status": "Draft",
+   "stem": "0 is an eigenvalue of A exactly when A is not invertible.",
+   "answer": true,
+   "remediation": "Av = 0v with v ≠ 0 means that the kernel is not zero."
+  },
+  {
+   "id": "lag1-u6-006",
+   "skillId": "LAG1-C17-S2",
+   "difficulty": "L3",
+   "type": "mcq",
+   "timeLimitSec": 120,
+   "status": "Draft",
+   "stem": "A 2 × 2 matrix has trace 1, and one eigenvalue is −3. Find its determinant.",
+   "remediation": "The other eigenvalue is 1 − (−3) = 4. The determinant is their product.",
+   "options": [
+    "−12",
+    "4",
+    "12",
+    "−3"
+   ],
+   "answerIndex": 0
+  },
+  {
+   "id": "lag1-u6-007",
+   "skillId": "LAG1-C17-S2",
+   "difficulty": "L2",
+   "type": "mcq",
+   "timeLimitSec": 75,
+   "status": "Draft",
+   "stem": "Find the eigenvalues of [−7, −6 ; 9, 8]. (In a matrix, “;” starts a new row.)",
+   "remediation": "λ² − λ − 2 = 0 has the roots −1 and 2.",
+   "options": [
+    "1 and 2",
+    "−2 and 1",
+    "−2 and −1",
+    "−1 and 2"
+   ],
+   "answerIndex": 3
+  },
+  {
+   "id": "lag1-u6-008",
+   "skillId": "LAG1-C17-S2",
+   "difficulty": "L1",
+   "type": "mcq",
+   "timeLimitSec": 45,
+   "status": "Draft",
+   "stem": "What are the eigenvalues of [6, −4, −5 ; 0, 3, −3 ; 0, 0, −4]? (In a matrix, “;” starts a new row.)",
+   "remediation": "For a triangular matrix they are on the diagonal.",
+   "options": [
+    "−5, −3, −4",
+    "6, 3, −4",
+    "6, −4, −5",
+    "−6, −3, 4"
+   ],
+   "answerIndex": 1
+  },
+  {
+   "id": "lag1-u6-009",
+   "skillId": "LAG1-C18-S1",
+   "difficulty": "L2",
+   "type": "tf",
+   "timeLimitSec": 40,
+   "status": "Draft",
+   "stem": "An n × n matrix with n different eigenvalues is diagonalizable.",
+   "answer": true,
+   "remediation": "The n eigenvectors are independent, so they are a basis."
+  },
+  {
+   "id": "lag1-u6-010",
+   "skillId": "LAG1-C18-S1",
+   "difficulty": "L3",
+   "type": "mcq",
+   "timeLimitSec": 120,
+   "status": "Draft",
+   "stem": "Which matrix is not diagonalizable over ℝ? (In a matrix, “;” starts a new row.)",
+   "remediation": "2 is a double root, but A − λI has rank 1, so there is only one independent eigenvector.",
+   "options": [
+    "[2, 4 ; 0, 4]",
+    "[2, 2 ; 2, 4]",
+    "[2, 0 ; 0, 2]",
+    "[2, 4 ; 0, 2]"
+   ],
+   "answerIndex": 3
+  },
+  {
+   "id": "lag1-u6-011",
+   "skillId": "LAG1-C18-S1",
+   "difficulty": "L2",
+   "type": "mcq",
+   "timeLimitSec": 75,
+   "status": "Draft",
+   "stem": "A is 4 × 4 and rk(A − I) = 2. What is the geometric multiplicity of λ = 1?",
+   "remediation": "It is the dimension of the eigenspace: 4 − 2 = 2.",
+   "options": [
+    "3",
+    "4",
+    "1",
+    "2"
+   ],
+   "answerIndex": 3
+  },
+  {
+   "id": "lag1-u6-012",
+   "skillId": "LAG1-C18-S1",
+   "difficulty": "L1",
+   "type": "mcq",
+   "timeLimitSec": 45,
+   "status": "Draft",
+   "stem": "Av₁ = −4v₁, Av₂ = 4v₂ and C = (v₁ v₂). What is C⁻¹AC? (In a matrix, “;” starts a new row.)",
+   "remediation": "The eigenvalues are on the diagonal, in the same order as the columns of C.",
+   "options": [
+    "[0, −4 ; 4, 0]",
+    "[−4, 0 ; 0, 4]",
+    "[4, 0 ; 0, −4]",
+    "[−4, 4 ; 0, 0]"
+   ],
+   "answerIndex": 1
+  },
+  {
+   "id": "lag1-u6-013",
+   "skillId": "LAG1-C18-S2",
+   "difficulty": "L2",
+   "type": "tf",
+   "timeLimitSec": 40,
+   "status": "Draft",
+   "stem": "If A = CDC⁻¹, then A³ = CD³C⁻¹.",
+   "answer": true,
+   "remediation": "The inner factors C⁻¹C cancel."
+  },
+  {
+   "id": "lag1-u6-014",
+   "skillId": "LAG1-C18-S2",
+   "difficulty": "L4",
+   "type": "mcq",
+   "timeLimitSec": 180,
+   "status": "Draft",
+   "stem": "For which k is [2, k ; 0, 2] diagonalizable? (In a matrix, “;” starts a new row.)",
+   "remediation": "2 is a double eigenvalue. We need rk(A − λI) = 0, so k = 0.",
+   "options": [
+    "for every k ≠ 0",
+    "for every k",
+    "only for k = 0",
+    "for no k"
+   ],
+   "answerIndex": 2
+  },
+  {
+   "id": "lag1-u6-015",
+   "skillId": "LAG1-C18-S2",
+   "difficulty": "L2",
+   "type": "mcq",
+   "timeLimitSec": 75,
+   "status": "Draft",
+   "stem": "A is similar to [1, 0 ; 0, 3]. Find the trace of A³. (In a matrix, “;” starts a new row.)",
+   "remediation": "A³ is similar to the diagonal matrix with 1 and 27.",
+   "options": [
+    "28",
+    "64",
+    "27",
+    "12"
+   ],
+   "answerIndex": 0
+  },
+  {
+   "id": "lag1-u6-016",
+   "skillId": "LAG1-C18-S2",
+   "difficulty": "L1",
+   "type": "mcq",
+   "timeLimitSec": 45,
+   "status": "Draft",
+   "stem": "A has the eigenvalues 3 and 2. What are the eigenvalues of A³?",
+   "remediation": "A³v = λ³v: take the power of each eigenvalue.",
+   "options": [
+    "3 and 2",
+    "−27 and −8",
+    "27 and 8",
+    "9 and 6"
+   ],
+   "answerIndex": 2
+  },
+  {
+   "id": "lag1-u6-017",
+   "skillId": "LAG1-C19-S1",
+   "difficulty": "L2",
+   "type": "tf",
+   "timeLimitSec": 40,
+   "status": "Draft",
+   "stem": "Two vectors are orthogonal exactly when their scalar product is 0.",
+   "answer": true,
+   "remediation": "The scalar product contains the cosine of the angle."
+  },
+  {
+   "id": "lag1-u6-018",
+   "skillId": "LAG1-C19-S1",
+   "difficulty": "L3",
+   "type": "mcq",
+   "timeLimitSec": 120,
+   "status": "Draft",
+   "stem": "Let u = (1, −1, 1) and w = (−3, 2, 2). Subtract from w its projection onto u.",
+   "remediation": "w · u = −3 and u · u = 3, so subtract −1u.",
+   "options": [
+    "(−1, 1, −1)",
+    "(0, −1, 5)",
+    "(−2, 1, 3)",
+    "(−4, 3, 1)"
+   ],
+   "answerIndex": 2
+  },
+  {
+   "id": "lag1-u6-019",
+   "skillId": "LAG1-C19-S1",
+   "difficulty": "L2",
+   "type": "mcq",
+   "timeLimitSec": 75,
+   "status": "Draft",
+   "stem": "For which k are (−1, −2, k) and (2, 4, 1) orthogonal?",
+   "remediation": "The scalar product is −10 + k. It must be 0.",
+   "options": [
+    "k = 10",
+    "k = −7",
+    "k = −10",
+    "k = 11"
+   ],
+   "answerIndex": 0
+  },
+  {
+   "id": "lag1-u6-020",
+   "skillId": "LAG1-C19-S1",
+   "difficulty": "L1",
+   "type": "mcq",
+   "timeLimitSec": 45,
+   "status": "Draft",
+   "stem": "Compute (−4, 4, 1) · (2, −4, 5).",
+   "remediation": "Entry by entry, then add: −8 + (−16) + (5).",
+   "options": [
+    "−19",
+    "29",
+    "19",
+    "−29"
+   ],
+   "answerIndex": 0
+  },
+  {
+   "id": "lag1-u6-021",
+   "skillId": "LAG1-C19-S2",
+   "difficulty": "L2",
+   "type": "tf",
+   "timeLimitSec": 40,
+   "status": "Draft",
+   "stem": "All the eigenvalues of a real symmetric matrix are real.",
+   "answer": true,
+   "remediation": "This is the first part of the spectral theorem."
+  },
+  {
+   "id": "lag1-u6-022",
+   "skillId": "LAG1-C19-S2",
+   "difficulty": "L3",
+   "type": "mcq",
+   "timeLimitSec": 120,
+   "status": "Draft",
+   "stem": "For which k does [2, 3k ; k − 8, 5] have an orthonormal basis of eigenvectors? (In a matrix, “;” starts a new row.)",
+   "remediation": "The matrix must be symmetric: 3k = k − 8.",
+   "options": [
+    "k = −4",
+    "for every k",
+    "k ≠ −4",
+    "k = 4"
+   ],
+   "answerIndex": 0
+  },
+  {
+   "id": "lag1-u6-023",
+   "skillId": "LAG1-C19-S2",
+   "difficulty": "L2",
+   "type": "mcq",
+   "timeLimitSec": 75,
+   "status": "Draft",
+   "stem": "A symmetric 2 × 2 matrix has the eigenvalues 6 and 4. (5, 4) belongs to 6. Which vector belongs to 4?",
+   "remediation": "It must be orthogonal: (5, 4) · (−4, 5) = 0.",
+   "options": [
+    "(4, 5)",
+    "(−5, −4)",
+    "(5, −4)",
+    "(−4, 5)"
+   ],
+   "answerIndex": 3
+  },
+  {
+   "id": "lag1-u6-024",
+   "skillId": "LAG1-C19-S2",
+   "difficulty": "L1",
+   "type": "mcq",
+   "timeLimitSec": 45,
+   "status": "Draft",
+   "stem": "Which matrix has an orthonormal basis of eigenvectors? (In a matrix, “;” starts a new row.)",
+   "remediation": "By the spectral theorem: exactly the symmetric matrices.",
+   "options": [
+    "[1, 4 ; 3, −1]",
+    "[1, 1 ; 0, −1]",
+    "[1, 3 ; 3, −1]",
+    "[1, 3 ; −3, −1]"
+   ],
+   "answerIndex": 2
+  },
+  {
+   "id": "lag1-u6-025",
+   "skillId": "LAG1-C20-S1",
+   "difficulty": "L2",
+   "type": "tf",
+   "timeLimitSec": 40,
+   "status": "Draft",
+   "stem": "φ(0) = 0 for every quadratic form.",
+   "answer": true,
+   "remediation": "Every term contains a product of two variables."
+  },
+  {
+   "id": "lag1-u6-026",
+   "skillId": "LAG1-C20-S1",
+   "difficulty": "L3",
+   "type": "mcq",
+   "timeLimitSec": 120,
+   "status": "Draft",
+   "stem": "What is the sign of φ = 2x² − 6xy − 3y²?",
+   "remediation": "The determinant is −15 and the trace is −1. Negative determinant: one positive and one negative eigenvalue.",
+   "options": [
+    "negative semidefinite",
+    "negative definite",
+    "indefinite",
+    "positive definite"
+   ],
+   "answerIndex": 2
+  },
+  {
+   "id": "lag1-u6-027",
+   "skillId": "LAG1-C20-S1",
+   "difficulty": "L2",
+   "type": "mcq",
+   "timeLimitSec": 75,
+   "status": "Draft",
+   "stem": "The matrix of a quadratic form has the eigenvalues 1, 3 and 5. The form is …",
+   "remediation": "All are positive.",
+   "options": [
+    "negative semidefinite",
+    "positive semidefinite",
+    "indefinite",
+    "positive definite"
+   ],
+   "answerIndex": 3
+  },
+  {
+   "id": "lag1-u6-028",
+   "skillId": "LAG1-C20-S1",
+   "difficulty": "L1",
+   "type": "mcq",
+   "timeLimitSec": 45,
+   "status": "Draft",
+   "stem": "Which matrix belongs to φ = −4x² + 2xy + 5y²? (In a matrix, “;” starts a new row.)",
+   "remediation": "The squares go on the diagonal. The mixed coefficient 2 is shared: 1 on each side.",
+   "options": [
+    "[−4, 2 ; 0, 5]",
+    "[−4, 2 ; 2, 5]",
+    "[5, 1 ; 1, −4]",
+    "[−4, 1 ; 1, 5]"
+   ],
+   "answerIndex": 3
+  },
+  {
+   "id": "lag1-u6-029",
+   "skillId": "LAG1-C20-S2",
+   "difficulty": "L2",
+   "type": "tf",
+   "timeLimitSec": 40,
+   "status": "Draft",
+   "stem": "In the canonical form there are only squares.",
+   "answer": true,
+   "remediation": "The new axes are the directions of the eigenvectors."
+  },
+  {
+   "id": "lag1-u6-030",
+   "skillId": "LAG1-C20-S2",
+   "difficulty": "L4",
+   "type": "mcq",
+   "timeLimitSec": 180,
+   "status": "Draft",
+   "stem": "For which k is φ = x² + 2kxy + 25y² positive definite?",
+   "remediation": "We need 25 − k² > 0. The trace is positive.",
+   "options": [
+    "k > 5",
+    "−5 < k < 5",
+    "k < 5",
+    "k ≠ ±5"
+   ],
+   "answerIndex": 1
+  },
+  {
+   "id": "lag1-u6-031",
+   "skillId": "LAG1-C20-S2",
+   "difficulty": "L1",
+   "type": "mcq",
+   "timeLimitSec": 45,
+   "status": "Draft",
+   "stem": "A symmetric matrix has p(λ) = −λ³ − λ² + 4λ + 4. How many eigenvalues are positive?",
+   "remediation": "Signs: −, −, +, +. The number of changes is 1.",
+   "options": [
+    "2",
+    "1",
+    "3",
+    "0"
+   ],
+   "answerIndex": 1
+  },
+  {
+   "id": "lag1-u6-032",
+   "skillId": "LAG1-C20-S2",
+   "difficulty": "L2",
+   "type": "mcq",
+   "timeLimitSec": 75,
+   "status": "Draft",
+   "stem": "What is the canonical form of φ = 5x² + 6xy + 5y²?",
+   "remediation": "The matrix is [5, 3 ; 3, 5], with the eigenvalues 8 and 2.",
+   "options": [
+    "11X² − Y²",
+    "5X² + 5Y²",
+    "8X² + 2Y²",
+    "−8X² − 2Y²"
+   ],
+   "answerIndex": 2
+  }
+ ]
+}

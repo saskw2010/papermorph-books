@@ -1,0 +1,248 @@
+%% meta
+{ "number": 7, "title": "The matrix of a map, kernel and image", "minutes": 12, "unit": "Unit 3 · Linear transformations", "lab": "🧪 Kernel lab" }
+%% study
+{
+  terms: [
+    ['Canonical basis', 'e₁, …, eₙ', 'The vectors with a single 1 and zeros elsewhere. Also called the standard basis.'],
+    ['Matrix of T', 'A = (T(e₁) … T(eₙ))', 'The columns are the images of the canonical basis.'],
+    ['Kernel', 'Ker(T) = { x : T(x) = 0 }', 'Everything that T sends to zero. It is the solution set of A x = 0.'],
+    ['Injective', 'different inputs, different outputs', 'T(x) = T(y) only when x = y.'],
+    ['Surjective', 'Im(T) = ℝᵐ', 'Every vector of the target is reached.'],
+    ['Bijective', 'injective and surjective', 'Every output comes from exactly one input.'],
+  ],
+  laws: [
+    ['Every linear map is a matrix', 'T(x) = A x,   A = (T(e₁) … T(eₙ))', 'There is exactly one such matrix, with m rows and n columns.'],
+    ['Rotation by θ', 'rows (cos θ, −sin θ) and (sin θ, cos θ)', 'Anticlockwise, around the origin.'],
+    ['Injective', '⇔ Ker(T) = {0} ⇔ n pivots', 'A pivot in every column.'],
+    ['Surjective', '⇔ Im(T) = ℝᵐ ⇔ m pivots', 'A pivot in every row.'],
+  ],
+  comparisons: [
+    { title: 'Kernel and image', headers: ['', 'Kernel', 'Image'], rows: [
+      ['Lives in', 'ℝⁿ, the inputs', 'ℝᵐ, the outputs'],
+      ['Question', 'What becomes zero?', 'What can come out?'],
+      ['How to find it', 'solve A x = 0', 'take the pivot columns of A'],
+      ['Decides', 'injective', 'surjective'] ] },
+    { title: 'Shape of the matrix', headers: ['Shape', 'What is impossible'], rows: [
+      ['m < n (wide)', 'injective'],
+      ['m > n (tall)', 'surjective'],
+      ['m = n (square)', 'nothing: both, or neither'] ] },
+  ],
+  whyList: [
+    ['Why is it enough to know T(e₁), …, T(eₙ)?', 'Every x is x₁e₁ + … + xₙeₙ, and T respects sums and multiples.'],
+    ['Why does Ker(T) = {0} give injective?', 'If T(x) = T(y), then T(x − y) = 0. So x − y = 0, and x = y.'],
+    ['Why is a map from ℝ⁴ to ℝ³ never injective?', 'Three rows allow at most three pivots, so one column has none.'],
+    ['Can the kernel be empty?', 'No. T(0) = 0, so 0 is always in the kernel.'],
+  ],
+}
+%% helpers
+const LAB = { g: null, state: { a: 1, b: 1, c: 0, d: 1 } };
+function drawLab(s) {
+  LAB.state = { ...s };
+  const g = LAB.g; if (!g) return;
+  g.replaceChildren();
+  const [a, b, c, d] = [+s.a, +s.b, +s.c, +s.d], det = a * d - b * c, r = det ? 2 : a || b || c || d ? 1 : 0;
+  const mk2 = (cx, t) => { tx(g, t, cx - 140, 168, null, { size: 23, weight: 700, fill: COL.dim }); return plane(g, { cx, cy: 420, u: 58, x0: -4, x1: 4, y0: -3.8, y1: 3.8, t0: null, labels: false }); };
+  const P = mk2(310, 'inputs: the kernel'), Q = mk2(880, 'outputs: the image');
+  const full = (V, col) => mk('rect', { x: V.X(-4), y: V.Y(3.8), width: 8 * 58, height: 7.6 * 58, fill: col, 'fill-opacity': .22 }, V.layer), dot = (V, col) => mk('circle', { cx: V.X(0), cy: V.Y(0), r: 11, fill: col }, V.layer);
+  const line = (V, x, y, col) => path(V.layer, V.cut(y, -x, 0), { stroke: col, 'stroke-width': 7 });
+  if (r === 2) { dot(P, C.free); full(Q, C.c); }
+  if (r === 1) { const [u, v] = a || b ? [a, b] : [c, d], [x, y] = a || c ? [a, c] : [b, d]; line(P, -v, u, C.free); line(Q, x, y, C.c); }
+  if (r === 0) { full(P, C.free); dot(Q, C.c); }
+  path(Q.layer, Q.arrowPath(0, 0, a, c), { stroke: C.a, 'stroke-width': 5 }); path(Q.layer, Q.arrowPath(0, 0, b, d), { stroke: C.b, 'stroke-width': 5 });
+  matrix(g, [[a, b], [c, d]], { x: 1340, y: 255, size: 54, cw: 100, colors: [C.a, C.b], o: 1 });
+  pill(g, r + (r === 1 ? ' pivot' : ' pivots'), 1340, 385, C.pivot, null, { size: 27 });
+  pill(g, r === 2 ? 'injective and surjective' : 'neither', 1340, 465, r === 2 ? C.c : C.bad, null, { size: 27 });
+  tx(g, ['kernel: everything', 'kernel: a line', 'kernel: only 0'][r], 1340, 545, null, { size: 25, fill: C.free });
+  tx(g, ['image: only 0', 'image: a line', 'image: the whole plane'][r], 1340, 590, null, { size: 25, fill: C.c });
+}
+
+=== intro | The matrix of a map, kernel and image
+> Chapter seven. The matrix of a linear map, its kernel, and its image. [[sub]]What is lost, and what can be reached?
+LA.intro(p, m, { unit: 'Unit 3 · Chapter 7', title: 'The matrix of a map, kernel and image', sub: 'What is lost, and what can be reached?',
+  art: g => { [[240, C.a], [1360, C.b]].forEach(([x, c]) => mk('ellipse', { cx: x, cy: 560, rx: 130, ry: 210, fill: c, 'fill-opacity': .08, stroke: c, 'stroke-width': 3, 'stroke-opacity': .6 }, g)); [-90, 0, 90].forEach(d => path(g, `M260 ${560 + d}C600 ${640 + d} 1000 ${660 + d / 2} 1340 ${560 + d / 3}`, { stroke: C.pivot, 'stroke-width': 3, 'stroke-opacity': .4 })); } });
+
+=== basis | Two arrows know everything
+> Suppose T is linear, but nobody gives you its matrix. What must you ask? [[e]]Take e one and e two, the two unit arrows. [[v]]Every vector is a mix of them: here, three e one plus two e two. [[t]]Since T respects sums and multiples, T of v is three times T of e one, plus two times T of e two. [[key]]So if you know where these two arrows go, you know where everything goes.
+LA.title(p, 'Ask only about e₁ and e₂');
+expr(p, [{ s: 'e₁ =', col: C.a }, { m: [[1], [0]], col: C.a }, { s: '   e₂ =', col: C.b }, { m: [[0], [1]], col: C.b }], { x: 400, y: 230, size: 50, t0: m('e') });
+const P = plane(p, { cx: 1000, cy: 590, u: 92, x0: -1, x1: 5, y0: 0, y1: 4, t0: .2, labels: false });
+P.vec(1, 0, { t0: m('e') + .3, col: C.a, w: 7, label: 'e₁', lx: -50, ly: 30 }); P.vec(0, 1, { t0: m('e') + .6, col: C.b, w: 7, label: 'e₂', lx: -30, ly: 30 });
+P.seg(0, 0, 3, 0, { t0: m('v') + 1.6, col: C.a, w: 4 }); P.seg(3, 0, 3, 2, { t0: m('v') + 2.4, col: C.b, w: 4 }); P.vec(3, 2, { t0: m('v'), col: C.pivot, label: 'v' });
+mx(p, 'v = 3 e₁ + 2 e₂', 400, 390, m('v') + 1.4, { size: 50, fill: C.pivot });
+mx(p, 'T(v) = 3 T(e₁) + 2 T(e₂)', 400, 490, m('t') + 1, { size: 50 });
+pill(p, 'T  is known from T(e₁) and T(e₂)', 400, 620, C.c, m('key') + .5, { size: 31, math: true });
+
+=== matrix | The images are the columns
+> Let us build a matrix. T of x, y is x plus two y, three x, and minus y. [[e1]]Put in one, zero. We get one, three, zero. That is the first column. [[e2]]Put in zero, one. We get two, zero, minus one. The second column. [[all]]This works for every linear transformation, and there is only one such matrix. [[size]]From R n to R m, it has m rows and n columns.
+LA.title(p, 'Column j is T(eⱼ)');
+mx(p, 'T(x, y) = (x + 2y, 3x, −y)', 800, 205, .2, { size: 54 });
+expr(p, [{ s: 'T(1, 0) =', col: C.a }, { m: [[1], [3], [0]], col: C.a }], { x: 300, y: 380, size: 46, t0: m('e1') });
+expr(p, [{ s: 'T(0, 1) =', col: C.b }, { m: [[2], [0], [-1]], col: C.b }], { x: 730, y: 380, size: 46, t0: m('e2') });
+const A = matrix(p, [['', ''], ['', ''], ['', '']], { x: 1270, y: 380, size: 56, cw: 110, colors: [C.a, C.b] }); A.show(m('e1') + .5);
+mx(p, 'A =', 1090, 398, m('e1') + .5, { size: 52 });
+[1, 3, 0].forEach((v, i) => A.set(i, 0, v, m('e1') + 2.2 + i * .25, { col: C.a })); [2, 0, -1].forEach((v, i) => A.set(i, 1, v, m('e2') + 2.2 + i * .25, { col: C.b }));
+pill(p, 'A = ( T(e₁)  T(e₂)  …  T(eₙ) )', 800, 570, C.pivot, m('all') + .5, { size: 38, math: true });
+mx(p, 'T : ℝⁿ → ℝᵐ      A has m rows, n columns', 800, 670, m('size') + .4, { size: 38, fill: COL.dim });
+
+=== q1 | Quick check: write the matrix
+> Quick check. Write the matrix of this linear map.
+LA.title(p, 'Find the columns');
+mx(p, 'T(x, y) = (2x − y, 4y)', 800, 290, .2, { size: 62 });
+expr(p, ['A =', { m: [['a', 'b'], ['c', 'd']] }], { x: 800, y: 440, size: 62, t0: .6 });
+--- ask
+quiz(BAND, [{ id: 'c-matrix', prompt: ['Fill in the four entries.'],
+  build: blanks([{ parts: ['a = ', { box: '2' }, '  b = ', { box: '-1' }], hint: 'First row: the numbers in front of x and y in 2x − y.' }, { parts: ['c = ', { box: '0' }, '  d = ', { box: '4' }], why: 'T(1, 0) = (2, 0) and T(0, 1) = (−1, 4). These are the columns.', hint: 'Put in (1, 0): that is the first column, a and c.' }]) }], done)
+--- answers
+["=2,-1,0,4"]
+
+=== rot | Rotation by any angle
+> Now a map described in words: turn the plane by an angle theta, anticlockwise. [[e1]]The arrow e one goes to cosine theta, sine theta. [[e2]]The arrow e two goes to minus sine theta, cosine theta. [[mat]]Write them as columns. This is the rotation matrix. [[ex]]With theta equal to ninety degrees, cosine is zero and sine is one: our quarter turn.
+LA.title(p, 'Turn by an angle θ');
+const P = plane(p, { cx: 420, cy: 440, u: 190, x0: -1.3, x1: 1.5, y0: -.6, y1: 1.4, t0: .1, labels: false });
+path(P.layer, `M${P.X(1)} ${P.Y(0)}A190 190 0 0 0 ${P.X(-1)} ${P.Y(0)}`, { stroke: COL.faint, 'stroke-width': 2, 'stroke-dasharray': '6 6' });
+const a = 35 * Math.PI / 180, W = warp(P, { fig: null, grid: false, t0: .3 });
+W.to([[Math.cos(a), -Math.sin(a)], [Math.sin(a), Math.cos(a)]], m('e1') - 1.4, 1.6, { turn: 35 });
+path(P.layer, `M${P.X(.35)} ${P.Y(0)}A66 66 0 0 0 ${P.X(.35 * Math.cos(a))} ${P.Y(.35 * Math.sin(a))}`, { stroke: C.pivot, 'stroke-width': 3 }); mx(p, 'θ', P.X(.47), P.Y(.11), m('e1') - .2, { size: 32, fill: C.pivot });
+mx(p, '(cos θ, sin θ)', P.X(1.16), P.Y(.72), m('e1') + .6, { size: 32, fill: C.a }); mx(p, '(−sin θ, cos θ)', P.X(-.78), P.Y(1.02), m('e2') + .6, { size: 32, fill: C.b });
+expr(p, [{ m: [['cos θ', '−sin θ'], ['sin θ', 'cos θ']], colors: [C.a, C.b], cw: 165 }], { x: 1180, y: 330, size: 54, t0: m('mat') });
+expr(p, [{ s: 'θ = 90° :' }, { m: [[0, -1], [1, 0]], colors: [C.a, C.b] }], { x: 1180, y: 540, size: 48, t0: m('ex') });
+
+=== proj | Shadows: from space to the plane
+> Another map: the shadow. [[sh]]Send each point x, y, z straight down to the floor. We keep x and y, and we forget z. [[col]]e one and e two are already on the floor. They stay. e three goes to zero. [[mat]]So the matrix has two rows and three columns, and its last column is zero. [[lost]]Something is lost here. Many different points have the same shadow.
+LA.title(p, 'Forget z: the shadow on the floor');
+const V = space(p, { cx: 440, cy: 500, u: 82, yaw: 28, pitch: 20, len: 3.4, t0: .1 });
+V.sheet([0, 0, 0], [1, 0, 0], [0, 1, 0], { s: [0, 3], t: [0, 3.3], col: C.free, t0: .4, op: .13 });
+V.vec(1.5, 2, 3, { t0: .8, col: C.a, label: 'v' }); V.seg([1.5, 2, 3], [1.5, 2, 0], { t0: m('sh') + .6, dash: '7 7' }); V.vec(1.5, 2, 0, { t0: m('sh') + 1.2, col: C.b, label: 'T(v)' });
+[[2.2], [1.3]].forEach(([z], i) => V.pt([1.5, 2, z], { t0: m('lost') + 1 + i * .4, col: C.pivot, r: 8 }));
+mx(p, 'T(x, y, z) = (x, y)', 1150, 240, m('sh') + 1.6, { size: 50 });
+expr(p, [{ s: 'A =' }, { m: [[1, 0, 0], [0, 1, 0]], colors: [C.a, C.b, C.bad] }], { x: 1150, y: 400, size: 56, t0: m('mat') });
+mx(p, 'T(e₃) = 0', 1150, 530, m('col') + 3.4, { size: 46, fill: C.bad });
+pill(p, 'many points, one shadow', 1150, 640, C.pivot, m('lost') + 1, { size: 29 });
+
+=== q2 | Quick check: which column?
+> Quick check. T of e one is three, one, and T of e two is zero, two. Find T of two, one.
+LA.title(p, 'Use linearity');
+expr(p, ['T(e₁) =', { m: [[3], [1]], col: C.a }, ',   T(e₂) =', { m: [[0], [2]], col: C.b }], { x: 800, y: 290, size: 58, t0: .2 });
+mx(p, 'T(2, 1) = ?', 800, 460, .7, { size: 60, fill: C.pivot });
+--- ask
+quiz(BAND, [{ id: 'c-value', prompt: ['Write the two entries.'],
+  build: blanks([{ parts: ['(  ', { box: '6' }, '  ,  ', { box: '4' }, '  )'], why: '2 (3, 1) + 1 (0, 2) = (6, 4).', hint: '(2, 1) is 2 e₁ + 1 e₂. So mix the images in the same way.' }]) }], done)
+--- answers
+["=6,4"]
+
+=== kernel | What becomes zero?
+> The kernel of T is [[def]]the set of all the vectors that T sends to zero. [[how]]To find it, solve A x equals zero. [[see]]Watch this map. The purple line is in the kernel. [[crush]]The whole plane is pressed onto the green line, and the purple line falls into the origin. [[z]]Zero is always in the kernel, so the kernel is never empty. The question is whether there is anything else.
+LA.title(p, 'The kernel: everything sent to 0');
+mx(p, 'Ker(T) = { x : T(x) = 0 }', 380, 220, m('def'), { size: 46, fill: C.free });
+expr(p, ['A =', { m: [[1, 1], [1, 1]], colors: [C.a, C.b] }], { x: 380, y: 360, size: 50, t0: m('def') + 1 });
+mx(p, 'x + y = 0', 380, 490, m('how') + .6, { size: 46 }); mx(p, '(x, y) = t (1, −1)', 380, 570, m('how') + 1.8, { size: 46, fill: C.free });
+const P = plane(p, { cx: 1090, cy: 430, u: 72, x0: -5, x1: 5, y0: -3.6, y1: 3.7, t0: .1, labels: false });
+const W = warp(P, { fig: null, t0: .3, n: 7 }), q = [-3, -2, -1, 1, 2, 3].map(k => P.pt(k, -k, { t0: m('see') + Math.abs(k) * .15, col: C.free, r: 10 }));
+W.to([[1, 1], [1, 1]], m('crush'), 3);
+q.forEach((e, i) => tw(e, { x: P.X(0), y: P.Y(0) }, m('crush'), 3, io));
+P.line(1, -1, 0, { t0: m('crush') + 2.6, col: C.c, w: 5 });
+pill(p, 'T(0) = 0,  so 0 ∈ Ker(T)', 380, 670, C.pivot, m('z'), { size: 31, math: true });
+
+=== inj | Injective: no two share
+> A function is called injective when [[def]]different inputs always give different outputs. [[no]]Here two inputs share an output. Not injective. [[th]]For linear maps there is a beautiful test. T is injective exactly when its kernel contains only zero. [[why]]Why? If T of x equals T of y, then T of x minus y is zero. If only zero goes to zero, then x is y. [[piv]]And that means no free variables: a pivot in every column.
+LA.title(p, 'Injective: different inputs, different outputs');
+sets(p, { x: 340, y: 330, w: 480, h: 250, left: 3, right: 4, arrows: [[0, 0], [1, 2], [2, 3]], t0: m('def') });
+sets(p, { x: 340, y: 620, w: 480, h: 190, left: 2, right: 3, arrows: [[0, 1], [1, 1]], t0: m('no'), col: C.bad, mark: { right: { 1: C.bad } }, names: ['', ''] });
+pill(p, 'T  injective  ⇔  Ker(T) = {0}', 1120, 250, C.pivot, m('th') + 1, { size: 42, math: true });
+['T(x) = T(y)', 'T(x − y) = 0', 'x − y = 0'].forEach((s, i) => mx(p, s, 1120, 360 + i * 70, m('why') + 1 + i * 2.2, { size: 42, fill: i === 1 ? C.free : COL.chalk }));
+pill(p, '⇔  n pivots: one in every column', 1120, 620, C.c, m('piv') + .8, { size: 31 });
+
+=== surj | Surjective: nothing is missed
+> A function is surjective when [[def]]every element of the target is reached. [[no]]Here one of them is missed. Not surjective. [[im]]For a linear map, this means that the image is the whole of R m. [[piv]]So A x equals b is consistent for every b, and that needs a pivot in every row. [[bij]]If a map is injective and surjective, it is called bijective. Then every output comes from exactly one input.
+LA.title(p, 'Surjective: every output is reached');
+sets(p, { x: 340, y: 330, w: 480, h: 250, left: 4, right: 3, arrows: [[0, 0], [1, 1], [2, 1], [3, 2]], t0: m('def') });
+sets(p, { x: 340, y: 620, w: 480, h: 190, left: 2, right: 3, arrows: [[0, 0], [1, 1]], t0: m('no'), col: C.bad, mark: { right: { 2: C.bad } }, names: ['', ''] });
+pill(p, 'T  surjective  ⇔  Im(T) = ℝᵐ', 1120, 250, C.pivot, m('im') + .8, { size: 42, math: true });
+mx(p, 'A x = b  is consistent for every b', 1120, 370, m('piv') + .4, { size: 40 });
+pill(p, '⇔  m pivots: one in every row', 1120, 470, C.c, m('piv') + 2.6, { size: 31 });
+pill(p, 'bijective = injective + surjective', 1120, 620, C.free, m('bij') + .6, { size: 31 });
+
+=== shape | What the shape forbids
+> The shape of the matrix already tells you something. [[w]]A wide matrix has more columns than rows. It cannot have a pivot in every column. So the map is never injective. [[t]]A tall matrix has more rows than columns. It cannot have a pivot in every row. So the map is never surjective. [[s]]A square matrix has the two properties together, or neither of them.
+LA.title(p, 'Look at the shape first');
+[['w', 'wide:  m < n', [['●', '∗', '∗'], [0, '●', '∗']], 'never injective', C.bad], ['t', 'tall:  m > n', [['●', '∗'], [0, '●'], [0, 0]], 'never surjective', C.bad], ['s', 'square:  m = n', [['●', '∗'], [0, '●']], 'both, or neither', C.c]].forEach(([k, a, A, v, col], i) => {
+  const g = LA.card(p, 290 + i * 510, 400, 470, 430, [C.a, C.b, C.c][i], m(k) - .2); T(g, a, { y: -160, size: 30, weight: 700, anchor: 'middle' });
+  matrix(g, A, { x: 0, y: 0, size: 50, cw: 92, o: 1, colors: (c, r) => A[r][c] === '●' ? C.pivot : COL.dim }); pill(g, v, 0, 160, col, m(k) + 4, { size: 28 });
+});
+
+=== q3 | Quick check: pivots decide
+> Quick check. A matrix has three rows, two columns, and two pivots. What is its map?
+LA.title(p, '3 rows, 2 columns, 2 pivots');
+expr(p, [{ m: [[1, 4], [0, 1], [0, 0]] }], { x: 800, y: 350, size: 76, t0: .2 });
+--- ask
+quiz(BAND, [{ id: 'c-kind', prompt: ['The map goes from ℝ² to ℝ³.'],
+  build: choice([['Injective, not surjective'], ['Surjective, not injective'], ['Both'], ['Neither']], 0, 'A pivot in every column, but not in every row.', [null, 'Surjective needs a pivot in every row: three.', 'Tall matrices are never surjective.', 'Every column has a pivot, so the kernel is {0}.']) }], done)
+--- answers
+["1"]
+
+=== full | A complete example
+> Let us do everything on one matrix, from R four to R three. [[red]]Reduce. The third row is the sum of the other two, so it disappears. [[two]]Two pivots. Four columns: not injective. Three rows: not surjective. [[ker]]The kernel. z is s, w is t, x is minus s minus two t, y is minus s minus t. Two vectors span it. [[im]]The image. Take columns one and two of the original matrix. They span a plane in R three.
+LA.title(p, 'Everything about one map');
+const O = [[1, 0, 1, 2], [0, 1, 1, 1], [1, 1, 2, 3]], A = matrix(p, O, { x: 400, y: 290, size: 54, cw: 98 }), B = matrix(p, O, { x: 1130, y: 290, size: 54, cw: 98 });
+A.show(.2); B.show(m('red') - .3); B.op(2, 'R₃ − R₁ − R₂', m('red') + .5, { until: m('two') - .2, size: 27 }); B.setRow(2, [0, 0, 0, 0], m('red') + 2.2);
+B.ring(0, 0, m('two') - .2); B.ring(1, 1, m('two') + .1);
+pill(p, '2 pivots < 4 columns: not injective', 420, 458, C.bad, m('two') + 1, { size: 26 }); pill(p, '2 pivots < 3 rows: not surjective', 1130, 458, C.bad, m('two') + 3.4, { size: 26 });
+expr(p, [{ s: 'Ker = Span {' }, { m: [[-1], [-1], [1], [0]], rh: 42 }, ',', { m: [[-2], [-1], [0], [1]], rh: 42 }, '}'], { x: 430, y: 620, size: 38, t0: m('ker') + 1.5 });
+expr(p, [{ s: 'Im = Span {' }, { m: [[1], [0], [1]], rh: 46, col: C.c }, ',', { m: [[0], [1], [1]], rh: 46, col: C.c }, '}'], { x: 1130, y: 620, size: 38, t0: m('im') + 1 });
+A.colBox(0, 1, C.c, m('im') + .6);
+
+=== lab | Kernel lab
+> Your turn. Change the four numbers. When does the kernel grow, and what happens to the image?
+LA.title(p, 'Kernel and image, side by side');
+LAB.g = G(p); drawLab(LAB.state);
+--- ask
+ask = BOOK_STUDY.labAsk({
+  title: 'Make the columns parallel', prompt: 'Purple: what becomes zero. Green: what can come out.',
+  initial: { a: 1, b: 1, c: 0, d: 1 },
+  controls: [{ type: 'range', key: 'a', label: 'a₁₁', min: -2, max: 2, step: 1 }, { type: 'range', key: 'b', label: 'a₁₂', min: -2, max: 2, step: 1 }, { type: 'range', key: 'c', label: 'a₂₁', min: -2, max: 2, step: 1 }, { type: 'range', key: 'd', label: 'a₂₂', min: -2, max: 2, step: 1 }],
+  readout: s => +s.a * +s.d - +s.b * +s.c ? 'kernel {0}, image ℝ²' : 'columns parallel: something is lost',
+  onChange: drawLab, onLock: () => { LAB.g = null; },
+})
+
+=== why_apply | Exam corner
+> Four ideas that examiners like. [[t1]]Why does a kernel with only zero mean injective? Subtract two inputs with the same output. [[t2]]What if the map goes from R four to R three? It can never be injective. [[t3]]Kernel or image? The kernel lives with the inputs, the image with the outputs. [[t4]]To find the matrix of a map, compute the images of e one to e n, and write them as columns.
+LA.title(p, 'Four ideas examiners like');
+LA.exam(p, m, [
+  ['Why?', 'Why does Ker(T) = {0} give injective?', 'If T(x) = T(y), then T(x − y) = 0, so x − y = 0.'],
+  ['What if?', 'T : ℝ⁴ → ℝ³. Can it be injective?', 'Never. At most three pivots for four columns.'],
+  ['Compare', 'Kernel or image?', 'Ker(T) is in ℝⁿ: solve A x = 0. Im(T) is in ℝᵐ: take the pivot columns.'],
+  ['Method', 'How do I find the matrix of T?', 'Compute T(e₁), …, T(eₙ) and write them as columns, in this order.'],
+]);
+
+=== wrap | Summary
+> Four things to keep. [[w1]]The columns of the matrix are the images of e one to e n. [[w2]]The kernel is what becomes zero. [[w3]]Injective: a pivot in every column. [[w4]]Surjective: a pivot in every row.
+LA.title(p, 'Four things to keep');
+LA.wrap(p, m, [['The columns of A are the images of e₁, …, eₙ.', 'A = (T(e₁) … T(eₙ))'], ['The kernel is what becomes zero.', 'A x = 0'], ['Injective: a pivot in every column.', 'Ker(T) = {0}'], ['Surjective: a pivot in every row.', 'Im(T) = ℝᵐ']]);
+
+=== final1 | Chapter practice
+> Chapter practice. Six questions on kernel and image.
+--- ask
+quiz(SCREEN, [
+  { id: 'p-mat', prompt: ['Which matrix belongs to ', f('T(x, y) = (y, x − 3y)'), '?'],
+    build: choice([[mat([[1, 0], [-3, 1]])], [mat([[0, 1], [1, -3]])], [mat([[0, 1], [-3, 1]])], [mat([[1, 0], [1, -3]])]], 1, 'T(1, 0) = (0, 1) and T(0, 1) = (1, −3) are the columns.', ['Compute T(1, 0) again: y is 0.', null, 'In the second entry, x has coefficient 1 and y has −3.', 'The first entry is y, not x.']) },
+  { id: 'p-ker', prompt: ['The kernel of ', mat([[1, 2], [3, 6]]), ' is the line of multiples of ', f('(a, 1)'), '. Find a.'],
+    build: blanks([{ parts: ['a = ', { box: '-2' }], why: 'x + 2y = 0 with y = 1 gives x = −2.', hint: 'Both rows say the same thing: x + 2y = 0.' }]) },
+  { id: 'p-shape', prompt: ['What is impossible?'],
+    build: grid([
+      { parts: [f('T : ℝ³ → ℝ²')], ans: ['i'], why: 'Three columns, at most two pivots.' },
+      { parts: [f('T : ℝ² → ℝ⁴')], ans: ['s'], why: 'Four rows, at most two pivots.' },
+      { parts: [f('T : ℝ³ → ℝ³')], ans: ['n'], why: 'Three pivots are possible: then it is both.' },
+      { parts: [f('T : ℝ⁵ → ℝ¹')], ans: ['i'], why: 'Five columns, at most one pivot.' },
+    ], [['i', 'injective', C.a], ['s', 'surjective', C.b], ['n', 'nothing', C.c]], { multi: false, text: true }) },
+  { id: 'p-three', prompt: ['A 3 × 3 matrix has 3 pivots. Then ', f('T'), ' is …'],
+    build: choice([['injective only'], ['surjective only'], ['bijective'], ['neither']], 2, 'A pivot in every column and in every row.', ['Count the rows too.', 'Count the columns too.', null, 'Three pivots is the maximum here.']) },
+  { id: 'p-in', prompt: ['Which vector is in the kernel of ', mat([[1, 1, 0], [0, 1, 1]]), '?'],
+    build: choice([[mat([[1], [1], [1]])], [mat([[1], [1], [-1]])], [mat([[-1], [1], [1]])], [mat([[1], [-1], [1]])]], 3, '1 − 1 = 0 and −1 + 1 = 0.', ['This one gives (2, 2).', 'This one gives (2, 0).', 'This one gives (0, 2).', null]) },
+  { id: 'p-lin', prompt: [f('T(u) = (1, 2)'), ' and ', f('T(v) = (0, 3)'), '. Find ', f('T(2u − v)'), '.'],
+    build: blanks([{ parts: ['(  ', { box: '2' }, '  ,  ', { box: '1' }, '  )'], why: '2 (1, 2) − (0, 3) = (2, 1).', hint: 'T(2u − v) = 2 T(u) − T(v).' }]) },
+], done, 'Chapter practice')
+--- answers
+["2", "=-2", "#1;2;3;1", "3", "4", "=2,1"]
+
+=== finish | Chapter complete
+> Well done. Chapter seven is complete.

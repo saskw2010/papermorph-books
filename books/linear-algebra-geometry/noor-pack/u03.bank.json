@@ -1,0 +1,500 @@
+{
+ "questions": [
+  {
+   "id": "lag1-u3-001",
+   "skillId": "LAG1-C06-S1",
+   "difficulty": "L2",
+   "type": "tf",
+   "timeLimitSec": 40,
+   "status": "Draft",
+   "stem": "Ax is a combination of the columns of A.",
+   "answer": true,
+   "remediation": "The entries of x are the coefficients."
+  },
+  {
+   "id": "lag1-u3-002",
+   "skillId": "LAG1-C06-S1",
+   "difficulty": "L3",
+   "type": "mcq",
+   "timeLimitSec": 120,
+   "status": "Draft",
+   "stem": "T is linear, T(u) = (4, 1) and T(v) = (4, 2). Find T(4u − v).",
+   "remediation": "T keeps combinations: 4T(u) − 1T(v).",
+   "options": [
+    "(8, 3)",
+    "(20, 6)",
+    "(−12, −2)",
+    "(12, 2)"
+   ],
+   "answerIndex": 3
+  },
+  {
+   "id": "lag1-u3-003",
+   "skillId": "LAG1-C06-S1",
+   "difficulty": "L2",
+   "type": "mcq",
+   "timeLimitSec": 75,
+   "status": "Draft",
+   "stem": "A is a 6 × 3 matrix and T(x) = Ax. Then T goes …",
+   "remediation": "x needs one entry for each column (3), and Ax has one entry for each row (6).",
+   "options": [
+    "from ℝ³ to ℝ³",
+    "from ℝ⁶ to ℝ⁶",
+    "from ℝ³ to ℝ⁶",
+    "from ℝ⁶ to ℝ³"
+   ],
+   "answerIndex": 2
+  },
+  {
+   "id": "lag1-u3-004",
+   "skillId": "LAG1-C06-S1",
+   "difficulty": "L1",
+   "type": "mcq",
+   "timeLimitSec": 45,
+   "status": "Draft",
+   "stem": "Compute [2, 4, 4 ; 2, −2, −3](−2, −2, 2). (In a matrix, “;” starts a new row.)",
+   "remediation": "Row times column: the first entry is −4 and the second is −6.",
+   "options": [
+    "(−6, −6)",
+    "(−4, 6)",
+    "(−6, −4)",
+    "(−4, −6)"
+   ],
+   "answerIndex": 3
+  },
+  {
+   "id": "lag1-u3-005",
+   "skillId": "LAG1-C06-S2",
+   "difficulty": "L2",
+   "type": "tf",
+   "timeLimitSec": 40,
+   "status": "Draft",
+   "stem": "Every linear map sends 0 to 0.",
+   "answer": true,
+   "remediation": "T(0) = T(0v) = 0T(v) = 0."
+  },
+  {
+   "id": "lag1-u3-006",
+   "skillId": "LAG1-C06-S2",
+   "difficulty": "L3",
+   "type": "mcq",
+   "timeLimitSec": 120,
+   "status": "Draft",
+   "stem": "Find x with [1, 1 ; 3, −1]x = (1, 11). (In a matrix, “;” starts a new row.)",
+   "remediation": "Solve the linear system, or multiply to check: A(3, −2) = (1, 11).",
+   "options": [
+    "(3, −2)",
+    "(3, 2)",
+    "(−3, −2)",
+    "(−2, 3)"
+   ],
+   "answerIndex": 0
+  },
+  {
+   "id": "lag1-u3-007",
+   "skillId": "LAG1-C06-S2",
+   "difficulty": "L1",
+   "type": "mcq",
+   "timeLimitSec": 45,
+   "status": "Draft",
+   "stem": "T is linear and T(v) = (−3, 4, −1). Find T(−2v).",
+   "remediation": "T(λv) = λT(v), so multiply every entry by −2.",
+   "options": [
+    "(−3, 4, −1)",
+    "(6, −8, 2)",
+    "(−5, 2, −3)",
+    "(−6, 8, −2)"
+   ],
+   "answerIndex": 1
+  },
+  {
+   "id": "lag1-u3-008",
+   "skillId": "LAG1-C06-S2",
+   "difficulty": "L2",
+   "type": "mcq",
+   "timeLimitSec": 75,
+   "status": "Draft",
+   "stem": "Which formula defines a linear map?",
+   "remediation": "Each entry must be a sum of numbers times x and y: no constant, no product, no square.",
+   "options": [
+    "T(x, y) = (3xy, −3x)",
+    "T(x, y) = (x + 3, 4y)",
+    "T(x, y) = (3x − 3y, 4y)",
+    "T(x, y) = (x², 3x + 4y)"
+   ],
+   "answerIndex": 2
+  },
+  {
+   "id": "lag1-u3-009",
+   "skillId": "LAG1-C07-S1",
+   "difficulty": "L2",
+   "type": "tf",
+   "timeLimitSec": 40,
+   "status": "Draft",
+   "stem": "The first column of the matrix of T is T(e₁).",
+   "answer": true,
+   "remediation": "Multiply the matrix by e₁: only the first column is left."
+  },
+  {
+   "id": "lag1-u3-010",
+   "skillId": "LAG1-C07-S1",
+   "difficulty": "L3",
+   "type": "mcq",
+   "timeLimitSec": 120,
+   "status": "Draft",
+   "stem": "Which vector is in the kernel of [1, 0, −2 ; −2, 1, 5]? (In a matrix, “;” starts a new row.)",
+   "remediation": "Solve Ax = 0: x = 2z and y = −z.",
+   "options": [
+    "(2, 1, 1)",
+    "(−2, 1, 1)",
+    "(−1, 2, 1)",
+    "(2, −1, 1)"
+   ],
+   "answerIndex": 3
+  },
+  {
+   "id": "lag1-u3-011",
+   "skillId": "LAG1-C07-S1",
+   "difficulty": "L2",
+   "type": "mcq",
+   "timeLimitSec": 75,
+   "status": "Draft",
+   "stem": "T(e₁) = (2, −1) and T(e₂) = (−2, 4). Find T(2, −1).",
+   "remediation": "T(2, −1) = 2T(e₁) + (−1)T(e₂).",
+   "options": [
+    "(4, −4)",
+    "(−6, 9)",
+    "(6, −6)",
+    "(5, −8)"
+   ],
+   "answerIndex": 2
+  },
+  {
+   "id": "lag1-u3-012",
+   "skillId": "LAG1-C07-S1",
+   "difficulty": "L1",
+   "type": "mcq",
+   "timeLimitSec": 45,
+   "status": "Draft",
+   "stem": "What is the matrix of T(x, y) = (x − 3y, −4x + 2y)? (In a matrix, “;” starts a new row.)",
+   "remediation": "The columns are T(1, 0) and T(0, 1). So each formula fills one row.",
+   "options": [
+    "[1, −4 ; −3, 2]",
+    "[1, −3 ; −4, 2]",
+    "[−4, 2 ; 1, −3]",
+    "[−3, 1 ; 2, −4]"
+   ],
+   "answerIndex": 1
+  },
+  {
+   "id": "lag1-u3-013",
+   "skillId": "LAG1-C07-S2",
+   "difficulty": "L2",
+   "type": "tf",
+   "timeLimitSec": 40,
+   "status": "Draft",
+   "stem": "A linear map from ℝ³ to ℝ² can be injective.",
+   "answer": false,
+   "remediation": "Two rows, so at most two pivots for three columns. The kernel is not zero."
+  },
+  {
+   "id": "lag1-u3-014",
+   "skillId": "LAG1-C07-S2",
+   "difficulty": "L3",
+   "type": "mcq",
+   "timeLimitSec": 120,
+   "status": "Draft",
+   "stem": "For which k is the map with matrix [1, −1 ; −2, k] not injective? (In a matrix, “;” starts a new row.)",
+   "remediation": "The kernel is larger than 0 exactly when the columns are dependent: k = 2.",
+   "options": [
+    "k = −2",
+    "k = 2",
+    "for no k",
+    "k ≠ 2"
+   ],
+   "answerIndex": 1
+  },
+  {
+   "id": "lag1-u3-015",
+   "skillId": "LAG1-C07-S2",
+   "difficulty": "L1",
+   "type": "mcq",
+   "timeLimitSec": 45,
+   "status": "Draft",
+   "stem": "Which matrix belongs to the rotation by 90°, clockwise? (In a matrix, “;” starts a new row.)",
+   "remediation": "Look at the images of (1, 0) and (0, 1): they are (0, −1) and (1, 0).",
+   "options": [
+    "[0, −1 ; 1, 0]",
+    "[1, 0 ; 0, −1]",
+    "[1, 0 ; 0, 0]",
+    "[0, 1 ; −1, 0]"
+   ],
+   "answerIndex": 3
+  },
+  {
+   "id": "lag1-u3-016",
+   "skillId": "LAG1-C07-S2",
+   "difficulty": "L2",
+   "type": "mcq",
+   "timeLimitSec": 75,
+   "status": "Draft",
+   "stem": "A is a 4 × 4 matrix with rank 4. The map T(x) = Ax is …",
+   "remediation": "Injective: a pivot in every column (4). Surjective: a pivot in every row (4). Here there are 4 pivots.",
+   "options": [
+    "surjective, not injective",
+    "injective and surjective",
+    "neither injective nor surjective",
+    "injective, not surjective"
+   ],
+   "answerIndex": 1
+  },
+  {
+   "id": "lag1-u3-017",
+   "skillId": "LAG1-C08-S1",
+   "difficulty": "L2",
+   "type": "tf",
+   "timeLimitSec": 40,
+   "status": "Draft",
+   "stem": "Every subspace contains 0.",
+   "answer": true,
+   "remediation": "Multiply any vector of the subspace by 0."
+  },
+  {
+   "id": "lag1-u3-018",
+   "skillId": "LAG1-C08-S1",
+   "difficulty": "L3",
+   "type": "mcq",
+   "timeLimitSec": 120,
+   "status": "Draft",
+   "stem": "Find the coordinates of (−3, −7) in the basis b₁ = (1, 3), b₂ = (−1, −1).",
+   "remediation": "(−3, −7) = −2b₁ + b₂.",
+   "options": [
+    "(1, −2)",
+    "(−2, 1)",
+    "(−3, −7)",
+    "(−2, −1)"
+   ],
+   "answerIndex": 1
+  },
+  {
+   "id": "lag1-u3-019",
+   "skillId": "LAG1-C08-S1",
+   "difficulty": "L1",
+   "type": "mcq",
+   "timeLimitSec": 45,
+   "status": "Draft",
+   "stem": "What is the dimension of the span of (1, 3, 3), (0, 1, −1) and (1, 4, 2)?",
+   "remediation": "Put the vectors in a matrix and count the pivots.",
+   "options": [
+    "0",
+    "3",
+    "4",
+    "2"
+   ],
+   "answerIndex": 3
+  },
+  {
+   "id": "lag1-u3-020",
+   "skillId": "LAG1-C08-S1",
+   "difficulty": "L2",
+   "type": "mcq",
+   "timeLimitSec": 75,
+   "status": "Draft",
+   "stem": "Which set is a subspace of ℝ³?",
+   "remediation": "A subspace contains 0 and is closed under sums and multiples. A homogeneous linear equation always gives a subspace.",
+   "options": [
+    "all (x, y, z) with x − y − 2z = 0",
+    "all (x, y, z) with x ≥ 2",
+    "all (x, y, z) with xy = 0",
+    "all (x, y, z) with x − y − 2z = 3"
+   ],
+   "answerIndex": 0
+  },
+  {
+   "id": "lag1-u3-021",
+   "skillId": "LAG1-C08-S2",
+   "difficulty": "L2",
+   "type": "tf",
+   "timeLimitSec": 40,
+   "status": "Draft",
+   "stem": "A subspace of ℝ³ with dimension 3 is ℝ³ itself.",
+   "answer": true,
+   "remediation": "Three independent vectors of ℝ³ already span the whole space."
+  },
+  {
+   "id": "lag1-u3-022",
+   "skillId": "LAG1-C08-S2",
+   "difficulty": "L3",
+   "type": "mcq",
+   "timeLimitSec": 120,
+   "status": "Draft",
+   "stem": "What is the dimension of the space of all (x, y, z, t) with x + y − z + t = 0 and 2x + 2y − 2z + 2t = 0?",
+   "remediation": "The second equation is a multiple of the first one: only one pivot, so 4 − 1 = 3.",
+   "options": [
+    "3",
+    "2",
+    "1",
+    "4"
+   ],
+   "answerIndex": 0
+  },
+  {
+   "id": "lag1-u3-023",
+   "skillId": "LAG1-C08-S2",
+   "difficulty": "L2",
+   "type": "mcq",
+   "timeLimitSec": 75,
+   "status": "Draft",
+   "stem": "[1, 2, −2 ; 1, 2, 1 ; 3, 6, −3] has the echelon form [1, 2, −2 ; 0, 0, 3 ; 0, 0, 0]. Which columns of the first matrix are a basis of its image? (In a matrix, “;” starts a new row.)",
+   "remediation": "The pivots are in columns 1 and 3. Take these columns of the original matrix, not of the echelon form.",
+   "options": [
+    "columns 1, 2 and 3",
+    "columns 1 and 3",
+    "columns 1 and 3 of the echelon form",
+    "columns 1 and 2"
+   ],
+   "answerIndex": 1
+  },
+  {
+   "id": "lag1-u3-024",
+   "skillId": "LAG1-C08-S2",
+   "difficulty": "L2",
+   "type": "mcq",
+   "timeLimitSec": 75,
+   "status": "Draft",
+   "stem": "A is a 1 × 8 matrix with rank 1. What is the dimension of its kernel?",
+   "remediation": "Number of columns minus rank: 8 − 1 = 7.",
+   "options": [
+    "8",
+    "0",
+    "7",
+    "1"
+   ],
+   "answerIndex": 2
+  },
+  {
+   "id": "lag1-u3-025",
+   "skillId": "LAG1-C09-S1",
+   "difficulty": "L2",
+   "type": "tf",
+   "timeLimitSec": 40,
+   "status": "Draft",
+   "stem": "A matrix has as many independent rows as independent columns.",
+   "answer": true,
+   "remediation": "Both numbers are the number of pivots, the rank."
+  },
+  {
+   "id": "lag1-u3-026",
+   "skillId": "LAG1-C09-S1",
+   "difficulty": "L3",
+   "type": "mcq",
+   "timeLimitSec": 120,
+   "status": "Draft",
+   "stem": "A system has 6 unknowns, rk(A) = 5 and rk(A|b) = 6. How many solutions are there?",
+   "remediation": "The two ranks are different, so the system is inconsistent.",
+   "options": [
+    "no solution",
+    "exactly one solution",
+    "infinitely many, with 1 parameter",
+    "infinitely many, with 5 parameters"
+   ],
+   "answerIndex": 0
+  },
+  {
+   "id": "lag1-u3-027",
+   "skillId": "LAG1-C09-S1",
+   "difficulty": "L2",
+   "type": "mcq",
+   "timeLimitSec": 75,
+   "status": "Draft",
+   "stem": "T: ℝ⁸ → ℝ⁷ is linear and its kernel has dimension 2. What is the dimension of its image?",
+   "remediation": "dim Ker + dim Im = 8, the dimension of the domain. So 8 − 2 = 6.",
+   "options": [
+    "6",
+    "8",
+    "7",
+    "5"
+   ],
+   "answerIndex": 0
+  },
+  {
+   "id": "lag1-u3-028",
+   "skillId": "LAG1-C09-S1",
+   "difficulty": "L1",
+   "type": "mcq",
+   "timeLimitSec": 45,
+   "status": "Draft",
+   "stem": "What is the rank of [1, 1, −1 ; 3, 1, 3 ; 4, 2, 2]? (In a matrix, “;” starts a new row.)",
+   "remediation": "The third row is the sum of the other two, and the first two are independent.",
+   "options": [
+    "3",
+    "2",
+    "4",
+    "0"
+   ],
+   "answerIndex": 1
+  },
+  {
+   "id": "lag1-u3-029",
+   "skillId": "LAG1-C09-S2",
+   "difficulty": "L2",
+   "type": "tf",
+   "timeLimitSec": 40,
+   "status": "Draft",
+   "stem": "If rk(A) = rk(A|b), the system is consistent.",
+   "answer": true,
+   "remediation": "There is no pivot in the last column. This is the theorem of Rouché–Capelli."
+  },
+  {
+   "id": "lag1-u3-030",
+   "skillId": "LAG1-C09-S2",
+   "difficulty": "L4",
+   "type": "mcq",
+   "timeLimitSec": 180,
+   "status": "Draft",
+   "stem": "For which k is rk(A|b) > rk(A), where (A|b) = [1, −2 | 2 ; 3, −6 | k]? (In a matrix, “;” starts a new row.)",
+   "remediation": "After R₂ → R₂ − 3R₁ the second row is (0, 0 | k − 6). It is impossible when the last entry is not 0.",
+   "options": [
+    "for every k",
+    "for every k ≠ 6",
+    "for every k ≠ −6",
+    "only for k = 6"
+   ],
+   "answerIndex": 1
+  },
+  {
+   "id": "lag1-u3-031",
+   "skillId": "LAG1-C09-S2",
+   "difficulty": "L3",
+   "type": "mcq",
+   "timeLimitSec": 120,
+   "status": "Draft",
+   "stem": "For which k does [1, −3, −3 ; −2, 6, k] have rank 1? (In a matrix, “;” starts a new row.)",
+   "remediation": "The second row must be −2 times the first row.",
+   "options": [
+    "k = −6",
+    "k ≠ 6",
+    "k = 6",
+    "for no k"
+   ],
+   "answerIndex": 2
+  },
+  {
+   "id": "lag1-u3-032",
+   "skillId": "LAG1-C09-S2",
+   "difficulty": "L2",
+   "type": "mcq",
+   "timeLimitSec": 75,
+   "status": "Draft",
+   "stem": "T: ℝ⁵ → ℝ³ is linear. What is the smallest possible dimension of its kernel?",
+   "remediation": "The image has dimension at most 3, so the kernel has dimension at least 5 − 3.",
+   "options": [
+    "2",
+    "5",
+    "0",
+    "3"
+   ],
+   "answerIndex": 0
+  }
+ ]
+}

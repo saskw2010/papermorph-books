@@ -1,0 +1,24 @@
+{
+  "voice": "en-US-GuyNeural",
+  "rate": "-4%",
+  "beats": {
+    "intro": "Chapter six. Matrix times vector. [[sub]]How a table of numbers moves the whole plane.",
+    "prod": "We know how to mix columns. Now we give the mix a short name. [[a]]Here are a matrix A, and a vector x. The entries of x are amounts: [[mix]]two of the first column, one of the second, three of the third. [[add]]Add them up. The result is four, eight. [[name]]This is A times x. So a matrix times a vector is a linear combination of the columns of the matrix.",
+    "rows": "There is a faster way to compute it. [[r1]]Take the first row, and go down the vector. One times two, plus two times one, plus zero times three. Four. [[r2]]Second row. Three times two, minus one times one, plus one times three. Eight. The same answer. [[size]]Look at the sizes. Three columns, so x must have three entries. Two rows, so the result has two.",
+    "q1": "Quick check. Multiply the matrix by the vector.",
+    "forms": "This gives a third way to write a linear system. [[s]]First, the equations. [[v]]Second, the vector form: a mix of columns. [[x]]Third, the matrix form. A is the matrix of coefficients, x is the vector of unknowns, and b is the vector of constants. [[short]]A times x equals b. Three letters, however large the system is.",
+    "rules": "Two rules make everything work. [[sum]]A of a sum is the sum of the results. [[mul]]A of a multiple is the multiple of the result. You can see both on the picture. Here is the plane, with two vectors and their sum. [[go]]Now multiply every point by A. The grid changes, but the parallelogram is still a parallelogram. [[still]]The sum of the images is the image of the sum.",
+    "shift": "The rules tell us something about solutions. Take the system A x equals b, and the same system with zeros on the right. [[hom]]Here the homogeneous solutions form a line through the origin. [[part]]Now find just one solution of A x equals b. Call it x zero. [[slide]]Move the line so that it passes through x zero. You have all the solutions. [[why]]Why? A of x zero plus y is A of x zero, plus A of y. That is b plus zero. Which is b.",
+    "q2": "Quick check. Two solutions of the same system. What is their difference?",
+    "map": "Now change your point of view. Fix the matrix, and let x be anything. [[in]]A vector goes in, [[out]]and another vector comes out. This is a function, from R n to R m. [[lin]]A function is called a linear transformation if it respects sums and multiples. [[so]]So multiplying by a matrix is always a linear transformation.",
+    "gallery": "Let us watch three matrices at work on the letter F. [[rot]]The first one turns the plane by a quarter turn, anticlockwise. [[ref]]Start again. This one is a reflection: left becomes right. Look, the F is now backwards. [[str]]Start again. This one stretches the plane by two along the x axis. [[id]]And the identity matrix leaves everything where it is.",
+    "test": "How can you recognise a linear transformation? [[zero]]First test: zero must go to zero. This one moves everything one step to the right, so zero goes to one, zero. Not linear. [[sq]]Second example. It contains a square. Zero goes to zero, but doubling x makes the result four times larger. Not linear. [[ok]]Third example. Only multiples of x and y, added together. Linear. [[mat]]And you can read its matrix directly.",
+    "q3": "Quick check. Three of these are linear transformations. One is not.",
+    "image": "Which vectors can come out of the machine? [[def]]The set of all results is called the image of T. Since A x is a mix of the columns, [[sp]]the image is the span of the columns. [[flat]]Look at this matrix. Its columns are parallel, so the whole plane is pressed onto one line. [[yes]]b is on the line: the system A x equals b has solutions. [[no]]c is not on the line: the system with c has none.",
+    "lab": "Your turn. Choose a target, and change the four numbers until your F covers the pink one.",
+    "why_apply": "Four ideas that examiners like. [[t1]]Why must T of zero be zero? Because T of zero times x is zero times T of x. [[t2]]What if T of zero is zero: is T linear? Not always. Check sums and multiples too. [[t3]]Solutions of A x equals b, and of A x equals zero: the same shape, in a different place. [[t4]]Is b in the image? Solve A x equals b, or look at the span of the columns.",
+    "wrap": "Four things to keep. [[w1]]A x is a mix of the columns of A. [[w2]]A map is linear when it respects sums and multiples. [[w3]]All the solutions are one solution plus the homogeneous ones. [[w4]]The image is the span of the columns.",
+    "final1": "Chapter practice. Six questions on matrices and maps.",
+    "finish": "Well done. Chapter six is complete."
+  }
+}

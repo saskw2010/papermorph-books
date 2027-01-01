@@ -1,0 +1,500 @@
+{
+ "questions": [
+  {
+   "id": "lag1-u4-001",
+   "skillId": "LAG1-C10-S1",
+   "difficulty": "L2",
+   "type": "tf",
+   "timeLimitSec": 40,
+   "status": "Draft",
+   "stem": "If A is 2 × 3 and B is 3 × 2, both AB and BA exist.",
+   "answer": true,
+   "remediation": "But AB is 2 × 2 and BA is 3 × 3."
+  },
+  {
+   "id": "lag1-u4-002",
+   "skillId": "LAG1-C10-S1",
+   "difficulty": "L3",
+   "type": "mcq",
+   "timeLimitSec": 120,
+   "status": "Draft",
+   "stem": "Compute [2, 1 ; 3, 1][3, −1 ; 2, −2]. (In a matrix, “;” starts a new row.)",
+   "remediation": "Row times column, four times. The order matters, and entry by entry is not the product.",
+   "options": [
+    "[8, 11 ; −4, −5]",
+    "[8, −4 ; 11, −5]",
+    "[3, 2 ; −2, 0]",
+    "[6, −1 ; 6, −2]"
+   ],
+   "answerIndex": 1
+  },
+  {
+   "id": "lag1-u4-003",
+   "skillId": "LAG1-C10-S1",
+   "difficulty": "L2",
+   "type": "mcq",
+   "timeLimitSec": 75,
+   "status": "Draft",
+   "stem": "Let C = [1, −2, 4 ; 2, 2, 1][4, 3 ; −1, 4 ; −3, −3]. Find the entry of C in row 2, column 1. (In a matrix, “;” starts a new row.)",
+   "remediation": "Row 2 of the first matrix times column 1 of the second one.",
+   "options": [
+    "−17",
+    "3",
+    "−6",
+    "11"
+   ],
+   "answerIndex": 1
+  },
+  {
+   "id": "lag1-u4-004",
+   "skillId": "LAG1-C10-S1",
+   "difficulty": "L1",
+   "type": "mcq",
+   "timeLimitSec": 45,
+   "status": "Draft",
+   "stem": "A is 2 × 6 and B is 6 × 5. What is the size of AB?",
+   "remediation": "The inner numbers agree (6). The outer numbers give the size.",
+   "options": [
+    "5 × 2",
+    "the product does not exist",
+    "2 × 5",
+    "6 × 6"
+   ],
+   "answerIndex": 2
+  },
+  {
+   "id": "lag1-u4-005",
+   "skillId": "LAG1-C10-S2",
+   "difficulty": "L2",
+   "type": "tf",
+   "timeLimitSec": 40,
+   "status": "Draft",
+   "stem": "(AB)C = A(BC) whenever these products exist.",
+   "answer": true,
+   "remediation": "You can move the brackets, but not the matrices."
+  },
+  {
+   "id": "lag1-u4-006",
+   "skillId": "LAG1-C10-S2",
+   "difficulty": "L3",
+   "type": "mcq",
+   "timeLimitSec": 120,
+   "status": "Draft",
+   "stem": "Let A = [1, −4 ; 0, 1]. What is A⁸? (In a matrix, “;” starts a new row.)",
+   "remediation": "Each new factor adds −4 in the corner: 8 · (−4) = −32.",
+   "options": [
+    "[1, −28 ; 0, 1]",
+    "[1, 4 ; 0, 1]",
+    "[1, −32 ; 0, 1]",
+    "[8, −32 ; 0, 8]"
+   ],
+   "answerIndex": 2
+  },
+  {
+   "id": "lag1-u4-007",
+   "skillId": "LAG1-C10-S2",
+   "difficulty": "L2",
+   "type": "mcq",
+   "timeLimitSec": 75,
+   "status": "Draft",
+   "stem": "Which one is equal to (M N P)ᵀ?",
+   "remediation": "The transpose reverses the order of the factors.",
+   "options": [
+    "Mᵀ Nᵀ Pᵀ",
+    "M N P",
+    "Pᵀ Mᵀ Nᵀ",
+    "Pᵀ Nᵀ Mᵀ"
+   ],
+   "answerIndex": 3
+  },
+  {
+   "id": "lag1-u4-008",
+   "skillId": "LAG1-C10-S2",
+   "difficulty": "L1",
+   "type": "mcq",
+   "timeLimitSec": 45,
+   "status": "Draft",
+   "stem": "What is the transpose of [−2, −4, −1 ; 2, −5, 6]? (In a matrix, “;” starts a new row.)",
+   "remediation": "Rows become columns: the first row is now the first column.",
+   "options": [
+    "[2, −5, 6 ; −2, −4, −1]",
+    "[2, −2 ; −5, −4 ; 6, −1]",
+    "[−1, 6 ; −4, −5 ; −2, 2]",
+    "[−2, 2 ; −4, −5 ; −1, 6]"
+   ],
+   "answerIndex": 3
+  },
+  {
+   "id": "lag1-u4-009",
+   "skillId": "LAG1-C11-S1",
+   "difficulty": "L2",
+   "type": "tf",
+   "timeLimitSec": 40,
+   "status": "Draft",
+   "stem": "If A is invertible, Ax = b has exactly one solution for every b.",
+   "answer": true,
+   "remediation": "The solution is x = A⁻¹b."
+  },
+  {
+   "id": "lag1-u4-010",
+   "skillId": "LAG1-C11-S1",
+   "difficulty": "L3",
+   "type": "mcq",
+   "timeLimitSec": 120,
+   "status": "Draft",
+   "stem": "[3, 1 ; −1, 0] has the inverse [0, −1 ; 1, 3]. Solve Ax = (−9, 2). (In a matrix, “;” starts a new row.)",
+   "remediation": "x = A⁻¹b = (−2, −3).",
+   "options": [
+    "(−2, −3)",
+    "(−25, 9)",
+    "(−2, 3)",
+    "(−3, −2)"
+   ],
+   "answerIndex": 0
+  },
+  {
+   "id": "lag1-u4-011",
+   "skillId": "LAG1-C11-S1",
+   "difficulty": "L2",
+   "type": "mcq",
+   "timeLimitSec": 75,
+   "status": "Draft",
+   "stem": "Find the inverse of [3, −2 ; −1, 1]. (In a matrix, “;” starts a new row.)",
+   "remediation": "The determinant is 1. Swap the diagonal, and change the signs of the other two entries.",
+   "options": [
+    "[1, −2 ; −1, 3]",
+    "[3, 2 ; 1, 1]",
+    "[−1, −2 ; −1, −3]",
+    "[1, 2 ; 1, 3]"
+   ],
+   "answerIndex": 3
+  },
+  {
+   "id": "lag1-u4-012",
+   "skillId": "LAG1-C11-S1",
+   "difficulty": "L1",
+   "type": "mcq",
+   "timeLimitSec": 45,
+   "status": "Draft",
+   "stem": "Which matrix is not invertible? (In a matrix, “;” starts a new row.)",
+   "remediation": "The second row is 2 times the first one, so the rank is 1.",
+   "options": [
+    "[−3, 3 ; −3, 5]",
+    "[4, 2 ; 8, 4]",
+    "[−4, 1 ; −1, −3]",
+    "[4, −2 ; 3, −4]"
+   ],
+   "answerIndex": 1
+  },
+  {
+   "id": "lag1-u4-013",
+   "skillId": "LAG1-C11-S2",
+   "difficulty": "L2",
+   "type": "tf",
+   "timeLimitSec": 40,
+   "status": "Draft",
+   "stem": "If A is invertible, its transpose is invertible too.",
+   "answer": true,
+   "remediation": "The inverse of Aᵀ is the transpose of A⁻¹."
+  },
+  {
+   "id": "lag1-u4-014",
+   "skillId": "LAG1-C11-S2",
+   "difficulty": "L4",
+   "type": "mcq",
+   "timeLimitSec": 180,
+   "status": "Draft",
+   "stem": "Find X with [2, −1 ; 1, 0]X = [3, 1 ; 3, 2]. (In a matrix, “;” starts a new row.)",
+   "remediation": "Multiply by A⁻¹ on the left: X = A⁻¹B. On the right you get a different matrix.",
+   "options": [
+    "[−1, 5 ; −2, 7]",
+    "[3, 3 ; 2, 3]",
+    "[3, 0 ; 3, 1]",
+    "[3, 2 ; 3, 3]"
+   ],
+   "answerIndex": 3
+  },
+  {
+   "id": "lag1-u4-015",
+   "skillId": "LAG1-C11-S2",
+   "difficulty": "L1",
+   "type": "mcq",
+   "timeLimitSec": 45,
+   "status": "Draft",
+   "stem": "For which k is [1, −3 ; 5, k] invertible? (In a matrix, “;” starts a new row.)",
+   "remediation": "ad − bc = k + 15 must not be 0.",
+   "options": [
+    "for every k ≠ 15",
+    "for every k",
+    "only for k = −15",
+    "for every k ≠ −15"
+   ],
+   "answerIndex": 3
+  },
+  {
+   "id": "lag1-u4-016",
+   "skillId": "LAG1-C11-S2",
+   "difficulty": "L2",
+   "type": "mcq",
+   "timeLimitSec": 75,
+   "status": "Draft",
+   "stem": "A and B are invertible. Which one is equal to (A B)⁻¹?",
+   "remediation": "(A B)(B⁻¹ A⁻¹) = A A⁻¹ = I. The order is reversed.",
+   "options": [
+    "B A",
+    "A⁻¹ + B⁻¹",
+    "B⁻¹ A⁻¹",
+    "A⁻¹ B⁻¹"
+   ],
+   "answerIndex": 2
+  },
+  {
+   "id": "lag1-u4-017",
+   "skillId": "LAG1-C12-S1",
+   "difficulty": "L2",
+   "type": "tf",
+   "timeLimitSec": 40,
+   "status": "Draft",
+   "stem": "det(A + B) = det(A) + det(B).",
+   "answer": false,
+   "remediation": "With B = −A the left side is 0. The right side usually is not."
+  },
+  {
+   "id": "lag1-u4-018",
+   "skillId": "LAG1-C12-S1",
+   "difficulty": "L3",
+   "type": "mcq",
+   "timeLimitSec": 120,
+   "status": "Draft",
+   "stem": "Find the determinant of [1, 2, 3 ; 0, 2, 0 ; −2, 2, 3]. (In a matrix, “;” starts a new row.)",
+   "remediation": "Expand along row 2: sign +, entry 2, smaller determinant 9.",
+   "options": [
+    "9",
+    "18",
+    "−18",
+    "2"
+   ],
+   "answerIndex": 1
+  },
+  {
+   "id": "lag1-u4-019",
+   "skillId": "LAG1-C12-S1",
+   "difficulty": "L2",
+   "type": "mcq",
+   "timeLimitSec": 75,
+   "status": "Draft",
+   "stem": "Find the determinant of [−1, −5, 2 ; 0, 3, −4 ; 0, 0, −3]. (In a matrix, “;” starts a new row.)",
+   "remediation": "Triangular: multiply the diagonal, −1 · 3 · (−3).",
+   "options": [
+    "−9",
+    "9",
+    "0",
+    "−1"
+   ],
+   "answerIndex": 1
+  },
+  {
+   "id": "lag1-u4-020",
+   "skillId": "LAG1-C12-S1",
+   "difficulty": "L1",
+   "type": "mcq",
+   "timeLimitSec": 45,
+   "status": "Draft",
+   "stem": "Find the determinant of [3, 3 ; −2, 5]. (In a matrix, “;” starts a new row.)",
+   "remediation": "ad − bc = 15 − (−6).",
+   "options": [
+    "9",
+    "21",
+    "−21",
+    "19"
+   ],
+   "answerIndex": 1
+  },
+  {
+   "id": "lag1-u4-021",
+   "skillId": "LAG1-C12-S2",
+   "difficulty": "L2",
+   "type": "tf",
+   "timeLimitSec": 40,
+   "status": "Draft",
+   "stem": "A square matrix with two equal rows has determinant 0.",
+   "answer": true,
+   "remediation": "Swap them: the matrix is the same, but the sign changes."
+  },
+  {
+   "id": "lag1-u4-022",
+   "skillId": "LAG1-C12-S2",
+   "difficulty": "L3",
+   "type": "mcq",
+   "timeLimitSec": 120,
+   "status": "Draft",
+   "stem": "For which k is the determinant of [1, −1, 1 ; 2, k, 3 ; 0, 0, 2] zero? (In a matrix, “;” starts a new row.)",
+   "remediation": "Expand along the last row: 2(k − (−2)) = 0.",
+   "options": [
+    "k = 2",
+    "k = 0",
+    "k = −2",
+    "k = 1"
+   ],
+   "answerIndex": 2
+  },
+  {
+   "id": "lag1-u4-023",
+   "skillId": "LAG1-C12-S2",
+   "difficulty": "L2",
+   "type": "mcq",
+   "timeLimitSec": 75,
+   "status": "Draft",
+   "stem": "A is a 2 × 2 matrix and det(A) = 5. Find det(−2A).",
+   "remediation": "The factor comes out once for each row: (−2)² · 5.",
+   "options": [
+    "−10",
+    "−20",
+    "5",
+    "20"
+   ],
+   "answerIndex": 3
+  },
+  {
+   "id": "lag1-u4-024",
+   "skillId": "LAG1-C12-S2",
+   "difficulty": "L2",
+   "type": "mcq",
+   "timeLimitSec": 75,
+   "status": "Draft",
+   "stem": "det(A) = 2. Swap two rows, then multiply one row by 3. What is the new determinant?",
+   "remediation": "The swap changes the sign, and the factor comes out: −3 · 2.",
+   "options": [
+    "6",
+    "5",
+    "−2",
+    "−6"
+   ],
+   "answerIndex": 3
+  },
+  {
+   "id": "lag1-u4-025",
+   "skillId": "LAG1-C13-S1",
+   "difficulty": "L2",
+   "type": "tf",
+   "timeLimitSec": 40,
+   "status": "Draft",
+   "stem": "The area of the parallelogram on two vectors of the plane is the absolute value of a determinant.",
+   "answer": true,
+   "remediation": "The sign only tells you the orientation."
+  },
+  {
+   "id": "lag1-u4-026",
+   "skillId": "LAG1-C13-S1",
+   "difficulty": "L3",
+   "type": "mcq",
+   "timeLimitSec": 120,
+   "status": "Draft",
+   "stem": "The system 2x − 2y = −10, x + 2y = 4 has determinant 6. Find x with Cramer’s rule.",
+   "remediation": "Replace the first column by the right-hand side: −12 / 6 = −2.",
+   "options": [
+    "−2",
+    "−12",
+    "2",
+    "3"
+   ],
+   "answerIndex": 0
+  },
+  {
+   "id": "lag1-u4-027",
+   "skillId": "LAG1-C13-S1",
+   "difficulty": "L2",
+   "type": "mcq",
+   "timeLimitSec": 75,
+   "status": "Draft",
+   "stem": "Find the area of the triangle with corners (0, 0), (5, 1) and (0, 6).",
+   "remediation": "Half of the absolute value of the determinant: ½ · 30.",
+   "options": [
+    "16",
+    "30",
+    "15",
+    "60"
+   ],
+   "answerIndex": 2
+  },
+  {
+   "id": "lag1-u4-028",
+   "skillId": "LAG1-C13-S1",
+   "difficulty": "L1",
+   "type": "mcq",
+   "timeLimitSec": 45,
+   "status": "Draft",
+   "stem": "det(A) = 5 and det(B) = −4. Find det(AB).",
+   "remediation": "The determinant of a product is the product of the determinants.",
+   "options": [
+    "20",
+    "−20",
+    "1",
+    "9"
+   ],
+   "answerIndex": 1
+  },
+  {
+   "id": "lag1-u4-029",
+   "skillId": "LAG1-C13-S2",
+   "difficulty": "L2",
+   "type": "tf",
+   "timeLimitSec": 40,
+   "status": "Draft",
+   "stem": "det(AB) = det(BA) for square matrices of the same size.",
+   "answer": true,
+   "remediation": "Both are det(A) · det(B), even when AB ≠ BA."
+  },
+  {
+   "id": "lag1-u4-030",
+   "skillId": "LAG1-C13-S2",
+   "difficulty": "L3",
+   "type": "mcq",
+   "timeLimitSec": 120,
+   "status": "Draft",
+   "stem": "In [1, −2, 1 ; 2, −2, −3 ; 3, −4, −2] the top left 2 × 2 minor is 2, and the determinant is 0. What is the rank? (In a matrix, “;” starts a new row.)",
+   "remediation": "The rank is the size of the largest non-zero minor.",
+   "options": [
+    "0",
+    "3",
+    "2",
+    "1"
+   ],
+   "answerIndex": 2
+  },
+  {
+   "id": "lag1-u4-031",
+   "skillId": "LAG1-C13-S2",
+   "difficulty": "L2",
+   "type": "mcq",
+   "timeLimitSec": 75,
+   "status": "Draft",
+   "stem": "Find the volume of the box built on (1, 0, 0), (−3, 4, 0) and (2, 2, −3).",
+   "remediation": "The matrix is triangular, with determinant −12. The volume is its absolute value.",
+   "options": [
+    "12",
+    "6",
+    "2",
+    "−12"
+   ],
+   "answerIndex": 0
+  },
+  {
+   "id": "lag1-u4-032",
+   "skillId": "LAG1-C13-S2",
+   "difficulty": "L2",
+   "type": "mcq",
+   "timeLimitSec": 75,
+   "status": "Draft",
+   "stem": "det(A) = 4. Find det(A³).",
+   "remediation": "By Binet: (4)³.",
+   "options": [
+    "12",
+    "−64",
+    "4",
+    "64"
+   ],
+   "answerIndex": 3
+  }
+ ]
+}

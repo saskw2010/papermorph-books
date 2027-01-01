@@ -1,0 +1,206 @@
+%% meta
+{ "number": 11, "title": "The inverse matrix", "minutes": 11, "unit": "Unit 4 · The algebra of matrices", "lab": "🧪 Undo lab" }
+%% study
+{
+  terms: [
+    ['Inverse matrix', 'A⁻¹', 'The matrix that undoes A: A A⁻¹ = A⁻¹ A = I.'],
+    ['Invertible matrix', 'A⁻¹ exists', 'A is square and has a pivot in every row and column. Also called non-singular.'],
+    ['Determinant (2 × 2)', 'ad − bc', 'If it is zero, there is no inverse.'],
+  ],
+  laws: [
+    ['When does it exist?', 'A is n × n and rk(A) = n', 'The map must be bijective.'],
+    ['2 × 2 formula', 'A⁻¹ = 1/(ad − bc) · (d, −b ; −c, a)', 'Swap a and d, change the signs of b and c, divide by ad − bc.'],
+    ['Gauss–Jordan', '(A | I) → (I | A⁻¹)', 'Reduce completely. What was I becomes the inverse.'],
+    ['Solving', 'A x = b  ⇒  x = A⁻¹ b', 'Only if A is invertible. Then the solution is unique.'],
+    ['Products', '(A B)⁻¹ = B⁻¹ A⁻¹', 'Undo the last step first.'],
+    ['Others', '(A⁻¹)⁻¹ = A,   (Aᵀ)⁻¹ = (A⁻¹)ᵀ,   (λ A)⁻¹ = (1/λ) A⁻¹', 'With λ ≠ 0.'],
+  ],
+  comparisons: [
+    { title: 'The same fact in seven languages (A is n × n)', headers: ['Language', 'Statement'], rows: [
+      ['inverse', 'A⁻¹ exists'], ['rank', 'rk(A) = n'], ['kernel', 'Ker(A) = {0}'], ['image', 'Im(A) = ℝⁿ'], ['columns', 'they are a basis of ℝⁿ'], ['systems', 'A x = b has exactly one solution for every b'], ['map', 'bijective'] ] },
+  ],
+  whyList: [
+    ['Why must A be square?', 'The map must be injective and surjective, so n = rk(A) = m.'],
+    ['Why does (A | I) give the inverse?', 'Column j of A⁻¹ solves A x = eⱼ. We solve all these systems together.'],
+    ['Why is the order reversed in (A B)⁻¹?', 'B acts first and A second. To go back, undo A first.'],
+    ['Is A B = I enough to say that B = A⁻¹?', 'Yes, if A and B are square. Then B A = I is automatic.'],
+  ],
+}
+%% helpers
+const mul = (A, B) => A.map(r => B[0].map((_, j) => r.reduce((s, v, k) => s + v * B[k][j], 0)));
+const FL = LA.FLAG.map(([x, y]) => [x * .8, y * .8]);
+const GIVEN = { turn: [[0, -1], [1, 0]], lean: [[1, 1], [0, 1]], mix: [[1, 1], [1, 2]] };
+const LAB = { g: null, state: { A: 'lean', a: 1, b: 0, c: 0, d: 1 } };
+function drawLab(s) {
+  LAB.state = { ...s };
+  const g = LAB.g; if (!g) return;
+  g.replaceChildren();
+  const A = GIVEN[s.A], B = [[+s.a, +s.b], [+s.c, +s.d]], Z = mul(B, A), ok = JSON.stringify(Z) === '[[1,0],[0,1]]';
+  const P = plane(g, { cx: 420, cy: 410, u: 62, x0: -6, x1: 6, y0: -3.6, y1: 4, t0: null, labels: false });
+  warp(P, { fig: FL, t0: null, from: Z, n: 8, col: ok ? C.c : C.free });
+  const E = expr(g, [{ m: B, col: C.pivot }, { m: A, col: C.a }, '=', { m: Z, col: ok ? C.c : C.bad }], { x: 1180, y: 290, size: 50 });
+  tx(g, 'your matrix times A', 1180, 410, null, { size: 25, fill: COL.dim });
+  pill(g, ok ? 'This is the inverse: the F is back' : 'Bring the F back to the dashed place', 1180, 490, ok ? C.c : C.rhs, null, { size: 27 });
+}
+
+=== intro | The inverse matrix
+> Chapter eleven. The inverse matrix. [[sub]]Going back exactly to where you started.
+LA.intro(p, m, { unit: 'Unit 4 · Chapter 11', title: 'The inverse matrix', sub: 'Going back exactly to where you started.',
+  art: g => { path(g, 'M420 640C600 760 1000 760 1180 640m-8 30l8 -30l-30 6', { stroke: C.a, 'stroke-width': 5, 'stroke-opacity': .7 }); path(g, 'M1180 600C1000 520 600 520 420 600m30 4l-30 -4l10 -28', { stroke: C.c, 'stroke-width': 5, 'stroke-opacity': .7 }); } });
+
+=== undo | A map that can be undone
+> A matrix moves the plane. Can we go back? [[f]]Here is a shear: it pushes the top of the letter to the right. [[b]]And here is the map that undoes it: it pushes back to the left, by the same amount. [[i]]Together they change nothing. The product is the identity. [[def]]A matrix that undoes A is called the inverse of A. We write A to the minus one.
+LA.title(p, 'Go, and come back');
+const P = plane(p, { cx: 480, cy: 430, u: 70, x0: -5, x1: 5.6, y0: -2.6, y1: 4, t0: .1, labels: false }), W = warp(P, { t0: .3, n: 9 });
+W.to([[1, 1], [0, 1]], m('f') + .5, 2); W.to([[1, 0], [0, 1]], m('b') + .8, 2);
+expr(p, [{ s: 'A =', col: C.a }, { m: [[1, 1], [0, 1]], col: C.a }], { x: 1230, y: 230, size: 50, t0: m('f') + .6 });
+expr(p, [{ s: 'A⁻¹ =', col: C.c }, { m: [[1, -1], [0, 1]], col: C.c }], { x: 1230, y: 380, size: 50, t0: m('b') + .6 });
+pill(p, 'A A⁻¹ = A⁻¹ A = I', 1230, 545, C.pivot, m('i') + 1.2, { size: 44, math: true });
+tx(p, 'the inverse of A', 1230, 640, m('def') + .6, { size: 29, fill: C.c, weight: 700 });
+
+=== when | When can we go back?
+> Not every matrix has an inverse. [[c]]This one presses the plane onto a line. Many points land in the same place. Nobody can tell where they came from. [[no]]There is no way back. [[need]]We need a map that is injective and surjective. [[rk]]So A must be square, and its rank must be n. [[full]]A pivot in every row, and in every column.
+LA.title(p, 'No way back from a line');
+const P = plane(p, { cx: 480, cy: 430, u: 70, x0: -5, x1: 5.6, y0: -2.6, y1: 4, t0: .1, labels: false }), W = warp(P, { t0: .3, n: 9 });
+W.to([[1, .5], [.5, .25]], m('c') + .5, 2.4);
+expr(p, ['A =', { m: [[1, '1/2'], ['1/2', '1/4']] }], { x: 1230, y: 250, size: 54, t0: m('c') }); pill(p, 'no inverse', 1230, 385, C.bad, m('no') + .4, { size: 30 });
+mx(p, 'injective and surjective', 1230, 490, m('need') + 1, { size: 38 }); pill(p, 'A  is n × n  and  rk(A) = n', 1230, 590, C.c, m('rk') + 1, { size: 36, math: true });
+
+=== two | The formula for two by two
+> For a two by two matrix there is a short formula. [[sw]]Swap a and d. [[sg]]Change the signs of b and c. [[dv]]And divide everything by a d minus b c. [[z]]If a d minus b c is zero, you cannot divide, and there is no inverse. This number has a name: the determinant. We will meet it in the next chapter. [[ex]]An example. Three times two, minus five times one, is one. So the inverse is two, minus one, minus five, three.
+LA.title(p, 'Two by two: swap, change signs, divide');
+expr(p, [{ m: [['a', 'b'], ['c', 'd']] }, { s: '⁻¹  =', col: COL.chalk }], { x: 410, y: 285, size: 62, t0: .2 });
+mx(p, '1', 800, 262, m('dv'), { size: 44, fill: C.pivot }); mx(p, 'ad − bc', 800, 332, m('dv'), { size: 44, fill: C.pivot }); draw(path(p, 'M715 284H885', { stroke: C.pivot, 'stroke-width': 3.5 }, { d: 0 }), m('dv'), .4);
+const R = matrix(p, [['d', '−b'], ['−c', 'a']], { x: 1090, y: 285, size: 56, cw: 110, colors: (j, i) => i === j ? C.a : C.b }); R.show(m('sw') - .1); [[0, 1], [1, 0]].forEach(([i, j]) => { put(R.cell[i][j], { o: 0 }); show(R.cell[i][j], m('sg'), .4); });
+pill(p, 'ad − bc = 0  ⇒  no inverse', 800, 445, C.bad, m('z') + .5, { size: 32, math: true });
+expr(p, [{ m: [[3, 1], [5, 2]] }, { s: '⁻¹  =' }, { m: [[2, -1], [-5, 3]], colors: (j, i) => i === j ? C.a : C.b, t: m('ex') + 5.5 }], { x: 620, y: 620, size: 54, t0: m('ex') }); mx(p, '3 · 2 − 5 · 1 = 1', 1200, 638, m('ex') + 1.5, { size: 40, fill: C.pivot });
+
+=== q1 | Quick check: invert
+> Quick check. Use the formula.
+LA.title(p, 'Swap, change signs, divide');
+expr(p, [{ m: [[2, 1], [5, 3]] }, '⁻¹  =', { m: [['p', 'q'], ['r', 's']], col: C.pivot }], { x: 800, y: 350, size: 74, t0: .2 });
+--- ask
+quiz(BAND, [{ id: 'c-inv2', prompt: ['Write the inverse.'],
+  build: blanks([{ parts: ['p = ', { box: '3' }, '  q = ', { box: '-1' }], why: 'ad − bc = 6 − 5 = 1, so nothing changes when we divide.', hint: 'Swap 2 and 3. Change the signs of 1 and 5.' }, { parts: ['r = ', { box: '-5' }, '  s = ', { box: '2' }], why: 'Check: (2, 1) · (3, −5) = 6 − 5 = 1.', hint: 'The other diagonal only changes its signs.' }]) }], done)
+--- answers
+["=3,-1,-5,2"]
+
+=== gauss | Gauss–Jordan: solve n systems at once
+> For larger matrices we use row reduction. [[w]]Write A, and beside it the identity. [[r1]]Row two minus row one. [[r2]]Row three minus row two. [[r3]]Row one minus row three. [[i]]Now the identity is on the left. [[a]]And on the right, we read the inverse. [[why]]Why does this work? The columns of the inverse solve A x equals e one, e two, e three. We solved the three systems together.
+LA.title(p, '(A | I)  becomes  (I | A⁻¹)');
+const A = matrix(p, [[1, 0, 1, 1, 0, 0], [1, 1, 1, 0, 1, 0], [0, 1, 1, 0, 0, 1]], { x: 720, y: 330, size: 62, cw: 118, bar: 3, colors: [C.a, C.a, C.a, C.c, C.c, C.c] }); A.show(m('w') - .2);
+A.op(1, 'R₂ − R₁', m('r1'), { until: m('r2') - .1, size: 28 }); A.setRow(1, [0, 1, 0, -1, 1, 0], m('r1') + 1);
+A.op(2, 'R₃ − R₂', m('r2'), { until: m('r3') - .1, size: 28 }); A.setRow(2, [0, 0, 1, 1, -1, 1], m('r2') + 1);
+A.op(0, 'R₁ − R₃', m('r3'), { until: m('i') - .1, size: 28 }); A.setRow(0, [1, 0, 0, 0, 1, -1], m('r3') + 1);
+A.colBox(0, 2, C.a, m('i') + .3, 'I'); A.colBox(3, 5, C.c, m('a') + .6, 'A⁻¹');
+pill(p, 'columns of A⁻¹:  the solutions of A x = e₁,  A x = e₂,  A x = e₃', 800, 640, C.pivot, m('why') + 1.6, { size: 30, math: true });
+
+=== fail | What if it does not work?
+> What if you do not know whether A is invertible? Start anyway. [[r]]If a row of zeros appears on the left, stop. [[no]]There are fewer than n pivots, so the matrix has no inverse. [[ok]]If you reach the identity, you have the answer. The method decides, and computes, at the same time.
+LA.title(p, 'Start anyway: the method will tell you');
+const A = matrix(p, [[1, 2, 1, 0], [2, 4, 0, 1]], { x: 430, y: 300, size: 60, cw: 116, bar: 2, colors: [C.a, C.a, C.c, C.c] }); A.show(.3);
+A.op(1, 'R₂ − 2R₁', m('r') - .8, { size: 27 }); A.setRow(1, [0, 0, -2, 1], m('r') + .4);
+const z = mk('rect', { x: A.cx(0) - 50, y: A.ry(1) - 42, width: 232, height: 84, rx: 16, fill: C.bad, 'fill-opacity': .18, stroke: C.bad, 'stroke-width': 3 }, A.g); put(z, { o: 0 }); show(z, m('r') + 1.8, .4);
+pill(p, 'a row of zeros on the left: no inverse', 430, 480, C.bad, m('no') + .4, { size: 28 });
+const B = matrix(p, [[1, 0, '∗', '∗'], [0, 1, '∗', '∗']], { x: 1210, y: 300, size: 60, cw: 110, bar: 2, colors: [C.a, C.a, C.c, C.c] }); B.show(m('ok')); pill(p, 'the identity on the left: read A⁻¹', 1210, 480, C.c, m('ok') + 1.2, { size: 28 });
+
+=== solve | Solve a system with the inverse
+> An inverse solves systems in one line. [[a]]A x equals b. Multiply both sides by the inverse, from the left. [[x]]Then x is A inverse times b. [[ex]]Here is an example. We know the inverse from before. [[mul]]Multiply it by the vector seven, twelve. [[res]]We get two, one. [[many]]This is useful when you must solve many systems with the same A, and different b.
+LA.title(p, 'x = A⁻¹ b');
+['A x = b', 'A⁻¹ A x = A⁻¹ b', 'x = A⁻¹ b'].forEach((s, i) => mx(p, s, 300 + i * 500, 220, [m('a'), m('a') + 2, m('x')][i], { size: 50, fill: i === 2 ? C.pivot : COL.chalk }));
+system(p, [['3x', '+ y', '= 7'], ['5x', '+ 2y', '= 12']], { x: 330, y: 420, size: 50, cw: [90, 110, 130] }).show(m('ex'));
+expr(p, [{ m: [['x'], ['y']], col: C.pivot }, '=', { m: [[2, -1], [-5, 3]], col: C.c }, { m: [[7], [12]], col: C.rhs }, { s: '=', t: m('res') }, { m: [[2], [1]], col: C.pivot, t: m('res') }], { x: 1050, y: 420, size: 50, t0: m('mul') - .3 });
+mx(p, '2 · 7 − 1 · 12 = 2      −5 · 7 + 3 · 12 = 1', 1050, 555, m('res') + .8, { size: 34, fill: COL.dim });
+pill(p, 'one inverse, many right-hand sides', 800, 660, C.a, m('many') + .6, { size: 29 });
+
+=== q2 | Quick check: use the inverse
+> Quick check. The inverse is already known. Solve the system.
+LA.title(p, 'Multiply, do not reduce');
+expr(p, ['A⁻¹ =', { m: [[1, 2], [0, 3]], col: C.c }, ',   b =', { m: [[4], [1]], col: C.rhs }, ',   A x = b'], { x: 800, y: 350, size: 62, t0: .2 });
+--- ask
+quiz(BAND, [{ id: 'c-solve', prompt: ['Find x.'],
+  build: blanks([{ parts: ['x = (  ', { box: '6' }, '  ,  ', { box: '3' }, '  )'], why: '1·4 + 2·1 = 6 and 0·4 + 3·1 = 3.', hint: 'x = A⁻¹ b: row by column.' }]) }], done)
+--- answers
+["=6,3"]
+
+=== socks | Socks and shoes
+> In the morning you put on your socks, then your shoes. In the evening, you take off the shoes first. [[ab]]The same happens with products. The inverse of A B is B inverse times A inverse. [[chk]]Check it: in the middle, A inverse meets A, and they disappear. Then B inverse meets B. [[oth]]Three more rules. The inverse of the inverse is A. [[tr]]Transpose and inverse can change places. [[lam]]And a number comes out as its reciprocal.
+LA.title(p, 'Undo the last step first');
+pill(p, '(A B)⁻¹ = B⁻¹ A⁻¹', 800, 230, C.pivot, m('ab') + 2, { size: 56, math: true });
+expr(p, [{ s: 'B⁻¹', col: C.b }, { s: '(A⁻¹', col: C.a }, { s: 'A)', col: C.a }, { s: 'B', col: C.b }, { s: '= B⁻¹ I B' , t: m('chk') + 2 }, { s: '= I', t: m('chk') + 4.2 }], { x: 800, y: 380, size: 54, t0: m('chk') });
+[['oth', '(A⁻¹)⁻¹ = A', C.c], ['tr', '(Aᵀ)⁻¹ = (A⁻¹)ᵀ', C.free], ['lam', '(λ A)⁻¹ = λ⁻¹ A⁻¹', C.a]].forEach(([k, s, col], i) => { const g = LA.card(p, 290 + i * 510, 560, 470, 130, col, m(k) + .2); M(g, [s], { y: 15, size: 44, fill: col }); });
+
+=== list | One fact, many languages
+> Everything we learned comes together here. Let A be a square matrix. [[a]]A has an inverse. [[b]]The rank is n. [[c]]The kernel contains only zero. [[d]]The image is the whole space. [[e]]The columns are a basis. [[f]]Every system A x equals b has exactly one solution. [[all]]These sentences all say the same thing. If one is true, they are all true. If one is false, they are all false.
+LA.title(p, 'For a square matrix, all of these are equivalent');
+[['a', 'A⁻¹ exists'], ['b', 'rk(A) = n'], ['c', 'Ker(A) = {0}'], ['d', 'Im(A) = ℝⁿ'], ['e', 'the columns:  basis of ℝⁿ'], ['f', 'A x = b  has one solution, for every b']].forEach(([k, s], i) => {
+  const col = [C.pivot, C.c, C.free, C.a, C.b, C.rhs][i], x = i % 2 ? 1180 : 420, g = LA.card(p, x, 230 + Math.floor(i / 2) * 140, 700, 112, col, m(k) - .1); M(g, [s], { y: 14, size: 40, fill: col });
+});
+pill(p, 'all true, or all false', 800, 650, COL.chalk, m('all') + .6, { size: 32 });
+
+=== q3 | Quick check: who has an inverse?
+> Quick check. Only one of these matrices has an inverse.
+LA.title(p, 'Which matrix is invertible?');
+S.pick = [[[1, 2], [2, 4]], [[0, 0], [3, 1]], [[3, 1], [1, 1]], [[1, 0, 2], [0, 1, 5]]].map((A, i) => { const x = 250 + i * 367, e = expr(p, [{ m: A, cw: 74 }], { x, y: 350, size: 54, t0: .2 + i * .15 }); tx(p, 'ABCD'[i], x, 500, .3, { size: 28, fill: COL.dim }); return { el: e.g, box: [x - 160, 250, 320, 200], label: 'Matrix ' + 'ABCD'[i] }; });
+--- ask
+quiz(BAND, [{ id: 'c-which', prompt: ['Click the invertible matrix.'],
+  build: pickEls(S.pick, 2, '3·1 − 1·1 = 2 is not zero.', i => ['The second row is twice the first: rank 1.', 'A row of zeros: rank 1.', '', 'It is not square, so it has no inverse.'][i]) }], done)
+--- answers
+["@3"]
+
+=== lab | Undo lab
+> Your turn. The matrix A has moved the letter F. Find the matrix that brings it back.
+LA.title(p, 'Bring the F back');
+LAB.g = G(p); drawLab(LAB.state);
+--- ask
+ask = BOOK_STUDY.labAsk({
+  title: 'Find the inverse', prompt: 'Yellow is your matrix, blue is A. Make the product equal to the identity.',
+  initial: { A: 'lean', a: 1, b: 0, c: 0, d: 1 },
+  controls: [{ type: 'pills', key: 'A', label: 'A:', options: [['lean', 'Shear', C.a], ['turn', 'Quarter turn', C.b], ['mix', 'Harder', C.free]] },
+    { type: 'range', key: 'a', label: 'a₁₁', min: -2, max: 2, step: 1 }, { type: 'range', key: 'b', label: 'a₁₂', min: -2, max: 2, step: 1 }, { type: 'range', key: 'c', label: 'a₂₁', min: -2, max: 2, step: 1 }, { type: 'range', key: 'd', label: 'a₂₂', min: -2, max: 2, step: 1 }],
+  readout: s => JSON.stringify(mul([[+s.a, +s.b], [+s.c, +s.d]], GIVEN[s.A])) === '[[1,0],[0,1]]' ? 'your matrix · A = I' : 'your matrix · A ≠ I',
+  onChange: drawLab, onLock: () => { LAB.g = null; },
+})
+
+=== why_apply | Exam corner
+> Four ideas that examiners like. [[t1]]Why must an invertible matrix be square? Because n and m are both equal to the rank. [[t2]]What if A B is the identity, and both are square? Then B is the inverse, and you do not need to check B A. [[t3]]The inverse of a product reverses the order, like the transpose. [[t4]]Always check your inverse with one multiplication.
+LA.title(p, 'Four ideas examiners like');
+LA.exam(p, m, [
+  ['Why?', 'Why must A be square?', 'Injective needs rk = n, surjective needs rk = m. So n = m.'],
+  ['What if?', 'A B = I, with A and B square?', 'Then B = A⁻¹, and B A = I is automatic.'],
+  ['Compare', '(A B)⁻¹ and (A B)ᵀ', 'Both reverse the order: B⁻¹ A⁻¹ and Bᵀ Aᵀ.'],
+  ['Method', 'How do I check my answer?', 'Multiply A by your result. You must get exactly I.'],
+]);
+
+=== wrap | Summary
+> Four things to keep. [[w1]]The inverse undoes A. [[w2]]It exists when A is square and has rank n. [[w3]]Reduce A beside I until I is on the left. [[w4]]The inverse of a product reverses the order.
+LA.title(p, 'Four things to keep');
+LA.wrap(p, m, [['The inverse undoes A.', 'A A⁻¹ = I'], ['It exists when A is square with full rank.', 'rk(A) = n'], ['Reduce until the identity is on the left.', '(A | I) → (I | A⁻¹)'], ['The inverse of a product reverses the order.', '(A B)⁻¹ = B⁻¹ A⁻¹']]);
+
+=== final1 | Chapter practice
+> Chapter practice. Six questions on inverses.
+--- ask
+quiz(SCREEN, [
+  { id: 'p-two', prompt: ['Invert ', mat([[1, 2], [1, 3]]), ': the inverse is ', mat([['p', 'q'], ['r', 's']]), '.'],
+    build: blanks([{ parts: ['p = ', { box: '3' }, ',   q = ', { box: '-2' }], why: 'ad − bc = 3 − 2 = 1. Swap 1 and 3, change the sign of 2.', hint: 'Use the formula for 2 × 2.' }, { parts: ['r = ', { box: '-1' }, ',   s = ', { box: '1' }], why: 'The sign of c changes, and a moves to the corner.', hint: 'Use the formula for 2 × 2.' }]) },
+  { id: 'p-k', prompt: ['For which k has ', mat([[2, 'k'], [3, 6]]), ' no inverse?'],
+    build: blanks([{ parts: ['k = ', { box: '4' }], why: '2·6 − 3k = 0 gives k = 4.', hint: 'Set ad − bc = 0.' }]) },
+  { id: 'p-prod', prompt: [f('(A B C)⁻¹ = …')],
+    build: choice([['A⁻¹ B⁻¹ C⁻¹'], ['C⁻¹ B⁻¹ A⁻¹'], ['C⁻¹ A⁻¹ B⁻¹'], ['(C B A)⁻¹']], 1, 'Undo the last step first: A, then B, then C.', ['The order must be reversed.', null, 'The order must be completely reversed.', 'This changes the product itself.']) },
+  { id: 'p-tf', prompt: ['A is an n × n matrix. True or false?'],
+    build: grid([
+      { parts: ['If ', f('Ker(A) = {0}'), ', then A is invertible.'], ans: ['t'], why: 'Square and injective: bijective.' },
+      { parts: ['If A has a zero row, A is not invertible.'], ans: ['t'], why: 'At most n − 1 pivots.' },
+      { parts: ['If A and B are invertible, A + B is invertible.'], ans: ['f'], why: 'Take B = −A: the sum is 0.' },
+      { parts: ['If A is invertible, so is ', f('Aᵀ'), '.'], ans: ['t'], why: 'The rank is the same.' },
+    ], [['t', 'true', C.c], ['f', 'false', C.bad]], { multi: false, text: true }) },
+  { id: 'p-eq', prompt: ['A is invertible and ', f('A X = B'), '. Then ', f('X = …')],
+    build: choice([['B A⁻¹'], ['B / A'], ['A B⁻¹'], ['A⁻¹ B']], 3, 'Multiply from the left by A⁻¹.', ['You must multiply on the same side: the left.', 'Division of matrices does not exist.', 'Nobody said that B is invertible.', null]) },
+  { id: 'p-geo', prompt: ['What is the inverse of the rotation by 30° anticlockwise?'],
+    build: choice([['the rotation by 30° clockwise'], ['the rotation by 60°'], ['a reflection'], ['it has no inverse']], 0, 'To undo a turn, turn back by the same angle.', [null, 'Two turns of 30° give 60°, not the start.', 'A reflection changes left and right.', 'You can always turn back.']) },
+], done, 'Chapter practice')
+--- answers
+["=3,-2,-1,1", "=4", "2", "#1;1;2;1", "4", "1"]
+
+=== finish | Chapter complete
+> Well done. Chapter eleven is complete.

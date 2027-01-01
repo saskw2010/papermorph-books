@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-book-slug="linear-algebra-geometry">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 10: Matrix product and transpose | Linear Algebra and Geometry</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314122b'/%3E%3Cpath d='M14 50L50 14M50 14H34M50 14V30' fill='none' stroke='%23fbbf24' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M14 50H52' stroke='%2360a5fa' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/voice-picker.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/linalg.js"></script>
+<script src="../lib/study-kit.js"></script>
+<script src="../lib/student-card.js"></script>
+<script src="../lib/noor-bridge.js"></script>
+<script src="audio/en/timings.js"></script>
+<script>window.TIMINGS_EN = window.TIMINGS;</script>
+<script src="audio/en-m/timings.js"></script>
+<script>window.TIMINGS_ENM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'en-m') ? window.TIMINGS_ENM : window.TIMINGS_EN;</script>
+<script>
+'use strict';
+// Built from content/linear-algebra-geometry/ch10/chapter.txt by tools/linear-algebra-geometry/make.py: change that file, then build again.
+const CHAPTER = { number: 10, title: "Matrix product and transpose", minutes: 11, language: 'en', next: '../ch11/' };
+const { C, tx, mx, para, pill, matrix, system, plane, space, expr, warp, sets, mat, colv, f } = LA;
+BOOK_STUDY.configure({ slug: 'linear-algebra-geometry', labTag: "🧪 Order lab", tabLabels: { terms: 'Definitions', laws: 'Rules', comparisons: 'Comparisons', why: 'Why & what if' } });
+BOOK_STUDY.register({ title: "Chapter 10: Matrix product and transpose", subtitle: "Unit 4 · The algebra of matrices", ...{
+  terms: [
+    ['Matrix product', 'A B', 'Column j of A B is A times column j of B.'],
+    ['Composition', 'T_A ∘ T_B', 'First T_B, then T_A. Its matrix is A B.'],
+    ['Identity matrix', 'I', 'A I = A and I A = A.'],
+    ['Transpose', 'Aᵀ', 'Rows become columns. Entry (i, j) of Aᵀ is entry (j, i) of A.'],
+    ['Symmetric matrix', 'Aᵀ = A', 'The same on both sides of the diagonal.'],
+  ],
+  laws: [
+    ['Sizes', '(m × n)(n × k) = m × k', 'The two inner numbers must be equal.'],
+    ['One entry', '(A B)ᵢⱼ = row i of A times column j of B', 'Multiply place by place, then add.'],
+    ['Rules that hold', '(A B) C = A (B C)      A (B + C) = A B + A C', 'Brackets may move. The order may not.'],
+    ['Rank', 'rk(A B) ≤ rk(A) and rk(A B) ≤ rk(B)', 'A product never gains rank.'],
+    ['Transpose', '(A B)ᵀ = Bᵀ Aᵀ      rk(Aᵀ) = rk(A)', 'The order is reversed.'],
+  ],
+  comparisons: [
+    { title: 'Numbers and matrices', headers: ['Rule', 'Numbers', 'Matrices'], rows: [
+      ['a b = b a', 'always', 'not in general'],
+      ['a b = 0 ⇒ a = 0 or b = 0', 'always', 'not in general'],
+      ['a b = a c, a ≠ 0 ⇒ b = c', 'always', 'only if A is invertible'],
+      ['(a b) c = a (b c)', 'always', 'always'] ] },
+  ],
+  whyList: [
+    ['Why is the map on the right applied first?', '(A B) x = A (B x): the vector meets B first.'],
+    ['Why is A B different from B A?', 'Turning and then stretching is not the same as stretching and then turning.'],
+    ['Why does the transpose of a product reverse the order?', 'The sizes only fit in that order: (m × n)(n × k) becomes (k × n)(n × m).'],
+    ['Can A B = 0 if neither matrix is zero?', 'Yes. It happens when the columns of B are in the kernel of A.'],
+  ],
+} });
+
+const MAPS = { turn: [[0, -1], [1, 0]], mirror: [[-1, 0], [0, 1]], stretch: [[2, 0], [0, 1]], lean: [[1, 1], [0, 1]] };
+const NAMES = { turn: 'quarter turn', mirror: 'mirror', stretch: 'stretch', lean: 'shear' };
+const mul = (A, B) => A.map(r => B[0].map((_, j) => r.reduce((s, v, k) => s + v * B[k][j], 0)));
+const FL = LA.FLAG.map(([x, y]) => [x * .8, y * .8]);
+const LAB = { g: null, state: { one: 'turn', two: 'stretch' } };
+function drawLab(s) {
+  LAB.state = { ...s };
+  const g = LAB.g; if (!g) return;
+  g.replaceChildren();
+  const X = MAPS[s.one], Y = MAPS[s.two], YX = mul(Y, X), XY = mul(X, Y), same = JSON.stringify(YX) === JSON.stringify(XY);
+  const one = (cx, M, t, col) => { tx(g, t, cx, 152, null, { size: 25, weight: 700, fill: col }); const P = plane(g, { cx, cy: 415, u: 48, x0: -5, x1: 5, y0: -3.4, y1: 3.8, t0: null, labels: false }); warp(P, { fig: FL, t0: null, from: M, n: 8, col }); };
+  one(320, YX, `first ${NAMES[s.one]}, then ${NAMES[s.two]}`, C.a); one(1280, XY, `first ${NAMES[s.two]}, then ${NAMES[s.one]}`, C.b);
+  matrix(g, YX, { x: 800, y: 265, size: 42, cw: 84, o: 1, colors: [C.a, C.a] }); matrix(g, XY, { x: 800, y: 430, size: 42, cw: 84, o: 1, colors: [C.b, C.b] });
+  pill(g, same ? 'the same result' : 'two different results', 800, 560, same ? C.c : C.bad, null, { size: 26 });
+}
+
+const BEATS = [
+  ['intro', "Matrix product and transpose", (m, D) => {
+    const p = panel(0);
+    LA.intro(p, m, { unit: 'Unit 4 · Chapter 10', title: 'Matrix product and transpose', sub: 'Do one map, then another: that is a product.',
+      art: g => { [[330, C.a], [800, C.b], [1270, C.c]].forEach(([x, c], i) => { mk('rect', { x: x - 110, y: 590, width: 220, height: 130, rx: 20, fill: c, 'fill-opacity': .12, stroke: c, 'stroke-width': 3 }, g); if (i) path(g, `M${x - 345} 655H${x - 130}m-18 -12l18 12l-18 12`, { stroke: COL.dim, 'stroke-width': 4 }); }); } });
+  }],
+
+  ['comp', "Two machines in a row", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'First B, then A');
+    const box = (x, s, col, t) => { const g = LA.card(p, x, 300, 240, 170, col, t); M(g, [s], { y: 22, size: 66, fill: col }); };
+    const ar = (a, b, t) => draw(path(p, `M${a} 300H${b}m-17 -11l17 11l-17 11`, { stroke: COL.dim, 'stroke-width': 4 }, { d: 0 }), t, .5);
+    mx(p, 'x', 180, 316, m('x') - .2, { size: 56, fill: C.pivot }); ar(230, 365, m('x') + .3); box(500, 'B', C.b, .3); ar(635, 745, m('b')); mx(p, 'B x', 810, 316, m('b') + .4, { size: 56, fill: C.b }); ar(870, 965, m('a')); box(1100, 'A', C.a, .6); ar(1235, 1330, m('a') + .8); mx(p, 'A (B x)', 1435, 316, m('a') + 1.2, { size: 52, fill: C.a });
+    const frame = G(p, { o: 0 }); mk('rect', { x: 350, y: 185, width: 900, height: 230, rx: 30, stroke: C.pivot, 'stroke-width': 3, 'stroke-dasharray': '12 9', fill: 'none' }, frame); show(frame, m('one') + 1, .6);
+    pill(p, 'A (B x) = (A B) x', 800, 520, C.pivot, m('ab') + .4, { size: 50, math: true });
+    tx(p, 'the matrix on the right acts first', 800, 650, m('right') + .2, { size: 30, fill: C.b, weight: 700 });
+  }],
+
+  ['cols', "Column by column", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Row of A, column of B');
+    const E = expr(p, [{ m: [[1, 2], [3, 0]], colors: [C.a, C.a] }, { m: [[2, 4], [5, 1]], colors: [C.b, C.b] }, '=', { m: [['', ''], ['', '']], cw: 120 }], { x: 800, y: 300, size: 72, t0: .2, gap: 30 });
+    const A = E.items[0].A, B = E.items[1].A, R = E.items[3].A;
+    B.colBox(0, 0, C.b, m('c1')); R.set(0, 0, 12, m('c1') + 2); R.set(1, 0, 6, m('c1') + 2.5); B.colBox(1, 1, C.b, m('c2')); R.set(0, 1, 6, m('c2') + 2); R.set(1, 1, 12, m('c2') + 2.5);
+    const bar = mk('rect', { x: -A.W / 2 + 4, y: A.ry(0) - 42, width: A.W - 8, height: 84, rx: 14, fill: C.a, 'fill-opacity': .2, stroke: C.a, 'stroke-width': 2.5 }, A.g); put(bar, { o: 0 }); show(bar, m('e') + .6, .4); R.ring(0, 1, m('ex') + .2);
+    mx(p, 'row 1 · column 2  =  1 · 4 + 2 · 1  =  6', 800, 510, m('ex') + .5, { size: 46, fill: C.pivot });
+    pill(p, '(A B)ᵢⱼ = row i of A · column j of B', 800, 630, C.c, m('e') + 1.5, { size: 34, math: true });
+  }],
+
+  ['sizes', "Do the sizes fit?", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Inner numbers equal, outer numbers stay');
+    const big = (s, x, y, col, t, size = 86) => mx(p, s, x, y, t, { size, fill: col });
+    big('(2 × 3)', 480, 300, C.a, .3); big('(3 × 4)', 840, 300, C.b, .6); big('=', 1040, 300, COL.chalk, m('out')); big('(2 × 4)', 1230, 300, C.pivot, m('out') + .4);
+    const arc = path(p, 'M555 330C580 400 745 400 768 330', { stroke: C.c, 'stroke-width': 4 }, { d: 0 }); draw(arc, m('fit') + 2.5, .8); tx(p, 'equal', 662, 425, m('fit') + 3.2, { size: 27, fill: C.c, weight: 700 });
+    big('(3 × 4)', 480, 560, C.b, m('no'), 64); big('(2 × 3)', 760, 560, C.a, m('no') + .3, 64); const a2 = path(p, 'M542 585C560 635 680 635 697 585', { stroke: C.bad, 'stroke-width': 4 }, { d: 0 }); draw(a2, m('no') + 2.5, .8); tx(p, '4 ≠ 2', 620, 665, m('no') + 3.2, { size: 27, fill: C.bad, weight: 700 }); pill(p, 'does not exist', 1130, 545, C.bad, m('no') + 4, { size: 32 });
+  }],
+
+  ['q1', "Quick check: one entry", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Row 2, column 1');
+    expr(p, [{ m: [[1, 4], [2, 3]], colors: [C.a, C.a] }, { m: [[5, 0], [1, 2]], colors: [C.b, C.b] }, '=', { m: [['', ''], ['?', '']], col: C.pivot }], { x: 800, y: 350, size: 76, t0: .2 });
+  }, {
+    ask: done => quiz(BAND, [{ id: 'c-entry', prompt: ['Find the entry in row 2, column 1.'],
+      build: blanks([{ parts: ['entry = ', { box: '13' }], why: '2·5 + 3·1 = 13.', hint: 'Second row of the first matrix, first column of the second.' }]) }], done),
+  }],
+
+  ['order', "The order matters", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'A B and B A are different');
+    const T1 = [[0, -1], [1, 0]], S1 = [[2, 0], [0, 1]], mkP = cx => plane(p, { cx, cy: 390, u: 54, x0: -6, x1: 6, y0: -2, y1: 3.8, t0: .1, labels: false });
+    const L = warp(mkP(420), { fig: FL, t0: .3, col: C.a }), R = warp(mkP(1180), { fig: FL, t0: .3, col: C.b });
+    L.to(T1, m('l') + .4, 1.3, { turn: 90 }); L.to(mul(S1, T1), m('l') + 2, 1.3); R.to(S1, m('r') + .4, 1.3);
+    const Z = mul(T1, S1); R.to(Z, m('r') + 2, 1.3, { turn: 90 });
+    tx(p, 'turn, then stretch', 420, 555, m('l'), { size: 27, fill: C.a, weight: 700 }); tx(p, 'stretch, then turn', 1180, 555, m('r'), { size: 27, fill: C.b, weight: 700 });
+    matrix(p, mul(S1, T1), { x: 420, y: 650, size: 40, cw: 80, colors: [C.a, C.a] }).show(m('mat')); matrix(p, Z, { x: 1180, y: 650, size: 40, cw: 80, colors: [C.b, C.b] }).show(m('mat') + .3);
+    pill(p, 'A B ≠ B A', 800, 640, C.bad, m('gen') + .3, { size: 44, math: true });
+  }],
+
+  ['rules', "What you may do, and what you may not", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Same rules as numbers? Not all');
+    const L = LA.card(p, 420, 385, 700, 430, C.c, m('y1') - .3), R = LA.card(p, 1180, 385, 700, 430, C.bad, m('n1') - .3);
+    T(L, 'always true', { y: -160, size: 29, weight: 700, fill: C.c, anchor: 'middle' }); T(R, 'false in general', { y: -160, size: 29, weight: 700, fill: C.bad, anchor: 'middle' });
+    [['y1', '(A B) C = A (B C)'], ['y2', 'A (B + C) = A B + A C'], ['y3', 'A I = A,   I A = A']].forEach(([k, s], i) => mx(L, s, 0, -60 + i * 100, m(k), { size: 44 }));
+    [['n1', 'A B = B A'], ['n2', 'A B = 0  ⇒  A = 0 or B = 0'], ['n3', 'A B = A C  ⇒  B = C']].forEach(([k, s], i) => mx(R, s, 0, -60 + i * 100, m(k), { size: 42 }));
+    expr(p, [{ m: [[1, 1]], col: C.a }, { m: [[1], [-1]], col: C.b }, '= 0'], { x: 800, y: 680, size: 42, t0: m('ex') });
+  }],
+
+  ['q2', "Quick check: who acts first?", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Read it as two maps');
+    expr(p, [{ m: [[0, -1], [1, 0]], col: C.a }, { m: [[2, 0], [0, 2]], col: C.b }, 'x'], { x: 800, y: 350, size: 76, t0: .2 });
+  }, {
+    ask: done => quiz(BAND, [{ id: 'c-first', prompt: ['What happens to x first?'],
+      build: choice([['It is doubled'], ['It is turned by 90°'], ['Both at the same time'], ['It is reflected']], 0, 'The matrix on the right acts first. (Here the two orders give the same result, because 2I commutes with every matrix.)', [null, 'The turn is on the left, so it acts second.', 'Read from right to left.', 'There is no reflection here.']) }], done),
+  }],
+
+  ['rank', "A product never gains rank", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'What is lost cannot come back');
+    const P = [290, 800, 1310].map((cx, i) => plane(p, { cx, cy: 330, u: 42, x0: -4.5, x1: 4.5, y0: -3, y1: 3.2, t0: .1 + i * .15, labels: false }));
+    warp(P[0], { fig: null, t0: .3, n: 7 }); const W = warp(P[1], { fig: null, t0: m('b') - .6, n: 7 }); W.to([[1, .5], [.5, .25]], m('b') + .4, 2); const V = warp(P[2], { fig: null, t0: m('b') + 2.5, n: 7, from: [[1, .5], [.5, .25]] }); V.to([[.5, .25], [-1, -.5]], m('b') + 3, 1.5);
+    ['B', 'A'].forEach((s, i) => { mx(p, s, 545 + i * 510, 300, m('b') + i * 2.6, { size: 44, fill: [C.b, C.a][i] }); draw(path(p, `M${512 + i * 510} 330h66m-14 -10l14 10l-14 10`, { stroke: COL.dim, 'stroke-width': 4 }, { d: 0 }), m('b') + i * 2.6, .5); });
+    pill(p, 'rk(A B) ≤ rk(A)   and   rk(A B) ≤ rk(B)', 800, 560, C.pivot, m('r') + .6, { size: 38, math: true });
+    tx(p, 'rank 1 times rank 1 can give rank 0', 800, 670, m('ex') + 2, { size: 28, fill: COL.dim });
+  }],
+
+  ['transpose', "Rows become columns", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'The transpose: rows become columns');
+    const A = matrix(p, [[1, 2, 3], [4, 5, 6]], { x: 380, y: 300, size: 62, cw: 108, o: 1 }), B = matrix(p, [['', ''], ['', ''], ['', '']], { x: 880, y: 300, size: 62, cw: 108 }); B.show(m('t'));
+    mx(p, 'A', 380, 440, .4, { size: 42, fill: COL.dim }); mx(p, 'Aᵀ', 880, 480, m('t'), { size: 42, fill: COL.dim });
+    A.tint([[0, 0], [0, 1], [0, 2]], C.a, m('r1')); [1, 2, 3].forEach((v, i) => B.set(i, 0, v, m('r1') + .6 + i * .3, C.a)); A.tint([[1, 0], [1, 1], [1, 2]], C.b, m('r2')); [4, 5, 6].forEach((v, i) => B.set(i, 1, v, m('r2') + .6 + i * .3, C.b));
+    pill(p, '(A B)ᵀ = Bᵀ Aᵀ', 430, 590, C.pivot, m('p') + .4, { size: 44, math: true }); pill(p, 'rk(Aᵀ) = rk(A)', 860, 590, C.c, m('rk') + .2, { size: 40, math: true });
+    const g = LA.card(p, 1320, 360, 380, 330, C.free, m('s')); T(g, 'symmetric: Aᵀ = A', { y: -115, size: 27, weight: 700, fill: C.free, anchor: 'middle' }); matrix(g, [[1, 7, 3], [7, 2, 5], [3, 5, 0]], { y: 30, x: 0, size: 44, cw: 84, o: 1, colors: (j, i) => i === j ? C.pivot : [C.a, C.b, C.c][i + j - 1] });
+  }],
+
+  ['q3', "Quick check: sizes again", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'A is 2 × 5');
+    mx(p, 'A Aᵀ        A A        Aᵀ Aᵀ', 800, 350, .2, { size: 72 });
+  }, {
+    ask: done => quiz(BAND, [{ id: 'c-size', prompt: ['Which statement is true?'],
+      build: choice([['A A exists: it is 2 × 5'], ['A Aᵀ exists: it is 5 × 5'], ['Aᵀ Aᵀ exists: it is 5 × 2'], ['A Aᵀ exists: it is 2 × 2']], 3, '(2 × 5)(5 × 2) = 2 × 2.', ['(2 × 5)(2 × 5): 5 ≠ 2.', 'The outer numbers are 2 and 2. Aᵀ A is the 5 × 5 one.', '(5 × 2)(5 × 2): 2 ≠ 5.', null]) }], done),
+  }],
+
+  ['lab', "Order lab", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Does the order matter?');
+    LAB.g = G(p); drawLab(LAB.state);
+  }, {
+    ask: BOOK_STUDY.labAsk({
+      title: 'Two maps, two orders', prompt: 'Find a pair that gives the same result in both orders.',
+      initial: { one: 'turn', two: 'stretch' },
+      controls: [{ type: 'pills', key: 'one', label: 'X:', options: [['turn', 'Turn', C.a], ['mirror', 'Mirror', C.a], ['stretch', 'Stretch', C.a], ['lean', 'Shear', C.a]] }, { type: 'pills', key: 'two', label: 'Y:', options: [['turn', 'Turn', C.b], ['mirror', 'Mirror', C.b], ['stretch', 'Stretch', C.b], ['lean', 'Shear', C.b]] }],
+      readout: s => JSON.stringify(mul(MAPS[s.two], MAPS[s.one])) === JSON.stringify(mul(MAPS[s.one], MAPS[s.two])) ? 'Y X = X Y' : 'Y X ≠ X Y',
+      onChange: drawLab, onLock: () => { LAB.g = null; },
+    }),
+  }],
+
+  ['why_apply', "Exam corner", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Four ideas examiners like');
+    LA.exam(p, m, [
+      ['Why?', 'Why does the map on the right act first?', '(A B) x = A (B x). The vector stands on the right, next to B.'],
+      ['What if?', 'A B = 0. Must one of them be 0?', 'No. The columns of B only have to be in the kernel of A.'],
+      ['Compare', 'AᵀA or A Aᵀ?', 'If A is m × n, the first is n × n and the second is m × m.'],
+      ['Method', 'Where do I start?', 'Write the sizes. Check the inner numbers. Then row by column.'],
+    ]);
+  }],
+
+  ['wrap', "Summary", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Four things to keep');
+    LA.wrap(p, m, [['A B means: first B, then A.', '(A B) x = A (B x)'], ['Each entry is a row of A times a column of B.', '(m × n)(n × k) = m × k'], ['The order matters.', 'A B ≠ B A'], ['The transpose of a product reverses the order.', '(A B)ᵀ = Bᵀ Aᵀ']]);
+  }],
+
+  ['final1', "Chapter practice", () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      { id: 'p-prod', prompt: ['Compute ', mat([[1, 2], [0, 1]]), mat([[3, 0], [1, 4]]), f(' = '), mat([['a', 'b'], ['c', 'd']]), '.'],
+        build: blanks([{ parts: ['a = ', { box: '5' }, ',   b = ', { box: '8' }], why: '1·3 + 2·1 = 5 and 1·0 + 2·4 = 8.', hint: 'First row of the first matrix.' }, { parts: ['c = ', { box: '1' }, ',   d = ', { box: '4' }], why: '0·3 + 1·1 = 1 and 0·0 + 1·4 = 4.', hint: 'Second row of the first matrix.' }]) },
+      { id: 'p-size', prompt: ['A is 3 × 2, B is 2 × 4. What is the size of A B?'],
+        build: choice([['2 × 2'], ['3 × 4'], ['4 × 3'], ['it does not exist']], 1, 'The inner numbers 2 and 2 are equal. The outer ones are 3 and 4.', ['These are the inner numbers.', null, 'The rows come from A.', 'The inner numbers are equal.']) },
+      { id: 'p-rules', prompt: ['True for all square matrices?'],
+        build: grid([
+          { parts: [f('(A + B) C = A C + B C')], ans: ['t'], why: 'The order is kept.' },
+          { parts: [f('(A + B)² = A² + 2 A B + B²')], ans: ['f'], why: 'It is A² + A B + B A + B².' },
+          { parts: [f('(Aᵀ)ᵀ = A')], ans: ['t'], why: 'Turn twice and you are back.' },
+          { parts: [f('(A B)ᵀ = Aᵀ Bᵀ')], ans: ['f'], why: 'The order is reversed: Bᵀ Aᵀ.' },
+        ], [['t', 'true', C.c], ['f', 'false', C.bad]], { multi: false, text: true }) },
+      { id: 'p-sym', prompt: ['For which k is ', mat([[1, 'k'], [7, 2]]), ' symmetric?'],
+        build: blanks([{ parts: ['k = ', { box: '7' }], why: 'The entries on both sides of the diagonal must be equal.', hint: 'Write the transpose and compare.' }]) },
+      { id: 'p-rank', prompt: [f('rk(A) = 2'), ' and ', f('rk(B) = 3'), '. What can you say about ', f('rk(A B)'), '?'],
+        build: choice([['It is 6'], ['It is 5'], ['It is at most 2'], ['It is exactly 2']], 2, 'It is at most the smaller of the two ranks.', ['Ranks do not multiply.', 'Ranks do not add.', null, 'It can be smaller: part of the image of B may be in the kernel of A.']) },
+      { id: 'p-first', prompt: ['First reflect in the y axis, then turn by 90°. Which product is right? (R is the turn, S the reflection.)'],
+        build: choice([['R S'], ['S R'], ['R + S'], ['S Rᵀ']], 0, 'S acts first, so it stands on the right, next to x.', [null, 'Here the turn acts first.', 'A sum is not a composition.', 'Read from right to left: who is next to x?']) },
+    ], done, 'Chapter practice'),
+  }],
+
+  ['finish', "Chapter complete", () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+if (window.VOICE_PICK) window.VOICE_PICK.apply(CHAPTER);
+boot();
+</script>
+</body>
+</html>

@@ -16,7 +16,7 @@ ALL = json.loads((Path(__file__).parent / "answers.json").read_text(encoding="ut
 NO_SHUFFLE = "Math.random = () => .9999999;"
 SAME = r"""
 ([i, t]) => {
-  const snap = () => scene.innerHTML.replace(/(cam)\d+/g, '$1#').replace(/(\d+\.\d{2})\d+/g, '$1');
+  const snap = () => scene.innerHTML.replace(/(cam|la-clip)\d+/g, '$1#').replace(/(\d+\.\d{2})\d+/g, '$1');
   seek(i, false); P.t = t; evalTo(t); const a = snap();
   seek(i, false); for (let u = 0; u < t; u += 1 / 30) evalTo(u); evalTo(t);
   return a === snap();
@@ -132,7 +132,10 @@ async def chapter(b, ch):
                     await r.evaluate("(e, v) => { e.value = e[v]; e.dispatchEvent(new Event('input', { bubbles: true })); }", v)
                     now = await pg.evaluate("scene.innerHTML"); moved += now != before; before = now
                     if "NaN" in now or "undefined" in now or "Infinity" in now: bad.append("lab draws NaN/undefined")
-            if not moved: bad.append("lab sliders change nothing")
+            for b in await pg.locator(".card .lab-pills button").all():
+                await b.click(); now = await pg.evaluate("scene.innerHTML"); moved += now != before; before = now
+                if "NaN" in now or "undefined" in now or "Infinity" in now: bad.append("lab draws NaN/undefined")
+            if not moved: bad.append("lab controls change nothing")
         await pg.context.close()
 
     await asyncio.gather(replay(), layout(1280, 800), layout(1920, 1080), answers(), wrong())

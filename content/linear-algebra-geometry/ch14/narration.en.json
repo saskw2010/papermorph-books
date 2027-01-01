@@ -1,0 +1,22 @@
+{
+  "voice": "en-US-JennyNeural",
+  "rate": "-4%",
+  "beats": {
+    "intro": "Chapter fourteen. Vector spaces, and change of basis. [[sub]]The same arrow, seen on two different grids.",
+    "space": "What did we really use in the last chapters? Only two things: [[two]]we added vectors, and we multiplied them by numbers. [[set]]A set where this is possible, with the usual rules, is called a vector space. [[p]]Polynomials can be added and multiplied by numbers. [[m]]So can matrices. [[f]]So can functions. [[all]]So everything we proved is true for them too: span, independence, basis, dimension, kernel, image.",
+    "q1": "Quick check. Three of these sets are vector spaces. One is not.",
+    "coords": "Take the polynomials of degree at most two. [[b]]One, x, and x squared are a basis. So the dimension is three. [[p]]This polynomial uses five of the first, minus two of the second, and three of the third. [[c]]Its coordinates are five, minus two, three. [[r]]With a basis, every vector of V becomes a column of numbers, and every sum becomes a sum of columns. [[m]]In the same way, two by two matrices become columns of R four.",
+    "sum": "Take two subspaces, U and V. [[i]]Their intersection contains the vectors that are in both. Here, two planes share a line. [[s]]Their sum contains all the sums, of one vector from U and one vector from V. Here, it is the whole space. [[no]]Do not confuse the sum with the union. The union of two planes is not a subspace: add one arrow from each, and you leave both.",
+    "grass": "How large is the sum? [[f]]Add the two dimensions, and subtract the dimension of the intersection, because it was counted twice. [[ex]]In our picture: two plus two, minus one, is three. [[use]]The formula works backwards too. In R three, two planes through the origin always share at least a line, because the sum cannot have dimension four. [[d]]If the intersection is only zero, the sum is called direct, and the dimensions simply add up.",
+    "q2": "Quick check. Use the Grassmann formula.",
+    "change": "Here is an arrow on the usual grid. [[old]]Its coordinates are one and three. [[new]]Now take a new basis: w one and w two. Draw their grid. [[addr]]The arrow has not moved. But on the new grid its address is two and one: two steps of w one, one step of w two. [[q]]How can we compute the new address, without drawing?",
+    "rule": "Put the new basis vectors in the columns of a matrix W. [[back]]If you know the new coordinates, multiply by W: that is just the combination. [[to]]So to find the new coordinates, multiply by the inverse of W. [[ex]]Here is the inverse of our matrix. [[mul]]Multiply it by one, three. [[res]]Two, one: exactly the address we saw. [[gen]]For two general bases, the matrix of the change has as columns the old basis vectors, written in the new basis.",
+    "both": "Let us do it for two bases of the same plane. [[v]]Write each old vector with the new ones. v one is w one plus two w two. v two is w one plus three w two. [[c]]These numbers are the columns of C. [[use]]Now every vector can be translated. If the old coordinates are four, minus one, [[ans]]the new ones are three, five. [[inv]]To go back, use the inverse of C.",
+    "q3": "Quick check. Write x squared with the powers of x minus one.",
+    "lab": "Your turn. Move the yellow arrow, then change the basis. The arrow stays, only its address changes.",
+    "why_apply": "Four ideas that examiners like. [[t1]]Why can we replace polynomials by columns? Because coordinates respect sums and multiples. [[t2]]What if the two subspaces have only zero in common? The sum is direct. [[t3]]W or W inverse? W goes from the new coordinates to the usual ones, and the inverse goes the other way. [[t4]]To find a sum of spans, put all the vectors together, and keep the pivot columns.",
+    "wrap": "Four things to keep. [[w1]]A vector space is a set where you can add and multiply by numbers. [[w2]]A basis turns every vector into a column. [[w3]]Grassmann: do not count the common part twice. [[w4]]New coordinates: multiply by the inverse of W.",
+    "final1": "Chapter practice. Six questions on spaces and coordinates.",
+    "finish": "Well done. Chapter fourteen is complete."
+  }
+}

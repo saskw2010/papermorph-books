@@ -1,0 +1,236 @@
+%% meta
+{ "number": 15, "title": "Complex numbers", "minutes": 14, "unit": "Unit 5 · Spaces and coordinates", "lab": "🧪 Multiplication lab" }
+%% study
+{
+  terms: [
+    ['Imaginary unit', 'i', 'A new number with i ² = −1.'],
+    ['Complex number', 'z = a + b i', 'a is the real part, b is the imaginary part. Both are real numbers.'],
+    ['Modulus', '|z|', 'The distance from 0 in the plane: √(a² + b²).'],
+    ['Conjugate', 'z̄ = a − b i', 'The mirror image in the real axis.'],
+    ['Argument', 'arg(z)', 'The angle from the positive real axis to z, anticlockwise.'],
+  ],
+  laws: [
+    ['Conjugate product', 'z · z̄ = |z|²', 'Always real, never negative.'],
+    ['Inverse', '1 / z = z̄ / |z|²', 'For every z except 0.'],
+    ['Product in polar form', '|z w| = |z| |w|,  arg(z w) = arg(z) + arg(w)', 'Angles are equal up to full turns.'],
+    ['De Moivre', 'zⁿ = |z|ⁿ (cos nα + i sin nα)', 'α is the argument of z.'],
+    ['Roots of order n', 'modulus: n-th root of |z|,  angles: (α + k · 360°) / n', 'k = 0, 1, …, n − 1.'],
+  ],
+  comparisons: [
+    { title: 'Two ways to write the same number', headers: ['', 'a + b i', 'polar form'], rows: [
+      ['Good for', 'sums and differences', 'products, powers, roots'], ['Data', 'two coordinates', 'distance and angle'], ['Example', '1 + √3 i', '2 (cos 60° + i sin 60°)'] ] },
+  ],
+  whyList: [
+    ['Why is i ² = −1 natural in the picture?', 'Multiplying by i is a quarter turn. Two quarter turns are a half turn, and that is multiplying by −1.'],
+    ['Why do we multiply by the conjugate in a division?', 'Below we get |w|², a real number. Dividing by a real number is easy.'],
+    ['Why do real polynomials have roots in pairs?', 'Conjugation respects sums and products, and it does not change real coefficients. So p(z̄) is the conjugate of p(z), which is 0.'],
+    ['Why does a real polynomial of degree 3 have a real root?', 'Roots that are not real come in pairs, and 3 is odd.'],
+  ],
+}
+%% helpers
+const RAD = Math.PI / 180, n2 = v => LA.str(Number(v.toFixed(2)));
+// an arc of radius r (in units of the plane) from angle a to angle b, in degrees
+const arcPath = (P, r, a, b) => `M${P.X(r * Math.cos(a * RAD))} ${P.Y(r * Math.sin(a * RAD))}A${r * P.u} ${r * P.u} 0 ${Math.abs(b - a) > 180 ? 1 : 0} ${b > a ? 0 : 1} ${P.X(r * Math.cos(b * RAD))} ${P.Y(r * Math.sin(b * RAD))}`;
+const arc = (P, r, a, b, col, t, w = 4) => { const e = path(P.layer, arcPath(P, r, a, b), { stroke: col, 'stroke-width': w }, { d: 0 }); draw(e, t, .8); return e; };
+const ring = (g, x, y, r, col, w = 2) => mk('circle', { cx: x, cy: y, r, fill: 'none', stroke: col, 'stroke-width': w }, g);
+const LAB = { g: null, state: { r: 1, a: 30 } };
+function drawLab(s) {
+  LAB.state = { ...s };
+  const g = LAB.g; if (!g) return;
+  g.replaceChildren();
+  const r = +s.r, a = +s.a, c = r * Math.cos(a * RAD), d = r * Math.sin(a * RAD), x = c - d, y = c + d, hit = Math.hypot(x + 2, y - 2) < .01;
+  const P = plane(g, { cx: 560, cy: 440, u: 56, x0: -7, x1: 6, y0: -3, y1: 4.6, t0: null, labels: false, names: ['Re', 'Im'] });
+  const W = warp(P, { fig: [[0, 0], [1, 0], [1, 1], [0, 1]], t0: null, from: [[c, -d], [d, c]], grid: false, basis: false, op: .22 });
+  W.vec([1, 1], { col: C.pivot, label: 'z w' });
+  path(P.layer, P.arrowPath(0, 0, 1, 1), { stroke: C.a, 'stroke-width': 5 }); M(P.layer, ['z'], { x: P.X(1) + 20, y: P.Y(1) + 4, size: 30, fill: C.a });
+  T(P.layer, '★', { x: P.X(-2), y: P.Y(2) + 14, size: 42, fill: hit ? C.c : C.rhs, anchor: 'middle' });
+  mx(g, 'z = 1 + i', 1260, 215, null, { size: 40, fill: C.a });
+  mx(g, `|w| = ${n2(r)}     arg(w) = ${a}°`, 1260, 300, null, { size: 36 });
+  mx(g, `w = ${n2(c)} ${d < 0 ? '−' : '+'} ${n2(Math.abs(d))} i`, 1260, 375, null, { size: 38, fill: C.free });
+  pill(g, `z w = ${n2(x)} ${y < 0 ? '−' : '+'} ${n2(Math.abs(y))} i`, 1260, 475, hit ? C.c : C.pivot, null, { size: 38, math: true });
+  tx(g, hit ? 'On the star!' : 'the star is at −2 + 2i', 1260, 570, null, { size: 28, weight: 700, fill: hit ? C.c : COL.dim });
+}
+
+=== intro | Complex numbers
+> Chapter fifteen. Complex numbers. [[sub]]One new number, and every polynomial has its roots.
+LA.intro(p, m, { unit: 'Unit 5 · Chapter 15', title: 'Complex numbers', sub: 'One new number, and every polynomial has its roots.',
+  art: g => { ring(g, 800, 660, 120, C.a, 3); const q = [...Array(7)].map((_, k) => [800 + 120 * Math.cos(k * 360 / 7 * RAD), 660 - 120 * Math.sin(k * 360 / 7 * RAD)]); path(g, 'M' + q.map(v => v.map(n => n.toFixed(1)).join(' ')).join('L') + 'Z', { stroke: C.b, 'stroke-width': 3, fill: C.b, 'fill-opacity': .1 }); q.forEach(([cx, cy]) => mk('circle', { cx, cy, r: 9, fill: C.pivot }, g)); } });
+
+=== need | A number whose square is negative
+> The equation x squared plus one equals zero has no real solution, because a square is never negative. [[i]]So we add a new number, i, with one property: its square is minus one. [[z]]A complex number is a plus b i, with a and b real. a is the real part, b is the imaginary part. [[c]]We compute as usual, and whenever we see i squared, we write minus one. [[all]]The new numbers keep all the usual rules. And we can still divide by everything except zero.
+LA.title(p, 'We add one new number');
+mx(p, 'x² + 1 = 0', 430, 250, .5, { size: 60 }); tx(p, 'no real solution: x² ≥ 0', 430, 315, 2.4, { size: 27, fill: C.bad, weight: 700 });
+pill(p, 'i ² = −1', 1130, 245, C.pivot, m('i') + 1.6, { size: 64, math: true });
+expr(p, [{ s: 'z =' }, { s: 'a', col: C.a }, '+', { s: 'b', col: C.b }, { s: 'i', col: C.pivot }], { x: 800, y: 440, size: 84, t0: m('z') + .4, gap: 20 });
+mx(p, 'Re(z) = a', 560, 560, m('z') + 3.6, { size: 42, fill: C.a }); mx(p, 'Im(z) = b', 1040, 560, m('z') + 5.2, { size: 42, fill: C.b });
+pill(p, 'same rules as always, and i ² becomes −1', 800, 660, C.c, m('c') + 1.5, { size: 30 });
+
+=== calc | Sum and product
+> Let us compute with two numbers. [[s]]To add, add the real parts, and add the imaginary parts. [[p]]To multiply, multiply every term by every term. [[ii]]Minus eight i squared is plus eight. [[r]]So the product is eleven minus ten i.
+LA.title(p, 'Compute as usual');
+mx(p, 'z = 3 + 2i', 560, 215, .4, { size: 54, fill: C.a }); mx(p, 'w = 1 − 4i', 1040, 215, .8, { size: 54, fill: C.b });
+mx(p, 'z + w = (3 + 1) + (2 − 4) i = 4 − 2i', 800, 345, m('s') + .6, { size: 52 });
+mx(p, 'z w = 3 − 12i + 2i − 8i ²', 800, 475, m('p') + .6, { size: 52 });
+mx(p, '= 3 − 10i + 8', 800, 560, m('ii') + .4, { size: 52, fill: COL.dim }); pill(p, 'z w = 11 − 10i', 800, 665, C.pivot, m('r') + .4, { size: 48, math: true });
+
+=== gauss | The complex plane
+> A complex number has two real parts, so it is a point of a plane. The horizontal axis is real, the vertical axis is imaginary. [[z]]Here is four plus three i. [[mod]]Its distance from zero is called the modulus. By Pythagoras, it is five. [[bar]]The mirror image below the real axis is the conjugate: four minus three i. [[prod]]Multiply a number by its conjugate: the result is the square of the modulus. Always real, never negative.
+LA.title(p, 'Every complex number is a point');
+const P = plane(p, { cx: 330, cy: 420, u: 72, x0: -2, x1: 6, y0: -3.6, y1: 3.8, t0: .1, names: ['Re', 'Im'] });
+P.vec(4, 3, { t0: m('z') + .2, col: C.pivot, w: 6 }); P.pt(4, 3, { t0: m('z') + .6, label: '4 + 3i', lx: 74, ly: 6, size: 32 }); P.seg(4, 0, 4, 3, { t0: m('mod') - .2 }); P.seg(0, 3, 4, 3, { t0: m('mod') - .2 });
+P.vec(4, -3, { t0: m('bar') + .6, col: C.free, w: 6 }); P.pt(4, -3, { t0: m('bar') + 1, col: C.free, label: '4 − 3i', lx: 74, ly: 12, size: 32 });
+mx(p, '|z| = √(a² + b²)', 1200, 225, m('mod') + .5, { size: 48, fill: C.pivot }); mx(p, '√(16 + 9) = 5', 1200, 300, m('mod') + 3, { size: 42 });
+mx(p, 'z̄ = a − b i', 1200, 430, m('bar') + .5, { size: 48, fill: C.free }); pill(p, 'z · z̄ = |z|²', 1200, 560, C.c, m('prod') + 1.5, { size: 46, math: true }); mx(p, '(4 + 3i)(4 − 3i) = 25', 1200, 650, m('prod') + 3.5, { size: 36, fill: COL.dim });
+
+=== q1 | Quick check: one product
+> Quick check. Multiply, and remember that i squared is minus one.
+LA.title(p, 'Every term by every term');
+mx(p, '(2 + i)(1 + 3i) = ?', 800, 350, .2, { size: 72 });
+--- ask
+quiz(BAND, [{ id: 'c-prod', prompt: ['Write the product.'],
+  build: blanks([{ parts: [{ box: '-1' }, ' + ', { box: '7' }, ' i'], why: '2 + 6i + i + 3i ² = 2 − 3 + 7i.', hint: 'You get 2 + 6i + i + 3i ². Now replace i ² by −1.' }]) }], done)
+--- answers
+["=-1,7"]
+
+=== divide | How to divide
+> How do we divide? [[k]]Multiply above and below by the conjugate of the bottom. [[b]]Below, we get a real number: one plus four, five. [[t]]Above, an ordinary product: minus five plus ten i. [[r]]Divide by five. The answer is minus one plus two i. [[rule]]In the same way, the inverse of z is its conjugate, divided by the square of the modulus.
+LA.title(p, 'Use the conjugate of the bottom');
+const fr = (x, a, b, t, ca = COL.chalk, cb = COL.chalk, w = 190, ta = t, tb = t) => { mx(p, a, x, 285, ta, { size: 46, fill: ca }); const l = path(p, `M${x - w / 2} 315H${x + w / 2}`, { stroke: COL.chalk, 'stroke-width': 3 }, { o: 0 }); show(l, t, .4); mx(p, b, x, 372, tb, { size: 46, fill: cb }); };
+fr(300, '3 + 4i', '1 − 2i', .3); mx(p, '·', 430, 332, m('k'), { size: 60 }); fr(560, '1 + 2i', '1 + 2i', m('k') + .3, C.pivot, C.pivot);
+mx(p, '=', 715, 330, m('b') - .1, { size: 50 }); fr(880, '−5 + 10i', '5', m('b'), COL.chalk, C.c, 230, m('t') + .8, m('b') + 1.4); mx(p, '= −1 + 2i', 1180, 332, m('r') + 1, { size: 54, fill: C.pivot });
+tx(p, 'below:  (1 − 2i)(1 + 2i) = 1 + 4', 560, 470, m('b') + .5, { size: 27, fill: C.c }); tx(p, 'above:  3 + 6i + 4i + 8i ²', 1060, 470, m('t') + .5, { size: 27, fill: COL.dim });
+pill(p, '1 / z = z̄ / |z|²', 800, 620, C.free, m('rule') + 1.5, { size: 50, math: true });
+
+=== polar | Distance and angle
+> A point can also be described by a distance and an angle. [[r]]The distance is the modulus. [[a]]The angle from the real axis is called the argument. [[f]]So z is the modulus, times cosine of the angle, plus i sine of the angle. This is the polar form. [[ex]]For one plus root three i, the modulus is two, and the angle is sixty degrees. [[q]]Always look at the picture first, to see in which quarter the point is.
+LA.title(p, 'The polar form');
+const P = plane(p, { cx: 250, cy: 600, u: 200, x0: -.5, x1: 2.3, y0: -.35, y1: 2, t0: .1, labels: false, names: ['Re', 'Im'] }), s = Math.sqrt(3);
+P.vec(1, s, { t0: .8, col: C.pivot, w: 7, label: 'z', lx: 14 }); mx(p, '|z|', P.X(.5) - 48, P.Y(s / 2) - 8, m('r') + .6, { size: 38, fill: C.pivot }); arc(P, .5, 0, 60, C.c, m('a') + .4, 5); mx(p, 'α', P.X(.62), P.Y(.28), m('a') + 1, { size: 38, fill: C.c });
+P.seg(1, 0, 1, s, { t0: m('f') - .2 }); mx(p, '|z| cos α', P.X(.62), P.Y(0) + 42, m('f') + .6, { size: 29, fill: C.a }); mx(p, '|z| sin α', P.X(1) + 78, P.Y(.9), m('f') + 1.6, { size: 29, fill: C.b });
+pill(p, 'z = |z| (cos α + i sin α)', 1160, 245, C.pivot, m('f') + 2, { size: 44, math: true });
+mx(p, '1 + √3 i', 1160, 385, m('ex') + .6, { size: 50 }); mx(p, '|z| = √(1 + 3) = 2,    α = 60°', 1160, 465, m('ex') + 2, { size: 38, fill: COL.dim }); mx(p, '= 2 (cos 60° + i sin 60°)', 1160, 545, m('ex') + 4, { size: 44, fill: C.c });
+pill(p, 'first look at the picture: which quarter?', 1160, 655, C.rhs, m('q') + .8, { size: 27 });
+
+=== mult | Multiplying is turning
+> Now the beautiful part. What does multiplication do? [[mm]]The moduli are multiplied. [[aa]]The angles are added. [[t]]So multiplying by w turns the whole plane by the angle of w, and stretches it by the modulus of w. [[i]]In particular, multiplying by i is a quarter turn. Two quarter turns give minus one. That is why i squared is minus one. [[m]]It is a linear map, and you already know its matrix.
+LA.title(p, 'Turn and stretch');
+const P = plane(p, { cx: 120, cy: 560, u: 96, x0: -.5, x1: 3, y0: -.5, y1: 3.5, t0: .1, labels: false, names: ['Re', 'Im'] });
+P.vec(2, 1, { t0: .5, col: C.a, w: 6, label: 'z' }); P.vec(1, 1, { t0: .9, col: C.b, w: 6, label: 'w', lx: -2, ly: 2 }); P.vec(1, 3, { t0: m('mm') + 1, col: C.pivot, w: 7, label: 'z w', lx: 26 });
+arc(P, .95, 0, 26.57, C.a, m('aa') + .3, 5); arc(P, .7, 0, 45, C.b, m('aa') + .7, 5); arc(P, 1.9, 0, 26.57, C.a, m('aa') + 1.1, 5); arc(P, 1.9, 26.57, 71.57, C.b, m('aa') + 1.8, 5);
+const R = plane(p, { cx: 760, cy: 500, u: 62, x0: -3.2, x1: 2.6, y0: -1.5, y1: 4.4, t0: m('t') - .5, labels: false, names: ['Re', 'Im'] }), W = warp(R, { fig: [[0, 0], [2, 0], [2, 1], [0, 1]], t0: m('t') - .3, n: 7, basis: false, col: C.b }); W.to([[1, -1], [1, 1]], m('t') + .8, 2.2);
+mx(p, '|z w| = |z| · |w|', 1290, 225, m('mm') + .3, { size: 42, fill: C.pivot }); mx(p, 'arg(z w) = arg(z) + arg(w)', 1290, 305, m('aa') + .3, { size: 36, fill: C.pivot });
+pill(p, 'times  i :  90° turn', 1290, 430, C.c, m('i') + .8, { size: 34, math: true }); tx(p, 'twice: 180°, that is −1', 1290, 495, m('i') + 3, { size: 27, fill: COL.dim });
+expr(p, ['w = a + b i :', { m: [['a', '−b'], ['b', 'a']], col: C.free }], { x: 1290, y: 620, size: 40, t0: m('m') + 1 });
+
+=== q2 | Quick check: times two i
+> Quick check. Every point of the plane is multiplied by two i. What happens?
+LA.title(p, 'Read the modulus and the angle');
+mx(p, 'z  →  2i · z', 800, 350, .2, { size: 78 });
+--- ask
+quiz(BAND, [{ id: 'c-turn', prompt: ['What happens to the plane?'],
+  build: choice([['only a quarter turn'], ['only a stretch by 2'], ['a quarter turn and a stretch by 2'], ['a half turn']], 2, '|2i| = 2 and arg(2i) = 90°.', ['The modulus of 2i is 2, not 1.', 'The angle of 2i is 90°, not 0°.', null, 'A half turn is multiplying by −1.']) }], done)
+--- answers
+["3"]
+
+=== power | Powers
+> Powers are easy in polar form. [[f]]The modulus is raised to the power n, and the angle is multiplied by n. This is De Moivre's formula. [[ex]]Let us compute root three plus i, to the power six. The modulus is two, and the angle is thirty degrees. [[turn]]Six times thirty degrees is a half turn. [[res]]Two to the six is sixty-four. So the answer is minus sixty-four. No long multiplication.
+LA.title(p, 'De Moivre’s formula');
+pill(p, 'zⁿ = |z|ⁿ (cos nα + i sin nα)', 800, 205, C.pivot, m('f') + 1.5, { size: 48, math: true });
+const P = plane(p, { cx: 420, cy: 620, u: 230, x0: -1.3, x1: 1.3, y0: 0, y1: 1.25, t0: m('ex') - .2, labels: false, names: ['Re', 'Im'] });
+[1, 2, 3, 4, 5, 6].forEach(k => { const a = 30 * k * RAD, t = k === 1 ? m('ex') + 4 : m('turn') + (k - 2) * .5; P.vec(Math.cos(a), Math.sin(a), { t0: t, col: k === 6 ? C.c : k === 1 ? C.a : C.free, w: 5, dur: .4, label: ['z', 'z²', 'z³', 'z⁴', 'z⁵', 'z⁶'][k - 1], ly: k === 6 ? -24 : 0, size: 30 }); });
+tx(p, 'only the angles are drawn', 420, 690, m('turn') + 1, { size: 24, fill: COL.dim });
+mx(p, '(√3 + i)⁶', 1160, 330, m('ex') + .6, { size: 56 }); mx(p, '|z| = 2,    α = 30°', 1160, 415, m('ex') + 3.4, { size: 42, fill: C.a }); mx(p, '6 · 30° = 180°', 1160, 490, m('turn') + .5, { size: 42, fill: C.free }); pill(p, '= 2⁶ · (−1) = −64', 1160, 595, C.c, m('res') + 1.2, { size: 48, math: true });
+
+=== roots | Roots of order n
+> Now go backwards. Which numbers have cube eight? [[one]]Two is one of them. The modulus of a root must be two. [[ang]]And three times its angle must be zero, or a full turn, or two full turns. [[three]]So the angles are zero, a hundred and twenty, and two hundred and forty degrees. [[poly]]The three roots are the corners of a regular triangle. [[n]]In general, every number except zero has exactly n roots of order n. They are the corners of a regular polygon.
+LA.title(p, 'z³ = 8 has three solutions');
+const P = plane(p, { cx: 430, cy: 430, u: 108, x0: -2.7, x1: 2.9, y0: -2.3, y1: 2.5, t0: .1, labels: false, names: ['Re', 'Im'] }), s = Math.sqrt(3);
+const c0 = ring(P.layer, P.X(0), P.Y(0), 216, C.a, 2.5); put(c0, { o: 0 }); show(c0, m('one') + 2, .6);
+const tri = path(P.layer, `M${P.X(2)} ${P.Y(0)}L${P.X(-1)} ${P.Y(s)}L${P.X(-1)} ${P.Y(-s)}Z`, { stroke: C.c, 'stroke-width': 4, fill: C.c, 'fill-opacity': .12 }, { o: 0 }); show(tri, m('poly') + .5, .6);
+P.pt(2, 0, { t0: m('one') + .2, label: '2', lx: 24, ly: -14, size: 34 }); P.pt(-1, s, { t0: m('three') + 2, label: '−1 + √3 i', lx: -92, ly: -12, size: 32 }); P.pt(-1, -s, { t0: m('three') + 4, label: '−1 − √3 i', lx: -92, ly: 30, size: 32 });
+arc(P, .6, 0, 120, C.free, m('three') + 2, 5); arc(P, .8, 0, 240, C.b, m('three') + 4, 5);
+mx(p, '|z| = 2', 1180, 225, m('one') + 2, { size: 48, fill: C.a }); mx(p, '3α = 0°,  360°,  720°', 1180, 315, m('ang') + 1, { size: 44 }); mx(p, 'α = 0°,  120°,  240°', 1180, 395, m('three') + .8, { size: 44, fill: C.c });
+pill(p, 'zⁿ = c ,  c ≠ 0 :  exactly  n  solutions', 1180, 530, C.pivot, m('n') + 2, { size: 33, math: true }); mx(p, 'αₖ = (α + k · 360°) / n', 1180, 625, m('n') + 4.5, { size: 38, fill: COL.dim });
+
+=== q3 | Quick check: four roots
+> Quick check. Find all the numbers whose fourth power is sixteen.
+LA.title(p, 'The corners of a square');
+mx(p, 'z⁴ = 16', 800, 350, .2, { size: 84 });
+--- ask
+quiz(BAND, [{ id: 'c-root', prompt: ['Which list is complete and correct?'],
+  build: choice([['2, 2i, −2, −2i'], ['4, 4i, −4, −4i'], ['2 and −2 only'], ['2, 1 + i, −2, 1 − i']], 0, 'Modulus 2, angles 0°, 90°, 180°, 270°.', [null, '4⁴ = 256. The modulus must be 2.', 'There are exactly four roots of order four.', '|1 + i| = √2, so its fourth power has modulus 4.']) }], done)
+--- answers
+["1"]
+
+=== fund | The fundamental theorem of algebra
+> Why are complex numbers so useful? [[th]]Because of the fundamental theorem of algebra: a polynomial of degree n has exactly n complex roots, if we count repeated roots. [[q]]For a quadratic, the usual formula works. Here the number under the root is minus thirty-six. [[s]]Its square roots are plus and minus six i. [[r]]So the roots are two plus three i, and two minus three i. [[pair]]If the coefficients are real, the roots come in conjugate pairs. So a real polynomial of degree three has at least one real root.
+LA.title(p, 'Degree n: n roots');
+pill(p, 'degree  n ≥ 1   →   exactly  n  complex roots, with repetitions', 800, 200, C.pivot, m('th') + 2.5, { size: 34, math: true });
+mx(p, 'x² − 4x + 13 = 0', 400, 335, m('q') + .4, { size: 50 }); mx(p, '16 − 52 = −36', 400, 420, m('q') + 3, { size: 44, fill: C.bad }); mx(p, '√−36 = ± 6i', 400, 500, m('s') + .6, { size: 44, fill: C.free }); mx(p, 'x = (4 ± 6i) / 2 = 2 ± 3i', 400, 600, m('r') + .6, { size: 46, fill: C.c });
+const P = plane(p, { cx: 930, cy: 505, u: 50, x0: -1, x1: 4, y0: -3.6, y1: 3.8, t0: m('r'), labels: false, names: ['Re', 'Im'] }); P.seg(2, -3, 2, 3, { t0: m('pair') }); P.pt(2, 3, { t0: m('r') + 1.4, col: C.c, label: '2 + 3i', lx: 64, ly: 8, size: 28 }); P.pt(2, -3, { t0: m('r') + 2.6, col: C.c, label: '2 − 3i', lx: 64, ly: 10, size: 28 });
+const g = LA.card(p, 1375, 470, 350, 230, C.a, m('pair') + .2); T(g, 'real coefficients', { y: -62, size: 28, weight: 700, fill: C.a, anchor: 'middle' }); M(g, ['z  root   ⇒   z̄  root'], { y: 0, size: 33 }); T(g, 'degree 3: a real root', { y: 66, size: 26, weight: 600, fill: COL.dim, anchor: 'middle' });
+
+=== lin | Linear algebra with complex numbers
+> And linear algebra? [[sys]]All our methods work with complex numbers too: systems, matrices, determinants, bases. [[red]]Here is a small system. Subtract i times the first row from the second. [[sol]]So w is i, and z is three. [[why]]We will need this soon: some real matrices show their secrets only over the complex numbers.
+LA.title(p, 'The same methods work');
+tx(p, 'systems · matrices · determinants · bases · linear maps', 800, 200, m('sys') + 2.5, { size: 29, weight: 700, fill: C.pivot });
+expr(p, [{ m: [[1, 'i', 2], ['i', 1, '4i']], bar: 2, t: m('red') }, { s: '→', t: m('red') + 3 }, { m: [[1, 'i', 2], [0, 2, '2i']], bar: 2, t: m('red') + 3 }], { x: 800, y: 350, size: 60 });
+tx(p, 'R₂ − i R₁', 800, 250, m('red') + 2, { size: 26, fill: C.pivot });
+mx(p, '2w = 2i   →   w = i', 520, 530, m('sol') + .2, { size: 46, fill: C.b }); mx(p, 'z = 2 − i · i = 3', 1090, 530, m('sol') + 1.6, { size: 46, fill: C.a });
+pill(p, 'vector spaces over ℂ:  the numbers in front may be complex', 800, 655, C.c, m('why') + .6, { size: 29 });
+
+=== lab | Multiplication lab
+> Your turn. Choose the modulus and the angle of w, until z times w lands on the star.
+LA.title(p, 'Turn and stretch with w');
+LAB.g = G(p); drawLab(LAB.state);
+--- ask
+ask = BOOK_STUDY.labAsk({
+  title: 'Send z to the star', prompt: 'The square is multiplied by w, and z with it.',
+  initial: { r: 1, a: 30 },
+  controls: [{ type: 'range', key: 'r', label: '|w|', min: .5, max: 2.5, step: .25 }, { type: 'range', key: 'a', label: 'angle of w', min: 0, max: 180, step: 15 }],
+  readout: s => `|w| = ${s.r}, angle ${s.a}°`,
+  onChange: drawLab, onLock: () => { LAB.g = null; },
+})
+
+=== why_apply | Exam corner
+> Four ideas that examiners like. [[t1]]Why is z times its conjugate real? Because the two terms with i cancel. [[t2]]What if the point is not in the first quarter? Then look at the picture before you write the angle. [[t3]]Which form should you use? For sums, a plus b i. For products and powers, the polar form. [[t4]]And for a very high power, take away the full turns from the angle.
+LA.title(p, 'Four ideas examiners like');
+LA.exam(p, m, [
+  ['Why?', 'Why is z · z̄ real?', '(a + bi)(a − bi) = a² + b². The terms with i cancel.'],
+  ['What if?', 'The angle of 1 − i?', 'It is in the fourth quarter: 315° (or −45°), not 45°.'],
+  ['Compare', 'a + bi or polar form?', 'Sums: a + bi. Products, powers and roots: polar form.'],
+  ['Method', 'A very high power?', 'Polar form. Multiply the angle by n, then take away full turns of 360°.'],
+]);
+
+=== wrap | Summary
+> Four things to keep. [[w1]]i squared is minus one, and the rest is ordinary algebra. [[w2]]To divide, use the conjugate. [[w3]]Multiplying turns and stretches. [[w4]]A polynomial of degree n has n complex roots.
+LA.title(p, 'Four things to keep');
+LA.wrap(p, m, [['The rest is ordinary algebra.', 'i ² = −1'], ['To divide, use the conjugate.', 'z · z̄ = |z|²'], ['Multiplying turns and stretches.', 'zⁿ = |z|ⁿ (cos nα + i sin nα)'], ['Degree n: n complex roots.', 'z and z̄']]);
+
+=== final1 | Chapter practice
+> Chapter practice. Six questions on complex numbers.
+--- ask
+quiz(SCREEN, [
+  { id: 'p-mod', prompt: ['Find the modulus of ', f('5 − 12i'), '.'],
+    build: blanks([{ parts: ['|z| = ', { box: '13' }], why: '√(25 + 144) = √169 = 13.', hint: 'Use Pythagoras: 5² + 12², then the square root.' }]) },
+  { id: 'p-conj', prompt: ['For every complex number ', f('z'), ': what can you say about the result?'],
+    build: grid([
+      { parts: [f('z + z̄')], ans: ['r'], why: 'It is 2 Re(z).' },
+      { parts: [f('z − z̄')], ans: ['i'], why: 'It is 2 Im(z) · i.' },
+      { parts: [f('z · z̄')], ans: ['r'], why: 'It is |z|².' },
+      { parts: [f('i · |z|')], ans: ['i'], why: 'A real number times i.' },
+    ], [['r', 'always real', C.a], ['i', 'real part always 0', C.b]], { multi: false, text: true }) },
+  { id: 'p-pow', prompt: ['Compute ', f('i ²³'), '.'],
+    build: choice([[f('1')], [f('i')], [f('−1')], [f('−i')]], 3, '23 = 20 + 3, so i ²³ = i³ = −i.', ['That happens when the exponent is a multiple of 4.', 'Divide 23 by 4. The remainder is 3, not 1.', 'Divide 23 by 4. The remainder is 3, not 2.', null]) },
+  { id: 'p-div', prompt: ['Compute ', f('(4 + 2i) / (1 − i)'), '.'],
+    build: blanks([{ parts: [{ box: '1' }, ' + ', { box: '3' }, ' i'], why: '(4 + 2i)(1 + i) / 2 = (2 + 6i) / 2.', hint: 'Multiply above and below by 1 + i. Below you get 2.' }]) },
+  { id: 'p-quad', prompt: ['Solve ', f('x² + 2x + 10 = 0'), '.'],
+    build: choice([[f('1 ± 3i')], [f('−1 ± 3i')], [f('−1 ± 6i')], ['no complex solution']], 1, '(−2 ± √−36) / 2 = −1 ± 3i.', ['Check the sign: the formula starts with −b.', null, 'Divide the root by 2 as well.', 'Over ℂ every quadratic has solutions.']) },
+  { id: 'p-real', prompt: ['A polynomial with real coefficients has the root ', f('2 − i'), '. Which number must be a root too?'],
+    build: choice([[f('2 + i')], [f('−2 + i')], [f('−2 − i')], [f('i')]], 0, 'Roots come in conjugate pairs.', [null, 'This is −z. The conjugate changes only the imaginary part.', 'The conjugate keeps the real part 2.', 'Think of the mirror image in the real axis.']) },
+], done, 'Chapter practice')
+--- answers
+["=13", "#1;2;1;2", "4", "=1,3", "2", "1"]
+
+=== finish | Chapter complete
+> Well done. Chapter fifteen is complete.

@@ -79,7 +79,7 @@ html, body { font-family: "Segoe UI", "Inter", system-ui, -apple-system, sans-se
   <div class="chalk" aria-hidden="true">
     <span style="left:6%;top:12%;--d:1.5">A x = b</span>
     <span style="right:7%;top:15%;--d:1.8">det(A − λI) = 0</span>
-    <span style="left:6%;bottom:18%;--d:2.1">dim ker T + dim im T = n</span>
+    <span style="left:5%;bottom:34%;--d:2.1">dim ker T + dim im T = n</span>
     <span style="right:7%;bottom:14%;--d:2.4">A = P D P⁻¹</span>
   </div>
   <svg class="mascot draw" id="guide" width="210" height="147" aria-hidden="true"></svg>
@@ -116,13 +116,13 @@ html, body { font-family: "Segoe UI", "Inter", system-ui, -apple-system, sans-se
 
 <script>
 // what is published so far: chapters up to this number, and the revision tools that exist
-const READY = { chapters: 1, parts: [] };
+const READY = { chapters: 20, parts: ['mindmaps', 'assessments', 'stickers'] };
 Contents.book({
   start: { unit: 1, chapter: 1 },
   units: [
     ['Linear systems', [
       ['Linear systems and row reduction', 10],
-      ['How many solutions? Consistency, rank and parameters', 10],
+      ['How many solutions? Consistency, rank and parameters', 11],
     ]],
     ['Vectors in ℝⁿ', [
       ['Vectors and parametric solutions', 10],
@@ -130,27 +130,27 @@ Contents.book({
       ['Linear independence', 10],
     ]],
     ['Linear transformations', [
-      ['Matrix times vector: linear transformations', 10],
-      ['The matrix of T, kernel, injective and surjective', 11],
-      ['Subspaces, bases and dimension', 11],
-      ['Rank, the dimension theorem and Rouché–Capelli', 11],
+      ['Matrix times vector', 11],
+      ['The matrix of a map, kernel and image', 12],
+      ['Subspaces, bases and dimension', 12],
+      ['Rank and the dimension theorem', 12],
     ]],
-    ['Matrix algebra and determinants', [
-      ['Product of matrices, composition and transpose', 10],
-      ['The inverse matrix', 10],
-      ['Determinants', 11],
-      ['Binet, Cramer, areas and volumes', 11],
+    ['The algebra of matrices', [
+      ['Matrix product and transpose', 11],
+      ['The inverse matrix', 11],
+      ['Determinants', 12],
+      ['Using determinants', 12],
     ]],
-    ['Abstract vector spaces', [
-      ['Vector spaces, Grassmann and change of basis', 11],
-      ['Complex numbers', 10],
-      ['Matrices of linear transformations', 11],
+    ['Spaces and coordinates', [
+      ['Vector spaces and change of basis', 13],
+      ['Complex numbers', 14],
+      ['Matrices of linear transformations', 13],
     ]],
-    ['Spectral theory', [
-      ['Eigenvalues and eigenvectors', 11],
-      ['Diagonalization', 11],
-      ['The spectral theorem and orthogonal matrices', 11],
-      ['Quadratic forms', 11],
+    ['Diagonalization', [
+      ['Eigenvalues and eigenvectors', 13],
+      ['Diagonalization', 13],
+      ['The spectral theorem', 14],
+      ['Quadratic forms', 14],
     ]],
   ],
   hues: ['#60a5fa', '#fb923c', '#34d399', '#f472b6', '#c084fc', '#fbbf24'],

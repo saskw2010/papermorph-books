@@ -1,0 +1,195 @@
+%% meta
+{ "number": 17, "title": "Eigenvalues and eigenvectors", "minutes": 13, "unit": "Unit 6 · Diagonalization", "lab": "🧪 Eigenvector hunt" }
+%% study
+{
+  terms: [
+    ['Eigenvector', 'v ≠ 0 with T(v) = λv', 'A direction that the map does not turn. The zero vector is never an eigenvector.'],
+    ['Eigenvalue', 'λ', 'The number that multiplies the eigenvector. It can be 0 or negative.'],
+    ['Eigenspace', 'Vλ = Ker(A − λI)', 'All the eigenvectors of λ, together with 0. It is a subspace.'],
+    ['Characteristic polynomial', 'p(λ) = det(A − λI)', 'Its roots are the eigenvalues. Its degree is n.'],
+    ['Invariant subspace', 'T(W) ⊆ W', 'The map does not leave W. The line of an eigenvector is invariant.'],
+  ],
+  laws: [
+    ['2 × 2 matrices', 'p(λ) = λ² − tr(A) λ + det(A)', 'The fastest way for 2 × 2.'],
+    ['Triangular matrices', 'eigenvalues = diagonal entries', 'No computation is needed.'],
+    ['Sum and product', 'λ₁ + … + λₙ = tr(A),  λ₁ · … · λₙ = det(A)', 'All complex roots, with repetitions.'],
+    ['Different eigenvalues', 'independent eigenvectors', 'n different eigenvalues give a basis of eigenvectors.'],
+  ],
+  comparisons: [
+    { title: 'Two steps, two computations', headers: ['', 'Eigenvalues', 'Eigenvectors'], rows: [
+      ['What you solve', 'det(A − λI) = 0', '(A − λI) v = 0'], ['Kind of problem', 'a polynomial equation', 'a homogeneous linear system'], ['Answer', 'numbers', 'a subspace for each λ'] ] },
+  ],
+  whyList: [
+    ['Why det(A − λI) = 0?', 'We need a non-zero v with (A − λI)v = 0. So the kernel is not {0}, and the matrix is not invertible.'],
+    ['Why must (A − λI)v = 0 have infinitely many solutions?', 'If v is an eigenvector, every non-zero multiple of v is one too. If you find only v = 0, there is a mistake.'],
+    ['Why does p(λ) not depend on the basis?', 'C⁻¹AC − λI = C⁻¹(A − λI)C, and similar matrices have the same determinant.'],
+    ['Why is 0 an eigenvalue exactly when A is not invertible?', 'p(0) = det(A).'],
+  ],
+}
+%% helpers
+const RAD = Math.PI / 180, ap = ([[a, b], [c, d]], x, y) => [a * x + b * y, c * x + d * y];
+const HM = { one: [[2, 1], [1, 2]], two: [[2, 1], [0, 1]], rot: [[0, -1], [1, 0]] };
+const LAB = { g: null, state: { A: 'one', a: 15 } };
+const look = s => { const A = HM[s.A], x = Math.cos(+s.a * RAD), y = Math.sin(+s.a * RAD), [X, Y] = ap(A, x, y); return { A, x, y, X, Y, on: Math.abs(x * Y - y * X) < 1e-6, l: x * X + y * Y }; };
+function drawLab(s) {
+  LAB.state = { ...s };
+  const g = LAB.g; if (!g) return;
+  g.replaceChildren();
+  const q = look(s), P = plane(g, { cx: 480, cy: 420, u: 84, x0: -4, x1: 4, y0: -2.7, y1: 3.1, t0: null, labels: false });
+  path(P.layer, P.cut(q.y, -q.x, 0), { stroke: q.on ? C.c : COL.faint, 'stroke-width': 3, 'stroke-dasharray': '10 9' });
+  path(P.layer, P.arrowPath(0, 0, q.X, q.Y), { stroke: C.b, 'stroke-width': 8 }); path(P.layer, P.arrowPath(0, 0, q.x, q.y), { stroke: C.a, 'stroke-width': 6 });
+  const lab = (t, x, y, col) => { const L = Math.hypot(x, y) || 1; M(P.layer, [t], { x: P.X(x) + x / L * 30, y: P.Y(y) - y / L * 30 + 10, size: 32, fill: col }); };
+  lab('A v', q.X, q.Y, C.b); if (!q.on) lab('v', q.x, q.y, C.a);
+  expr(g, ['A =', { m: q.A }], { x: 1200, y: 250, size: 54 });
+  pill(g, q.on ? 'v  is an eigenvector' : 'the direction changes', 1200, 410, q.on ? C.c : C.bad, null, { size: 32, math: true });
+  mx(g, q.on ? `λ = ${LA.str(Math.round(q.l * 100) / 100)}` : 'no λ for this v', 1200, 510, null, { size: 46, fill: q.on ? C.c : COL.dim });
+}
+
+=== intro | Eigenvalues and eigenvectors
+> Chapter seventeen. Eigenvalues and eigenvectors. [[sub]]The directions that a linear map does not turn.
+LA.intro(p, m, { unit: 'Unit 6 · Chapter 17', title: 'Eigenvalues and eigenvectors', sub: 'The directions that a linear map does not turn.',
+  art: g => { const P = plane(g, { cx: 800, cy: 700, u: 52, x0: -8, x1: 8, y0: -.8, y1: 2.3, t0: null, labels: false }); path(P.layer, P.arrowPath(0, 0, 2.1, 2.1), { stroke: C.b, 'stroke-width': 8 }); path(P.layer, P.arrowPath(0, 0, 1, 1), { stroke: C.a, 'stroke-width': 8 }); } });
+
+=== idea | Which arrows keep their direction?
+> A linear map moves almost every arrow to a new direction. [[turn]]Watch the blue arrow v turn around. The orange arrow is A times v. Usually they point in different directions. [[one]]But here, they are on the same line. A only stretches this arrow, by three. [[two]]And here again. This time, A does not change the arrow at all. [[name]]These special directions explain the whole map. They are called eigenvectors.
+LA.title(p, 'Watch v and A v');
+const P = plane(p, { cx: 425, cy: 450, u: 92, x0: -4, x1: 4, y0: -2.9, y1: 3.3, t0: .1, labels: false }), A = [[2, 1], [1, 2]];
+const wv = path(P.layer, '', { stroke: C.b, 'stroke-width': 8 }), v = path(P.layer, '', { stroke: C.a, 'stroke-width': 6 });
+const set = a => { const x = Math.cos(a * RAD), y = Math.sin(a * RAD), [X, Y] = ap(A, x, y); v.setAttribute('d', P.arrowPath(0, 0, x, y)); wv.setAttribute('d', P.arrowPath(0, 0, X, Y)); };
+set(5); const t1 = m('turn') + .4, t2 = m('one') - .2, t3 = m('two') - .2; prog(q => set(5 + 20 * q), t1, 2.5); prog(q => set(25 + 20 * q), t1 + 2.8, Math.max(1.2, t2 - t1 - 2.8)); prog(q => set(45 + 90 * q), t3 - 2, 2);
+P.line(1, -1, 0, { col: C.c, t0: m('one') + .4, dash: '12 9', w: 3 }); P.line(1, 1, 0, { col: C.free, t0: m('two') + .4, dash: '12 9', w: 3 });
+expr(p, ['A =', { m: [[2, 1], [1, 2]] }], { x: 1210, y: 250, size: 58, t0: .6 });
+mx(p, 'v', 1040, 385, m('turn') + .6, { size: 46, fill: C.a }); mx(p, 'A v', 1380, 385, m('turn') + 2.4, { size: 46, fill: C.b });
+expr(p, [{ s: 'A' }, { m: [[1], [1]] }, '= 3', { m: [[1], [1]] }], { x: 1055, y: 515, size: 41, t0: m('one') + 1.5, gap: 8 }); expr(p, [{ s: 'A' }, { m: [[-1], [1]] }, '= 1', { m: [[-1], [1]] }], { x: 1400, y: 515, size: 41, t0: m('two') + 1.5, gap: 8 });
+pill(p, 'eigenvectors: directions that do not turn', 1210, 650, C.pivot, m('name') + 2, { size: 27 });
+
+=== def | The definition
+> Here is the definition. [[v]]A vector v, not zero, is an eigenvector of T, if T of v is a multiple of v. [[l]]The number lambda is its eigenvalue. [[chk]]To check a vector, just multiply. Here the result is two times v, so v is an eigenvector, with eigenvalue two. [[no]]This second vector changes direction. It is not an eigenvector. [[zero]]Lambda may be negative, and it may be zero. But v may not be zero.
+LA.title(p, 'T(v) = λ v, with v ≠ 0');
+pill(p, 'T(v) = λ v        v ≠ 0', 800, 215, C.pivot, m('v') + 1.5, { size: 56, math: true }); tx(p, 'λ : eigenvalue      v : eigenvector', 800, 300, m('l') + .5, { size: 28, weight: 700, fill: COL.dim });
+expr(p, [{ m: [[4, -2], [1, 1]] }, { m: [[1], [1]], col: C.a }, '=', { m: [[2], [2]], col: C.b }, '= 2', { m: [[1], [1]], col: C.a }], { x: 620, y: 425, size: 48, t0: m('chk') + .8 }); tx(p, 'eigenvector, λ = 2', 1240, 435, m('chk') + 3.5, { size: 30, weight: 700, fill: C.c });
+expr(p, [{ m: [[4, -2], [1, 1]] }, { m: [[1], [0]], col: C.a }, '=', { m: [[4], [1]], col: C.b }], { x: 620, y: 560, size: 48, t0: m('no') }); tx(p, 'not an eigenvector', 1240, 570, m('no') + 1.5, { size: 30, weight: 700, fill: C.bad });
+pill(p, 'λ = 0 is allowed,   v = 0 is not', 800, 685, C.free, m('zero') + 1.5, { size: 31, math: true });
+
+=== q1 | Quick check: find the eigenvalue
+> Quick check. This vector is an eigenvector. Multiply, and read the eigenvalue.
+LA.title(p, 'Just multiply');
+expr(p, [{ m: [[4, -2], [1, 1]] }, { m: [[2], [1]], col: C.a }, '= λ', { m: [[2], [1]], col: C.a }], { x: 800, y: 350, size: 72, t0: .2 });
+--- ask
+quiz(BAND, [{ id: 'c-mult', prompt: ['Find the eigenvalue.'],
+  build: blanks([{ parts: ['λ = ', { box: '3' }], why: 'The product is (6, 3) = 3 · (2, 1).', hint: 'First row: 4 · 2 − 2 · 1. Compare the result with 2.' }]) }], done)
+--- answers
+["=3"]
+
+=== how | From v to a determinant
+> How do we find them, without guessing? [[a]]Write A v equals lambda v, and bring everything to one side. [[b]]Lambda v is lambda times the identity times v. So A minus lambda I, times v, is zero. [[c]]We want a solution that is not zero. So the kernel must be larger than zero. [[d]]So the matrix is not invertible, and its determinant is zero. [[e]]This is an equation for lambda alone. Its left side is called the characteristic polynomial.
+LA.title(p, 'One equation for λ alone');
+[['a', 'A v = λ v', C.a], ['b', '(A − λ I) v = 0', C.b], ['c', 'Ker(A − λ I) ≠ {0}', C.free], ['d', 'det(A − λ I) = 0', C.c]].forEach(([k, s, col], i) => { const y = 195 + i * 112, g = LA.card(p, 620, y, 760, 88, col, m(k) + (i ? .8 : 0)); M(g, [s], { y: 16, size: 48, fill: col }); });
+tx(p, 'we look for v and λ', 1260, 205, m('a') + .6, { size: 26, fill: COL.dim }); tx(p, 'a homogeneous system', 1260, 317, m('b') + 3, { size: 26, fill: COL.dim }); tx(p, 'a non-zero solution', 1260, 429, m('c') + 1.6, { size: 26, fill: COL.dim }); tx(p, 'not invertible', 1260, 541, m('d') + 1.2, { size: 26, fill: COL.dim });
+pill(p, 'p(λ) = det(A − λ I) :  the characteristic polynomial', 800, 670, C.pivot, m('e') + 2.2, { size: 34, math: true });
+
+=== poly | Step one: eigenvalues
+> Let us do it. [[a]]Take away lambda on the diagonal. [[d]]Compute the determinant: four minus lambda, times one minus lambda, plus two. [[p]]That gives lambda squared, minus five lambda, plus six. [[r]]Its roots are two and three. These are the eigenvalues. [[s]]For two by two matrices there is a shortcut: lambda squared, minus the trace times lambda, plus the determinant.
+LA.title(p, 'Step 1: the roots of p(λ)');
+expr(p, ['A =', { m: [[4, -2], [1, 1]] }], { x: 370, y: 250, size: 56, t0: .4 }); expr(p, ['A − λ I =', { m: [['4−λ', -2], [1, '1−λ']], colors: (j, i) => i === j ? C.pivot : COL.chalk, cw: 130 }], { x: 1080, y: 250, size: 56, t0: m('a') });
+mx(p, 'p(λ) = (4 − λ)(1 − λ) + 2', 800, 400, m('d') + .5, { size: 50 }); mx(p, '= λ² − 5λ + 6 = (λ − 2)(λ − 3)', 800, 480, m('p') + .5, { size: 50 });
+pill(p, 'λ = 2', 680, 580, C.a, m('r') + .6, { size: 44, math: true }); pill(p, 'λ = 3', 920, 580, C.b, m('r') + 1.2, { size: 44, math: true });
+mx(p, '2 × 2 :   p(λ) = λ² − tr(A) λ + det(A)', 800, 690, m('s') + 1.8, { size: 38, fill: C.c });
+
+=== vecs | Step two: eigenvectors
+> Now the eigenvectors. For each eigenvalue, solve a homogeneous system. [[two]]Lambda equals two. The two rows say the same: x equals y. So the eigenvectors are the multiples of one, one. [[three]]Lambda equals three. Here x is two y: the multiples of two, one. [[sp]]Each of these subspaces is called an eigenspace. [[warn]]If the system has only the zero solution, stop: your eigenvalue is wrong.
+LA.title(p, 'Step 2: solve (A − λI) v = 0');
+const row = (y, k, l, M0, eq, v, col) => { const g = LA.card(p, 800, y, 1340, 170, col, m(k) - .2); M(g, [l], { x: -560, y: 14, size: 44, fill: col }); expr(g, [{ m: M0 }, { m: [['x'], ['y']] }, '=', { m: [[0], [0]] }], { x: -230, y: 0, size: 42 }); mx(g, eq, 120, 14, m(k) + 2.5, { size: 42 }); expr(g, ['V =  Span', { m: v, col }], { x: 440, y: 0, size: 42, t0: m(k) + 4.5 }); };
+row(260, 'two', 'λ = 2', [[2, -2], [1, -1]], 'x = y', [[1], [1]], C.a); row(460, 'three', 'λ = 3', [[1, -2], [1, -2]], 'x = 2y', [[2], [1]], C.b);
+pill(p, 'eigenspace:  Ker(A − λ I)', 480, 640, C.c, m('sp') + .8, { size: 32, math: true }); pill(p, 'only v = 0 ?  the λ is wrong', 1130, 640, C.bad, m('warn') + 1, { size: 32, math: true });
+
+=== q2 | Quick check: two eigenvalues
+> Quick check. Use the trace and the determinant.
+LA.title(p, 'Trace and determinant');
+expr(p, ['A =', { m: [[1, 4], [2, 3]] }], { x: 800, y: 350, size: 78, t0: .2 });
+--- ask
+quiz(BAND, [{ id: 'c-vals', prompt: ['Find the eigenvalues, the smaller one first.'],
+  build: blanks([{ parts: ['λ₁ = ', { box: '-1' }, '    λ₂ = ', { box: '5' }], why: 'λ² − 4λ − 5 = (λ + 1)(λ − 5).', hint: 'The trace is 4 and the determinant is −5. Solve λ² − 4λ − 5 = 0.' }]) }], done)
+--- answers
+["=-1,5"]
+
+=== three | A three by three example
+> Now a three by three matrix. [[e]]Expand along the second row, because it has two zeros. [[r]]The roots are three, three again, and minus one. [[a]]For lambda equals three, the matrix has rank one. So there are two free variables, and the eigenspace is a plane. [[b]]For minus one, the eigenspace is a line. [[c]]Three independent eigenvectors: a basis of R three.
+LA.title(p, 'A repeated eigenvalue');
+expr(p, ['A =', { m: [[1, 0, 1], [0, 3, 0], [4, 0, 1]] }], { x: 320, y: 275, size: 54, t0: .4 });
+mx(p, 'p(λ) = (3 − λ) · ((1 − λ)² − 4)', 1050, 225, m('e') + .8, { size: 46 }); mx(p, '= −(λ − 3)² (λ + 1)', 1050, 305, m('e') + 3, { size: 46 }); mx(p, 'λ = 3, 3, −1', 1050, 385, m('r') + .8, { size: 46, fill: C.pivot });
+const g1 = LA.card(p, 440, 545, 700, 190, C.a, m('a') - .1); M(g1, ['λ = 3'], { x: -250, y: 14, size: 42, fill: C.a }); expr(g1, ['Span', { m: [[1], [0], [2]], col: C.a }, { m: [[0], [1], [0]], col: C.a }], { x: 20, y: 0, size: 38 }); T(g1, 'a plane', { x: 265, y: 10, size: 27, weight: 700, fill: COL.dim, anchor: 'middle' });
+const g2 = LA.card(p, 1160, 545, 700, 190, C.b, m('b') - .1); M(g2, ['λ = −1'], { x: -240, y: 14, size: 42, fill: C.b }); expr(g2, ['Span', { m: [[1], [0], [-2]], col: C.b }], { x: 30, y: 0, size: 38 }); T(g2, 'a line', { x: 250, y: 10, size: 27, weight: 700, fill: COL.dim, anchor: 'middle' });
+pill(p, 'a basis of ℝ³ made of eigenvectors', 800, 695, C.c, m('c') + 1, { size: 30 });
+
+=== facts | Facts that save time
+> Some facts that save time. [[tri]]For a triangular matrix, the eigenvalues are on the diagonal. [[sum]]The sum of all the eigenvalues is the trace, and their product is the determinant. Use this as a check. [[sim]]Similar matrices have the same characteristic polynomial. So eigenvalues belong to the map, not to the basis. [[ind]]And eigenvectors of different eigenvalues are always independent. [[n]]So if there are n different eigenvalues, there is a basis of eigenvectors.
+LA.title(p, 'Facts that save time');
+[['tri', 'triangular matrix', 'the eigenvalues are on the diagonal', C.a], ['sum', 'λ₁ + … + λₙ = tr(A)', 'λ₁ · λ₂ · … · λₙ = det(A)', C.b], ['sim', 'det(C⁻¹AC − λI) = det(A − λI)', 'the same in every basis', C.free], ['ind', 'different eigenvalues', 'independent eigenvectors', C.c]].forEach(([k, a, b, col], i) => { const g = LA.card(p, 800, 205 + i * 122, 1340, 102, col, m(k) - .1); M(g, [a], { x: -620, y: 14, size: 38, fill: col, anchor: 'start' }); if (i === 1) M(g, [b], { x: 620, y: 14, size: 36, anchor: 'end' }); else T(g, b, { x: 620, y: 11, size: 28, weight: 600, fill: COL.dim, anchor: 'end' }); });
+pill(p, 'n  different eigenvalues  ⇒  a basis of eigenvectors', 800, 698, C.pivot, m('n') + 1.5, { size: 30, math: false });
+
+=== q3 | Quick check: read the eigenvalues
+> Quick check. No long computation is needed here.
+LA.title(p, 'Look at the zeros');
+expr(p, [{ m: [[2, 5, 1], [0, -1, 4], [0, 0, 7]] }], { x: 800, y: 350, size: 70, t0: .2 });
+--- ask
+quiz(BAND, [{ id: 'c-tri', prompt: ['What are the eigenvalues?'],
+  build: choice([['2, −1, 7'], ['2, 5, 1'], ['1, 4, 7'], ['2, 0, 0']], 0, 'The matrix is triangular: read the diagonal.', [null, 'This is the first row. Look at the diagonal.', 'This is the last column. Look at the diagonal.', 'This is the first column. Look at the diagonal.']) }], done)
+--- answers
+["1"]
+
+=== lab | Eigenvector hunt
+> Your turn. Turn the arrow v, and find the directions where A v stays on the same line.
+LA.title(p, 'Hunt for eigenvectors');
+LAB.g = G(p); drawLab(LAB.state);
+--- ask
+ask = BOOK_STUDY.labAsk({
+  title: 'Find every eigenvector direction', prompt: 'One of the three matrices has none. Which one?',
+  initial: { A: 'one', a: 15 },
+  controls: [{ type: 'pills', key: 'A', label: 'Matrix:', options: [['one', 'First', C.a], ['two', 'Second', C.b], ['rot', 'Third', C.free]] }, { type: 'range', key: 'a', label: 'angle of v', min: 0, max: 180, step: 5 }],
+  readout: s => { const q = look(s); return q.on ? `eigenvector, λ = ${LA.str(Math.round(q.l * 100) / 100)}` : `v at ${s.a}°`; },
+  onChange: drawLab, onLock: () => { LAB.g = null; },
+})
+
+=== why_apply | Exam corner
+> Four ideas that examiners like. [[t1]]Why do we set the determinant to zero? Because we need a solution v that is not zero. [[t2]]What if lambda is zero? Then the eigenspace is the kernel, and A is not invertible. [[t3]]Five v is an eigenvector too, with the same eigenvalue. Not five times the eigenvalue. [[t4]]To check your eigenvalues, compare their sum with the trace.
+LA.title(p, 'Four ideas examiners like');
+LA.exam(p, m, [
+  ['Why?', 'Why det(A − λI) = 0?', 'The system (A − λI)v = 0 must have a solution v ≠ 0.'],
+  ['What if?', 'λ = 0 is an eigenvalue?', 'Its eigenspace is Ker(A), so A is not invertible.'],
+  ['Compare', 'v and 5v?', 'Both are eigenvectors, with the same λ.'],
+  ['Method', 'How do I check the eigenvalues?', 'Their sum must be the trace, and their product the determinant.'],
+]);
+
+=== wrap | Summary
+> Four things to keep. [[w1]]An eigenvector keeps its direction. [[w2]]The eigenvalues are the roots of the characteristic polynomial. [[w3]]The eigenvectors are in the kernel of A minus lambda I. [[w4]]Different eigenvalues give independent eigenvectors.
+LA.title(p, 'Four things to keep');
+LA.wrap(p, m, [['An eigenvector keeps its direction.', 'A v = λ v,  v ≠ 0'], ['Eigenvalues: roots of a polynomial.', 'det(A − λI) = 0'], ['Eigenvectors: a kernel.', '(A − λI) v = 0'], ['Different eigenvalues: independent vectors.', 'λ₁ ≠ λ₂']]);
+
+=== final1 | Chapter practice
+> Chapter practice. Six questions on eigenvalues.
+--- ask
+quiz(SCREEN, [
+  { id: 'p-test', prompt: [mat([[5, -1], [2, 2]]), ' has the eigenvector ', mat([[1], [1]]), '. What is the eigenvalue?'],
+    build: blanks([{ parts: ['λ = ', { box: '4' }], why: 'The product is (4, 4) = 4 · (1, 1).', hint: 'Multiply the matrix by the vector (1, 1) and compare.' }]) },
+  { id: 'p-poly', prompt: ['Find the characteristic polynomial of ', mat([[2, 3], [1, 4]]), '.'],
+    build: choice([['λ² + 6λ + 5'], ['λ² − 6λ + 5'], ['λ² − 5λ + 6'], ['λ² − 6λ + 11']], 1, 'Trace 6, determinant 8 − 3 = 5.', ['The trace has a minus sign in front.', null, 'The trace goes with λ. The determinant is the last number.', 'The determinant is 2 · 4 − 3 · 1.']) },
+  { id: 'p-roots', prompt: ['Now find the eigenvalues of ', mat([[2, 3], [1, 4]]), ', the smaller one first.'],
+    build: blanks([{ parts: ['λ₁ = ', { box: '1' }, '    λ₂ = ', { box: '5' }], why: 'λ² − 6λ + 5 = (λ − 1)(λ − 5).', hint: 'Find two numbers with sum 6 and product 5.' }]) },
+  { id: 'p-vec', prompt: ['Which vector is an eigenvector of ', mat([[2, 3], [1, 4]]), ' for λ = 5?'],
+    build: choice([[mat([[1], [-1]])], [mat([[3], [1]])], [mat([[1], [1]])], [mat([[1], [3]])]], 2, '−3x + 3y = 0, so x = y.', ['The product is (−1, −3), not a multiple of (1, −1).', 'The product is (9, 7), not a multiple of (3, 1).', null, 'The product is (11, 13), not a multiple of (1, 3).']) },
+  { id: 'p-true', prompt: ['True or false?'],
+    build: grid([
+      { parts: ['0 can be an eigenvalue.'], ans: ['t'], why: 'Yes: when A is not invertible.' },
+      { parts: ['The zero vector can be an eigenvector.'], ans: ['f'], why: 'By definition v ≠ 0.' },
+      { parts: ['If v is an eigenvector, so is −2v.'], ans: ['t'], why: 'With the same eigenvalue.' },
+      { parts: ['The sum of two eigenvectors is always an eigenvector.'], ans: ['f'], why: 'Not if the eigenvalues are different.' },
+    ], [['t', 'true', C.c], ['f', 'false', C.bad]], { multi: false, text: true }) },
+  { id: 'p-zero', prompt: ['A is a 3 × 3 matrix, and det(A) = 0. Which number is surely an eigenvalue?'],
+    build: choice([['1'], ['−1'], ['there may be none'], ['0']], 3, 'p(0) = det(A) = 0.', ['Take the zero matrix: its only eigenvalue is 0.', 'Take the zero matrix: its only eigenvalue is 0.', 'Put λ = 0 in det(A − λI).', null]) },
+], done, 'Chapter practice')
+--- answers
+["=4", "2", "=1,5", "3", "#1;2;1;2", "4"]
+
+=== finish | Chapter complete
+> Well done. Chapter seventeen is complete.

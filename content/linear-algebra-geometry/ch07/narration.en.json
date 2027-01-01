@@ -1,0 +1,24 @@
+{
+  "voice": "en-US-JennyNeural",
+  "rate": "-4%",
+  "beats": {
+    "intro": "Chapter seven. The matrix of a linear map, its kernel, and its image. [[sub]]What is lost, and what can be reached?",
+    "basis": "Suppose T is linear, but nobody gives you its matrix. What must you ask? [[e]]Take e one and e two, the two unit arrows. [[v]]Every vector is a mix of them: here, three e one plus two e two. [[t]]Since T respects sums and multiples, T of v is three times T of e one, plus two times T of e two. [[key]]So if you know where these two arrows go, you know where everything goes.",
+    "matrix": "Let us build a matrix. T of x, y is x plus two y, three x, and minus y. [[e1]]Put in one, zero. We get one, three, zero. That is the first column. [[e2]]Put in zero, one. We get two, zero, minus one. The second column. [[all]]This works for every linear transformation, and there is only one such matrix. [[size]]From R n to R m, it has m rows and n columns.",
+    "q1": "Quick check. Write the matrix of this linear map.",
+    "rot": "Now a map described in words: turn the plane by an angle theta, anticlockwise. [[e1]]The arrow e one goes to cosine theta, sine theta. [[e2]]The arrow e two goes to minus sine theta, cosine theta. [[mat]]Write them as columns. This is the rotation matrix. [[ex]]With theta equal to ninety degrees, cosine is zero and sine is one: our quarter turn.",
+    "proj": "Another map: the shadow. [[sh]]Send each point x, y, z straight down to the floor. We keep x and y, and we forget z. [[col]]e one and e two are already on the floor. They stay. e three goes to zero. [[mat]]So the matrix has two rows and three columns, and its last column is zero. [[lost]]Something is lost here. Many different points have the same shadow.",
+    "q2": "Quick check. T of e one is three, one, and T of e two is zero, two. Find T of two, one.",
+    "kernel": "The kernel of T is [[def]]the set of all the vectors that T sends to zero. [[how]]To find it, solve A x equals zero. [[see]]Watch this map. The purple line is in the kernel. [[crush]]The whole plane is pressed onto the green line, and the purple line falls into the origin. [[z]]Zero is always in the kernel, so the kernel is never empty. The question is whether there is anything else.",
+    "inj": "A function is called injective when [[def]]different inputs always give different outputs. [[no]]Here two inputs share an output. Not injective. [[th]]For linear maps there is a beautiful test. T is injective exactly when its kernel contains only zero. [[why]]Why? If T of x equals T of y, then T of x minus y is zero. If only zero goes to zero, then x is y. [[piv]]And that means no free variables: a pivot in every column.",
+    "surj": "A function is surjective when [[def]]every element of the target is reached. [[no]]Here one of them is missed. Not surjective. [[im]]For a linear map, this means that the image is the whole of R m. [[piv]]So A x equals b is consistent for every b, and that needs a pivot in every row. [[bij]]If a map is injective and surjective, it is called bijective. Then every output comes from exactly one input.",
+    "shape": "The shape of the matrix already tells you something. [[w]]A wide matrix has more columns than rows. It cannot have a pivot in every column. So the map is never injective. [[t]]A tall matrix has more rows than columns. It cannot have a pivot in every row. So the map is never surjective. [[s]]A square matrix has the two properties together, or neither of them.",
+    "q3": "Quick check. A matrix has three rows, two columns, and two pivots. What is its map?",
+    "full": "Let us do everything on one matrix, from R four to R three. [[red]]Reduce. The third row is the sum of the other two, so it disappears. [[two]]Two pivots. Four columns: not injective. Three rows: not surjective. [[ker]]The kernel. z is s, w is t, x is minus s minus two t, y is minus s minus t. Two vectors span it. [[im]]The image. Take columns one and two of the original matrix. They span a plane in R three.",
+    "lab": "Your turn. Change the four numbers. When does the kernel grow, and what happens to the image?",
+    "why_apply": "Four ideas that examiners like. [[t1]]Why does a kernel with only zero mean injective? Subtract two inputs with the same output. [[t2]]What if the map goes from R four to R three? It can never be injective. [[t3]]Kernel or image? The kernel lives with the inputs, the image with the outputs. [[t4]]To find the matrix of a map, compute the images of e one to e n, and write them as columns.",
+    "wrap": "Four things to keep. [[w1]]The columns of the matrix are the images of e one to e n. [[w2]]The kernel is what becomes zero. [[w3]]Injective: a pivot in every column. [[w4]]Surjective: a pivot in every row.",
+    "final1": "Chapter practice. Six questions on kernel and image.",
+    "finish": "Well done. Chapter seven is complete."
+  }
+}

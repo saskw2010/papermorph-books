@@ -1,0 +1,23 @@
+{
+  "voice": "en-US-GuyNeural",
+  "rate": "-4%",
+  "beats": {
+    "intro": "Chapter nine. Rank, and the dimension theorem. [[sub]]One number that answers almost every question.",
+    "spaces": "A matrix hides two subspaces. [[c]]The span of its columns is the column space. It is the image of the map. [[r]]The span of its rows is the row space. [[where]]They live in different worlds. With three rows and four columns, the columns are vectors of R three, and the rows are vectors of R four. [[q]]How large are they? That is the question of this chapter.",
+    "same": "Reduce the matrix. [[row]]Row operations only mix the rows. So the row space does not change, and the non zero rows are a basis of it. Here, two. [[col]]The column space does change. But the relations between the columns stay, so the pivot columns of the original matrix are a basis. Again, two. [[th]]Both dimensions are equal to the number of pivots. [[rk]]This number is the rank. It does not depend on how you reduce.",
+    "q1": "Quick check. Find the rank. You need only one step.",
+    "theorem": "Look at the columns one by one. [[piv]]Some have a pivot. Their number is the rank: the dimension of the image. [[free]]The others are free. Each free variable gives one vector of the kernel, so their number is the dimension of the kernel. [[sum]]Every column is in one group or in the other. Together they make n. [[th]]The dimension of the kernel, plus the rank, equals the number of columns. This is the dimension theorem.",
+    "example": "Here is a map from space to space, with rank two. [[img]]The image is a plane. Dimension two. [[ker]]The kernel is the set of points that go to zero. Solve the system: x is t, y is t, z is minus t. It is a line. Dimension one. [[sum]]One plus two is three: nothing is lost in the count. [[idea]]Space has three directions. This map crushes one of them, and keeps two.",
+    "q2": "Quick check. Use the dimension theorem.",
+    "maps": "The rank decides everything about the map. [[i]]Injective means a kernel of dimension zero. So the rank is n. [[s]]Surjective means an image of dimension m. So the rank is m. [[b]]Bijective means both, and this is possible only for a square matrix. [[sq]]And for square matrices there is a gift. If the kernel is only zero, the map is automatically surjective. You check one property, and you get the other.",
+    "rc": "Now go back to systems, with this new language. [[ab]]Compare the rank of A with the rank of the augmented matrix. [[eq]]If they are equal, b adds nothing new: it is in the column space, and the system is consistent. [[ne]]If the second is larger by one, there is a pivot in the last column, and there is no solution. [[count]]And when the system is consistent, the solutions depend on n minus rank of A parameters. [[name]]This is the Rouché–Capelli theorem.",
+    "param": "A typical exam question. Find the rank for every k. [[sw]]Swap rows one and three, so that the first pivot is simply one. [[red]]Row two minus row one. Row three minus k times row one. [[sum]]Then add row two to row three. [[fac]]The last entry is minus, k minus one, times k plus two. [[k1]]When k is one, two rows vanish: rank one. [[k2]]When k is minus two, only the last one vanishes: rank two. [[else]]For every other k, rank three.",
+    "given": "Sometimes the map is given on vectors that are not e one and e two. [[q]]T of one, one is four, two, and T of one, minus one is two, zero. Find the matrix. [[add]]Add the two lines. T of two e one is six, two. So T of e one is three, one. [[sub]]Subtract them. T of two e two is two, two. So T of e two is one, one. [[a]]Now write the columns. [[rk]]The rank is two, so this map is bijective.",
+    "q3": "Quick check. Three equations, five variables. Both ranks are equal to three.",
+    "lab": "Your turn. Change k, and watch the box built by the three columns. Find the two values where the rank drops.",
+    "why_apply": "Four ideas that examiners like. [[t1]]Why is the sum equal to n? Each column is free, or has a pivot. [[t2]]What if the matrix is square, and the kernel is only zero? Then the map is bijective. [[t3]]A basis of the row space: take the reduced rows. A basis of the column space: take the original columns. [[t4]]For a parameter, reduce without dividing by it, and then study where each pivot is zero.",
+    "wrap": "Four things to keep. [[w1]]The rank is the number of pivots, for rows and for columns. [[w2]]The kernel and the rank add up to n. [[w3]]Equal ranks mean that the system is consistent. [[w4]]The number of parameters is n minus the rank.",
+    "final1": "Chapter practice. Six questions on rank.",
+    "finish": "Well done. Chapter nine, and unit three, are complete."
+  }
+}

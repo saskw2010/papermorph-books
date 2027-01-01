@@ -1,0 +1,22 @@
+{
+  "voice": "en-US-GuyNeural",
+  "rate": "-4%",
+  "beats": {
+    "intro": "Chapter seventeen. Eigenvalues and eigenvectors. [[sub]]The directions that a linear map does not turn.",
+    "idea": "A linear map moves almost every arrow to a new direction. [[turn]]Watch the blue arrow v turn around. The orange arrow is A times v. Usually they point in different directions. [[one]]But here, they are on the same line. A only stretches this arrow, by three. [[two]]And here again. This time, A does not change the arrow at all. [[name]]These special directions explain the whole map. They are called eigenvectors.",
+    "def": "Here is the definition. [[v]]A vector v, not zero, is an eigenvector of T, if T of v is a multiple of v. [[l]]The number lambda is its eigenvalue. [[chk]]To check a vector, just multiply. Here the result is two times v, so v is an eigenvector, with eigenvalue two. [[no]]This second vector changes direction. It is not an eigenvector. [[zero]]Lambda may be negative, and it may be zero. But v may not be zero.",
+    "q1": "Quick check. This vector is an eigenvector. Multiply, and read the eigenvalue.",
+    "how": "How do we find them, without guessing? [[a]]Write A v equals lambda v, and bring everything to one side. [[b]]Lambda v is lambda times the identity times v. So A minus lambda I, times v, is zero. [[c]]We want a solution that is not zero. So the kernel must be larger than zero. [[d]]So the matrix is not invertible, and its determinant is zero. [[e]]This is an equation for lambda alone. Its left side is called the characteristic polynomial.",
+    "poly": "Let us do it. [[a]]Take away lambda on the diagonal. [[d]]Compute the determinant: four minus lambda, times one minus lambda, plus two. [[p]]That gives lambda squared, minus five lambda, plus six. [[r]]Its roots are two and three. These are the eigenvalues. [[s]]For two by two matrices there is a shortcut: lambda squared, minus the trace times lambda, plus the determinant.",
+    "vecs": "Now the eigenvectors. For each eigenvalue, solve a homogeneous system. [[two]]Lambda equals two. The two rows say the same: x equals y. So the eigenvectors are the multiples of one, one. [[three]]Lambda equals three. Here x is two y: the multiples of two, one. [[sp]]Each of these subspaces is called an eigenspace. [[warn]]If the system has only the zero solution, stop: your eigenvalue is wrong.",
+    "q2": "Quick check. Use the trace and the determinant.",
+    "three": "Now a three by three matrix. [[e]]Expand along the second row, because it has two zeros. [[r]]The roots are three, three again, and minus one. [[a]]For lambda equals three, the matrix has rank one. So there are two free variables, and the eigenspace is a plane. [[b]]For minus one, the eigenspace is a line. [[c]]Three independent eigenvectors: a basis of R three.",
+    "facts": "Some facts that save time. [[tri]]For a triangular matrix, the eigenvalues are on the diagonal. [[sum]]The sum of all the eigenvalues is the trace, and their product is the determinant. Use this as a check. [[sim]]Similar matrices have the same characteristic polynomial. So eigenvalues belong to the map, not to the basis. [[ind]]And eigenvectors of different eigenvalues are always independent. [[n]]So if there are n different eigenvalues, there is a basis of eigenvectors.",
+    "q3": "Quick check. No long computation is needed here.",
+    "lab": "Your turn. Turn the arrow v, and find the directions where A v stays on the same line.",
+    "why_apply": "Four ideas that examiners like. [[t1]]Why do we set the determinant to zero? Because we need a solution v that is not zero. [[t2]]What if lambda is zero? Then the eigenspace is the kernel, and A is not invertible. [[t3]]Five v is an eigenvector too, with the same eigenvalue. Not five times the eigenvalue. [[t4]]To check your eigenvalues, compare their sum with the trace.",
+    "wrap": "Four things to keep. [[w1]]An eigenvector keeps its direction. [[w2]]The eigenvalues are the roots of the characteristic polynomial. [[w3]]The eigenvectors are in the kernel of A minus lambda I. [[w4]]Different eigenvalues give independent eigenvectors.",
+    "final1": "Chapter practice. Six questions on eigenvalues.",
+    "finish": "Well done. Chapter seventeen is complete."
+  }
+}

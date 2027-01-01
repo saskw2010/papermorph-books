@@ -1,0 +1,259 @@
+%% meta
+{ "number": 3, "title": "Vectors and parametric solutions", "minutes": 10, "unit": "Unit 2 · Vectors in ℝⁿ", "lab": "🧪 Mixing lab" }
+%% study
+{
+  terms: [
+    ['Numerical vector', 'v ∈ ℝⁿ', 'A column of n real numbers. In ℝ² and ℝ³ we draw it as an arrow from the origin.'],
+    ['Sum of vectors', 'entry by entry', 'Put the arrows one after the other, or take the diagonal of the parallelogram.'],
+    ['Scalar multiple', 'λ v', 'Every entry is multiplied by λ. The arrow is stretched, and turned around if λ is negative.'],
+    ['Implicit equation', 'x + y − z = 1', 'A condition that the points must satisfy.'],
+    ['Parametric form', 'v₀ + t v₁ + …', 'A recipe that produces every point, one for each value of the parameters.'],
+    ['Direction vector', 'v₁ in v₀ + t v₁', 'The arrow along which the point moves when t changes.'],
+  ],
+  laws: [
+    ['Sum', '(a₁, …, aₙ) + (b₁, …, bₙ) = (a₁ + b₁, …, aₙ + bₙ)', 'Only vectors with the same number of entries can be added.'],
+    ['Product by a number', 'λ (a₁, …, aₙ) = (λ a₁, …, λ aₙ)', ''],
+    ['Solutions with k free variables', 'x = v₀ + t₁ v₁ + … + tₖ vₖ', 'One vector for each free variable, plus one fixed vector v₀.'],
+    ['Homogeneous system', 'v₀ = 0', 'The solutions pass through the origin.'],
+    ['System as one vector equation', 'x₁ a₁ + x₂ a₂ + … + xₙ aₙ = b', 'a₁, …, aₙ are the columns of the matrix of coefficients.'],
+  ],
+  comparisons: [
+    { title: 'Implicit or parametric', headers: ['', 'Implicit', 'Parametric'], rows: [
+      ['Says', 'which points are allowed', 'how to produce the points'],
+      ['Good for', 'testing a point', 'listing points, drawing'],
+      ['Line in ℝ²', 'x + 2y = 4', '(4, 0) + t (−2, 1)'] ] },
+    { title: 'Two ways to read a system', headers: ['', 'By rows', 'By columns'], rows: [
+      ['We see', 'lines or planes that meet', 'arrows that are mixed'],
+      ['The unknowns are', 'coordinates of a point', 'amounts of each column'] ] },
+  ],
+  whyList: [
+    ['Why are there as many direction vectors as free variables?', 'Collect the terms with each parameter: each free variable contributes one vector.'],
+    ['Is the vector v₀ unique?', 'No. Any single solution can be used as v₀. The set of points stays the same.'],
+    ['What if the columns are parallel?', 'Mixing them stays on one line. If b is not on it, there is no solution.'],
+    ['Why does the sum not depend on the order?', 'Entry by entry it is the sum of numbers, which does not depend on the order.'],
+  ],
+}
+%% helpers
+const trios = { a: [[2, 1], [-1, 2], [3, 4]], b: [[1, 1], [2, -1], [4, 1]], c: [[1, 2], [2, 4], [1, 4]] };
+const LAB = { g: null, state: { set: 'a', x: 1, y: 0 } };
+const n2 = v => LA.str(Number(v.toFixed(2)));
+function drawLab(s) {
+  LAB.state = { ...s };
+  const g = LAB.g; if (!g) return;
+  g.replaceChildren();
+  const [a, b, t] = trios[s.set], x = Number(s.x), y = Number(s.y), P = plane(g, { cx: 380, cy: 480, u: 62, x0: -3, x1: 6, y0: -2, y1: 5, t0: null });
+  const arrow = (fx, fy, vx, vy, col, w = 5) => path(P.layer, P.arrowPath(fx, fy, fx + vx, fy + vy), { stroke: col, 'stroke-width': w });
+  const sum = [x * a[0] + y * b[0], x * a[1] + y * b[1]], hit = Math.hypot(sum[0] - t[0], sum[1] - t[1]) < 1e-9;
+  arrow(0, 0, ...a, C.a, 2.5); arrow(0, 0, ...b, C.b, 2.5);
+  arrow(0, 0, x * a[0], x * a[1], C.a); arrow(x * a[0], x * a[1], y * b[0], y * b[1], C.b);
+  arrow(0, 0, ...sum, hit ? C.c : C.pivot, 6);
+  mk('circle', { cx: P.X(t[0]), cy: P.Y(t[1]), r: 15, fill: 'none', stroke: C.rhs, 'stroke-width': 4 }, P.layer);
+  expr(g, [{ s: n2(x), col: C.a }, { m: a.map(v => [v]), col: C.a }, '+', { s: n2(y), col: C.b }, { m: b.map(v => [v]), col: C.b }, '=', { m: sum.map(v => [n2(v)]), col: hit ? C.c : C.pivot, cw: 90 }], { x: 1150, y: 250, size: 46 });
+  expr(g, [{ s: 'target  b =', col: C.rhs }, { m: t.map(v => [v]), col: C.rhs }], { x: 1150, y: 400, size: 40 });
+  pill(g, hit ? 'You reached b: these amounts solve the system' : s.set === 'c' ? 'The two columns are parallel' : 'Change the amounts until the arrow reaches b', 1150, 530, hit ? C.c : s.set === 'c' ? C.bad : C.pivot, null, { size: 25 });
+}
+
+=== intro | Vectors and parametric solutions
+> Chapter three. Vectors and parametric solutions. [[sub]]A whole set of solutions, written as one short formula.
+LA.intro(p, m, { unit: 'Unit 2 · Chapter 3', title: 'Vectors and parametric solutions', sub: 'A whole set of solutions, written as one short formula.',
+  art: g => { path(g, 'M160 760L520 160M500 214L520 160L474 196', { stroke: C.a, 'stroke-width': 4, 'stroke-opacity': .6 }); path(g, 'M1040 740L1480 300M1434 322L1480 300L1462 348', { stroke: C.b, 'stroke-width': 4, 'stroke-opacity': .6 }); } });
+
+=== vec | Numbers become arrows
+> Put two numbers in a column, and you have [[col]]a vector of R two. We draw it as an arrow: start at the origin, [[go]]go three to the right, and two up. Change the numbers, and the arrow changes. [[neg]]This one goes to the left. With three numbers, the arrow lives in space: that is a vector of R three. [[n]]Nothing stops us there. A column of n numbers is a vector of R n. We cannot draw it, but the rules will be the same.
+LA.title(p, 'A column of numbers, or an arrow');
+expr(p, [{ s: 'v =', col: C.a }, { m: [[3], [2]], col: C.a }], { x: 330, y: 250, size: 54, t0: m('col') - .2 });
+const P = plane(p, { cx: 830, cy: 500, u: 66, x0: -4, x1: 5, y0: -1, y1: 5, t0: m('col') + 1 });
+P.seg(0, 0, 3, 0, { t0: m('go') + .2, col: C.a }); P.seg(3, 0, 3, 2, { t0: m('go') + 1.1, col: C.a });
+P.vec(3, 2, { t0: m('go') + 2, label: 'v', col: C.a });
+expr(p, [{ s: 'w =', col: C.b }, { m: [[-2], [3]], col: C.b }], { x: 330, y: 410, size: 54, t0: m('neg') - .4 });
+P.vec(-2, 3, { t0: m('neg') + .2, label: 'w', col: C.b });
+expr(p, [{ s: 'u =', col: C.c }, { m: [[1], [4], [2]], col: C.c }, { s: '∈ ℝ³', col: C.c }], { x: 1390, y: 300, size: 44, t0: m('neg') + 3 });
+expr(p, [{ m: [['x₁'], ['⋮'], ['xₙ']], cw: 90 }, '∈ ℝⁿ'], { x: 1390, y: 540, size: 44, t0: m('n') });
+
+=== sum | Adding vectors
+> To add two vectors, add the numbers [[add]]in the same place. Three plus one is four. One plus two is three. And on the picture? [[a]]Walk along a, [[b]]then along b. [[s]]The sum goes straight from the start to the end. If you walk [[other]]along b first, you arrive at the same point. The two paths form a parallelogram, and the sum is its diagonal.
+LA.title(p, 'Walk along a, then along b');
+expr(p, [{ m: [[3], [1]], col: C.a }, '+', { m: [[1], [2]], col: C.b }, { s: '=', t: m('add') }, { m: [[4], [3]], col: C.pivot, t: m('add') + .8 }], { x: 360, y: 330, size: 56, t0: .2 });
+expr(p, [{ s: 'a', col: C.a }, '+', { s: 'b', col: C.b }, '=', { s: 'b', col: C.b }, '+', { s: 'a', col: C.a }], { x: 360, y: 530, size: 50, t0: m('other') + 1.6 });
+const P = plane(p, { cx: 850, cy: 610, u: 100, x0: 0, x1: 5, y0: 0, y1: 4.2, t0: .3 });
+P.poly([[0, 0], [3, 1], [4, 3], [1, 2]], { t0: m('other') + 1.6, col: C.pivot, op: .12 });
+P.vec(3, 1, { t0: m('a'), label: 'a', ly: 30 }); P.vec(1, 2, { from: [3, 1], t0: m('b'), col: C.b, label: 'b', lx: 22, ly: 78 });
+P.vec(4, 3, { t0: m('s'), col: C.pivot, w: 6, label: 'a + b', lx: 20, ly: -14 });
+P.vec(1, 2, { t0: m('other'), col: C.b }); P.vec(3, 1, { from: [1, 2], t0: m('other') + .8, col: C.a });
+
+=== scale | Stretching a vector
+> A number in front of a vector is called a scalar. It multiplies every entry. [[two]]Two times v is twice as long, in the same direction. [[half]]One half of v is half as long. [[neg]]Minus one times v points the opposite way. [[zero]]And zero times v is the zero vector, a single point. Let the number run through all its values, [[line]]and the tips fill a line through the origin. Remember this picture. We will need it in the next chapter.
+LA.title(p, 'Multiply by a number: stretch, shrink, turn around');
+const P = plane(p, { cx: 960, cy: 440, u: 66, x0: -5, x1: 7, y0: -3, y1: 4, t0: .1 });
+const line = P.line(1, -2, 0, { col: C.free, t0: m('line'), w: 3, dur: 1.6 });
+const e = path(P.layer, '', { stroke: C.a, 'stroke-width': 6 });
+const val = mk('text', { x: 250, y: 300, 'font-size': 62, 'font-family': MATH, fill: C.a, 'text-anchor': 'middle' }, p);
+const keys = [[0, 1], [m('two') + .1, 2], [m('half') + .1, .5], [m('neg') + .2, -1], [m('zero') + .2, 0], [m('line') + .2, 2.6]];
+const lam = t => { let k = 1; keys.forEach(([t0, v], i) => { if (i && t > t0) { const q = io(Math.min(1, (t - t0) / 1.1)); k = keys[i - 1][1] + (v - keys[i - 1][1]) * q; } }); return k; };
+prog(q => { const k = lam(q * D); e.setAttribute('d', P.arrowPath(0, 0, 2 * k, k)); val.textContent = 'λ = ' + LA.str(+k.toFixed(1)); }, 0, D, x => x);
+expr(p, [{ s: 'λ', col: C.a }, { m: [[2], [1]] }, '=', { m: [['2λ'], ['λ']], col: C.a, cw: 90 }], { x: 250, y: 470, size: 52, t0: .5 });
+
+=== rules | The rules of the game
+> These two operations obey simple rules. [[r1]]The order of a sum does not matter, and neither do the brackets. [[r2]]Adding the zero vector changes nothing, and every vector has an opposite. [[r3]]A number can be shared over a sum of vectors, [[r4]]and a vector can be shared over a sum of numbers. They look obvious. But in unit five we will meet objects that are not arrows at all, and obey exactly the same rules.
+LA.title(p, 'Rules you can always use');
+[['r1', 'order and brackets', ['v + w = w + v', '(u + v) + w = u + (v + w)'], C.a], ['r2', 'zero and opposite', ['v + 0 = v', 'v + (−v) = 0'], C.c],
+  ['r3', 'one number, two vectors', ['λ (v + w) = λ v + λ w', '1 · v = v'], C.b], ['r4', 'two numbers, one vector', ['(λ + μ) v = λ v + μ v', 'λ (μ v) = (λ μ) v'], C.free]].forEach(([k, name, rows, col], i) => {
+  const g = LA.card(p, i % 2 ? 1180 : 420, i < 2 ? 290 : 540, 700, 216, col, m(k) - .2);
+  T(g, name, { y: -62, size: 25, fill: col, weight: 700, anchor: 'middle' });
+  rows.forEach((r, j) => M(g, [r], { y: 6 + j * 60, size: 40 }));
+});
+
+=== q1 | Quick check: compute
+> Quick check. Multiply first, then subtract.
+LA.title(p, 'Compute');
+expr(p, ['2', { m: [[1], [3]], col: C.a }, '−', { m: [[4], [1]], col: C.b }, '=', { m: [['?'], ['?']], col: C.pivot }], { x: 800, y: 360, size: 78, t0: .2 });
+--- ask
+quiz(BAND, [{
+  id: 'c-vec', prompt: ['Write the two entries.'],
+  build: blanks([{ parts: ['(  ', { box: '-2' }, '  ,  ', { box: '5' }, '  )'], why: '2·1 − 4 = −2 and 2·3 − 1 = 5.', hint: 'First double the vector (1, 3). Then subtract entry by entry.' }]),
+}], done)
+--- answers
+["=-2,5"]
+
+=== line | Solutions as a moving point
+> Now use vectors to write solutions. [[eq]]One equation, two variables. The pivot is on x, so y is free. [[t]]Call it t. Then x is four minus two t. [[split]]Write both as a column, and separate the part with t from the part without. [[form]]We get a fixed vector, plus t times a direction vector. Read it as a journey. [[start]]Start at the point four, zero. [[move]]As t changes, move along the direction. The point draws the whole line.
+LA.title(p, 'A fixed point plus a direction');
+mx(p, 'x + 2y = 4', 370, 200, m('eq') - .2, { size: 50, fill: C.a });
+mx(p, 'y = t      x = 4 − 2t', 370, 286, m('t'), { size: 42 });
+expr(p, [{ m: [['x'], ['y']] }, '=', { m: [['4 − 2t'], ['t']], cw: 150 }], { x: 370, y: 410, size: 46, t0: m('split') });
+expr(p, [{ m: [['x'], ['y']] }, '=', { m: [[4], [0]], col: C.c }, '+', { s: 't', col: C.pivot }, { m: [[-2], [1]], col: C.b }], { x: 370, y: 580, size: 50, t0: m('form') });
+const P = plane(p, { cx: 950, cy: 560, u: 78, x0: -1, x1: 7, y0: -1, y1: 4, t0: .4 });
+P.line(1, 2, 4, { t0: m('eq') + 1.5, col: C.a, w: 3 });
+P.vec(4, 0, { t0: m('start') - .2, col: C.c, w: 5 }); P.vec(-2, 1, { from: [4, 0], t0: m('move') - .4, col: C.b, w: 5 });
+const dot = P.pt(4, 0, { t0: m('start') + .6, r: 12 }), lab = mk('text', { x: 1190, y: 690, 'text-anchor': 'middle', 'font-size': 36, 'font-family': MATH, fill: C.pivot }, p);
+put(lab, { o: 0 }); show(lab, m('move'), .3);
+prog(q => { const t = q < .35 ? 2 * q / .35 : 2 - 3 * (q - .35) / .65; put(dot, { x: P.X(4 - 2 * t), y: P.Y(t) }); lab.textContent = 't = ' + LA.str(+t.toFixed(1)); }, m('move') + .3, Math.max(4, D - m('move') - .8), io);
+
+=== flat | Two parameters draw a plane
+> One equation in three variables has two free variables. [[st]]Call y s, and z t. Then x is one minus s plus t. [[vec]]Separate again. A fixed vector, plus s times one direction, plus t times another. [[pl]]Two directions to move in: the solutions fill a plane. So the same plane has two descriptions. [[imp]]The implicit equation tests a point. [[par]]The parametric form produces the points.
+LA.title(p, 'One equation in space: a plane');
+mx(p, 'x + y − z = 1', 400, 196, .2, { size: 50, fill: C.a });
+mx(p, 'y = s     z = t     x = 1 − s + t', 400, 280, m('st'), { size: 38 });
+expr(p, [{ m: [['x'], ['y'], ['z']] }, '=', { m: [[1], [0], [0]], col: C.c }, { s: '+ s', col: C.pivot }, { m: [[-1], [1], [0]], col: C.b }, { s: '+ t', col: C.pivot }, { m: [[1], [0], [1]], col: C.free }], { x: 400, y: 420, size: 42, t0: m('vec') });
+const V = space(p, { cx: 1150, cy: 430, u: 74, yaw: 32, pitch: 22, len: 3.4, t0: .4 });
+V.sheet([1, 0, 0], [-1, 1, 0], [1, 0, 1], { s: [-1.3, 2], t: [-1.2, 1.7], col: C.a, t0: m('pl'), op: .2 });
+V.vec(1, 0, 0, { col: C.c, t0: m('vec') + 1.4 });
+V.vec(-1, 1, 0, { from: [1, 0, 0], col: C.b, t0: m('vec') + 2.6 }); V.vec(1, 0, 1, { from: [1, 0, 0], col: C.free, t0: m('vec') + 3.8 });
+pill(p, 'implicit: tests a point', 400, 570, C.a, m('imp'), { size: 27 });
+pill(p, 'parametric: produces the points', 400, 650, C.pivot, m('par'), { size: 27 });
+
+=== q2 | Quick check: find the two vectors
+> Quick check. Separate the constant part from the part with t.
+LA.title(p, 'Split it into v₀ + t w');
+expr(p, [{ m: [['x'], ['y']] }, '=', { m: [['2 − 3t'], ['t']], cw: 190 }], { x: 800, y: 350, size: 76, t0: .2 });
+--- ask
+quiz(BAND, [{
+  id: 'c-split', prompt: ['Which form is right?'],
+  build: choice([[mat([[2], [1]]), f(' + t '), mat([[-3], [0]])], [mat([[-3], [1]]), f(' + t '), mat([[2], [0]])], [mat([[2], [0]]), f(' + t '), mat([[3], [1]])], [mat([[2], [0]]), f(' + t '), mat([[-3], [1]])]], 3,
+    'The constants 2 and 0 form v₀. The numbers in front of t, −3 and 1, form the direction.', ['y = t means: constant 0, and 1 in front of t.', 'The two vectors have changed places.', 'The sign belongs to the number: −3.', null]),
+}], done)
+--- answers
+["4"]
+
+=== general | The shape of every solution set
+> This works for every consistent system. [[f]]With k free variables, every solution is a fixed vector v zero, plus a multiple of v one, plus a multiple of v two, and so on: one vector for each free variable. [[none]]No free variable: a single point. [[one]]One: a line. [[two]]Two: a plane. And if the system is homogeneous, [[hom]]v zero is zero, so the solutions go through the origin.
+LA.title(p, 'One vector for each free variable');
+mx(p, 'x = v₀ + t₁ v₁ + t₂ v₂ + … + tₖ vₖ', 800, 215, m('f'), { size: 56, fill: C.pivot });
+const box = (x, k, a, b, col, art) => { const g = LA.card(p, x, 430, 450, 270, col, m(k) - .2); art(g); T(g, a, { y: 72, size: 27, weight: 700, anchor: 'middle' }); M(g, [b], { y: 112, size: 32, fill: col }); };
+box(290, 'none', 'no free variable: a point', 'x = v₀', C.c, g => mk('circle', { cx: 0, cy: -34, r: 12, fill: C.c }, g));
+box(800, 'one', 'one: a line', 'x = v₀ + t v₁', C.a, g => { path(g, 'M-130 -2L130 -76', { stroke: C.a, 'stroke-width': 5 }); mk('circle', { cx: -30, cy: -30, r: 9, fill: C.c }, g); });
+box(1310, 'two', 'two: a plane', 'x = v₀ + s v₁ + t v₂', C.free, g => { path(g, 'M-150 10L-60 -90H150L60 10Z', { stroke: C.free, 'stroke-width': 3, fill: C.free, 'fill-opacity': .2 }); mk('circle', { cx: -10, cy: -40, r: 9, fill: C.c }, g); });
+pill(p, 'homogeneous:  v₀ = 0,  through the origin', 800, 650, C.pivot, m('hom'), { size: 29 });
+
+=== cols | A system is a mixing problem
+> Here is a new way to read a system. [[sys]]Keep the equations together, and look at the columns. [[col]]x times the first column, plus y times the second column, must give the column of constants. [[mix]]So we are mixing two arrows to reach a third. How much of each? [[ans]]Two of the first, [[ans2]]and one of the second. [[ok]]The unknowns are no longer a point. They are amounts.
+LA.title(p, 'Read the system by columns');
+system(p, [['2x', '− y', '= 3'], ['x', '+ 2y', '= 4']], { x: 360, y: 230, size: 50, cw: [90, 120, 120] }).show(m('sys') - .4);
+expr(p, [{ s: 'x', col: C.pivot }, { m: [[2], [1]], col: C.a }, { s: '+ y', col: C.pivot }, { m: [[-1], [2]], col: C.b }, '=', { m: [[3], [4]], col: C.rhs }], { x: 360, y: 410, size: 50, t0: m('col') });
+const P = plane(p, { cx: 980, cy: 610, u: 92, x0: -1, x1: 5, y0: 0, y1: 4.6, t0: .4 });
+P.vec(2, 1, { t0: m('col') + 1, label: 'a₁', ly: 30 }); P.vec(-1, 2, { t0: m('col') + 2, col: C.b, label: 'a₂', lx: -20 });
+P.vec(3, 4, { t0: m('mix') + .6, col: C.rhs, label: 'b', lx: 18 });
+P.vec(2, 1, { from: [2, 1], t0: m('ans'), col: C.a }); P.vec(-1, 2, { from: [4, 2], t0: m('ans2'), col: C.b });
+pill(p, 'x = 2,   y = 1', 360, 560, C.pivot, m('ans2') + .8, { size: 36, math: true });
+mx(p, '2 a₁ + 1 a₂ = b', 360, 660, m('ok'), { size: 40 });
+
+=== stuck | When b cannot be reached
+> What does an inconsistent system look like in this picture? [[par]]Here the two columns are parallel. However you mix them, [[on]]you stay on one line. [[off]]But b is not on that line. No amounts of a one and a two can reach it, so there is no solution. [[row]]Row reduction agrees: zero equals one. Same fact, two pictures.
+LA.title(p, 'Parallel columns');
+expr(p, [{ s: 'x', col: C.pivot }, { m: [[1], [2]], col: C.a }, { s: '+ y', col: C.pivot }, { m: [[2], [4]], col: C.b }, '=', { m: [[1], [3]], col: C.rhs }], { x: 360, y: 260, size: 50, t0: .2 });
+const P = plane(p, { cx: 990, cy: 560, u: 78, x0: -2, x1: 4, y0: -1, y1: 5, t0: .3 });
+P.line(2, -1, 0, { t0: m('on') - .2, col: C.free, w: 3 });
+P.vec(2, 4, { t0: m('par') + .8, col: C.b, label: 'a₂' }); P.vec(1, 2, { t0: m('par') + .2, label: 'a₁', lx: 34, ly: 16 });
+P.vec(1, 3, { t0: m('off') - .2, col: C.rhs, label: 'b', lx: -18 });
+pill(p, 'b is not on the line', 360, 400, C.bad, m('off') + .8, { size: 28 });
+const A = matrix(p, [[1, 2, 1], [0, 0, 1]], { x: 360, y: 560, size: 54, cw: 96, bar: 2, colors: [COL.chalk, COL.chalk, C.rhs] });
+A.show(m('row') - .2); A.ring(1, 2, m('row') + 1, { col: C.bad });
+
+=== q3 | Quick check: how much of each?
+> Quick check. How much of each column do you need?
+LA.title(p, 'Mix the columns to reach b');
+expr(p, [{ s: 'x', col: C.pivot }, { m: [[1], [1]], col: C.a }, { s: '+ y', col: C.pivot }, { m: [[1], [-1]], col: C.b }, '=', { m: [[5], [1]], col: C.rhs }], { x: 800, y: 350, size: 78, t0: .2 });
+--- ask
+quiz(BAND, [{
+  id: 'c-mix', prompt: ['Find the two amounts.'],
+  build: blanks([{ parts: ['x = ', { box: '3' }, ',   y = ', { box: '2' }], why: 'x + y = 5 and x − y = 1 give 2x = 6.', hint: 'Read the two rows as equations: x + y = 5 and x − y = 1.' }]),
+}], done)
+--- answers
+["=3,2"]
+
+=== lab | Mixing lab
+> Your turn. Choose how much of each column to take, and try to reach the target. Then try the two parallel columns.
+LA.title(p, 'Reach b with x a₁ + y a₂');
+LAB.g = G(p); drawLab(LAB.state);
+--- ask
+ask = BOOK_STUDY.labAsk({
+  title: 'Reach the pink circle', prompt: 'Blue and orange are the two columns. Yellow is their mix.',
+  initial: { set: 'a', x: 1, y: 0 },
+  controls: [{ type: 'pills', key: 'set', label: 'Columns:', options: [['a', 'First pair', C.a], ['b', 'Second pair', C.b], ['c', 'Parallel', C.bad]] },
+    { type: 'range', key: 'x', label: 'x', min: -2, max: 3, step: .5 }, { type: 'range', key: 'y', label: 'y', min: -2, max: 3, step: .5 }],
+  readout: s => { const [a, b] = trios[s.set]; return `x a₁ + y a₂ = (${n2(s.x * a[0] + s.y * b[0])}, ${n2(s.x * a[1] + s.y * b[1])})`; },
+  onChange: drawLab, onLock: () => { LAB.g = null; },
+})
+
+=== why_apply | Exam corner
+> Four ideas that examiners like. [[t1]]Why one vector for each free variable? Because you collect the terms of each parameter in a column of its own. [[t2]]What if your fixed vector is different from the answer sheet? It can still be right: any solution can be the starting point. [[t3]]Implicit or parametric? One tests points, the other produces them. [[t4]]And always check: put the parameters equal to zero, and see if v zero solves the system.
+LA.title(p, 'Four ideas examiners like');
+LA.exam(p, m, [
+  ['Why?', 'Why one vector for each free variable?', 'The terms of each parameter are collected in a column of their own.'],
+  ['What if?', 'What if my v₀ is not the one in the answers?', 'Any solution can be the starting point. The set of points is the same.'],
+  ['Compare', 'Implicit or parametric?', 'An implicit equation tests a point. A parametric form produces the points.'],
+  ['Method', 'How do I check quickly?', 'Put v₀ in the system. Then put each direction vector in the homogeneous system.'],
+]);
+
+=== wrap | Summary
+> Four things to keep. [[w1]]Add and multiply vectors entry by entry. [[w2]]Solutions are a fixed vector plus parameters times directions. [[w3]]One direction for each free variable. [[w4]]A system asks how much of each column you need to reach b.
+LA.title(p, 'Four things to keep');
+LA.wrap(p, m, [['Add, and multiply by a number, entry by entry.', 'λ v + μ w'], ['Solutions: a fixed vector plus directions.', 'v₀ + t v₁'], ['One direction vector for each free variable.', 'n − r'], ['A system asks: how much of each column gives b?', 'x₁ a₁ + … + xₙ aₙ = b']]);
+
+=== final1 | Chapter practice
+> Chapter practice. Six questions on vectors.
+--- ask
+quiz(SCREEN, [
+  { id: 'p-sum', prompt: ['Compute ', mat([[1], [-2], [3]]), f(' + 2 '), mat([[0], [1], [-1]]), '.'],
+    build: blanks([{ parts: ['(  ', { box: '1' }, '  ,  ', { box: '0' }, '  ,  ', { box: '1' }, '  )'], why: '1 + 0 = 1,  −2 + 2 = 0,  3 − 2 = 1.', hint: 'Double the second vector first, then add entry by entry.' }]) },
+  { id: 'p-geo', prompt: ['How does the arrow ', f('−2 v'), ' compare with ', f('v'), '?'],
+    build: choice([['Same direction, twice as long'], ['Opposite direction, twice as long'], ['Opposite direction, half as long'], ['It is perpendicular to v']], 1, 'The number 2 doubles the length and the minus sign turns the arrow around.', ['The minus sign turns the arrow around.', null, 'The length is multiplied by 2, not divided.', 'A multiple of v always lies on the same line as v.']) },
+  { id: 'p-form', prompt: ['The solutions are ', f('x = 1 + 2t,  y = 3,  z = t'), '. Which vector form is right?'],
+    build: choice([[mat([[1], [3], [0]]), f(' + t '), mat([[2], [0], [1]])], [mat([[1], [3], [1]]), f(' + t '), mat([[2], [0], [0]])], [mat([[2], [0], [1]]), f(' + t '), mat([[1], [3], [0]])], [mat([[1], [3], [0]]), f(' + t '), mat([[2], [3], [1]])]], 0, 'Constants: 1, 3, 0. Numbers in front of t: 2, 0, 1.', [null, 'z = t has constant 0, and 1 in front of t.', 'The fixed vector and the direction have changed places.', 'y = 3 does not contain t, so its direction entry is 0.']) },
+  { id: 'p-shape', prompt: ['What does each set look like? The vectors ', f('v₁'), ' and ', f('v₂'), ' are not zero and not parallel.'],
+    build: grid([
+      { parts: [f('v₀')], ans: ['p'], why: 'No parameter: a single point.' },
+      { parts: [f('v₀ + t v₁')], ans: ['l'], why: 'One parameter: a line.' },
+      { parts: [f('v₀ + s v₁ + t v₂')], ans: ['f'], why: 'Two parameters, two different directions: a plane.' },
+      { parts: [f('t v₁')], ans: ['l'], why: 'A line again. This one passes through the origin.' },
+    ], [['p', 'point', C.c], ['l', 'line', C.a], ['f', 'plane', C.free]], { multi: false, text: true }) },
+  { id: 'p-cols', prompt: ['Which vector equation says the same as ', f('3x + y = 7'), ' and ', f('x − 2y = 0'), '?'],
+    build: choice([[f('x '), mat([[3], [1]]), f(' + y '), mat([[1], [-2]]), f(' = '), mat([[7], [0]])], [f('x '), mat([[3], [1]]), f(' + y '), mat([[1], [2]]), f(' = '), mat([[7], [0]])], [f('x '), mat([[1], [-2]]), f(' + y '), mat([[3], [1]]), f(' = '), mat([[7], [0]])], [f('x '), mat([[7], [0]]), f(' + y '), mat([[1], [-2]]), f(' = '), mat([[3], [1]])]], 0, 'The column of x is (3, 1), the column of y is (1, −2).', [null, 'The coefficient of y in the second equation is −2.', 'The columns of x and y have changed places.', 'The constants 7 and 0 belong on the right.']) },
+  { id: 'p-hom', prompt: ['The system is homogeneous with one free variable. Which set can be its solutions?'],
+    build: choice([['A line that does not pass through the origin'], ['A single point'], ['A line through the origin'], ['No point at all']], 2, 'One free variable gives a line, and the zero solution puts the origin on it.', ['The origin solves every homogeneous system.', 'One free variable gives infinitely many points.', null, 'A homogeneous system is always consistent.']) },
+], done, 'Chapter practice')
+--- answers
+["=1,0,1", "2", "1", "#1;2;3;2", "1", "3"]
+
+=== finish | Chapter complete
+> Well done. Chapter three is complete.

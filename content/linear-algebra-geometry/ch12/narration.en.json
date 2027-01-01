@@ -1,0 +1,23 @@
+{
+  "voice": "en-US-JennyNeural",
+  "rate": "-4%",
+  "beats": {
+    "intro": "Chapter twelve. Determinants. [[sub]]One number that knows if a matrix can be undone.",
+    "idea": "In the last chapter we met a number. [[two]]For a two by two matrix, a d minus b c decides everything: if it is not zero, there is an inverse. [[want]]We want the same for every square matrix. One number, called the determinant. [[key]]Not zero: invertible. Zero: not invertible. [[how]]To find it, we do not start with a formula. We ask how it must behave when we work on the rows.",
+    "ops": "Look at the two rows as arrows. The determinant measures the area they build, with a sign. [[sw]]Swap the two rows. The area is the same, but the sign changes. [[mu]]Multiply one row by two. The area is doubled, and so is the determinant. [[ad]]Add a multiple of one row to the other. The shape slides, but the area stays the same. [[best]]So this third operation is free. Use it as much as you like.",
+    "zero": "From these rules, we get more for free. [[eq]]Two equal rows give zero. Swap them: nothing changes, but the sign must change. Only zero can do that. [[ro]]A row of zeros gives zero. [[dep]]And if one row is a combination of the others, the determinant is zero, because we can create a row of zeros. [[tri]]For a triangular matrix, just multiply the numbers on the diagonal. [[id]]In particular, the identity has determinant one.",
+    "q1": "Quick check. No calculation trick is needed here.",
+    "reduce": "The first method: make the matrix triangular, and watch the sign. [[sw]]The first entry is zero, so swap two rows. That costs one change of sign. [[r1]]Row three minus two times row one: free. [[r2]]Row three plus one half of row two: free. [[pr]]Now it is triangular. One, times two, times minus five halves, is minus five. [[si]]Do not forget the sign of the swap. The determinant is five.",
+    "laplace": "The second method is called Laplace expansion. Choose a row. [[a]]Take its first entry, and delete its row and its column. What remains is a smaller determinant: a minor. [[b]]Do the same for the second entry, [[c]]and for the third. [[sg]]The signs follow a chessboard: plus, minus, plus. [[sum]]Two times two, minus zero, plus one times minus one. Three.",
+    "smart": "You may expand along any row, or any column. The answer is always the same. [[col]]So look for zeros. The second column has two of them. [[one]]Only one term survives: one, times the minor that is left. [[res]]Four minus one is three, in a single step. [[tip]]In an exam, first create zeros with free row operations, and then expand.",
+    "q2": "Quick check. Choose a good row or column, then expand.",
+    "more": "Three remarks. [[t]]The transpose has the same determinant. So every rule for rows is also true for columns. [[l]]If you multiply the whole matrix by lambda, every row is multiplied. So lambda comes out n times. [[s]]And a warning: the determinant of a sum is not the sum of the determinants. [[ex]]The identity has determinant one, and minus the identity, in the plane, also has determinant one. But their sum is zero.",
+    "param": "Determinants are perfect for parameters. For which k is this matrix invertible? [[ex]]Expand along the first column. [[a]]One times, three k minus two. [[b]]Plus one times, two minus k squared. [[sum]]Together: three k minus k squared. [[fac]]That is k times three minus k. [[ans]]So the matrix is invertible for every k, except zero and three. No cases, no divisions.",
+    "q3": "Quick check. Do not compute anything new.",
+    "lab": "Your turn. Choose an operation, and change the number. Watch the area, and the determinant.",
+    "why_apply": "Four ideas that examiners like. [[t1]]Why do equal rows give zero? Because a swap changes the sign, but not the matrix. [[t2]]What is the determinant of two A, if A is three by three? Eight times the determinant of A. [[t3]]Expansion is good when there are zeros. Reduction is good for large matrices. [[t4]]With a parameter, compute the determinant, factor it, and read the special values.",
+    "wrap": "Four things to keep. [[w1]]A determinant different from zero means invertible. [[w2]]A swap changes the sign, and adding a multiple changes nothing. [[w3]]For a triangular matrix, multiply the diagonal. [[w4]]Expand along the row or column with most zeros.",
+    "final1": "Chapter practice. Six questions on determinants.",
+    "finish": "Well done. Chapter twelve is complete."
+  }
+}

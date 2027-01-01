@@ -1,0 +1,228 @@
+%% meta
+{ "number": 5, "title": "Linear independence", "minutes": 10, "unit": "Unit 2 · Vectors in ℝⁿ", "lab": "🧪 Third-vector lab" }
+%% study
+{
+  terms: [
+    ['Linearly independent', 'no vector is wasted', 'None of the vectors is in the span of the others.'],
+    ['Linearly dependent', 'at least one is not needed', 'Some vector is a combination of the others.'],
+    ['Linear relation', 'λ₁ v₁ + … + λₖ vₖ = 0', 'A combination that gives zero. With all coefficients zero it is called trivial.'],
+    ['Maximal independent subset', 'pivot columns', 'As many independent vectors as possible from a list. Every other vector of the list is a combination of them.'],
+  ],
+  laws: [
+    ['Test with zero', 'independent ⇔ only λ₁ = … = λₖ = 0 gives 0', 'The homogeneous system has only the zero solution.'],
+    ['Test with pivots', 'k vectors are independent ⇔ k pivots', 'Put the vectors in the columns and reduce: a pivot in every column.'],
+    ['Too many vectors', 'k > n in ℝⁿ ⇒ dependent', 'There are at most n pivots, so some column has none.'],
+    ['Choosing vectors', 'keep the original columns where the pivots are', 'Take them from the matrix before the reduction, not after.'],
+    ['Row operations', 'do not change the relations between the columns', 'So you can read the relations in the reduced matrix.'],
+  ],
+  comparisons: [
+    { title: 'Independent or dependent', headers: ['', 'Independent', 'Dependent'], rows: [
+      ['Two vectors', 'not parallel', 'one is a multiple of the other'],
+      ['Relation that gives 0', 'only the trivial one', 'others exist'],
+      ['Pivots', 'one in every column', 'some column has none'],
+      ['Removing a vector', 'always makes the span smaller', 'for some vector changes nothing'] ] },
+  ],
+  whyList: [
+    ['Why is a list that contains the zero vector dependent?', '1 · 0 + 0 · v₂ + … = 0 is a relation with a coefficient that is not zero.'],
+    ['Why are four vectors in ℝ³ always dependent?', 'Three rows allow at most three pivots, but there are four columns.'],
+    ['Is it enough that no two vectors are parallel?', 'No. Three vectors in the same plane can be pairwise not parallel and still dependent.'],
+    ['Why must we take the original columns?', 'Row operations change the columns themselves. They keep only the relations between them.'],
+    ['What if a part of the list is dependent?', 'Then the whole list is dependent: use the same relation, with zeros for the other vectors.'],
+  ],
+}
+%% helpers
+const LAB = { g: null, state: { h: 1.5, yaw: 30 } };
+const n2 = v => LA.str(Number(v.toFixed(2)));
+function drawLab(s) {
+  LAB.state = { ...s };
+  const g = LAB.g; if (!g) return;
+  g.replaceChildren();
+  const h = Number(s.h), flat = Math.abs(h) < 1e-9, V = space(g, { cx: 460, cy: 440, u: 94, yaw: Number(s.yaw), pitch: 22, len: 3, t0: null });
+  V.sheet([0, 0, 0], [1, 0, 0], [0, 1, 0], { s: [-.6, 2.8], t: [-.6, 2.8], col: C.free, t0: null, op: .2 });
+  const a = [2, 0, 0], b = [0, 2, 0], c = [1, 1, h];
+  if (!flat) { const q = (...z) => z.reduce((p, [k, v]) => p.map((w, i) => w + k * v[i]), [0, 0, 0]); [[c, q([1, a], [1, c])], [c, q([1, b], [1, c])], [q([1, a], [1, c]), q([1, a], [1, b], [1, c])], [q([1, b], [1, c]), q([1, a], [1, b], [1, c])], [a, q([1, a], [1, c])], [b, q([1, b], [1, c])], [q([1, a], [1, b]), q([1, a], [1, b], [1, c])]].forEach(([u, v]) => V.seg(u, v, { t0: null, col: COL.faint, w: 2 })); }
+  V.vec(...a, { t0: null, col: C.a, label: 'v₁' }); V.vec(...b, { t0: null, col: C.b, label: 'v₂' }); V.vec(...c, { t0: null, col: flat ? C.bad : C.c, label: 'v₃', w: 6 });
+  const A = matrix(g, [[2, 0, 1], [0, 2, 1], [0, 0, n2(h)]], { x: 1180, y: 270, size: 52, cw: 110, colors: [C.a, C.b, flat ? C.bad : C.c], o: 1 });
+  pill(g, flat ? 'two pivots: dependent' : 'three pivots: independent', 1180, 440, flat ? C.bad : C.c, null, { size: 29 });
+  tx(g, flat ? 'v₃ = ½ v₁ + ½ v₂ lies in the plane of the others' : 'v₃ leaves the plane of v₁ and v₂', 1180, 520, null, { size: 25, fill: COL.dim });
+}
+
+=== intro | Linear independence
+> Chapter five. Linear independence. [[sub]]Which vectors do we really need?
+LA.intro(p, m, { unit: 'Unit 2 · Chapter 5', title: 'Linear independence', sub: 'Which vectors do we really need?',
+  art: g => { path(g, 'M180 760L420 200M396 244L420 200L372 226M180 760L560 560M512 562L560 560L530 596', { stroke: C.a, 'stroke-width': 4, 'stroke-opacity': .6 }); path(g, 'M1100 760L1420 380M1374 404L1420 380L1404 430', { stroke: C.bad, 'stroke-width': 4, 'stroke-opacity': .6, 'stroke-dasharray': '12 10' }); } });
+
+=== waste | A vector that brings nothing
+> Three arrows in the plane. With v one and v two, we already reach every point. [[third]]Now add a third one. But it is exactly the sum of the first two. [[same]]Any mix that uses it can be written without it. The span is the same. [[drop]]So the third vector is not needed. We say that the list is linearly dependent. [[q]]How can we see this quickly, for any list of vectors?
+LA.title(p, 'Is the third vector useful?');
+const P = plane(p, { cx: 500, cy: 560, u: 88, x0: -2, x1: 5, y0: -1, y1: 4.4, t0: .1, labels: false });
+P.vec(3, 1, { t0: .6, label: 'v₁', ly: 24 }); P.vec(1, 2, { t0: 1.1, col: C.b, label: 'v₂', lx: -20 });
+P.seg(3, 1, 4, 3, { t0: m('third') + 2.2, col: C.b }); P.seg(1, 2, 4, 3, { t0: m('third') + 2.2, col: C.a });
+const third = P.vec(4, 3, { t0: m('third') + .2, col: C.bad, w: 6, label: 'v₃', lx: 14 });
+mx(p, 'v₃ = v₁ + v₂', 1230, 260, m('third') + 2.6, { size: 52, fill: C.bad });
+mx(p, 'Span{v₁, v₂, v₃} = Span{v₁, v₂}', 1230, 380, m('same') + 2, { size: 40, fill: C.free });
+tw(third, { o: .2 }, m('drop'), .6);
+pill(p, 'linearly dependent', 1230, 510, C.bad, m('drop') + 2.4, { size: 32 });
+
+=== def | Two definitions, one idea
+> Here is the definition. [[d1]]Vectors are linearly independent when none of them is in the span of the others. No vector is wasted. [[one]]One vector is independent if it is not zero. [[two]]Two vectors are independent if they are not parallel. [[three]]Three vectors are independent if they do not lie in the same plane. [[d2]]And here is the version we use in computations. The only combination that gives zero is the one with all the coefficients equal to zero.
+LA.title(p, 'Independent: nobody is wasted');
+pill(p, 'no vector is in the span of the others', 800, 178, C.c, m('d1'), { size: 30 });
+const box = (x, k, s, art) => { const g = LA.card(p, x, 380, 450, 270, C.line, m(k) - .2); art(g); T(g, s, { y: 108, size: 25, weight: 700, anchor: 'middle' }); };
+const ar = (g, x, y, a, b, col) => { const L = Math.hypot(a - x, b - y), u = (a - x) / L, v = (b - y) / L; path(g, `M${x} ${y}L${a} ${b}M${a - u * 15 - v * 9} ${b - v * 15 + u * 9}L${a} ${b}L${a - u * 15 + v * 9} ${b - v * 15 - u * 9}`, { stroke: col, 'stroke-width': 5 }); };
+box(290, 'one', 'one: not zero', g => ar(g, -80, 50, 80, -70, C.a));
+box(800, 'two', 'two: not parallel', g => { ar(g, -60, 50, 110, 10, C.a); ar(g, -60, 50, -10, -90, C.b); });
+box(1310, 'three', 'three: not in one plane', g => { path(g, 'M-170 60L-60 -10H170L60 60Z', { stroke: 'none', fill: C.free, 'fill-opacity': .22 }); ar(g, -40, 34, 90, 20, C.a); ar(g, -40, 34, 30, 0, C.b); ar(g, -40, 34, -20, -100, C.c); });
+const g = LA.card(p, 800, 622, 1180, 124, C.pivot, m('d2'));
+M(g, ['λ₁ v₁ + … + λₖ vₖ = 0   ⇒   λ₁ = … = λₖ = 0'], { y: 15, size: 46, fill: C.pivot });
+
+=== test2 | Two small tests
+> Try the definition on two pairs. [[a]]First pair. We look for lambda and mu that give zero. [[a1]]The two rows say: lambda plus mu is zero, and lambda plus two mu is zero. [[a2]]Subtract: mu is zero, then lambda is zero. Nothing else works, so the pair is independent. [[b]]Second pair. [[b1]]Two times the first, minus the second, gives zero. [[b2]]We found a relation with coefficients that are not zero. So this pair is dependent.
+LA.title(p, 'Look for a relation that gives zero');
+const L = LA.card(p, 420, 410, 690, 500, C.c, m('a') - .3), R = LA.card(p, 1180, 410, 690, 500, C.bad, m('b') - .3);
+expr(L, [{ s: 'λ', col: C.a }, { m: [[1], [1]], col: C.a }, { s: '+ μ', col: C.b }, { m: [[1], [2]], col: C.b }, '=', { m: [[0], [0]] }], { x: 0, y: -150, size: 48 });
+mx(L, 'λ + μ = 0      λ + 2μ = 0', 0, 0, m('a1'), { size: 40 });
+mx(L, 'μ = 0,   λ = 0', 0, 84, m('a2'), { size: 44, fill: C.c });
+pill(L, 'independent', 0, 180, C.c, m('a2') + 3, { size: 30 });
+expr(R, [{ m: [[1], [2]], col: C.a }, 'and', { m: [[2], [4]], col: C.b }], { x: 0, y: -150, size: 48 });
+expr(R, [{ s: '2', col: C.pivot }, { m: [[1], [2]], col: C.a }, { s: '− 1', col: C.pivot }, { m: [[2], [4]], col: C.b }, '=', { m: [[0], [0]] }], { x: 0, y: 30, size: 48, t0: m('b1') });
+pill(R, 'dependent', 0, 180, C.bad, m('b2') + 2.4, { size: 30 });
+
+=== q1 | Quick check: find the dependent pair
+> Quick check. One of these pairs is linearly dependent. Which one?
+LA.title(p, 'Which pair is dependent?');
+const pairs = [[[1, 2], [2, 1]], [[1, 0], [1, 1]], [[1, 3], [2, 6]], [[3, 1], [-1, 3]]];
+S.pick = pairs.map(([a, b], i) => { const x = 250 + i * 367, e = expr(p, [{ m: a.map(v => [v]), col: C.a }, { m: b.map(v => [v]), col: C.b }], { x, y: 350, size: 56, t0: .2 + i * .15, gap: 24 }); tx(p, 'ABCD'[i], x, 500, .3, { size: 28, fill: COL.dim }); return { el: e.g, box: [x - 150, 250, 300, 200], label: 'Pair ' + 'ABCD'[i] }; });
+--- ask
+quiz(BAND, [{ id: 'c-pair', prompt: ['Click the dependent pair.'],
+  build: pickEls(S.pick, 2, '(2, 6) = 2 (1, 3): the vectors are parallel.', i => 'For this pair no number multiplies one vector into the other. They are not parallel.') }], done)
+--- answers
+["@3"]
+
+=== pivots | Let the pivots decide
+> For more vectors, use a matrix. [[col]]Write the vectors as columns. The relation that gives zero is a homogeneous system, and the coefficients are its unknowns. [[red]]Reduce it. Row two minus two times row one. Row three minus row one. [[red2]]Then row three minus row two. [[two]]Two pivots, for three columns. So there is a free variable, and a relation that is not trivial. The vectors are dependent. [[rule]]The rule: k vectors are independent exactly when there are k pivots.
+LA.title(p, 'Vectors in the columns, then count pivots');
+expr(p, [{ s: 'v₁ =', col: C.a }, { m: [[1], [2], [1]], col: C.a }, { s: 'v₂ =', col: C.b }, { m: [[0], [1], [1]], col: C.b }, { s: 'v₃ =', col: C.c }, { m: [[1], [3], [2]], col: C.c }], { x: 420, y: 260, size: 40, t0: .2, gap: 26 });
+const A = matrix(p, [[1, 0, 1], [2, 1, 3], [1, 1, 2]], { x: 1090, y: 300, size: 60, cw: 118, colors: [C.a, C.b, C.c] });
+A.show(m('col'));
+A.ring(0, 0, m('red') - .3);
+A.op(1, 'R₂ − 2R₁', m('red') + .6, { until: m('red2') - .3, size: 30 }); A.setRow(1, [0, 1, 1], m('red') + 1.6);
+A.op(2, 'R₃ − R₁', m('red') + 2.8, { until: m('red2') - .3, size: 30 }); A.setRow(2, [0, 1, 1], m('red') + 3.6);
+A.op(2, 'R₃ − R₂', m('red2'), { size: 30 }); A.setRow(2, [0, 0, 0], m('red2') + 1);
+A.ring(1, 1, m('two') - .4); A.stair([0, 1], m('two'), { dur: .9 });
+pill(p, '2 pivots, 3 vectors: dependent', 1090, 530, C.bad, m('two') + 1.4, { size: 29 });
+mx(p, 'v₁ + v₂ − v₃ = 0', 430, 480, m('two') + 3, { size: 46, fill: C.pivot });
+pill(p, 'k vectors are independent  ⇔  k pivots', 800, 660, C.pivot, m('rule') + .6, { size: 31 });
+
+=== many | Too many vectors
+> Three vectors in the plane. Can they be independent? [[mat]]The matrix has two rows and three columns. [[max]]A row can hold only one pivot, so there are at most two pivots. One column is always without. [[gen]]In general: more than n vectors in R n are always dependent. [[room]]There is not enough room for them to be independent.
+LA.title(p, 'More vectors than entries');
+const P = plane(p, { cx: 420, cy: 470, u: 78, x0: -3, x1: 4, y0: -2, y1: 4, t0: .1, labels: false });
+P.vec(3, 1, { t0: .5, label: 'v₁', ly: 20 }); P.vec(1, 3, { t0: .9, col: C.b, label: 'v₂' }); P.vec(-2, 2, { t0: 1.3, col: C.c, label: 'v₃', lx: -18 });
+const A = matrix(p, [['●', '∗', '∗'], [0, '●', '∗']], { x: 1130, y: 290, size: 62, cw: 120, colors: [C.a, C.b, C.c] });
+A.show(m('mat'));
+A.colBox(2, 2, C.bad, m('max') + 2.6, 'no pivot');
+mx(p, 'r ≤ 2 < 3', 1130, 512, m('max') + .6, { size: 48 });
+pill(p, 'k > n  ⇒  k vectors of ℝⁿ are dependent', 1130, 600, C.pivot, m('gen') + .4, { size: 28 });
+
+=== q2 | Quick check: the largest number
+> Quick check. How many vectors of R three can be independent, at most?
+LA.title(p, 'At most how many?');
+tx(p, 'You choose vectors of ℝ³, and the list must stay independent.', 800, 340, .3, { size: 36 });
+--- ask
+quiz(BAND, [{ id: 'c-max', prompt: ['How many vectors can the list have, at most?'],
+  build: blanks([{ parts: ['at most ', { box: '3' }, ' vectors'], why: 'Three rows give at most three pivots.', hint: 'Each vector needs a pivot of its own, and each pivot needs a row.' }]) }], done)
+--- answers
+["=3"]
+
+=== algo | Choose the vectors to keep
+> We are given four vectors. Which ones should we keep? [[col]]Write them as columns. [[red]]Reduce: row two minus row one, row three minus two times row one, [[red2]]and row three minus row two. [[piv]]The pivots are in columns one and three. [[back]]Now go back to the original matrix, and take columns one and three from there. [[keep]]These two vectors are independent, and they have the same span as all four. [[warn]]Do not take the columns of the reduced matrix. They are different vectors.
+LA.title(p, 'Keep the pivot columns');
+const O = [[1, 2, 1, 3], [1, 2, 2, 5], [2, 4, 3, 8]];
+const A = matrix(p, O, { x: 400, y: 330, size: 56, cw: 108 }), B = matrix(p, O, { x: 1100, y: 330, size: 56, cw: 108 });
+tx(p, 'original', 400, 176, m('col'), { size: 26, fill: COL.dim }); tx(p, 'reduced', 1100, 176, m('red'), { size: 26, fill: COL.dim });
+A.show(m('col')); B.show(m('red') - .5);
+['v₁', 'v₂', 'v₃', 'v₄'].forEach((v, j) => mx(A.g, v, A.cx(j), A.H / 2 + 46, m('col') + .5, { size: 34, fill: COL.dim }));
+B.setRow(1, [0, 0, 1, 2], m('red') + 1); B.setRow(2, [0, 0, 1, 2], m('red') + 3); B.setRow(2, [0, 0, 0, 0], m('red2') + 1);
+B.ring(0, 0, m('piv')); B.ring(1, 2, m('piv') + .4);
+A.colBox(0, 0, C.c, m('back') + 2.2); A.colBox(2, 2, C.c, m('back') + 2.6);
+expr(p, ['keep', { m: [[1], [1], [2]], col: C.c }, 'and', { m: [[1], [2], [3]], col: C.c }], { x: 400, y: 620, size: 42, t0: m('keep') });
+B.colBox(2, 2, C.bad, m('warn') + .4, 'not these');
+
+=== mantra | Relations survive the reduction
+> Why does this work? Because row operations change the columns, but [[rel]]they do not change the relations between the columns. [[two]]In the reduced matrix, the second column is two times the first. So it was in the original. [[four]]The fourth column is the first, plus two times the third. Check it in the original. [[chk]]One plus two is three. One plus four is five. Two plus six is eight. It works. So the reduced matrix tells you how to write the vectors that you did not keep.
+LA.title(p, 'Same relations before and after');
+const A = matrix(p, [[1, 2, 1, 3], [1, 2, 2, 5], [2, 4, 3, 8]], { x: 400, y: 300, size: 54, cw: 106, o: 1 }), B = matrix(p, [[1, 2, 0, 1], [0, 0, 1, 2], [0, 0, 0, 0]], { x: 1160, y: 300, size: 54, cw: 106, o: 1 });
+path(p, 'M745 300h90m-16 -12l16 12l-16 12', { stroke: COL.faint, 'stroke-width': 4 });
+pill(p, 'row operations keep the relations between columns', 780, 478, C.pivot, m('rel'), { size: 27 });
+B.tint([[0, 1], [1, 1], [2, 1]], C.b, m('two')); A.tint([[0, 1], [1, 1], [2, 1]], C.b, m('two') + 2);
+mx(p, 'v₂ = 2 v₁', 400, 570, m('two') + 1.4, { size: 46, fill: C.b }); mx(p, 'w₂ = 2 w₁', 1160, 570, m('two') + .4, { size: 46, fill: C.b });
+B.tint([[0, 3], [1, 3], [2, 3]], C.free, m('four')); A.tint([[0, 3], [1, 3], [2, 3]], C.free, m('four') + 3);
+mx(p, 'w₄ = w₁ + 2 w₃', 1160, 650, m('four') + .6, { size: 46, fill: C.free }); mx(p, 'v₄ = v₁ + 2 v₃', 400, 650, m('four') + 3, { size: 46, fill: C.free });
+['1 + 2 · 1 = 3', '1 + 2 · 2 = 5', '2 + 2 · 3 = 8'].forEach((s, i) => mx(p, s + '  ✓', 780, 556 + i * 48, m('chk') + i * 1.8, { size: 32, fill: C.c }));
+
+=== q3 | Quick check: which columns?
+> Quick check. The matrix A has been reduced. Which vectors do you keep?
+LA.title(p, 'Which vectors do you keep?');
+expr(p, ['A   →', { m: [[1, 3, 0, 2], [0, 0, 1, 4], [0, 0, 0, 0]] }], { x: 800, y: 350, size: 66, t0: .2 });
+--- ask
+quiz(BAND, [{ id: 'c-keep', prompt: ['The columns of A are v₁, v₂, v₃, v₄.'],
+  build: choice([['Columns 1 and 2 of A'], ['Columns 1 and 3 of A'], ['Columns 1 and 3 of the reduced matrix'], ['Rows 1 and 2 of A']], 1, 'The pivots are in columns 1 and 3. Take those columns from the original matrix.', ['The second column has no pivot: v₂ = 3 v₁.', null, 'Those columns are different vectors. Go back to A.', 'The vectors are the columns, not the rows.']) }], done)
+--- answers
+["2"]
+
+=== lab | Third-vector lab
+> Your turn. Two vectors lie flat. Change the height of the third one. When are the three vectors dependent?
+LA.title(p, 'Lift the third vector');
+LAB.g = G(p); drawLab(LAB.state);
+--- ask
+ask = BOOK_STUDY.labAsk({
+  title: 'When does the box go flat?', prompt: 'Independent vectors build a box with some volume. Dependent vectors build a flat one.',
+  initial: { h: 1.5, yaw: 30 },
+  controls: [{ type: 'range', key: 'h', label: 'height of v₃', min: -1.5, max: 2.5, step: .5 }, { type: 'range', key: 'yaw', label: 'turn the view', min: 5, max: 85, step: 5, unit: '°' }],
+  readout: s => Number(s.h) === 0 ? 'pivots: 2 of 3' : 'pivots: 3 of 3',
+  onChange: drawLab, onLock: () => { LAB.g = null; },
+})
+
+=== why_apply | Exam corner
+> Four ideas that examiners like. [[t1]]Why is a list with the zero vector always dependent? One times zero is already a relation. [[t2]]What if no two vectors are parallel? It is not enough. Three vectors in one plane are still dependent. [[t3]]Original columns, or reduced columns? Always keep the original ones. [[t4]]To show that vectors are independent, count the pivots. To show that they are dependent, one relation is enough.
+LA.title(p, 'Four ideas examiners like');
+LA.exam(p, m, [
+  ['Why?', 'Why is a list with 0 always dependent?', '1 · 0 + 0 · v₂ + … = 0 is a relation that is not trivial.'],
+  ['What if?', 'What if no two vectors are parallel?', 'That is not enough. Three vectors in the same plane are still dependent.'],
+  ['Compare', 'Original columns or reduced ones?', 'The pivots show the places. The vectors come from the original matrix.'],
+  ['Method', 'Shortest proof?', 'Dependent: write one relation. Independent: reduce, and show a pivot in every column.'],
+]);
+
+=== wrap | Summary
+> Four things to keep. [[w1]]Independent means that no vector is in the span of the others. [[w2]]k vectors are independent when there are k pivots. [[w3]]More than n vectors in R n are always dependent. [[w4]]Keep the original columns where the pivots are.
+LA.title(p, 'Four things to keep');
+LA.wrap(p, m, [['Independent: no vector is in the span of the others.', null], ['Vectors in the columns: a pivot in every column.', 'k pivots'], ['Too many vectors of ℝⁿ are always dependent.', 'k > n'], ['Keep the original columns where the pivots are.', null]]);
+
+=== final1 | Chapter practice
+> Chapter practice. Six questions on independence.
+--- ask
+quiz(SCREEN, [
+  { id: 'p-kind', prompt: ['Independent or dependent?'],
+    build: grid([
+      { parts: [mat([[1], [0]]), ' , ', mat([[0], [1]])], ans: ['i'], why: 'They are not parallel.' },
+      { parts: [mat([[1], [2]]), ' , ', mat([[-1], [-2]])], ans: ['d'], why: 'The second is −1 times the first.' },
+      { parts: [mat([[3], [1]]), ' , ', mat([[0], [0]])], ans: ['d'], why: 'A list with the zero vector is always dependent.' },
+      { parts: [mat([[1], [1]]), ' , ', mat([[2], [1]]), ' , ', mat([[1], [3]])], ans: ['d'], why: 'Three vectors in ℝ²: at most two pivots.' },
+    ], [['i', 'independent', C.c], ['d', 'dependent', C.bad]], { multi: false, text: true }) },
+  { id: 'p-def', prompt: [f('v₁, …, vₖ'), ' are linearly independent when …'],
+    build: choice([['the only combination that gives 0 has all coefficients zero'], ['the combination with all coefficients zero gives 0'], ['no two of them are parallel'], ['none of them is the zero vector']], 0, 'There is no other way to reach zero.', [null, 'That is true for every list of vectors. It says nothing.', 'Not enough: three vectors can lie in one plane.', 'Not enough: two parallel vectors are not zero, but they are dependent.']) },
+  { id: 'p-k', prompt: ['For which k are ', mat([[1], [2]]), ' and ', mat([[3], ['k']]), ' dependent?'],
+    build: blanks([{ parts: ['k = ', { box: '6' }], why: 'The second must be 3 times the first: 3·2 = 6.', hint: 'The first entries say: multiply by 3.' }]) },
+  { id: 'p-many', prompt: ['Four vectors of ', f('ℝ³'), ' are …'],
+    build: choice([['always independent'], ['independent if none of them is zero'], ['independent if no two are parallel'], ['always dependent']], 3, 'At most three pivots for four columns.', ['Three rows cannot hold four pivots.', 'Count the pivots: at most three.', 'Count the pivots: at most three.', null]) },
+  { id: 'p-rel', prompt: ['Write ', mat([[2], [3], [5]]), f(' = α '), mat([[1], [0], [1]]), f(' + β '), mat([[0], [1], [1]]), '.'],
+    build: blanks([{ parts: ['α = ', { box: '2' }, ',   β = ', { box: '3' }], why: 'The first two entries give α = 2 and β = 3. The third agrees: 2 + 3 = 5.', hint: 'Read the first entry, then the second. Use the third to check.' }]) },
+  { id: 'p-alg', prompt: ['A is reduced to ', mat([[1, 0, 4, 0], [0, 1, 2, 0], [0, 0, 0, 1]]), '. Which columns of A do you keep?'],
+    build: choice([['1, 2 and 3'], ['1 and 2 only'], ['1, 2 and 4'], ['all four']], 2, 'The pivots are in columns 1, 2 and 4. Column 3 is 4 v₁ + 2 v₂.', ['Column 3 has no pivot.', 'There is a third pivot, in column 4.', null, 'Three rows allow at most three pivots.']) },
+], done, 'Chapter practice')
+--- answers
+["#1;2;2;2", "1", "=6", "4", "=2,3", "3"]
+
+=== finish | Chapter complete
+> Well done. Chapter five, and unit two, are complete.

@@ -1,0 +1,22 @@
+{
+  "voice": "en-US-JennyNeural",
+  "rate": "-4%",
+  "beats": {
+    "intro": "Chapter ten. Matrix product and transpose. [[sub]]Do one map, then another: that is a product.",
+    "comp": "Put two machines in a row. [[x]]A vector x goes into B, [[b]]and B x comes out. [[a]]Then it goes into A, and the result is A times B x. [[one]]Two linear maps in a row are again one linear map. So there must be one matrix that does the whole job. [[ab]]We call it A B. Notice the order: [[right]]the matrix on the right acts first.",
+    "cols": "How do we compute the product? One column at a time. [[c1]]A times the first column of B gives the first column of the product. [[c2]]A times the second column of B gives the second column. [[e]]And each single entry is a row of A, times a column of B. [[ex]]For example, row one, column two: one times four, plus two times one. Six.",
+    "sizes": "Not every product exists. [[fit]]A row of A must be as long as a column of B. So the two inner numbers must be equal. [[out]]The outer numbers give the size of the result. [[ex]]A two by three, times a three by four, gives a two by four. [[no]]In the other order, three by four times two by three, the inner numbers are different. That product does not exist.",
+    "q1": "Quick check. Compute only the entry with the question mark.",
+    "order": "Here is the big surprise. The order matters. [[l]]On the left: first turn, then stretch. [[r]]On the right: first stretch, then turn. [[end]]Look at the two results. They are different. [[mat]]And the two products are different matrices. [[gen]]So in general A B is not B A. Never change the order of a product.",
+    "rules": "Which rules of numbers still work? [[y1]]You may move brackets. [[y2]]You may open brackets, if you keep the order. [[y3]]The identity matrix behaves like the number one. [[n1]]But you may not change the order. [[n2]]A product can be zero, even if no factor is zero. Look: [[ex]]one, one, times one, minus one, gives zero. [[n3]]And you may not cancel a matrix from both sides.",
+    "q2": "Quick check. Read the product as two maps.",
+    "rank": "What happens to the rank? [[b]]B sends the plane into a smaller or equal space. Then A works on what is left. [[never]]What B has crushed, A cannot bring back. [[r]]So the rank of A B is at most the rank of A, and at most the rank of B. [[ex]]It can even be smaller than both. In our example, two matrices of rank one gave zero, which has rank zero.",
+    "transpose": "One more operation. [[t]]The transpose of a matrix turns its rows into columns. [[r1]]The first row becomes the first column. [[r2]]The second row becomes the second column. So a two by three becomes a three by two. [[p]]For products, the order is reversed. [[rk]]The rank does not change, because rows and columns have the same rank. [[s]]If the transpose is equal to the matrix itself, we call it symmetric.",
+    "q3": "Quick check. A has two rows and five columns. Which product exists?",
+    "lab": "Your turn. Choose two maps. On the left you see one order, on the right the other. Can you find two maps for which the order does not matter?",
+    "why_apply": "Four ideas that examiners like. [[t1]]Why does the map on the right act first? Because x stands on the right. [[t2]]What if A B is zero? It does not mean that A or B is zero. [[t3]]A transpose A, and A A transpose: both exist, but the sizes are different. [[t4]]Before you compute, write the sizes, and check the inner numbers.",
+    "wrap": "Four things to keep. [[w1]]A B means: first B, then A. [[w2]]Each entry is a row times a column. [[w3]]The order matters. [[w4]]The transpose of a product reverses the order.",
+    "final1": "Chapter practice. Six questions on products.",
+    "finish": "Well done. Chapter ten is complete."
+  }
+}
