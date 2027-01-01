@@ -180,7 +180,7 @@ ask = BOOK_STUDY.labAsk({
   title: 'When does the box go flat?', prompt: 'Independent vectors build a box with some volume. Dependent vectors build a flat one.',
   initial: { h: 1.5, yaw: 30 },
   controls: [{ type: 'range', key: 'h', label: 'height of v₃', min: -1.5, max: 2.5, step: .5 }, { type: 'range', key: 'yaw', label: 'turn the view', min: 5, max: 85, step: 5, unit: '°' }],
-  readout: s => Number(s.h) === 0 ? 'pivots: 2 of 3' : 'pivots: 3 of 3',
+  readout: s => `height ${s.h}:  ${Number(s.h) === 0 ? 2 : 3} pivots for 3 vectors`.replace('-', '−'),
   onChange: drawLab, onLock: () => { LAB.g = null; },
 })
 

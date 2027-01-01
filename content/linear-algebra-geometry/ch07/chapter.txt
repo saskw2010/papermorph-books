@@ -35,7 +35,7 @@
   ],
 }
 %% helpers
-const LAB = { g: null, state: { a: 1, b: 1, c: 0, d: 1 } };
+const LAB = { g: null, state: { a: 2, b: 1, c: 0, d: 1 } };
 function drawLab(s) {
   LAB.state = { ...s };
   const g = LAB.g; if (!g) return;
@@ -198,9 +198,9 @@ LAB.g = G(p); drawLab(LAB.state);
 --- ask
 ask = BOOK_STUDY.labAsk({
   title: 'Make the columns parallel', prompt: 'Purple: what becomes zero. Green: what can come out.',
-  initial: { a: 1, b: 1, c: 0, d: 1 },
+  initial: { a: 2, b: 1, c: 0, d: 1 },
   controls: [{ type: 'range', key: 'a', label: 'a₁₁', min: -2, max: 2, step: 1 }, { type: 'range', key: 'b', label: 'a₁₂', min: -2, max: 2, step: 1 }, { type: 'range', key: 'c', label: 'a₂₁', min: -2, max: 2, step: 1 }, { type: 'range', key: 'd', label: 'a₂₂', min: -2, max: 2, step: 1 }],
-  readout: s => +s.a * +s.d - +s.b * +s.c ? 'kernel {0}, image ℝ²' : 'columns parallel: something is lost',
+  readout: s => `columns (${s.a}, ${s.c}) and (${s.b}, ${s.d}):  ${+s.a * +s.d - +s.b * +s.c ? 'kernel {0}, image ℝ²' : 'parallel, something is lost'}`.replace(/-/g, '−'),
   onChange: drawLab, onLock: () => { LAB.g = null; },
 })
 

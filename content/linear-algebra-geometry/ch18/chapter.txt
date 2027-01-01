@@ -27,7 +27,7 @@
   ],
 }
 %% helpers
-const LAB = { g: null, state: { b: 1, d: 3.5 } };
+const LAB = { g: null, state: { b: 1.5, d: 3.5 } };
 const kind = s => +s.d !== 2 ? 'two' : +s.b === 0 ? 'all' : 'one';
 function drawLab(s) {
   LAB.state = { ...s };
@@ -138,9 +138,9 @@ LAB.g = G(p); drawLab(LAB.state);
 --- ask
 ask = BOOK_STUDY.labAsk({
   title: 'Find a matrix that is not diagonalizable', prompt: 'b is the entry above the diagonal. d is the last entry.',
-  initial: { b: 1, d: 3.5 },
+  initial: { b: 1.5, d: 3.5 },
   controls: [{ type: 'range', key: 'b', label: 'b', min: -2, max: 2, step: .5 }, { type: 'range', key: 'd', label: 'd', min: -1, max: 4, step: .5 }],
-  readout: s => kind(s) === 'one' ? 'not diagonalizable' : 'diagonalizable',
+  readout: s => `b = ${s.b}, d = ${s.d}:  ${kind(s) === 'one' ? 'not diagonalizable' : 'diagonalizable'}`.replace(/-/g, '−'),
   onChange: drawLab, onLock: () => { LAB.g = null; },
 })
 

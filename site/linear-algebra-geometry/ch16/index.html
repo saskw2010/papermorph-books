@@ -196,7 +196,7 @@ const BEATS = [
       title: 'Make the matrix diagonal', prompt: 'One of the three maps never becomes diagonal. Which one?',
       initial: { T: 'mirror', B: 'std' },
       controls: [{ type: 'pills', key: 'T', label: 'Map:', options: [['mirror', 'Mirror', C.a], ['proj', 'Projection', C.b], ['shear', 'Shear', C.rhs]] }, { type: 'pills', key: 'B', label: 'Basis:', options: [['std', 'Usual', C.pivot], ['turn', 'Turned', C.c], ['skew', 'Skew', C.free]] }],
-      readout: s => isDiag(s) ? 'diagonal' : 'not diagonal',
+      readout: s => `${{ mirror: 'mirror', proj: 'projection', shear: 'shear' }[s.T]}, ${{ std: 'usual', turn: 'turned', skew: 'skew' }[s.B]} basis:  ${isDiag(s) ? 'diagonal' : 'not diagonal'}`,
       onChange: drawLab, onLock: () => { LAB.g = null; },
     }),
   }],

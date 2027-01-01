@@ -147,7 +147,7 @@ ask = BOOK_STUDY.labAsk({
   title: 'Find every eigenvector direction', prompt: 'One of the three matrices has none. Which one?',
   initial: { A: 'one', a: 15 },
   controls: [{ type: 'pills', key: 'A', label: 'Matrix:', options: [['one', 'First', C.a], ['two', 'Second', C.b], ['rot', 'Third', C.free]] }, { type: 'range', key: 'a', label: 'angle of v', min: 0, max: 180, step: 5 }],
-  readout: s => { const q = look(s); return q.on ? `eigenvector, λ = ${LA.str(Math.round(q.l * 100) / 100)}` : `v at ${s.a}°`; },
+  readout: s => { const q = look(s); return `${{ one: 'first', two: 'second', rot: 'third' }[s.A]} matrix, v at ${s.a}°${q.on ? `: eigenvector, λ = ${LA.str(Math.round(q.l * 100) / 100)}` : ''}`; },
   onChange: drawLab, onLock: () => { LAB.g = null; },
 })
 

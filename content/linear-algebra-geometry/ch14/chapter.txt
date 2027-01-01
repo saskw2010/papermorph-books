@@ -148,7 +148,7 @@ ask = BOOK_STUDY.labAsk({
   title: 'Find a vector with address (1, 1)', prompt: 'Blue: steps along w₁. Orange: steps along w₂.',
   initial: { B: 'turn', x: 1, y: 3 },
   controls: [{ type: 'pills', key: 'B', label: 'Basis:', options: [['std', 'Canonical', C.pivot], ['turn', 'Turned', C.a], ['skew', 'Skew', C.b]] }, { type: 'range', key: 'x', label: 'x', min: -3, max: 3, step: 1 }, { type: 'range', key: 'y', label: 'y', min: -3, max: 3, step: 1 }],
-  readout: s => `on the usual grid: (${s.x}, ${s.y})`.replace(/-/g, '−'),
+  readout: s => `${{ std: 'canonical', turn: 'turned', skew: 'skew' }[s.B]} basis, usual address (${s.x}, ${s.y})`.replace(/-/g, '−'),
   onChange: drawLab, onLock: () => { LAB.g = null; },
 })
 
