@@ -38,7 +38,7 @@
     const jump = (view, el, text) => h('button', { class: 'mm-btn is-view', type: 'button', 'data-view': view, onclick: () => el().scrollIntoView({ block: 'start', behavior: 'smooth' }) }, text);
     const stage = h('div', { class: 'im-stage' }), side = h('aside', { class: 'im-side', 'aria-live': 'polite' }), out = h('section', { id: 'mmOutline' }), next = h('div', { class: 'im-next' });
     const bar = h('div', { class: 'im-bar' },
-      h('button', { class: 'mm-btn main', id: 'imBuild', type: 'button', onclick: () => { S.recall = false; S.open.clear(); S.step = 1; S.sel = null; paint(); stage.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } }, L.build), bRecall, badge, h('span', { class: 'im-gap' }),
+      h('button', { class: 'mm-btn main', id: 'imBuild', type: 'button', onclick: () => { S.recall = false; S.open.clear(); S.step = 1; S.sel = null; stage.scrollIntoView({ block: 'nearest' }); paint(); } }, L.build), bRecall, badge, h('span', { class: 'im-gap' }),
       jump('map', () => stage, L.map), jump('tree', () => out, L.say), h('button', { class: 'mm-btn', type: 'button', onclick: () => print() }, L.print), h('button', { class: 'mm-btn', id: 'imPng', type: 'button', onclick: png }, L.png));
     const app = h('div', { class: 'im mm-app' },
       h('header', { class: 'im-top' }, h('b', {}, D.title), h('nav', {}, h('a', { href: '../' }, L.home), D.hasAssessments && h('a', { href: '../assessments/' }, L.tests), D.hasStickers && h('a', { href: '../stickers/' }, L.stickers), h('a', { href: 'details.html' }, L.list))),

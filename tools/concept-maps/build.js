@@ -59,6 +59,17 @@ function parse(text, file) {
   return { maps, errs };
 }
 
+/* In an Arabic sentence, formulas and numbers with units keep their own left-to-right order (Unicode isolates).
+   This is automatic. Put an unusual formula, such as an open interval, between backticks. */
+function isolate(t) {
+  return t.replace(/`[^`]+`|[^\u0600-\u06FF\s`]+(?:\s+[^\u0600-\u06FF\s`]+)*/g, m => {
+    if (m[0] === '`') return '\u2066' + m.slice(1, -1) + '\u2069';
+    let a = 0, b = m.length; const odd = (o, c) => { const x = m.slice(a, b); return x.split(o).length !== x.split(c).length; };
+    for (let go = true; go;) { go = false; if (/[.:,!?\s«»"]/.test(m[b - 1] || '') || (m[b - 1] === ')' && odd('(', ')'))) { b--; go = true; } if (/[\s«»"]/.test(m[a] || '') || (m[a] === '(' && odd('(', ')'))) { a++; go = true; } }
+    const x = m.slice(a, b); return x.length > 1 && /[A-Za-z0-9\u0370-\u03FF]/.test(x) ? m.slice(0, a) + '\u2066' + x + '\u2069' + m.slice(b) : m;
+  });
+}
+
 /* ---- drawing: put the concepts on a grid so that no line or word covers another ---- */
 const fill = (words, max) => {
   const out = []; let cur = '';
@@ -90,12 +101,13 @@ function clip(a, b, g) {                                      // from the border
   return [a.x + dx * k, a.y + dy * k];
 }
 function draw(map, S, rtl, seed) {
+  const size = t => t.length + (t.match(/[سشصض]/g) || []).length * 0.8 + (/[فبتث]( |$)/.test(t) ? 0.6 : 0);      // these letters are wider than the others
   const cw = rtl ? 0.5 : 0.53, N = map.nodes.length, idx = Object.fromEntries(map.nodes.map((n, i) => [n.key, i]));
   const box = map.nodes.map(n => {
     const lines = wrap(n.label, S.chars), sym = n.sym && n.sym.length <= S.symMax ? n.sym : '';
     return { lines, sym, w: n.hub ? S.hub : S.w, h: lines.length * S.lh + (sym ? S.sym * 1.5 : 0) + 20 };
   });
-  const L = map.links.map(l => { const lines = wrap(l.label, S.lchars); return { a: idx[l.a], b: idx[l.b], kind: l.kind, lines, w: Math.max(...lines.map(s => s.length)) * S.lf * cw + 12, h: lines.length * S.llh + 5 }; });
+  const L = map.links.map(l => { const lines = wrap(l.label, S.lchars); return { a: idx[l.a], b: idx[l.b], kind: l.kind, lines, w: Math.max(...lines.map(size)) * S.lf * cw + 12, h: lines.length * S.llh + 5 }; });
   const pitchX = S.w + S.gapX, cells = S.cols * S.rows, hub = map.nodes.findIndex(n => n.hub), dir = rtl ? -1 : 1;
   const put = (cell) => box.map((b, i) => ({ x: (cell[i] % S.cols) * pitchX, y: Math.floor(cell[i] / S.cols) * S.pitchY, w: b.w, h: b.h }));
   function look(cell) {
@@ -143,7 +155,8 @@ function draw(map, S, rtl, seed) {
 }
 
 const DRAWING = require('crypto').createHash('md5').update([fill, wrap, clip, draw, JSON.stringify(STYLE)].join()).digest('hex').slice(0, 8);
-const shape = m => JSON.stringify([m.nodes.map(n => [n.key, n.hub, n.label, n.sym]), m.links.map(l => [l.a, l.b, l.kind, l.label])]);
+const plain = t => t.replace(/[\u2066\u2069]/g, ''), isolateSym = t => isolate(plain(t));
+const shape = m => JSON.stringify([m.nodes.map(n => [n.key, n.hub, n.label, plain(n.sym)]), m.links.map(l => [l.a, l.b, l.kind, l.label])]);
 function drawAll(maps, rtl, old) {                            // a map keeps its drawing until its words or the drawing code change
   const same = new Map(old.map(m => [shape(m), m])), jobs = [];
   for (const m of maps) { const o = same.get(shape(m)); if (o) { m.wide = o.wide; m.tall = o.tall; } else for (const k of ['wide', 'tall']) jobs.push([m, k]); }
@@ -164,8 +177,10 @@ async function build(slug) {
   const have = new Set(maps.map(m => m.id)); for (const u of D.units) if (!have.has('unit-' + u.unit)) errs.push(`${slug}: no map for unit-${u.unit}`);
   if (have.has('ch01')) for (const l of lessons) if (!have.has(l.id)) errs.push(`${slug}: no map for ${l.id}`);
   if (errs.length) throw new Error('\n' + errs.join('\n'));
+  if (rtl) for (const m of maps) { m.question = isolate(m.question); m.idea = isolate(m.idea); for (const n of m.nodes) n.text = isolate(n.text); for (const l of m.links) l.why = isolate(l.why); }
   const last = {}, lastFile = path.join(out, 'idea-data.js'); if (fs.existsSync(lastFile)) new Function('window', fs.readFileSync(lastFile, 'utf8'))(last);
   await drawAll(maps, rtl, last.IDEA_DATA && last.IDEA_DATA.drawing === DRAWING ? last.IDEA_DATA.maps : []);
+  if (rtl) for (const m of maps) for (const n of [...m.nodes, ...m.wide.nodes, ...m.tall.nodes]) n.sym = isolateSym(n.sym);
   for (const m of maps) for (const k of ['wide', 'tall']) if (m[k].hard) { console.log(`  ${slug} ${m.id} ${k}: ${m[k].hard} overlaps, change the map`); process.exitCode = 1; }
   const data = { drawing: DRAWING, slug, title: D.bookTitle, lang: D.lang, dir: D.dir, hasAssessments: D.hasAssessments, hasStickers: D.hasStickers, units: D.units.map(u => ({ unit: u.unit, title: u.title, color: u.color })), lessons, maps };
   const page = path.join(out, 'index.html'), old = fs.readFileSync(page, 'utf8');

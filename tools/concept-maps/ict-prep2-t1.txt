@@ -1,0 +1,243 @@
+# Computer and ICT, Grade 8, Term 1: the idea and the relations. The format is explained in build.js.
+
+== book
+? Devices collect data, and websites show it. What joins the two?
+! People do. Data is useful only when it is protected, understood and shown clearly.
+iot = Internet of Things | sensors | Devices that send data over the internet. | ch01
+big = Big Data | the 5 Vs | Very large and mixed data. | ch03
+*ai = Artificial Intelligence | analyze and decide | Machines that learn from data. | ch04
+thr = Cyber threats | ransomware, phishing | Attacks on your data and devices. | ch02
+prot = Protection | backup, updates, 2FA | What keeps your data safe. | ch02
+web = A website | pages for people | A place to share information. | ch07
+ux = Good design | UX + UI | Easy to use and nice to see. | ch05
+css = CSS | style.css | The language that formats pages. | ch06
+pro = A prompt | your text command | Words that tell an AI tool what to make. | ch08
+iot > big : produces | Sensors send data all day.
+big > ai : trains | More clean data gives better answers.
+thr > big : attack | Data has value, so attackers want it.
+prot > thr : stops most | No protection works alone. Use several together.
+pro > ai : gives orders to | Clear words give a better result.
+ai > web : can build | Wegic.ai and Jimdo Dolphin make sites from text.
+css > web : formats | One file can style every page.
+ux > web : decides if people return to | Confused users leave.
+
+== unit-1
+? Smart systems need our data. How do we use it and keep it safe?
+! Collect it, clean it and let AI learn from it. Protect it at every step, because attackers want it too.
+iot = Internet of Things | connect | Sensors and devices on the internet. | ch01
+big = Big Data | huge and mixed | Too large for tools like Excel. | ch03
+ver = Veracity | can we trust it? | The quality and truth of data. | ch03
+clean = Data cleaning | before analysis | Removing errors and duplicates. | ch04
+*ai = Artificial Intelligence | think | Finds patterns and decides. | ch04
+rob = Robotics | act | Machines that do the work. | ch01
+clim = Climate action | save resources | Less waste of water and energy. | ch01
+thr = Cyber threats | ransomware, DDoS | Attacks on data and servers. | ch02
+se = Social engineering | hacks the mind | Tricks people to give their secrets. | ch02
+def = Good habits | backup, 2FA, verify | Simple steps that protect you. | ch02
+iot > big : produces | Live data arrives every second.
+big ~ ver : needs | A post may be a rumor.
+big > clean : goes through | Errors and repeated rows are removed.
+clean > ai : prepares data for | Garbage in, garbage out.
+ai > rob : tells what to do to | The robot acts, AI decides.
+rob > clim : helps with | Smart irrigation waters only dry soil.
+ai > thr : can detect | Strange traffic is a sign of an attack.
+se - thr : is one of the | It attacks people, not machines.
+def > se : protect you from | A stolen password is not enough with 2FA.
+
+== ch01
+? A field waters itself. Who decides when?
+! Three partners: sensors connect, AI thinks and robots act. If one is missing, the system is weak.
+*sys = Smart system | connect + think + act | Works with very little help from people.
+iot = Internet of Things | connect | Sensors that send data online.
+ai = Artificial Intelligence | think | Analyzes data and decides.
+rob = Robotics | act | Machines that move, spray and sort.
+soil = Soil sensor | is it dry? | Measures the water in the soil.
+irr = Smart irrigation | water when needed | Automatic watering with sensors and AI.
+tim = Fixed timer | same time every day | Waters even when the soil is wet.
+dro = Drones | watch the forest | They see heat and early fire.
+clim = Less climate harm | save water and energy | Lower emissions and less waste.
+iot - sys : is the first part of a | It collects live data.
+ai - sys : is the second part of a | It turns data into a decision.
+rob - sys : is the third part of a | It does the work.
+iot x ai : is not | IoT carries the data. AI understands it.
+soil - iot : is an example of | It sends its reading online.
+soil > irr : guides | No dry soil, no water.
+tim x irr : is not | A timer does not know the soil.
+irr > clim : leads to | It saves water in dry seasons.
+dro > clim : lead to | Early fires are faster to stop.
+
+== ch02
+? Your password is strong. Can you still be hacked?
+! Yes. Many attacks trick people and not machines. So check who is asking, and use a second code.
+*att = Cyber attacks | advanced threats | Actions that harm your data or device.
+ran = Ransomware | files are locked | It locks your files and asks for money.
+se = Social engineering | hacks the mind | It uses your trust to get your secrets.
+ph = Phishing | fake message or site | It looks like your bank or your app.
+dd = DDoS attack | too much traffic | Many devices stop one server.
+bot = Botnet | infected devices | Computers controlled by an attacker.
+dos = DoS attack | one source | One device attacks a server.
+bak = Offline backup | a copy of your files | Kept away from the internet.
+fa = 2FA | a second code | A second step after the password.
+ran - att : is one of the | It attacks your files.
+se - att : is one of the | It attacks your trust.
+dd - att : is one of the | It attacks a server.
+ph - se : is a kind of | The fake message makes you hurry.
+bot > dd : gives power to a | Thousands of devices send traffic together.
+dos x dd : is not a | One source, not thousands.
+bak > ran : is the answer to | Do not pay. You may not get your files back.
+fa > ph : is strong against | The stolen password is not enough.
+
+== ch03
+? What makes data "big"? Is it only the size?
+! No. There are five Vs, and the last one is the goal: value. Data matters when it helps us decide better.
+*big = Big Data | five Vs | Data that normal tools cannot handle.
+vol = Volume | how much? | Terabytes and petabytes.
+vel = Velocity | how fast? | Data that arrives every second.
+var = Variety | what kinds? | Numbers, text, photos, video.
+ver = Veracity | is it true? | The quality of the source.
+val = Value | what for? | Information that helps us decide.
+exc = Excel | a traditional tool | Good for small tables.
+str = Structured data | rows and columns | Bank records, a table of grades.
+uns = Unstructured data | no fixed form | Videos, photos, comments.
+semi = Semi-structured | email, JSON | Part fixed and part free.
+big > vol : has a huge | More than one computer can store.
+big > vel : arrives with high | Social media never stops.
+big > var : has | Not only numbers.
+vol > exc : is too large for | It becomes slow or stops.
+str - var : is one kind of | The easiest kind to search.
+uns - var : is one kind of | Most posts and videos are like this.
+semi - var : is one kind of | An email has a fixed subject and a free text.
+big ~ ver : needs | Fake data leads to wrong decisions.
+ver > val : protects the | Only true data is useful.
+
+== ch04
+? Why do we clean data before we give it to AI?
+! AI learns whatever you give it. If the data has mistakes, AI learns the mistakes.
+col = 1. Collection | get the data | From sensors, sites and apps.
+sto = 2. Storage | servers, cloud | A safe place for large data.
+cle = 3. Cleaning | no errors, no copies | Repairing the data.
+ana = 4. Analysis | find patterns | AI reads the data.
+ext = 5. Extraction | useful information | The result that helps us decide.
+*ai = Artificial Intelligence | learns from data | It needs data like a car needs fuel.
+ml = Machine learning | better with time | Training a model on data.
+dl = Deep learning | neural networks | Learns speech and pictures.
+shop = An online shop | "You may also like" | Suggests products to you.
+col > sto : goes to | Data is saved before we use it.
+sto > cle : goes to | We repair a copy, not the source.
+cle > ana : always comes before | Errors would change the result.
+ana > ext : gives us | This is the last step.
+ai > ana : does the | It sees patterns that people miss.
+ml - ai : is a part of | Nobody writes every rule by hand.
+dl - ml : is an advanced kind of | For harder patterns.
+ext > shop : helps | It knows what buyers like.
+
+== unit-2
+? What makes a good website?
+! People find what they need quickly. HTML holds the content, CSS gives it style, and design makes it easy.
+*site = Your website | school project | Pages about your school and you. | ch07
+html = HTML | content | The text, pictures and parts of a page. | ch07
+css = CSS | style | Colors, fonts and layout. | ch06
+link = The link tag | in the head | It joins the page to style.css. | ch06
+ux = UX | how it feels | How easy the site is to use. | ch05
+ui = UI | how it looks | Colors, buttons and icons. | ch05
+ai = AI builder | Wegic.ai, Jimdo | Makes a site from your words. | ch08
+pro = Prompt | goal, name, style | The text that you write to AI. | ch08
+user = The visitor | returns or leaves | The person who uses the site. | ch05
+html > site : holds the content of | Without it the page is empty.
+css > site : gives style to | The same style on every page.
+link > css : connects the page to | It is written once in each page.
+css > ui : creates the | Colors and fonts come from here.
+ux > user : makes life easy for the | He finds the menu at once.
+ui > user : gives a first feeling to the | Clear colors build trust.
+ux x ui : is not | Feeling and looking are different things.
+pro > ai : guides the | A clear order gives a better site.
+ai > site : can also build | You can edit it later.
+
+== ch05
+? A beautiful site that nobody can use: is it a good site?
+! No. UI is how it looks and UX is how it works for people. A good site needs both.
+*ux = UX | user experience | How easy and pleasant the site is.
+ui = UI | user interface | Colors, fonts, icons, buttons.
+lib = A tidy library | an example | You find the book quickly.
+hie = Visual hierarchy | big first | Size and contrast show what is important.
+con = Consistency | same on every page | The same colors, fonts and buttons.
+col = Color contrast | text and background | The difference that makes text clear.
+fla = Too many colors | noise | Bright colors that fight each other.
+res = Responsive design | phone, tablet, laptop | The page fits every screen.
+user = The visitor | returns or leaves | The person we design for.
+ux x ui : is not | One is how it works, the other is how it looks.
+lib > ux : explains | Good order saves time.
+hie - ui : is a part of | The eye sees the big title first.
+con - ui : is a part of | The menu is always in the same place.
+col - ui : is a part of | Dark text on a light background.
+fla x col : are not good | They make reading hard.
+res > ux : improves | Students use many kinds of screens.
+ux > user : brings back the | If it is hard, he leaves forever.
+
+== ch06
+? Your site has fifty pages. How do you change the color of all titles at once?
+! Write the style in one external file and link every page to it. Edit one file, and all pages change.
+html = HTML | content | It says what is on the page.
+*css = CSS | style | It says how the page looks.
+rule = A CSS rule | h1 { color: red; } | One order for one kind of element.
+sel = Selector | h1, p, body | Which element do we style?
+dec = Declaration | property: value; | What do we change, and to what?
+inl = Inline | in one tag | Style for one element.
+int = Internal | in one page | Style inside the head of the page.
+ext = External | style.css | One file for many pages.
+tag = The link tag | in the head | It joins a page to style.css.
+css > html : formats | The content does not change.
+css > rule : is made of | Every rule ends with }
+rule > sel : starts with a | First we choose the element.
+rule > dec : then has a | Colon in the middle, semicolon at the end.
+inl - css : is the smallest kind of | Quick, but only for one place.
+int - css : is the one-page kind of | Useful for one page only.
+ext - css : is the best kind of | For sites with many pages. The browser loads it once.
+tag > ext : loads the | Each page needs this line.
+
+== ch07
+? Two pages, one style: how do the files work together?
+! Put them in one folder. Each page has a head for the browser and a body for the visitor.
+*fol = Folder "project" | 3 files + images | Everything in one place.
+sch = School.htm | HTML | Name, address and activities.
+stu = Student.htm | HTML | The student and his interests.
+sty = Style.css | CSS | Colors and fonts for both pages.
+head = <head> | for the browser | Title and links. Not shown in the page.
+body = <body> | for the visitor | Everything that we see.
+tit = <title> | on the tab | The name of the page in the browser tab.
+lnk = <link> | rel="stylesheet" | It calls the CSS file.
+sem = header, section, footer | parts of the page | Top, content and end.
+img = <img> | src="sc.jpg" | It shows a picture.
+fol > sch : contains | The page about the school.
+fol > stu : contains | The page about you.
+sch > head : begins with a | The browser reads it first.
+sch > body : then has a | The content comes here.
+tit - head : belongs in the | It does not appear in the body.
+lnk - head : belongs in the | The style must load before the page is drawn.
+lnk > sty : calls | The same line is in both pages.
+sty > stu : also formats | So both pages look like one site.
+sem - body : are parts of the | The names tell us what each part is.
+img - body : belongs in the | The picture must be in the same folder.
+
+== ch08
+? You cannot write code. Can you still make a website?
+! Yes. Describe what you want clearly and AI builds it. Then you check it and improve it.
+you = You | the designer | You decide the goal and the style.
+*pro = Prompt | a clear request | The text that you write to the tool.
+part = Goal, name, audience | style and sections | The parts of a good prompt.
+tool = AI website builder | Wegic.ai, Jimdo Dolphin | It makes a site in minutes.
+site = The website | first version | The result that you can change.
+edit = Editing | any time | New photos, colors or text.
+abt = About us | who we are | The goal of the club and its photos.
+cont = Contact | email, phone, social link | How visitors can reach you.
+name = Designer's name | not a contact | Visitors cannot reach you with it.
+code = Writing code | HTML, CSS | It needs experience and time.
+you > pro : write a | Think about the goal first.
+part > pro : make a good | "A simple school reading club site for age 13."
+pro > tool : tells what to do to the | No code is needed.
+tool > site : builds | Jimdo Dolphin also works on a phone.
+tool x code : is not the same as | Minutes instead of long work.
+edit > site : improves | AI sites can be changed after they are made.
+site > abt : should have | Visitors want to know who you are.
+site > cont : should have | Visitors may have a question.
+name x cont : is not a | It is a common exam trap.

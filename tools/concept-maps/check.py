@@ -28,6 +28,8 @@ MAP_JS = """() => {
   hit($('#mmRecallBtn')); want($('#mmRecallBadge').hidden, 'test mode closes');
   return bad; }"""
 
+SEEN = """() => { const e = [...document.querySelectorAll('.mm-link[opacity="1"]')].pop().getBoundingClientRect(), s = document.querySelector('.im-side'), low = getComputedStyle(s).position === 'fixed' ? s.getBoundingClientRect().top : innerHeight; return e.top >= -2 && e.bottom <= low + 2; }"""
+
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=os.environ.get('CHROME'))
     bad = []
@@ -39,12 +41,13 @@ with sync_playwright() as p:
         for i in ids:
             g.evaluate('i => { location.hash = i }', i); g.wait_for_function("i => location.hash === '#' + i && document.querySelector('.im-idea h1').textContent === IDEA_DATA.maps.find(m => m.id === i).question", arg=i)
             bad += [f'{name} {t}' for t in g.evaluate(MAP_JS)]
-        g.locator('#imBuild').click()                                 # real steps: the arrow must be in sight, above the panel
-        for _ in range(5):
-            g.wait_for_timeout(450)
-            if not g.evaluate("""() => { const e = [...document.querySelectorAll('.mm-link[opacity="1"]')].pop().getBoundingClientRect(), s = document.querySelector('.im-side'), low = getComputedStyle(s).position === 'fixed' ? s.getBoundingClientRect().top : innerHeight; return e.top >= -2 && e.bottom <= low + 2; }"""): bad.append(f'{name}: the arrow of a step is out of sight')
-            g.locator('#imNext').click()
-        g.keyboard.press('Escape')
+        for i in ids:                                     # real steps: the arrow must be in sight, above the panel
+            g.evaluate('i => { location.hash = i; scrollTo(0, 0) }', i); g.wait_for_timeout(60); g.locator('#imBuild').click()
+            for _ in range(2 if i != ids[-1] else 5):
+                g.wait_for_timeout(450)
+                if not g.evaluate(SEEN): bad.append(f'{name} {i}: the arrow of a step is out of sight')
+                g.locator('#imNext').click()
+            g.keyboard.press('Escape')
         for a in g.evaluate("[...document.querySelectorAll('.im-top a')].map(a => a.href)"):
             r = g.request.get(a)
             if not r.ok: bad.append(f'{name}: {a} {r.status}')

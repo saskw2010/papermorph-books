@@ -1,0 +1,225 @@
+# Antibiotics, CPS summary (PEBC Part I): the idea and the relations. The format is explained in build.js.
+# Every fact here comes from the text of the book. Do not add doses or rules from other sources.
+
+== book
+? How do you choose the right antibiotic in an exam question?
+! Look for the gap. Every class misses a bug, misses a place in the body, or can harm a patient. Cross out the drugs with a gap, and the answer is left.
+*right = The right drug | no gap here | The drug that fits the bug, the place and the patient. | ch01
+mrsa = MRSA | resistant staph | Staphylococcus with a changed target, PBP2a. | ch05
+ana = Anaerobes | B. fragilis | Bacteria that live without oxygen. | ch06
+kid = Kidney tissue | pyelonephritis | An infection above the bladder. | ch06
+harm = Harm to the patient | age, pregnancy, other drugs | Side effects and interactions. | ch04
+bl = Beta-lactams | penicillin to carbapenem | Drugs that bind penicillin-binding proteins. | ch02
+ag = Aminoglycosides | gentamicin | Used mostly together with another drug. | ch04
+uri = Urinary agents | nitrofurantoin, fosfomycin | Drugs for cystitis only. | ch06
+fq = Fluoroquinolones | reserved | Kept for patients with no other option. | ch04
+mac = Clarithromycin | a macrolide | A strong CYP3A4 inhibitor. | ch03
+right > mrsa : must cover | If the culture shows it. Think of vancomycin, linezolid or daptomycin.
+right > ana : must cover | For example in diabetic foot.
+right > kid : must reach | A drug that stays in the urine is not enough.
+right x harm : must not cause | The patient in the question is never there by chance.
+bl x mrsa : miss | PBP2a does not bind them. Only the 5th-generation cephalosporins bind it.
+ag x ana : miss | They need oxygen to enter the cell.
+uri x kid : do not reach | Nitrofurantoin has no useful level in tissue or blood.
+fq > harm : can cause | Tendon, nerve, QT, glucose and aorta. So they are reserved.
+mac > harm : can cause | It raises the level of other drugs, such as simvastatin.
+
+== unit-1
+? A patient says: "I am allergic to penicillin." Do you avoid every beta-lactam?
+! Usually not. First check if the allergy is real. Then look at the side chain, and choose by the gap of each drug.
+ige = True IgE allergy | less than 6 h | Urticaria, angioedema, bronchospasm, anaphylaxis. | ch01
+r1 = R1 side chain | not the ring | The part that explains cross-reactivity. | ch01
+*bl = Beta-lactams | time-dependent | Penicillins, cephalosporins, carbapenems. | ch02
+tmic = T>MIC | time above MIC | The longer above MIC, the better. | ch01
+pbp = PBP2a | mecA gene | The changed target in MRSA. | ch02
+esbl = ESBL | an enzyme | It destroys penicillins and 3rd-generation cephalosporins. | ch02
+carb = Carbapenems | reserve | Meropenem, ertapenem, imipenem. | ch02
+list = Listeria | ampicillin | No cephalosporin covers it. | ch02
+crcl = CrCl | kidney function | It tells you when to change the dose. | ch01
+ige > bl : is rarely the reason to avoid | Less than 1% of reported allergies are true IgE.
+r1 > bl : explains cross-reactions between | Cephalexin and amoxicillin share a similar chain.
+tmic > bl : sets the dosing of | This is why doses are given often.
+pbp > bl : stops most | Except ceftaroline and ceftobiprole.
+esbl > bl : destroys many | Carbapenems survive.
+carb > esbl : still work against | So we keep them for proven resistance.
+bl > list : need ampicillin for | Add it to ceftriaxone in elderly meningitis.
+crcl > bl : adjusts the dose of | Every CPS table has a kidney note.
+
+== ch01
+? Two antibiotics kill the same bug. Why is one given every 6 hours and the other once a day?
+! They kill in different ways. One needs time above the MIC. The other needs a high peak.
+*pkpd = PK/PD | concentration and effect | How drug level relates to killing.
+time = Time dependent | T>MIC | Beta-lactams.
+conc = Concentration dependent | high peak + PAE | Aminoglycosides, fluoroquinolones.
+auc = Vancomycin | AUC/MIC 400–600 | Total exposure is the target.
+site = Site of infection | does the drug arrive? | Tissue, urine, lung or blood.
+nitro = Nitrofurantoin | only in urine | For cystitis, never for pyelonephritis.
+dap = Daptomycin | not in the lung | Surfactant inactivates it.
+crcl = CrCl | kidney function | Creatinine clearance.
+abg = Antibiogram | local resistance | TMP-SMX only if E. coli resistance is below 20%.
+time - pkpd : is one pattern of | Keep the level above MIC for longer.
+conc - pkpd : is another pattern of | Killing continues after the level falls.
+auc - pkpd : is a third pattern of | The goal is 400–600 mg·h/L for MRSA.
+pkpd ~ site : matters only at the | A good level in blood may be zero in the lung.
+site > nitro : limits | There is no useful level in kidney tissue.
+site > dap : limits | Never choose it for pneumonia.
+crcl > nitro : below 30 excludes | Less than 30 mL/min is a contraindication.
+abg > site : guides the first choice at the | Local resistance changes the empiric drug.
+
+== ch02
+? Which beta-lactam covers what the others miss?
+! Learn each one by its special job: MSSA, Listeria, anaerobes, ESBL or MRSA.
+*bl = Beta-lactams | PBP | They stop cell wall building.
+clox = Cloxacillin | empty stomach | Narrow: for MSSA only.
+amp = Ampicillin | 2 g IV Q4H | The drug of choice for Listeria.
+cefo = Cefoxitin | 2nd generation | The one cephalosporin with B. fragilis cover.
+cft = Ceftriaxone | 3rd generation | Meningitis, pneumonia, gonorrhoea.
+neo = Newborn + IV calcium | danger | Ceftriaxone precipitates and displaces bilirubin.
+mero = Meropenem | reserve | For resistant bacteria, also in meningitis.
+imi = Imipenem | seizures | Not for meningitis.
+esbl = ESBL bacteria | resistant | Their enzyme destroys 3rd-generation drugs.
+g5 = Ceftaroline | 5th generation | It binds PBP2a. CPS gives no dose.
+clox - bl : is the MSSA drug of the | Penicillinase does not destroy it, but it fails in MRSA.
+cefo - bl : is the anaerobe cephalosporin of the | Used in diabetic foot.
+g5 - bl : is the MRSA drug of the | Older generations cannot bind PBP2a.
+amp > cft : is added to | In elderly meningitis, because ceftriaxone misses Listeria.
+cft x neo : is avoided in | Choose cefazolin or cefotaxime.
+esbl > cft : destroys | It destroys the penicillins too.
+mero > esbl : works against | Keep it for established resistance.
+imi x mero : is not as safe as | Higher seizure risk in meningitis.
+mero - bl : is the reserve drug of the | All carbapenems are on the PHAC list.
+
+== unit-2
+? Four classes stop protein or DNA. How do you keep them apart?
+! Each one has its own target, and each one has its own warning. Learn them in pairs.
+mac = Macrolides | 50S | Azithromycin, clarithromycin. | ch03
+tet = Doxycycline | 30S | The tetracycline of choice. | ch03
+*fq = Fluoroquinolones | DNA | Ciprofloxacin, levofloxacin, moxifloxacin. | ch04
+ag = Aminoglycosides | need oxygen | Gentamicin, tobramycin, amikacin. | ch04
+cyp = CYP3A4 | drug interactions | The enzyme that clears many drugs. | ch03
+qt = QT prolongation | heart rhythm | A class warning. | ch03
+cat = Metal ions | Al, Mg, Ca, Fe | They bind the drug in the gut. | ch04
+chl = Chlamydia | not pregnant | Doxycycline is first-line. | ch03
+syn = Synergy | with a beta-lactam | Two drugs work better together. | ch04
+mac > cyp : may block | Clarithromycin does. Azithromycin does it much less.
+mac > qt : can cause | Check the other drugs too.
+fq > qt : can also cause | One more reason to keep them in reserve.
+tet > chl : is first choice for | 100 mg BID for 7 days.
+cat > tet : reduce absorption of | Separate by 2 hours.
+cat > fq : reduce absorption of | Take it 2 h before or 6 h after.
+ag > syn : are used for | The beta-lactam opens the door for them.
+fq x ag : are not the same as | Both need a high peak, but the risks differ.
+
+== ch03
+? Azithromycin, clarithromycin or doxycycline?
+! Ask about the patient first: pregnant, taking a statin, or able to stay upright after the tablet?
+azi = Azithromycin | 50S | Few interactions. Preferred in pregnancy.
+cla = Clarithromycin | 50S | A strong CYP3A4 inhibitor.
+*dox = Doxycycline | 30S | No dose change in kidney disease.
+cyp = CYP3A4 | liver enzyme | It clears many drugs.
+sta = Simvastatin | a statin | Its level rises: rhabdomyolysis.
+qt = QT prolongation | arrhythmia | A warning for macrolides.
+chl = Chlamydia | 100 mg BID × 7 d | In patients who are not pregnant.
+eso = Esophageal injury | upright for 30 min | The tablet can burn the esophagus.
+cat = Metal ions | wait 2 hours | Aluminium, iron, magnesium, bismuth.
+uti = Urinary infection | not in CPS | Doxycycline is not used for it.
+cla > cyp : blocks | This is the main difference from azithromycin.
+cyp > sta : normally clears | If it is blocked, the statin builds up.
+azi x cla : does not interact like | Choose it for a patient on simvastatin.
+azi > qt : can cause | The warning is for the whole class.
+azi x dox : is second to | CPS prefers doxycycline for chlamydia. It works better.
+dox > chl : is first-line for | Azithromycin 1 g is the other option.
+dox > eso : can cause | A full glass of water helps.
+cat > dox : reduce absorption of | They bind it in the gut.
+dox x uti : is not a drug for | A common exam trap.
+
+== ch04
+? Cipro, levo or moxi: which one covers Pseudomonas?
+! Cipro and levo do. Moxi does not, but it covers anaerobes. All three are reserved because of serious harm.
+*fq = Fluoroquinolones | reserved | Only when other drugs cannot be used.
+cip = Ciprofloxacin | strong vs Pseudomonas | Weak against S. pneumoniae.
+lev = Levofloxacin | lung + Pseudomonas | 750 mg daily.
+mox = Moxifloxacin | anaerobes + atypicals | No Pseudomonas, and too little in urine.
+pse = Pseudomonas | hard to treat | A Gram-negative bacterium.
+warn = Serious warnings | tendon, nerve, aorta | Also QT, glucose and CNS.
+cat = Metal ions | 2 h before, 6 h after | Antacids, iron, calcium, sucralfate.
+ag = Aminoglycosides | dose by IBW | Gentamicin, tobramycin, amikacin.
+ana = Anaerobes | no oxygen | Bacteria that live without oxygen.
+once = Once a day | high peak | Better killing and less kidney harm.
+cip - fq : is one of the | It is not a respiratory fluoroquinolone.
+lev - fq : is one of the | A respiratory fluoroquinolone: it covers S. pneumoniae.
+mox - fq : is one of the | Little drug reaches the urine.
+cip > pse : is the strongest against | In this class.
+mox x pse : does not cover | The classic exam swap.
+mox > ana : covers | Including B. fragilis.
+fq > warn : carry | More risk in older patients on steroids.
+cat > fq : stop the absorption of | They bind the drug in the gut.
+ag x ana : never cover | Uptake needs oxygen.
+once > ag : is the better schedule for | The kidney clears the drug between doses.
+
+== unit-3
+? MRSA, VRE, cystitis, anaerobes: what decides the drug?
+! The place and the monitoring. For each drug know one "never" and one test to follow.
+van = Vancomycin | AUC 400–600 | The main drug for MRSA. | ch05
+vre = VRE | D-Ala-D-Lac | The target has changed. | ch05
+*lin = Linezolid | oral = IV | Check CBC every week. | ch05
+dap = Daptomycin | check CPK | Never for pneumonia. | ch05
+res = PHAC reserve | protect them | Use only when needed. | ch05
+tmp = TMP-SMX | folate | UTI, MRSA skin infection, PJP. | ch06
+cys = Cystitis | lower UTI | Infection of the bladder only. | ch06
+nit = Nitrofurantoin | CrCl 30 or more | Acts in urine only. | ch06
+met = Metronidazole | no alcohol | Anaerobes and protozoa only. | ch06
+van x vre : does not work against | The drug cannot bind the new target.
+lin > vre : treats | Oral and IV doses are the same.
+dap > vre : treats | It acts on the membrane.
+lin - res : is on the | Keep it for confirmed need.
+dap - res : is on the | The same rule.
+tmp > van : can be used instead of | In MRSA skin infection: 1–2 DS BID by mouth.
+tmp > cys : treats | If local E. coli resistance is below 20%.
+nit > cys : treats | 100 mg BID for 5 days.
+met x cys : is not a drug for | It has no effect on aerobes.
+
+== ch05
+? The culture shows MRSA. Vancomycin, clindamycin, linezolid or daptomycin?
+! Ask where the infection is, and what you must check. Lung excludes daptomycin. A positive D-test excludes clindamycin.
+*mrsa = MRSA | resistant staph | Beta-lactams do not work, except the 5th generation.
+van = Vancomycin | 1 hour or more | Target AUC/MIC 400–600.
+flu = Infusion reaction | not an allergy | Flushing and low blood pressure.
+cli = Clindamycin | also stops toxins | Needs a D-test first.
+dt = D-test | hidden resistance | If positive, do not use clindamycin.
+lin = Linezolid | 600 mg Q12H | Oral dose equals IV dose.
+cbc = CBC every week | blood cells | Low platelets and anemia.
+dap = Daptomycin | 4–6 mg/kg | For skin, heart and bone.
+cpk = CPK every week | muscle | Hold statins.
+lung = Pneumonia | surfactant | It inactivates daptomycin.
+van > mrsa : is the main drug for | Measure the level.
+van > flu : if given too fast causes | Slow the infusion. It is not IgE.
+cli > mrsa : sometimes treats | Only if the strain is susceptible.
+dt > cli : decides about | Resistance can appear during treatment.
+lin > mrsa : treats | Also by mouth.
+lin ~ cbc : needs | The risk grows after two weeks.
+dap > mrsa : treats | 4 mg/kg for skin, 6 mg/kg for bone or heart valve.
+dap ~ cpk : needs | Both daptomycin and statins harm muscle.
+dap x lung : never for | A potent drug, but the wrong place.
+
+== ch06
+? A simple bladder infection: why not take the strongest drug?
+! A drug that stays in the urine is enough. But once the kidney is infected, those drugs fail.
+*cys = Cystitis | bladder only | An uncomplicated lower UTI.
+nit = Nitrofurantoin | 100 mg BID × 5 d | Acts only in urine.
+fos = Fosfomycin | 3 g once | Covers ESBL E. coli too.
+tmp = TMP-SMX | 1 DS BID × 3 d | Two steps of folate blocked.
+pye = Pyelonephritis | kidney | The drug must reach tissue.
+preg = Pregnancy | 1st trimester, last 6 weeks | Folate risk first, bilirubin risk later.
+gas = Group A Strep | sore throat | TMP-SMX often fails here.
+met = Metronidazole | no alcohol for 48 h | Anaerobes and protozoa only.
+aer = Aerobes | live with oxygen | Most bacteria of the urinary tract.
+nit > cys : treats | Food improves absorption.
+fos > cys : treats | One dose only.
+tmp > cys : treats | If local resistance is below 20%.
+nit x pye : never for | No useful level in the kidney.
+fos x pye : never for | Uncomplicated cystitis only.
+tmp x preg : is avoided in | At the start and at the end.
+tmp x gas : is not for | It does not reliably clear the throat.
+met x aer : does not touch | So it is not a UTI drug.
+aer > cys : cause most | E. coli is the usual one.

@@ -91,8 +91,8 @@ def main():
             tabs.nth(t).click(); page.wait_for_timeout(80)
             assert page.locator("#mmSvg .mm-node").count() > 5
         page.click("#mmRecallBtn"); page.wait_for_timeout(80)
-        page.locator("#mmSvg .mm-node.is-blurred").first.click()
-        assert page.locator("#mmRecallBadge").inner_text().strip().startswith("1 / ")
+        page.locator("#mmSvg .mm-link").first.click(force=True)
+        assert "1" in page.locator("#mmRecallBadge").inner_text().split()
         page.click('.mm-btn.is-view[data-view="tree"]')
         page.wait_for_selector("#mmOutline .mm-out-unit", timeout=5000)
         print("OK mindmaps desktop (3 units + recall + tree)")

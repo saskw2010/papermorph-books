@@ -1,0 +1,403 @@
+# English, Grade 8, Term 1: the idea and the relations. The format is explained in build.js.
+
+== book
+? What is this English book really about?
+! Growing up well: use technology safely, face problems bravely, and use good English to share your ideas.
+*you = You | Gen Alpha | A young person who is learning to speak to the world. | ch01
+foot = Digital footprint | online data | Everything you leave behind online. | ch03
+chal = Challenges | problems | Difficult things that test you. | ch05
+art = Art | expression | A way to show your ideas. | ch07
+world = The world | landmarks | Places and traditions to discover. | ch09
+inv = Inventions | new ideas | Useful things that young innovators make. | ch11
+gram = Grammar | tenses, passive, if | The rules that make a sentence clear. | ch01
+write = Writing | blog, email, post | Sharing your ideas on paper or online. | ch02
+you > foot : leave a | Each post, photo and search stays online.
+you > chal : grow by facing | Amal and Laila did not give up.
+you > art : express ideas in | Your imagination is original.
+you > world : explore | New places make you curious.
+chal > inv : lead to | A problem makes people look for a new idea.
+art > inv : gives imagination to | Inventors need creativity too.
+gram > write : makes clear | The reader understands when and why.
+you > write : tell your story in | Each unit ends with a writing task.
+
+== unit-1
+? Gen Alpha live with screens. How can they use them well?
+! They need balance and permission. Then technology helps them learn and create.
+*alpha = Gen Alpha | digital natives | Children who grow up with technology. | ch01
+trend = Trends | popular now | New things that many people follow online. | ch01
+bal = Balance | online + real life | Equal time for screens and for real life. | ch01
+pc = Present continuous | am / is / are + V-ing | The tense for now and for arranged plans. | ch01
+amal = Amal | the little inventor | A curious girl who builds machines from old toys. | ch02
+perm = Permission | ask first | Being allowed to do something. | ch02
+id = Identity | who you are | Your values and your personality. | ch02
+blog = A blog post | about digital habits | A short text you share online. | ch02
+alpha > trend : follow | They find new things on their phones every day.
+alpha ~ bal : need | Too many hours online leave no time for sport and family.
+amal - alpha : is one of | She uses technology to learn, not only to play.
+amal > perm : asks for | Some apps are not safe or have viruses.
+amal > id : is proud of her | Other children called her strange, but she stayed herself.
+pc > trend : describes | "They are exploring new trends now."
+blog > bal : gives a tip about | The last lines ask readers how they balance their time.
+pc > blog : is used in | "I am learning coding this month."
+
+== ch01
+? When do we say "I am studying", and not "I study"?
+! When the action is happening now, is temporary, or is a fixed plan. Habits and facts need the present simple.
+*pc = Present continuous | am / is / are + V-ing | A tense for actions that are not finished.
+now = Now | at the moment | The action is happening while we speak.
+temp = Temporary | this week | True for a short time only.
+plan = Fixed plan | tomorrow at 9 | A future action that is already arranged.
+ps = Present simple | habits and facts | I study every day.
+stat = Stative verbs | like, know, believe | Verbs for feelings and thoughts, not for actions.
+alpha = Gen Alpha | digital natives | They used phones before they could read.
+bal = Balance | online + real life | Equal time for both.
+pc > now : tells us about | "They are playing at the moment."
+pc > temp : tells us about | "She is staying with her aunt this week."
+pc > plan : tells us about | "I am traveling to Luxor tomorrow at 9 p.m."
+pc x ps : is not | One is for now, the other is for always or usually.
+stat > ps : go with | Say "I like it", not "I am liking it".
+ps > alpha : describes habits of | "Gen Alpha usually explores trends online."
+alpha ~ bal : need | Screens are useful, but real life is important too.
+
+== ch02
+? Amal is different from other children. Is that a problem?
+! No. Being different is her strength. She asks for help, stays safe and shows who she is.
+*amal = Amal | the little inventor | She builds machines from wires and old toys.
+cur = Curiosity | a wish to know | She wants to understand how things work.
+str = "Strange" | a word that hurt | What the children called her.
+yara = Yara | her friend | She helps Amal speak proudly at the fair.
+id = Identity | who you are | Your values and your personality.
+perm = Permission | ask for it | Being allowed to do something.
+safe = Safe downloads | no viruses | Apps that are right for her age.
+hab = Digital habits | daily choices | What you do online every day.
+blog = A blog post | title, habits, tip | A friendly text for readers online.
+amal > cur : is full of | This is why she takes old toys apart.
+str > id : made her doubt her | Hurtful words can make us forget our value.
+yara > amal : encourages | A good friend sees what is special in you.
+amal > id : finally shows her | She expresses herself proudly at the fair.
+amal > perm : asks for | She wants to use the internet safely.
+perm > safe : leads to | An adult can see risks that you cannot.
+safe - hab : are good | Healthy habits also mix homework, rest and sport.
+blog > hab : describes | "I usually spend two hours online."
+
+== unit-2
+? You delete a photo. Is it really gone?
+! Maybe not. What you share can stay online, so think first and protect your data.
+*foot = Digital footprint | the trail you leave | All the data you leave online. | ch03
+share = Posts and photos | what you share | Things you put online yourself. | ch03
+priv = Privacy | your data is yours | Keeping personal information safe. | ch03
+pass = Strong password | letters, 123 and #! | A secret code that is hard to guess. | ch04
+pv = Passive voice | be + P.P. | A form that puts the action first. | ch03
+tips = Safety tips | short and clear | Simple advice for safe use. | ch04
+adult = Trusted adult | parent or teacher | Someone honest who can help you. | ch04
+emp = Empathy | feel with others | Understanding how another person feels. | ch04
+amal = Amal's robot | chapter 2 | A hard project that needed time. | ch04
+share > foot : build your | Each one adds a new step to the trail.
+foot > priv : can harm your | Strangers can learn a lot about you.
+pass > priv : protects | Nobody can open your account.
+pv > tips : helps us write | "Passwords should be kept secret."
+tips > priv : protect | Small habits keep big problems away.
+tips > adult : send you to a | Do not stay silent about a bad message.
+emp > amal : helped to finish | Yara understood her and gave her ideas.
+adult ~ emp : needs | We talk more easily to someone who understands.
+
+== ch03
+? Why do we say "Photos are shared", and not who shares them?
+! Because the photo is more important here than the person. That is the passive voice.
+act = Active voice | subject + verb + object | People share photos.
+*pas = Passive voice | object + be + P.P. | Photos are shared.
+be = The verb "be" | am, is, are, be | The word that the passive always needs.
+mod = Modal passive | should + be + P.P. | Passwords should be changed.
+foot = Digital footprint | posts, searches, settings | The trail of data you leave online.
+priv = Privacy | personal information | Keeping your data away from strangers.
+unc = Uncomfortable | un + comfortable | How unsafe content makes you feel.
+per = Permission | ask the owner | Being allowed to share something.
+act > pas : changes into | The object moves to the front.
+pas ~ be : always needs | "Passwords should changed" is wrong.
+mod - pas : is a kind of | After should, must or can we write "be".
+pas > foot : describes the | "Every search is saved." The action is important here.
+foot > priv : can harm your | Your data can tell strangers where you live.
+mod > priv : gives rules for | "Passwords should be protected."
+per > priv : protects | Photos should not be shared without it.
+foot > unc : can make you feel | Something private is now public.
+
+== ch04
+? A message online makes you uncomfortable. What do you do?
+! Do not ignore it. Tell an adult you trust. Keep your passwords strong and your settings updated.
+msg = A bad message | makes you uncomfortable | Online content that feels wrong.
+*safe = Online safety | protect yourself | Using the internet without danger.
+adult = Trusted adult | parent or teacher | Someone who listens and helps.
+weak = Weak password | 123456 or your name | Very easy to guess.
+strong = Strong password | R@b0t#2025!Mix | Letters, numbers and symbols together.
+set = Privacy settings | check them often | They decide who sees your data.
+imp = Imperatives | Keep, Check, Tell | Short verbs that give advice.
+pers = Perseverance | keep trying | Not giving up when it is hard.
+emp = Empathy | understand others | Caring how another person feels.
+rob = Amal's robot | finished at last | The project in the story.
+msg > adult : should be shown to a | Silence helps the bad person, not you.
+adult > safe : helps with your | Adults know how to report and block.
+weak x strong : is the opposite of a | People guess names and birthdays first.
+strong > safe : is good for your | Nobody can enter your account.
+set > safe : are good for your | Apps change often, so check again.
+imp > safe : give tips about | "Never share your password."
+pers > rob : finished | Amal tried again after each mistake.
+emp > rob : also helped with | Yara understood her and shared ideas.
+rob ~ safe : needed | Amal learned only from trustworthy websites.
+
+== unit-3
+? You fall. What makes you stand up again?
+! Determination. An obstacle stops people who give up, but it teaches people who try again.
+obs = An obstacle | blocks your way | Something that slows you down. | ch05
+disc = Discouraged | sad, not confident | How we may feel after a problem. | ch05
+*det = Determination | keep working | A firm decision to succeed. | ch05
+cour = Courage | face your fear | Doing it when you are afraid. | ch05
+laila = Laila | an athlete | She fell and then trained harder. | ch06
+amal = Amal at the fair | chapter 3 | She shows her own invention. | ch06
+proud = Proud | after honest work | Happy about what you did yourself. | ch06
+past = Past tenses | fell / was running | The tenses we use to tell a story. | ch05
+para = A paragraph | challenge, action, lesson | A short true story about you. | ch06
+obs > disc : can make you feel | This feeling is normal. It does not last.
+cour > det : supports | You need courage to start again.
+det > obs : gets you past | You find another way or try again.
+laila - det : is an example of | She did not stop after falling.
+amal - det : is another example of | She worked honestly until the end.
+det > proud : makes you feel | The harder the work, the better the feeling.
+past > para : are used in | "While I was running, I fell."
+para > obs : begins with | Name your challenge in the first sentence.
+
+== ch05
+? "While she was running, she fell." Why are there two different past tenses?
+! The long action was already in progress. The short action cut into it.
+pc = Past continuous | was / were + V-ing | An action in progress in the past.
+ps = Past simple | V2 | A short or finished action in the past.
+*int = Interrupted action | long + short | One action cuts into another.
+wh = While / as | + past continuous | Words before the long action.
+when = When | + past simple | The word before the short action.
+neg = didn't | + base verb | The negative of the past simple.
+fall = A fall in a race | an obstacle | She was running and she fell.
+disc = Discouraged | no confidence | Sad after a problem.
+det = Determination | do not give up | A firm decision to continue.
+pc > int : is the long part of an | It started first.
+ps > int : is the short part of an | It happened suddenly.
+wh > pc : comes before the | "While I was studying, the lights went out."
+when > ps : comes before the | "I was studying when the lights went out."
+ps > neg : makes its negative with | Say "didn't fall", not "didn't fell".
+int > fall : tells the story of | Two tenses show us the picture clearly.
+fall > disc : can make you feel | This is natural after a problem.
+det x disc : is the opposite of feeling | Determined people feel sad too, but they continue.
+
+== ch06
+? Amal was proud at the fair. Was it because of a prize?
+! No. She was proud because her work was honest, she was herself, and she helped others.
+*amal = Amal | at the science fair | She displays her own invention.
+hon = Honesty | no cheating | Telling the truth and working fairly.
+creat = Creativity | original ideas | Using imagination to make something new.
+proud = Proud | of honest work | A good feeling after hard work.
+prize = A prize | only a result | Something you may win or not.
+teach = Her teacher | praises her | An adult who notices hard work.
+insp = Inspire | give hope | Filling others with ideas.
+tone = Tone of voice | the feeling | How a speaker says the words.
+para = A paragraph | beginning, middle, end | A short story about a challenge.
+les = The lesson | the last sentence | What the challenge taught you.
+amal > creat : shows her | She made something nobody made before.
+amal > hon : works with | She used technology responsibly.
+hon > proud : makes her | You cannot be proud of copied work.
+prize x proud : is not why she is | Winning is nice, but it is not the reason.
+teach > amal : praises | For determination, honesty and hard work.
+amal > insp : can | Others see that they can do it too.
+tone > proud : lets us hear that she is | Listen to the voice, not only to the words.
+para > les : ends with | The reader wants to know what you learned.
+amal > para : gives us an idea for | Write about your own challenge, as her story does.
+
+== unit-4
+? How can you say something without words?
+! With art. And when you do use words, connectors join your ideas so that others understand.
+img = Imagination | pictures in your mind | The power to create new ideas. | ch07
+*art = Art | paintings, sculptures | Ideas that we can see and touch. | ch07
+orig = Original work | not copied | Made for the first time by you. | ch07
+gal = A gallery | art on display | A place where people look at art. | ch07
+conn = Connectors | because, so, but | Small words that join ideas. | ch07
+mail = An email about art | friendly | A message that describes a work of art. | ch08
+team = Four friends | the hidden island | Hany, Faris, Malik and Sami. | ch08
+malik = Malik's notebook | sketches | The drawings of what they found. | ch08
+img > art : creates | Every work starts as a picture in the mind.
+art > orig : has value as | A copy does not show the artist's own idea.
+gal > art : displays | Visitors can see it and talk about it.
+mail > art : describes | Use colorful words so the reader can see it.
+conn > mail : join the ideas in | "I like it because it is colorful."
+malik - team : belongs to one of the | He is the artist of the group.
+malik - art : is a kind of | Drawing helps us remember places.
+
+== ch07
+? "I was tired. I kept trying." How do we join these two ideas?
+! Look at the relation. Is it a reason, a result or a contrast? Each one has its own connector.
+*rel = Two ideas | one sentence | Two parts that belong together.
+cau = Reason | why? | It tells us why something happened.
+res = Result | what then? | It tells us what happened next.
+con = Contrast | a surprise | The second idea is not what we expect.
+bec = because | result + because + reason | I didn't give up because I believed in myself.
+so = so | reason + , so + result | I worked hard, so I improved my skills.
+but = but | in the middle | I was tired, but I kept trying.
+alt = although | can come first | Although I was tired, I kept trying.
+art = Original art | why is it valuable? | Art that is new and not copied.
+rel > cau : can show a | Ask "why?"
+rel > res : can show a | Ask "what happened then?"
+rel > con : can show a | Ask "is it a surprise?"
+bec > cau : introduces the | The words after "because" answer "why?"
+so > res : introduces the | The words after "so" tell us what happened.
+but > con : shows | It joins two sentences in the middle.
+alt > con : shows | It can start the sentence.
+alt x but : never goes with | One connector is enough.
+bec > art : explains the value of | "It is valuable because it is not copied."
+
+== ch08
+? Four friends arrive on an unknown island. Why do they succeed?
+! Each friend does what he is good at, and they listen to everyone. Even shy Sami has a voice.
+isl = The hidden island | chapter 1 | The place they explore.
+*team = Teamwork | listen to everyone | Working together for one goal.
+hany = Hany | the bravest | He is not afraid to go first.
+faris = Faris | respects nature | He cares about the island.
+malik = Malik | the artist | He draws what they discover.
+sami = Sami | shy | A quiet friend with good ideas.
+comp = Compass | N, S, E, W | A tool that shows direction.
+mail = Friendly email | Hi ... Yours | A warm message to a friend.
+adj = Adjectives | colorful, incredible | Words that help the reader see.
+art = A work of art | clay, colors | Something you like and describe.
+hany - team : is part of | Courage helps the group to start.
+faris - team : is part of | He makes sure they do not harm the island.
+malik - team : is part of | His sketches keep the discoveries.
+sami - team : is part of | The others listen, so he speaks up.
+team > isl : explores | No one could do it alone.
+comp > isl : shows the way on | Without direction they could get lost.
+malik > art : makes | A sketch is art too.
+mail > art : describes | Say what it looks like and what you think.
+adj > mail : add color to a | The reader feels he is there.
+
+== unit-5
+? A new place: how do you describe it well?
+! Compare it, give true facts about it, and then say what you feel.
+land = A landmark | the Pyramids | A famous place that is easy to know. | ch09
+trad = A tradition | passed down | A custom from parents to children. | ch09
+comp = Comparing | -er / more, -est / most | Showing how two or more things differ. | ch09
+fact = A fact | can be checked | Something true that we can prove. | ch10
+op = An opinion | I think | What one person feels. | ch10
+*post = A travel post | for your readers | A short text about a trip. | ch10
+isl = The island | chapter 2 | The friends find a cave. | ch10
+free = Freedom | with respect | Choosing for yourself without harming others. | ch10
+land > post : is the topic of | Choose one place, not ten.
+trad > post : adds life to | Readers like people, not only buildings.
+comp > land : describes | "It is the oldest landmark in the city."
+fact > post : gives truth to | Dates, numbers and places.
+op > post : gives feeling to | "Cairo is the most awesome city!"
+fact x op : is not | Ask: can I check it?
+isl > free : teaches the friends about | They explore freely but stay safe in pairs.
+isl > post : could be the topic of | They find something worth telling.
+
+== ch09
+? "bigger", "more impressive", "the best": how do you choose?
+! Ask two questions. How many things do I compare? Is the adjective short or long?
+*cmp = Comparing | how many things? | Showing a difference in size or quality.
+two = Comparative | 2 things, than | One thing against another one.
+all = Superlative | 3 or more, the | One thing against the whole group.
+short = Short adjectives | -er / the -est | small, hot, big.
+long = Long adjectives | more / the most | impressive, intelligent.
+irr = Irregular adjectives | good, bad, far | They have special forms.
+dbl = "more bigger" | wrong | Two comparisons in one word.
+land = Landmarks | famous places | Places that we often compare.
+sou = Souvenirs | Khan El-Khalili | Small things that help us remember.
+cmp > two : with two things, use the | "smaller than", "more impressive than".
+cmp > all : with a whole group, use the | "the hottest", "the most organized".
+two > short : adds -er to | hot → hotter. The last letter is doubled.
+all > long : puts "the most" before | "the most intelligent girl in the class".
+short x long : do not change like | One takes an ending, the other takes a word.
+irr x short : do not change like | good → better → best, not "gooder".
+dbl x two : is not a correct | Use -er or more, never both.
+all > land : describes | "the most famous landmark in Egypt"
+land > sou : sell | You take home a small memory.
+
+== ch10
+? "The Pyramids are in Giza." "The Sphinx is the coolest statue!" What is the difference?
+! You can check the first one. The second one is only how somebody feels.
+*post = A travel post | hook + facts + opinion | A short text with a hashtag.
+fact = Fact | can be checked | True for everyone.
+op = Opinion | I think, awesome | True for the writer.
+num = Names and numbers | dates, places | Clues that show a fact.
+adj = Feeling words | amazing, favorite | Clues that show an opinion.
+guide = A tour guide | listen for details | A person who tells you about a place.
+pairs = Exploring in pairs | Hany's plan | Two friends together, never one alone.
+cave = A hidden cave | Sami finds it | The big discovery in chapter 2.
+free = True freedom | respect + safety | Not the same as breaking rules.
+num > fact : show a | The museum is near the Pyramids of Giza.
+adj > op : show an | "the most awesome city in the world"
+fact x op : is not an | Ask: can I check it?
+fact > post : makes readers believe the | They can find the place on a map.
+op > post : makes readers enjoy the | They feel your excitement.
+guide > num : gives you | Write them down for your post.
+pairs > cave : helped to find the | They explored faster and stayed safe.
+pairs - free : is an example of | They choose their way but follow safe rules.
+cave > post : would be a great hook for a | "We found a hidden cave!"
+
+== unit-6
+? How does an idea change the world?
+! Somebody imagines "what if?", a team works on it, and a leader helps everyone to shine.
+idea = "What if?" | if + past, would | An idea that is not real yet. | ch11
+brain = Brainstorming | many ideas | Thinking together before choosing. | ch11
+team = Teamwork | one goal | People who help each other. | ch11
+lead = Leadership | care for others | Helping everyone to succeed. | ch12
+*inv = An invention | something new | A new and useful thing. | ch11
+imp = Impact | change | The effect on people's lives. | ch11
+zew = Dr. Ahmed Zewail | Nobel Prize 1999 | An Egyptian scientist in chemistry. | ch12
+role = Role model | someone to follow | A person who inspires you. | ch12
+bio = A biography | a real life | The true story of a person. | ch12
+idea > brain : starts | Every strange idea is welcome at first.
+brain > inv : leads to | The group chooses the best idea and tries it.
+team > inv : builds | One person cannot know everything.
+lead > team : holds together | A good leader listens to everyone.
+inv > imp : has an | It can save time, water or lives.
+zew - role : is a | Hard work took him from Egypt to the Nobel Prize.
+bio > zew : tells the life of | With real dates and places.
+role > lead : shows us good | We learn from what he did, not only from his words.
+zew > imp : had a great | His discovery changed the world of science.
+
+== ch11
+? "If it rains..." and "If I had wings...": what is the difference?
+! Rain is possible. Wings are only imagination. The grammar shows the reader which one you mean.
+*if = An if sentence | condition + result | One thing depends on another.
+t1 = Type 1 | real or possible | Something that can happen.
+t2 = Type 2 | imaginary | Something that is not real.
+f1 = if + present, will | If it rains, we will stay home. | The form of type 1.
+f2 = if + past, would | If I had wings, I would fly. | The form of type 2.
+were = If I were | for all subjects | Use "were" with I, he and she too.
+will = "if it will rain" | wrong | "will" in the wrong half.
+inv = Innovators | new ideas | People who create useful things.
+imp = Impact | a strong effect | The change that an idea makes.
+if > t1 : can be | Ask: can it happen?
+if > t2 : can be | Ask: is it only a dream?
+t1 > f1 : is written as | The "if" part stays in the present.
+t2 > f2 : is written as | The past form shows distance from reality.
+were > f2 : is a special case of | "If I were a bird, I would fly to school."
+will x f1 : is not | "will" goes only in the result half.
+inv > t2 : begin with | "If we had a robot, it would help us."
+inv > imp : make an | The dream becomes real when a team works on it.
+
+== ch12
+? What do Hany and Dr. Zewail have in common?
+! Both show that success is not only for yourself. You work hard, and then you help others to shine.
+*lead = True leadership | care for others | Helping everyone to shine.
+hany = Hany | the leader | One of the Island Explorers.
+friend = Friendship | trust | A caring bond between friends.
+zew = Dr. Ahmed Zewail | from Damanhur | An Egyptian scientist.
+work = Hard work | and determination | Effort that does not stop.
+nob = The Nobel Prize | Chemistry, 1999 | The prize for his discovery.
+role = Role model | inspires others | A person we want to follow.
+bio = A biography | real facts and dates | A true story of a life.
+story = A fiction story | imaginary | Like "The Hidden Island".
+hany > lead : learns about | He says a leader helps others to shine.
+lead > friend : builds | The four friends trust each other.
+zew > work : succeeded by | Alexandria University first, then Caltech in California.
+work > nob : led to | In Chemistry, not in Physics or Medicine.
+zew - role : is a | Young innovators still learn from him.
+role > lead : is an example of | People follow what you do.
+bio > zew : tells us about | Birth, achievement, then legacy.
+bio x story : is not | One is checked, the other is imagined.
+story > hany : is about | Hany and his friends are not real people.

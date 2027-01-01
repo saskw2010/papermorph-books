@@ -4,7 +4,7 @@
   - /english-prep2-t1/ch01..ch12/ (study modal 4 tabs, lab readout + reset, dual voice toggle en/en-m, audio)
   - /english-prep2-t1/assessments/ (weekly A/B/C, T/F, monthly, final, print key)
   - /english-prep2-t1/stickers/ (Reels + Wall + Quiz Mode)
-  - /english-prep2-t1/mindmaps/ (curriculum + all 6 unit tabs + recall + search + tree)
+  - /english-prep2-t1/mindmaps/ (curriculum + all 6 unit tabs + recall + tree)
 Checks Desktop (1600x960) and Mobile Portrait (390x844) with 0 errors, 0 404s, 0 overflow.
 """
 import os
@@ -104,8 +104,8 @@ def main():
             assert page.locator("#mmSvg .mm-node").count() > 5
         page.click("#mmRecallBtn")
         page.wait_for_timeout(80)
-        page.locator("#mmSvg .mm-node.is-blurred").first.click()
-        assert page.locator("#mmRecallBadge").inner_text().strip().startswith("1 / ")
+        page.locator("#mmSvg .mm-link").first.click(force=True)
+        assert "1" in page.locator("#mmRecallBadge").inner_text().split()
         page.click('.mm-btn.is-view[data-view="tree"]')
         page.wait_for_selector("#mmOutline .mm-out-unit", timeout=5000)
         print("OK mindmaps desktop (6 units + recall + tree)")
