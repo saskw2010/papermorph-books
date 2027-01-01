@@ -182,20 +182,19 @@ const BEATS = [
   }],
 
   ['q2', 'تحقق سريع: مطابقة الحالات', () => {
-    const p = panel(0);
-    ch_tx(p, 'طابق كل معطيات بحالتها', 800, 125, 0.1, { size: 38, fill: MC.geo });
+    panel(0);   // the question fills the screen and carries its own title
   }, {
-    ask: done => quiz(BAND, [{
+    ask: done => quiz(SCREEN, [{
       id: 'c10-q2',
       prompt: ['طابق المعطيات بحالة التطابق المناسبة:'],
       build: grid(
-        [{ key: 'a', label: 'SSS' }, { key: 'b', label: 'SAS' }, { key: 'c', label: 'RHS' }],
         [
           { parts: ['ثلاثة أضلاع متساوية'], ans: ['a'], why: 'ض . ض . ض.' },
           { parts: ['ضلعان والزاوية المحصورة'], ans: ['b'], why: 'ض . ز . ض.' },
           { parts: ['وتر وضلع في مثلث قائم'], ans: ['c'], why: 'Right-Hypotenuse-Side.' },
         ],
-        'ممتاز! إجابات هندسية دقيقة.'
+        [['a', 'SSS'], ['b', 'SAS'], ['c', 'RHS']],
+        { multi: false, text: true }
       ),
     }], done, 'تحدي سريع'),
   }],

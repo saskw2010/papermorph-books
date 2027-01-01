@@ -156,20 +156,19 @@ const BEATS = [
   }],
 
   ['q2', 'Quick Check 2: Matching', () => {
-    const p = panel(0);
-    ct(p, 'Match Each Part of a CSS Rule', 800, 140, 0.1, { size: 38, fill: CC.css });
+    panel(0);   // the question fills the screen and carries its own title
   }, {
-    ask: done => quiz(BAND, [{
+    ask: done => quiz(SCREEN, [{
       id: 'ict6-q2',
       prompt: ['In `p { color: blue; }`, match each piece to its name:'],
       build: grid(
-        [{ key: 'sel', label: 'Selector' }, { key: 'prop', label: 'Property' }, { key: 'val', label: 'Value' }],
         [
           { parts: ['p'], ans: ['sel'], why: 'p selects paragraph elements.' },
           { parts: ['color'], ans: ['prop'], why: 'color is the styling property.' },
           { parts: ['blue'], ans: ['val'], why: 'blue is the assigned value.' },
         ],
-        'CSS syntax nailed!'
+        [['sel', 'Selector'], ['prop', 'Property'], ['val', 'Value']],
+        { multi: false, text: true }
       ),
     }], done, 'Quick Match'),
   }],

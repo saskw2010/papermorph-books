@@ -757,7 +757,6 @@
   box-shadow: 0 -14px 40px rgba(0, 0, 0, 0.55) !important;
   gap: 8px !important;
   font-family: var(--ui) !important;
-  direction: rtl !important;
 }
 :root .lab-card-mobile .lab-top {
   flex-wrap: wrap;

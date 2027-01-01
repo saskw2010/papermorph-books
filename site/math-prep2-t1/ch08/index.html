@@ -176,20 +176,19 @@ const BEATS = [
   }],
 
   ['q2', 'تحقق سريع: مطابقة القوانين', () => {
-    const p = panel(0);
-    ch_tx(p, 'طابق كل مقدار بتحليله', 800, 125, 0.1, { size: 38, fill: MC.b });
+    panel(0);   // the question fills the screen and carries its own title
   }, {
-    ask: done => quiz(BAND, [{
+    ask: done => quiz(SCREEN, [{
       id: 'c8-q2',
       prompt: ['طابق كل مقدار بالتحليل الصحيح:'],
       build: grid(
-        [{ key: 'a', label: '(x−5)(x+5)' }, { key: 'b', label: '(x+3)²' }, { key: 'c', label: 'لا يُحلّل في R' }],
         [
           { parts: ['\u2066x² − 25\u2069'], ans: ['a'], why: 'فرق بين مربعين.' },
           { parts: ['\u2066x² + 6x + 9\u2069'], ans: ['b'], why: 'مربع كامل.' },
           { parts: ['\u2066x² + 25\u2069'], ans: ['c'], why: 'مجموع مربعين لا يُحلّل في R.' },
         ],
-        'رائع! تفرقة ممتازة بين الحالات الخاصة.'
+        [['a', '(x−5)(x+5)'], ['b', '(x+3)²'], ['c', 'لا يُحلّل في R']],
+        { multi: false, text: true }
       ),
     }], done, 'تحدي سريع'),
   }],

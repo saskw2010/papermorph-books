@@ -174,20 +174,19 @@ const BEATS = [
   }],
 
   ['q2', 'تحقق سريع: مجموع الداخلة', () => {
-    const p = panel(0);
-    ch_tx(p, 'طابق كل مضلع بمجموع زواياه الداخلة', 800, 125, 0.1, { size: 38, fill: MC.a });
+    panel(0);   // the question fills the screen and carries its own title
   }, {
-    ask: done => quiz(BAND, [{
+    ask: done => quiz(SCREEN, [{
       id: 'c15-q2',
       prompt: ['طابق كل مضلع بمجموع زواياه الداخلة:'],
       build: grid(
-        [{ key: 'a', label: '540°' }, { key: 'b', label: '720°' }, { key: 'c', label: '360°' }],
         [
           { parts: ['الشكل الرباعي'], ans: ['c'], why: '(4−2)×180 = 360°.' },
           { parts: ['الشكل الخماسي'], ans: ['a'], why: '(5−2)×180 = 540°.' },
           { parts: ['الشكل السداسي'], ans: ['b'], why: '(6−2)×180 = 720°.' },
         ],
-        'ممتاز! إتقان كامل.'
+        [['a', '540°'], ['b', '720°'], ['c', '360°']],
+        { multi: false, text: true }
       ),
     }], done, 'تحدي سريع'),
   }],

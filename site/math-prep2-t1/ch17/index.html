@@ -162,20 +162,19 @@ const BEATS = [
   }],
 
   ['q2', 'تحقق سريع: المقاييس الثلاثة', () => {
-    const p = panel(0);
-    ch_tx(p, 'طابق كل مقياس بطريقة إيجاده', 800, 125, 0.1, { size: 38, fill: MC.res });
+    panel(0);   // the question fills the screen and carries its own title
   }, {
-    ask: done => quiz(BAND, [{
+    ask: done => quiz(SCREEN, [{
       id: 'c17-q2',
       prompt: ['طابق المقياس بأداته الصحيحة:'],
       build: grid(
-        [{ key: 'a', label: 'Σ(f·x) ÷ Σf' }, { key: 'b', label: 'المنحنى الصاعد' }, { key: 'c', label: 'المدرج التكراري' }],
         [
           { parts: ['الوسط الحسابي'], ans: ['a'], why: 'حسابي من عمود f·x.' },
           { parts: ['الوسيط'], ans: ['b'], why: 'من ترتيب Σf÷2 على الصاعد.' },
           { parts: ['المنوال'], ans: ['c'], why: 'من تقاطع قطري أعلى مستطيل.' },
         ],
-        'ممتاز! إتقان رائع للإحصاء.'
+        [['a', 'Σ(f·x) ÷ Σf'], ['b', 'المنحنى الصاعد'], ['c', 'المدرج التكراري']],
+        { multi: false, text: true }
       ),
     }], done, 'تحدي سريع'),
   }],
