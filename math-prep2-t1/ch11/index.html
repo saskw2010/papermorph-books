@@ -174,20 +174,19 @@ const BEATS = [
   }],
 
   ['q2', 'تحقق سريع: تصنيف المثلث', () => {
-    const p = panel(0);
-    ch_tx(p, 'صنّف كل مثلث حسب أطوال أضلاعه', 800, 125, 0.1, { size: 38, fill: MC.b });
+    panel(0);   // the question fills the screen and carries its own title
   }, {
-    ask: done => quiz(BAND, [{
+    ask: done => quiz(SCREEN, [{
       id: 'c11-q2',
       prompt: ['صنّف كل مثلث من أضلاعه الثلاثة:'],
       build: grid(
-        [{ key: 'r', label: 'قائم' }, { key: 'a', label: 'حاد' }, { key: 'o', label: 'منفرج' }],
         [
           { parts: ['\u2066(6, 8, 10)\u2069'], ans: ['r'], why: '100 = 36 + 64.' },
           { parts: ['\u2066(5, 6, 7)\u2069'], ans: ['a'], why: '49 < 25 + 36.' },
           { parts: ['\u2066(4, 5, 8)\u2069'], ans: ['o'], why: '64 > 16 + 25.' },
         ],
-        'رائع! أتقنت عكس فيثاغورس.'
+        [['r', 'قائم'], ['a', 'حاد'], ['o', 'منفرج']],
+        { multi: false, text: true }
       ),
     }], done, 'تحدي سريع'),
   }],

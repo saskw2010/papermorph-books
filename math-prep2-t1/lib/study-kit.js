@@ -406,7 +406,9 @@ window.BOOK_STUDY = (() => {
       }
 
       const controlsWrap = el('div', 'lab-controls');
-      (cfg.controls || []).forEach(ctrl => {
+      (cfg.controls || []).forEach(given => {
+        // type 'choice' with { value, label, color } options is another way to write 'pills'
+        const ctrl = given.type === 'choice' ? { ...given, type: 'pills', options: (given.options || []).map(o => Array.isArray(o) ? o : [o.value, o.label, o.color]) } : given;
         const box = el('div', `lab-ctrl lab-ctrl-${ctrl.type}`);
         if (ctrl.label) box.append(el('span', 'lab-ctrl-label', ctrl.label));
 

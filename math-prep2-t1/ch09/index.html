@@ -168,20 +168,19 @@ const BEATS = [
   }],
 
   ['q2', 'تحقق سريع: مطابقة', () => {
-    const p = panel(0);
-    ch_tx(p, 'طابق كل مقدار بطريقة التحليل المناسبة', 800, 125, 0.1, { size: 38, fill: MC.a });
+    panel(0);   // the question fills the screen and carries its own title
   }, {
-    ask: done => quiz(BAND, [{
+    ask: done => quiz(SCREEN, [{
       id: 'c9-q2',
       prompt: ['طابق كل مقدار بالطريقة المناسبة:'],
       build: grid(
-        [{ key: 'a', label: 'تقسيم 2+2' }, { key: 'b', label: 'تقسيم 3+1' }, { key: 'c', label: 'إكمال مربع' }],
         [
           { parts: ['\u2066ax + ay + bx + by\u2069'], ans: ['a'], why: 'زوجان لكل منهما عامل مشترك.' },
           { parts: ['\u2066x² + 2x + 1 − y²\u2069'], ans: ['b'], why: '(x+1)² − y².' },
           { parts: ['\u2066x⁴ + 4y⁴\u2069'], ans: ['c'], why: 'نضيف ونطرح 4x²y².' },
         ],
-        'ممتاز! إتقان كامل للوحدة الثانية!'
+        [['a', 'تقسيم 2+2'], ['b', 'تقسيم 3+1'], ['c', 'إكمال مربع']],
+        { multi: false, text: true }
       ),
     }], done, 'تحدي سريع'),
   }],

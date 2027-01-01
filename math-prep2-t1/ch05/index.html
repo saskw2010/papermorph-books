@@ -194,20 +194,19 @@ const BEATS = [
   }],
 
   ['q2', 'تحقق سريع: مطابقة الأسس', () => {
-    const p = panel(0);
-    ch_tx(p, 'طابق كل تعبير أسّي بقيمته', 800, 125, 0.1, { size: 38, fill: MC.pow });
+    panel(0);   // the question fills the screen and carries its own title
   }, {
-    ask: done => quiz(BAND, [{
+    ask: done => quiz(SCREEN, [{
       id: 'c5-q2',
       prompt: ['طابق كل تعبير بقيمته الصحيحة:'],
       build: grid(
-        [{ key: 'a', label: '1' }, { key: 'b', label: '−1' }, { key: 'c', label: '8' }],
         [
           { parts: ['\u2066(−5)⁰\u2069'], ans: ['a'], why: 'الأقواس تشمل السالب، إذن الناتج +1.' },
           { parts: ['\u2066−5⁰\u2069'], ans: ['b'], why: 'الأس على 5 فقط فيبقى السالب: −1.' },
           { parts: ['\u2066(√2)⁶\u2069'], ans: ['c'], why: '(√2)² = 2 ثم 2³ = 8.' },
         ],
-        'ممتاز! إجابات دقيقة جداً.'
+        [['a', '1'], ['b', '−1'], ['c', '8']],
+        { multi: false, text: true }
       ),
     }], done, 'تحدي سريع'),
   }],

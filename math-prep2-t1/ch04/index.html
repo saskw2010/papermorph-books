@@ -175,20 +175,19 @@ const BEATS = [
   }],
 
   ['q2', 'تحقق سريع: مطابقة الجذور', () => {
-    const p = panel(0);
-    ch_tx(p, 'طابق كل جذر بأبسط صورة له', 800, 125, 0.1, { size: 38, fill: MC.cbrt });
+    panel(0);   // the question fills the screen and carries its own title
   }, {
-    ask: done => quiz(BAND, [{
+    ask: done => quiz(SCREEN, [{
       id: 'c4-q2',
       prompt: ['طابق كل عبارة بأبسط صورة لها:'],
       build: grid(
-        [{ key: 'a', label: '5' }, { key: 'b', label: '6' }, { key: 'c', label: '3∛2' }],
         [
           { parts: ['\u2066√3 × √12\u2069'], ans: ['b'], why: '√36 = 6.' },
           { parts: ['\u2066√50 ÷ √2\u2069'], ans: ['a'], why: '√25 = 5.' },
           { parts: ['\u2066∛54\u2069'], ans: ['c'], why: '∛(27×2) = 3∛2.' },
         ],
-        'ممتاز! إجابات دقيقة.'
+        [['a', '5'], ['b', '6'], ['c', '3∛2']],
+        { multi: false, text: true }
       ),
     }], done, 'تحدي سريع'),
   }],

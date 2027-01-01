@@ -190,20 +190,19 @@ const BEATS = [
   }],
 
   ['q2', 'Quick Check 2: Matching', () => {
-    const p = panel(0);
-    ct(p, 'Match Each Problem to Its Smart Solution', 800, 140, 0.1, { size: 38, fill: CC.eco });
+    panel(0);   // the question fills the screen and carries its own title
   }, {
-    ask: done => quiz(BAND, [{
+    ask: done => quiz(SCREEN, [{
       id: 'ict1-q2',
       prompt: ['Match each environmental challenge with the right intelligent system:'],
       build: grid(
-        [{ key: 'a', label: 'Smart Irrigation' }, { key: 'b', label: 'Smart Air Sensors' }, { key: 'c', label: 'Smart Energy Grid' }],
         [
           { parts: ['Drought & water waste'], ans: ['a'], why: 'Moisture sensors trigger watering only when needed.' },
           { parts: ['Heavy city air pollution'], ans: ['b'], why: 'Gas sensors alert authorities and optimize traffic.' },
           { parts: ['Unbalanced solar & wind supply'], ans: ['c'], why: 'Smart grids balance electricity generation and demand.' },
         ],
-        'Spot on! Every problem matches its smart solution.'
+        [['a', 'Smart Irrigation'], ['b', 'Smart Air Sensors'], ['c', 'Smart Energy Grid']],
+        { multi: false, text: true }
       ),
     }], done, 'Quick Match'),
   }],

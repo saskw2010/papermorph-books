@@ -167,20 +167,19 @@ const BEATS = [
   }],
 
   ['q2', 'تحقق سريع: محاور التماثل', () => {
-    const p = panel(0);
-    ch_tx(p, 'طابق كل مثلث بعدد محاور تماثله', 800, 125, 0.1, { size: 38, fill: MC.b });
+    panel(0);   // the question fills the screen and carries its own title
   }, {
-    ask: done => quiz(BAND, [{
+    ask: done => quiz(SCREEN, [{
       id: 'c14-q2',
       prompt: ['طابق كل مثلث بعدد محاور تماثله:'],
       build: grid(
-        [{ key: '0', label: '0' }, { key: '1', label: '1' }, { key: '3', label: '3' }],
         [
           { parts: ['مختلف الأضلاع'], ans: ['0'], why: 'لا يوجد تماثل.' },
           { parts: ['متساوي الساقين'], ans: ['1'], why: 'محور واحد من الرأس.' },
           { parts: ['متساوي الأضلاع'], ans: ['3'], why: '3 محاور من الرؤوس الثلاثة.' },
         ],
-        'ممتاز! إتقان كامل.'
+        [['0', '0'], ['1', '1'], ['3', '3']],
+        { multi: false, text: true }
       ),
     }], done, 'تحدي سريع'),
   }],

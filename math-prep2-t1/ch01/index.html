@@ -372,26 +372,20 @@ const BEATS = [
 
   /* 8. اختبار سريع 2: تصنيف الأعداد (Grid مستوحى من نشاط الكتاب) */
   ['q2', 'تحدي خريطة الأعداد', () => {
-    const p = panel(0);
-    ch_tx(p, 'نشاط: تحدي خريطة الأعداد', 800, 118, 0.1, { size: 38, fill: MC.rat });
-    ch_tx(p, 'صنّف كل عدد إلى مجموعته الدقيقة', 800, 170, 0.25, { size: 26, fill: COL.dim, weight: 600 });
+    panel(0);   // the question fills the screen and carries its own title
   }, {
-    ask: done => quiz(BAND, [{
+    ask: done => quiz(SCREEN, [{
       id: 'q2-map',
       prompt: ['صنّف كل عدد إلى المجموعة المناسبة له:'],
       build: grid(
-        [
-          { key: 'q', label: 'نسبي Q' },
-          { key: 'irr', label: 'غير نسبي Q\\' },
-          { key: 'nr', label: 'غير حقيقي ∉ R' },
-        ],
         [
           { parts: ['\u2066√7\u2069'], ans: ['irr'], why: '7 ليس مربعاً كاملاً، إذن √7 ∈ Q\\.' },
           { parts: ['\u2066−√9\u2069'], ans: ['q'], why: '−√9 = −3 وهو عدد صحيح نسبي.' },
           { parts: ['\u20660.3̄\u2069'], ans: ['q'], why: 'الكسر العشري الدائر 0.3̄ = 1/3 ∈ Q.' },
           { parts: ['\u2066√(−4)\u2069'], ans: ['nr'], why: 'لا يوجد جذر تربيعي لعدد سالب في R.' },
         ],
-        'أحسنت! أتقنت خريطة الأعداد الحقيقية.'
+        [['q', 'نسبي Q'], ['irr', 'غير نسبي Q\\'], ['nr', 'غير حقيقي ∉ R']],
+        { multi: false, text: true }
       ),
     }], done, 'تحدي خريطة الأعداد'),
   }],

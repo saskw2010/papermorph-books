@@ -175,20 +175,19 @@ const BEATS = [
   }],
 
   ['q2', 'تحقق سريع: التحليل', () => {
-    const p = panel(0);
-    ch_tx(p, 'طابق كل مقدار بتحليله الصحيح', 800, 125, 0.1, { size: 38, fill: MC.res });
+    panel(0);   // the question fills the screen and carries its own title
   }, {
-    ask: done => quiz(BAND, [{
+    ask: done => quiz(SCREEN, [{
       id: 'c6-q2',
       prompt: ['طابق كل مقدار بإجابته الصحيحة:'],
       build: grid(
-        [{ key: 'a', label: '3x(x+1)' }, { key: 'b', label: '(x+1)(a+7)' }, { key: 'c', label: '{0, 3}' }],
         [
           { parts: ['\u20663x² + 3x\u2069'], ans: ['a'], why: 'نخرج 3x ويبقى (x + 1).' },
           { parts: ['\u2066a(x+1) + 7(x+1)\u2069'], ans: ['b'], why: 'نخرج القوس (x+1) فيبقى (a+7).' },
           { parts: ['حل \u206610y² − 30y = 0\u2069'], ans: ['c'], why: '10y(y−3)=0 ⇒ y=0 أو y=3.' },
         ],
-        'ممتاز! إتقان كامل.'
+        [['a', '3x(x+1)'], ['b', '(x+1)(a+7)'], ['c', '{0, 3}']],
+        { multi: false, text: true }
       ),
     }], done, 'تحدي سريع'),
   }],

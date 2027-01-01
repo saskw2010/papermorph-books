@@ -164,20 +164,19 @@ const BEATS = [
   }],
 
   ['q2', 'Quick Check 2: Matching', () => {
-    const p = panel(0);
-    ct(p, 'Match Each AI Platform or Section', 800, 140, 0.1, { size: 38, fill: CC.cy });
+    panel(0);   // the question fills the screen and carries its own title
   }, {
-    ask: done => quiz(BAND, [{
+    ask: done => quiz(SCREEN, [{
       id: 'ict8-q2',
       prompt: ['Match each item from Weeks 14 & 15 to its correct description:'],
       build: grid(
-        [{ key: 'w', label: 'Wegic.ai' }, { key: 'j', label: 'Jimdo Dolphin' }, { key: 'a', label: 'About Us' }],
         [
           { parts: ['Builds sites from text Prompts'], ans: ['w'], why: 'Wegic.ai turns text prompts into designs.' },
           { parts: ['AI site tool supporting mobile use'], ans: ['j'], why: 'Jimdo Dolphin works easily on mobile phones.' },
           { parts: ['Shows pictures of site activities'], ans: ['a'], why: 'About Us introduces activities and goals.' },
         ],
-        '100% MOE Week 14 & 15 ready!'
+        [['w', 'Wegic.ai'], ['j', 'Jimdo Dolphin'], ['a', 'About Us']],
+        { multi: false, text: true }
       ),
     }], done, 'Quick Match'),
   }],

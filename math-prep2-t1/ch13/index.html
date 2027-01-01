@@ -156,20 +156,19 @@ const BEATS = [
   }],
 
   ['q2', 'تحقق سريع: مطابقة المتوسطات', () => {
-    const p = panel(0);
-    ch_tx(p, 'طابق كل معطى بالإجابة الصحيحة', 800, 125, 0.1, { size: 38, fill: MC.geo });
+    panel(0);   // the question fills the screen and carries its own title
   }, {
-    ask: done => quiz(BAND, [{
+    ask: done => quiz(SCREEN, [{
       id: 'c13-q2',
       prompt: ['طابق المعطى بالقيمة الصحيحة:'],
       build: grid(
-        [{ key: 'a', label: '5 سم' }, { key: 'b', label: '8 سم' }, { key: 'c', label: '4 سم' }],
         [
           { parts: ['متوسط قائم وتره 10 سم'], ans: ['a'], why: 'نصف الوتر = 5.' },
           { parts: ['من القاعدة = 4 ⇒ من الرأس؟'], ans: ['b'], why: 'ضعف الصغير = 8.' },
           { parts: ['AD = 12 ⇒ MD (القاعدة)؟'], ans: ['c'], why: 'ثلث 12 = 4.' },
         ],
-        'رائع! أتقنت نسب المتوسطات.'
+        [['a', '5 سم'], ['b', '8 سم'], ['c', '4 سم']],
+        { multi: false, text: true }
       ),
     }], done, 'تحدي سريع'),
   }],

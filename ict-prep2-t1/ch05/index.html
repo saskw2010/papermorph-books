@@ -161,20 +161,19 @@ const BEATS = [
   }],
 
   ['q2', 'Quick Check 2: Matching', () => {
-    const p = panel(0);
-    ct(p, 'Match Each Principle to Its Effect', 800, 140, 0.1, { size: 38, fill: CC.ui });
+    panel(0);   // the question fills the screen and carries its own title
   }, {
-    ask: done => quiz(BAND, [{
+    ask: done => quiz(SCREEN, [{
       id: 'ict5-q2',
       prompt: ['Match each design principle with its real benefit:'],
       build: grid(
-        [{ key: 'h', label: 'Hierarchy' }, { key: 'c', label: 'Consistency' }, { key: 'k', label: 'Contrast' }],
         [
           { parts: ['Bigger headings catch the eye first'], ans: ['h'], why: 'Visual hierarchy orders importance.' },
           { parts: ['Same button style on every page'], ans: ['c'], why: 'Consistency builds comfort and trust.' },
           { parts: ['Dark text clearly legible on light card'], ans: ['k'], why: 'Good contrast prevents eye strain.' },
         ],
-        'Design intuition unlocked!'
+        [['h', 'Hierarchy'], ['c', 'Consistency'], ['k', 'Contrast']],
+        { multi: false, text: true }
       ),
     }], done, 'Quick Match'),
   }],

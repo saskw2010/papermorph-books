@@ -159,20 +159,19 @@ const BEATS = [
   }],
 
   ['q2', 'تحقق سريع: مطابقة', () => {
-    const p = panel(0);
-    ch_tx(p, 'طابق كل معطى هندسي بنتيجته', 800, 125, 0.1, { size: 38, fill: MC.res });
+    panel(0);   // the question fills the screen and carries its own title
   }, {
-    ask: done => quiz(BAND, [{
+    ask: done => quiz(SCREEN, [{
       id: 'c12-q2',
       prompt: ['طابق المعطى بالنتيجة الصحيحة:'],
       build: grid(
-        [{ key: 'a', label: '6 سم' }, { key: 'b', label: '20 سم' }, { key: 'c', label: '2' }],
         [
           { parts: ['\u2066BC = 12 ⇒ DE = ?\u2069'], ans: ['a'], why: 'نصف 12 يساوي 6.' },
           { parts: ['محيط المنتصفات = 10 ⇒ محيط الكبير؟'], ans: ['b'], why: 'ضعف 10 يساوي 20.' },
           { parts: ['\u20663x = ½ × 12 ⇒ x = ?\u2069'], ans: ['c'], why: '3x = 6 ⇒ x = 2.' },
         ],
-        'ممتاز! إتقان رائع.'
+        [['a', '6 سم'], ['b', '20 سم'], ['c', '2']],
+        { multi: false, text: true }
       ),
     }], done, 'تحدي سريع'),
   }],

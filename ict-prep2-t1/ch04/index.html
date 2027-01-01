@@ -178,20 +178,19 @@ const BEATS = [
   }],
 
   ['q2', 'Quick Check 2: Matching', () => {
-    const p = panel(0);
-    ct(p, 'Match Each Stage to Its Job', 800, 140, 0.1, { size: 38, fill: CC.cy });
+    panel(0);   // the question fills the screen and carries its own title
   }, {
-    ask: done => quiz(BAND, [{
+    ask: done => quiz(SCREEN, [{
       id: 'ict4-q2',
       prompt: ['Match each Big Data stage to its description:'],
       build: grid(
-        [{ key: 's', label: 'Storage' }, { key: 'c', label: 'Cleaning' }, { key: 'e', label: 'Extraction' }],
         [
           { parts: ['Saving data on cloud servers'], ans: ['s'], why: 'Storage holds massive collected datasets.' },
           { parts: ['Deleting duplicate rows & errors'], ans: ['c'], why: 'Cleaning guarantees data quality.' },
           { parts: ['Turning results into decisions'], ans: ['e'], why: 'Extraction delivers actionable value.' },
         ],
-        'Pipeline mastered!'
+        [['s', 'Storage'], ['c', 'Cleaning'], ['e', 'Extraction']],
+        { multi: false, text: true }
       ),
     }], done, 'Quick Match'),
   }],

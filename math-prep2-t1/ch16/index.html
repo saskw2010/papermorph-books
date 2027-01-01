@@ -168,20 +168,19 @@ const BEATS = [
   }],
 
   ['q2', 'تحقق سريع: مفاهيم الصاعد', () => {
-    const p = panel(0);
-    ch_tx(p, 'طابق كل مصطلح بمعناه الصحيح', 800, 125, 0.1, { size: 38, fill: MC.stat });
+    panel(0);   // the question fills the screen and carries its own title
   }, {
-    ask: done => quiz(BAND, [{
+    ask: done => quiz(SCREEN, [{
       id: 'c16-q2',
       prompt: ['طابق المصطلح بما يمثّله:'],
       build: grid(
-        [{ key: 'a', label: '0' }, { key: 'b', label: 'Σf' }, { key: 'c', label: 'Σf ÷ 2' }],
         [
           { parts: ['أول قيمة في التكرار الصاعد'], ans: ['a'], why: 'يبدأ من الصفر دائماً.' },
           { parts: ['آخر قيمة في التكرار الصاعد'], ans: ['b'], why: 'ينتهي بالمجموع الكلي.' },
           { parts: ['ترتيب الوسيط'], ans: ['c'], why: 'نصف مجموع التكرارات.' },
         ],
-        'ممتاز! إتقان رائع.'
+        [['a', '0'], ['b', 'Σf'], ['c', 'Σf ÷ 2']],
+        { multi: false, text: true }
       ),
     }], done, 'تحدي سريع'),
   }],

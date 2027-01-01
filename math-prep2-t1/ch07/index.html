@@ -186,20 +186,19 @@ const BEATS = [
   }],
 
   ['q2', 'تحقق سريع: مطابقة', () => {
-    const p = panel(0);
-    ch_tx(p, 'طابق كل مقدار بتحليله', 800, 125, 0.1, { size: 38, fill: MC.b });
+    panel(0);   // the question fills the screen and carries its own title
   }, {
-    ask: done => quiz(BAND, [{
+    ask: done => quiz(SCREEN, [{
       id: 'c7-q2',
       prompt: ['طابق كل مقدار بتحليله الصحيح:'],
       build: grid(
-        [{ key: 'a', label: '(x−3)(x−4)' }, { key: 'b', label: '(x+5)(x−2)' }, { key: 'c', label: '(x+2)(x+3)' }],
         [
           { parts: ['\u2066x² − 7x + 12\u2069'], ans: ['a'], why: 'متشابهتان سالبتان، ضرب 12 ومجموع 7.' },
           { parts: ['\u2066x² + 3x − 10\u2069'], ans: ['b'], why: 'مختلفتان والأكبر 5 موجب.' },
           { parts: ['\u2066x² + 5x + 6\u2069'], ans: ['c'], why: 'متشابهتان موجبتان.' },
         ],
-        'ممتاز! إتقان رائع لقاعدة الإشارات.'
+        [['a', '(x−3)(x−4)'], ['b', '(x+5)(x−2)'], ['c', '(x+2)(x+3)']],
+        { multi: false, text: true }
       ),
     }], done, 'تحدي سريع'),
   }],

@@ -170,20 +170,19 @@ const BEATS = [
   }],
 
   ['q2', 'Quick Check 2: Matching', () => {
-    const p = panel(0);
-    ct(p, 'Match Each Threat to Its Best Countermeasure', 800, 140, 0.1, { size: 38, fill: CC.ok });
+    panel(0);   // the question fills the screen and carries its own title
   }, {
-    ask: done => quiz(BAND, [{
+    ask: done => quiz(SCREEN, [{
       id: 'ict2-q2',
       prompt: ['Match each attack with its strongest defense:'],
       build: grid(
-        [{ key: 'a', label: 'Offline Backups' }, { key: 'b', label: '2FA & URL Check' }, { key: 'c', label: 'Firewall & Filtering' }],
         [
           { parts: ['Ransomware file encryption'], ans: ['a'], why: 'Clean offline backups restore data safely.' },
           { parts: ['Phishing fake login email'], ans: ['b'], why: '2FA blocks access even if a password leaks.' },
           { parts: ['Botnet DDoS traffic flood'], ans: ['c'], why: 'Firewalls filter out malicious bulk traffic.' },
         ],
-        'Excellent defense plan!'
+        [['a', 'Offline Backups'], ['b', '2FA & URL Check'], ['c', 'Firewall & Filtering']],
+        { multi: false, text: true }
       ),
     }], done, 'Quick Match'),
   }],

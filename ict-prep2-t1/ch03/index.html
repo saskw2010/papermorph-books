@@ -170,20 +170,19 @@ const BEATS = [
   }],
 
   ['q2', 'Quick Check 2: Classify', () => {
-    const p = panel(0);
-    ct(p, 'Classify Each Big Data Example', 800, 140, 0.1, { size: 38, fill: CC.v5 });
+    panel(0);   // the question fills the screen and carries its own title
   }, {
-    ask: done => quiz(BAND, [{
+    ask: done => quiz(SCREEN, [{
       id: 'ict3-q2',
       prompt: ['Match each example to its Big Data type:'],
       build: grid(
-        [{ key: 's', label: 'Structured' }, { key: 'u', label: 'Unstructured' }, { key: 'm', label: 'Semi-Structured' }],
         [
           { parts: ['Bank account transactions table'], ans: ['s'], why: 'Fits strictly in rows and columns.' },
           { parts: ['Uploaded YouTube videos'], ans: ['u'], why: 'Raw media has no fixed row/column schema.' },
           { parts: ['JSON file or email with headers'], ans: ['m'], why: 'Mixes structured tags with free text.' },
         ],
-        'Perfect classification!'
+        [['s', 'Structured'], ['u', 'Unstructured'], ['m', 'Semi-Structured']],
+        { multi: false, text: true }
       ),
     }], done, 'Quick Match'),
   }],
