@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-book-slug="linear-algebra-geometry">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 1: Linear systems and row reduction | Linear Algebra and Geometry</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314122b'/%3E%3Cpath d='M14 50L50 14M50 14H34M50 14V30' fill='none' stroke='%23fbbf24' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M14 50H52' stroke='%2360a5fa' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/voice-picker.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/linalg.js"></script>
+<script src="../lib/study-kit.js"></script>
+<script src="../lib/student-card.js"></script>
+<script src="../lib/noor-bridge.js"></script>
+<script src="audio/en/timings.js"></script>
+<script>window.TIMINGS_EN = window.TIMINGS;</script>
+<script src="audio/en-m/timings.js"></script>
+<script>window.TIMINGS_ENM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'en-m') ? window.TIMINGS_ENM : window.TIMINGS_EN;</script>
+<script>
+'use strict';
+const CHAPTER = { number: 1, title: 'Linear systems and row reduction', minutes: 10, language: 'en' };
+const { C, tx, mx, para } = LA;
+const COLS = [C.a, C.b, C.c, C.rhs];
+
+/* ---------- the printable summary (M) ---------- */
+BOOK_STUDY.configure({
+  slug: 'linear-algebra-geometry',
+  labTag: '🧪 Turning-lines lab',
+  tabLabels: { terms: 'Definitions', laws: 'Rules', comparisons: 'Comparisons', why: 'Why & what if' },
+});
+BOOK_STUDY.register({
+  title: 'Chapter 1: Linear systems and row reduction',
+  subtitle: 'Unit 1 · Linear systems',
+  terms: [
+    ['Linear system', 'm equations, n variables', 'A list of equations in which every variable appears only to the first power, multiplied by a number. A solution must satisfy all of them at once.'],
+    ['Equivalent systems', 'same solutions', 'Two systems with exactly the same set of solutions.'],
+    ['Matrix of coefficients', 'A, size m × n', 'One row for each equation, one column for each variable.'],
+    ['Complete matrix', '(A | b), size m × (n + 1)', 'The matrix of coefficients followed by the column of constant terms.'],
+    ['Pivot', 'leading entry', 'The first non-zero entry of a row of a matrix in echelon form.'],
+    ['Basic variable', 'column with a pivot', 'A variable that is computed from the constants and the free variables.'],
+    ['Free variable', 'column without a pivot', 'A variable whose value we may choose. We rename it with a parameter: t, s, …'],
+  ],
+  laws: [
+    ['Safe row operations', 'Rᵢ ↔ Rₖ   |   Rᵢ → k Rᵢ (k ≠ 0)   |   Rᵢ → Rᵢ + k Rₖ (i ≠ k)', 'Each one can be undone, so the solutions never change.'],
+    ['Echelon form', 'zero rows at the bottom, pivots strictly to the right going down', 'Enough to decide if the system has solutions and to solve it from the bottom up.'],
+    ['Reduced echelon form', 'echelon + every pivot = 1 + zeros above and below each pivot', 'The solution can be read directly. This form is unique.'],
+    ['Multiplier that makes a zero', 'Rᵢ → Rᵢ − (a / p) Rₖ', 'a is the entry to clear, p is the pivot of row k in the same column.'],
+  ],
+  comparisons: [
+    {
+      title: 'Echelon form or reduced echelon form?',
+      headers: ['', 'Echelon', 'Reduced echelon'],
+      rows: [
+        ['Pivots', 'any non-zero number', 'all equal to 1'],
+        ['Above a pivot', 'anything', 'only zeros'],
+        ['How many for one matrix', 'many', 'exactly one'],
+        ['To finish', 'solve from the bottom up', 'read the answer'],
+      ],
+    },
+    {
+      title: 'Basic or free?',
+      headers: ['', 'Basic variable', 'Free variable'],
+      rows: [
+        ['Its column', 'contains a pivot', 'contains no pivot'],
+        ['Its value', 'forced by the equations', 'chosen by us'],
+      ],
+    },
+  ],
+  whyList: [
+    ['Why must the multiplier k in Rᵢ → k Rᵢ be non-zero?', 'With k = 0 the equation becomes 0 = 0. Its information is lost and no operation brings it back.'],
+    ['Why does Rᵢ → Rᵢ + k Rₖ keep the solutions?', 'A solution satisfies both equations, so it satisfies their combination. Subtracting k Rₖ gives the old equation back.'],
+    ['What if a whole row becomes zero, the constant included?', 'That equation followed from the others. Drop it: nothing is lost.'],
+    ['What if the first column starts with a zero?', 'Swap rows to bring a non-zero entry to the top. If the whole column is zero, move on to the next column.'],
+    ['How do I know my answer is right?', 'Substitute it in the original system, not in the reduced one. That also catches mistakes made in the row operations.'],
+  ],
+});
+
+/* ---------- small drawings ---------- */
+const cup = (p, x, y, s = 1) => {
+  const g = G(p, { x, y, s });
+  path(g, 'M-20 -14H16V8a14 14 0 0 1-14 14H-6a14 14 0 0 1-14-14Z', { fill: C.a, 'fill-opacity': .25, stroke: C.a, 'stroke-width': 3 });
+  path(g, 'M16 -7h6a8 8 0 0 1 0 16h-6', { stroke: C.a, 'stroke-width': 3 });
+  path(g, 'M-10 -24q5 -6 0 -12M4 -24q5 -6 0 -12', { stroke: COL.dim, 'stroke-width': 2.4 });
+  return g;
+};
+const cake = (p, x, y, s = 1) => {
+  const g = G(p, { x, y, s });
+  path(g, 'M-24 20V-2L18 -18q8 4 8 16V20Z', { fill: C.b, 'fill-opacity': .25, stroke: C.b, 'stroke-width': 3 });
+  path(g, 'M-24 8H26', { stroke: C.b, 'stroke-width': 2.4 });
+  mk('circle', { cx: 12, cy: -23, r: 5, fill: C.bad }, g);
+  return g;
+};
+const cafePlane = (p, t0) => LA.plane(p, { cx: 940, cy: 672, u: 80, x0: 0, x1: 6, y0: 0, y1: 6, t0 });
+const S3 = [[1, 1, 1, 6], [2, 3, 1, 11], [1, -1, 2, 5]];
+const rowNames = (A, t0) => [1, 2, 3].slice(0, A.line.length).forEach((n, i) => {
+  const e = M(A.g, ['R' + LA.sub(n)], { x: -A.W / 2 - A.size * 1.35, y: A.ry(i) + A.size * .25, size: A.size * .66, fill: COL.faint, o: 0 });
+  show(e, t0, .4);
+});
+
+/* ---------- the lab ---------- */
+const LAB = {
+  cafe: { e1: [2, 1, 8], e2: [1, 3, 9] },
+  none: { e1: [1, 2, 4], e2: [2, 4, 12] },
+  same: { e1: [1, 2, 4], e2: [2, 4, 8] },
+  g: null, state: { sys: 'cafe', k: 0 },
+};
+const labNum = v => LA.str(Number(v.toFixed(2)));
+const labEq = ([a, b, c]) => {
+  const parts = [];
+  if (Math.abs(a) > 1e-9) parts.push((a === 1 ? '' : a === -1 ? '−' : labNum(a)) + 'x');
+  if (Math.abs(b) > 1e-9) parts.push((parts.length ? (b < 0 ? ' − ' : ' + ') : b < 0 ? '−' : '') + (Math.abs(b) === 1 ? '' : labNum(Math.abs(b))) + 'y');
+  return (parts.join('') || '0') + ' = ' + labNum(c);
+};
+function drawLab(s) {
+  LAB.state = { ...s };
+  const g = LAB.g;
+  if (!g) return;
+  g.replaceChildren();
+  const { e1, e2 } = LAB[s.sys], k = Number(s.k), n2 = e2.map((v, i) => v + k * e1[i]);
+  const P = LA.plane(g, { cx: 200, cy: 600, u: 56, x0: -1, x1: 7, y0: -1, y1: 7, t0: null });
+  const raw = (e, col, o = 1, dash) => path(P.layer, P.cut(...e), { stroke: col, 'stroke-width': 4.5, 'stroke-opacity': o, ...(dash ? { 'stroke-dasharray': '8 8' } : {}) });
+  raw(e2, C.b, .35, true);
+  raw(e1, C.a);
+  raw(n2, C.b);
+  if (s.sys === 'cafe') mk('circle', { cx: P.X(3), cy: P.Y(2), r: 10, fill: C.pivot, stroke: COL.board, 'stroke-width': 3 }, P.layer);
+  const A = LA.matrix(g, [e1, n2.map(v => labNum(v))], { x: 1120, y: 250, size: 46, cw: 104, bar: 2, colors: [COL.chalk, COL.chalk, C.rhs], o: 1 });
+  M(g, [`R₂ + (${labNum(k)}) R₁`], { x: 1120, y: 372, size: 30, fill: C.pivot });
+  mx(g, labEq(e1), 1120, 432, null, { size: 40, fill: C.a });
+  mx(g, labEq(n2), 1120, 490, null, { size: 40, fill: C.b });
+  const zx = Math.abs(n2[0]) < 1e-9, zy = Math.abs(n2[1]) < 1e-9, zc = Math.abs(n2[2]) < 1e-9;
+  const [msg, col] = zx && zy && zc ? ['0 = 0: the second equation said nothing new', C.free]
+    : zx && zy ? [`0 = ${labNum(n2[2])}: impossible, so there is no solution`, C.bad]
+    : zx ? [`x has gone. The line is horizontal: y = ${labNum(n2[2] / n2[1])}`, C.c]
+    : s.sys === 'cafe' ? ['The line turns around the solution', C.pivot]
+    : s.sys === 'none' ? ['The lines stay parallel: they never meet', C.pivot]
+    : ['Both equations draw the same line', C.pivot];
+  LA.pill(g, msg, 1120, 568, col, null, { size: 24 });
+}
+
+/* ---------- the chapter ---------- */
+const BEATS = [
+  ['intro', 'Linear systems and row reduction', m => {
+    const p = panel(0);
+    LA.intro(p, m, {
+      unit: 'Unit 1 · Chapter 1', title: 'Linear systems and row reduction',
+      sub: 'One routine that solves any system of linear equations.',
+      art: g => {
+        path(g, 'M90 760L640 90M40 250L760 700', { stroke: C.a, 'stroke-width': 3, 'stroke-opacity': .55 });
+        path(g, 'M960 800L1540 120M900 330L1580 640', { stroke: C.b, 'stroke-width': 3, 'stroke-opacity': .55 });
+        mk('circle', { cx: 372, cy: 457, r: 11, fill: C.pivot }, g);
+        mk('circle', { cx: 1299, cy: 512, r: 11, fill: C.pivot }, g);
+      },
+    });
+  }],
+
+  ['cafe', 'Two receipts, two prices', m => {
+    const p = panel(0);
+    LA.title(p, 'What does each thing cost?');
+    const receipt = (y, mark, eqMark, cups, cakes, total, eq, col) => {
+      const g = LA.card(p, 400, y, 600, 176, col, m(mark) - .25);
+      let x = -250;
+      for (let i = 0; i < cups; i++, x += 66) cup(g, x, -36);
+      for (let i = 0; i < cakes; i++, x += 66) cake(g, x, -36);
+      T(g, `${total} €`, { x: 262, y: -24, size: 40, weight: 700, anchor: 'end', fill: C.rhs });
+      path(g, 'M-262 8H262', { stroke: C.line, 'stroke-width': 2, 'stroke-dasharray': '6 7' });
+      mx(g, eq, 0, 62, m(eqMark), { size: 44, fill: col });
+    };
+    receipt(262, 'r1', 'e1', 2, 1, 8, '2x + y = 8', C.a);
+    receipt(470, 'r2', 'e2', 1, 3, 9, 'x + 3y = 9', C.b);
+    const P = cafePlane(p, m('e1') - 1.6);
+    P.line(2, 1, 8, { col: C.a, t0: m('l1'), dur: 1 });
+    P.line(1, 3, 9, { col: C.b, t0: m('l2'), dur: 1 });
+    P.pt(3, 2, { t0: m('hit'), r: 12, label: '(3, 2)', lx: 64, ly: -16, size: 34 });
+    LA.pill(p, 'x = 3     y = 2', 400, 645, C.pivot, m('hit') + .7, { size: 34, math: true });
+  }],
+
+  ['moves', 'Three safe moves', m => {
+    const p = panel(0);
+    LA.title(p, 'Three safe moves');
+    LA.pill(p, 'equivalent systems = the same solutions', 800, 166, C.c, m('eq'), { size: 25 });
+    const box = (x, mark, name, rule, undo) => {
+      const g = LA.card(p, x, 430, 470, 400, C.line, m(mark) - .25);
+      T(g, name, { x: 0, y: -148, size: 30, weight: 700, anchor: 'middle' });
+      M(g, [rule], { x: 0, y: 92, size: 34, fill: C.pivot });
+      tx(g, undo, 0, 152, m('undo'), { size: 23, fill: C.c });
+      return g;
+    };
+    const eq = (g, s, y, col, o = 1) => M(g, [s], { x: 0, y, size: 38, fill: col, o });
+    const g1 = box(280, 'm1', 'Swap', 'R₁ ↔ R₂', 'undo: swap them again');
+    const u = eq(g1, '2x + y = 8', -66, C.a), v = eq(g1, 'x + 3y = 9', -2, C.b);
+    tw(u, { y: -2, x: 26 }, m('m1') + .8, .9, io); tw(v, { y: -66, x: -26 }, m('m1') + .8, .9, io);
+    tw(u, { x: 0 }, m('m1') + 1.5, .4, io); tw(v, { x: 0 }, m('m1') + 1.5, .4, io);
+    const g2 = box(800, 'm2', 'Multiply by k ≠ 0', 'R₂ → k R₂', 'undo: multiply by 1/k');
+    eq(g2, '2x + y = 8', -66, C.a);
+    const w = eq(g2, 'x + 3y = 9', -2, C.b), w2 = eq(g2, '2x + 6y = 18', -2, C.b, 0);
+    hide(w, m('m2') + 1.3, .3); show(w2, m('m2') + 1.5, .4);
+    const g3 = box(1320, 'm3', 'Add a multiple', 'R₂ → R₂ + k R₁', 'undo: subtract k R₁');
+    eq(g3, '2x + y = 8', -66, C.a);
+    const q = eq(g3, 'x + 3y = 9', -2, C.b), q2 = eq(g3, '3x + 4y = 17', -2, C.b, 0), fly = eq(g3, '2x + y = 8', -66, C.pivot, 0);
+    tw(fly, { o: 1 }, m('m3') + .6, .25); tw(fly, { y: -2, o: 0 }, m('m3') + 1, .8, io);
+    hide(q, m('m3') + 1.5, .25); show(q2, m('m3') + 1.7, .4);
+  }],
+
+  ['turn', 'Watch the lines turn', m => {
+    const p = panel(0);
+    LA.title(p, 'What the third move does to the picture');
+    const P = cafePlane(p, .1);
+    const l1 = P.line(2, 1, 8, { col: C.a, t0: .2, dur: .6 }), l2 = P.line(1, 3, 9, { col: C.b, t0: .3, dur: .6 });
+    P.pt(3, 2, { t0: .7, r: 12 });
+    const row = (y, col, list) => {          // list: [text, start]; each replaces the one before
+      const g = LA.card(p, 400, y, 560, 104, col, .2);
+      list.forEach(([s, t0], i) => {
+        const e = mx(g, s, 0, 15, i ? t0 : .25, { size: 46, fill: col });
+        if (list[i + 1]) hide(e, list[i + 1][1] - .25, .25);
+      });
+    };
+    row(240, C.a, [['2x + y = 8', 0], ['2x = 6', m('go2') + 1.8], ['x = 3', m('x3') + 1.4]]);
+    row(452, C.b, [['x + 3y = 9', 0], ['2.5y = 5', m('go1') + 1.9], ['y = 2', m('flat') + 2.2]]);
+    const op2 = LA.pill(p, 'R₂ → R₂ − ½ R₁', 400, 548, C.pivot, m('go1') - 1.6, { size: 28, math: true });
+    hide(op2, m('go2') - 1.2, .3);
+    LA.pill(p, 'R₁ → R₁ − R₂', 400, 336, C.pivot, m('go2') - 1.4, { size: 28, math: true });
+    P.turn(l2, [0, 2.5, 5], m('go1'), 2.1);
+    P.turn(l1, [2, 0, 6], m('go2'), 2.1);
+    LA.pill(p, 'the solution stays at (3, 2)', 400, 645, C.pivot, m('x3') + 2, { size: 27 });
+  }],
+
+  ['q1', 'Quick check: which move is not safe?', () => {
+    const p = panel(0);
+    LA.title(p, 'Which move can change the solutions?');
+    const s = LA.system(p, [['x', '+ 2y', '= 7'], ['3x', '− y', '= 7']], { x: 800, y: 330, size: 62, cw: [90, 150, 150], colors: [C.a, C.b] });
+    s.show(.2);
+    tx(p, 'solution: x = 3, y = 2', 800, 500, .6, { fill: COL.dim, size: 28 });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'c-safe', prompt: ['Which move may change the solutions of a system?'],
+      build: choice([
+        ['Swapping two equations'],
+        ['Adding 5 times the first equation to the second'],
+        ['Multiplying an equation by 0'],
+        ['Multiplying an equation by −3'],
+      ], 2, 'The equation becomes 0 = 0. What it said is lost, so new solutions can appear.', [
+        'The order of the equations does not matter. You can swap them back.',
+        'You can undo this one: subtract 5 times the first equation.',
+        null,
+        'You can undo this one: multiply by −1/3.',
+      ]),
+    }], done),
+  }],
+
+  ['matrix', 'From a system to a matrix', m => {
+    const p = panel(0);
+    LA.title(p, 'From a system to a matrix');
+    const size = 54, rh = 84;
+    const s = LA.system(p, [['x', '+ y', '+ z', '= 6'], ['2x', '+ 3y', '+ z', '= 11'], ['x', '− y', '+ 2z', '= 5']],
+      { x: 400, y: 330, size, rh, cw: [90, 130, 130, 130] });
+    s.show(m('sys') - .5);
+    const A = LA.matrix(p, S3, { x: 1130, y: 330, size, rh, cw: 100, bar: 3, colors: COLS, o: 1 });
+    const parts = [...A.parens, A.barLine];
+    parts.forEach(e => put(e, { o: 0 }));
+    // each number leaves the system and lands in its own place
+    const at = { x: 1130, y: 330 }, from = { x: 400, y: 330 };
+    S3.forEach((r, i) => r.forEach((v, j) => {
+      const t0 = (j < 3 ? m('drop') + .5 : m('aug') + .3) + i * .16 + (j < 3 ? j * .1 : 0);
+      const cell = A.cell[i][j], x = A.cx(j), dx = j < 3 ? from.x + s.cx(j) - 45 - at.x : x + 110;
+      put(cell, { x: dx, o: 0 });
+      tw(cell, { o: 1 }, t0, .2);
+      tw(cell, { x }, t0 + .1, 1.1, io);
+    }));
+    s.cell.forEach(r => { r.slice(0, 3).forEach(e => tw(e, { o: .32 }, m('drop') + .4, .5)); tw(r[3], { o: .32 }, m('aug') + .4, .5); });
+    tw(A.parens[0], { o: 1 }, m('coef'), .4); tw(A.parens[1], { o: 1 }, m('coef'), .4);
+    A.colBox(0, 2, C.a, m('coef') + .2, 'A');
+    tw(A.barLine, { o: 1 }, m('aug'), .4);
+    A.colBox(3, 3, C.rhs, m('aug') + 1.2, 'b');
+    ['x', 'y', 'z'].forEach((v, j) => mx(A.g, v, A.cx(j), -A.H / 2 - 26, m('drop') + 1.2 + j * .1, { size: 34, fill: COLS[j] }));
+    const line = G(p, { o: 0 });
+    M(line, ['A  is  3 × 3'], { x: 470, y: 590, size: 40, anchor: 'middle', fill: C.a });
+    M(line, ['(A | b)  is  3 × 4'], { x: 1130, y: 590, size: 40, anchor: 'middle', fill: C.rhs });
+    show(line, m('size'), .5);
+    LA.pill(p, 'm × n  means  m rows, n columns', 800, 660, COL.dim, m('size') + 1.2, { size: 26 });
+    [0, 1, 2].forEach(i => {
+      const e = mk('rect', { x: -A.W / 2 + 6, y: A.ry(i) - 36, width: A.W - 12, height: 72, rx: 12, fill: C.pivot, 'fill-opacity': .16, stroke: C.pivot, 'stroke-width': 2.4 }, A.g);
+      put(e, { o: 0 });
+      tw(e, { o: 1 }, m('rows') - .5 + i * .3, .2); tw(e, { o: 0 }, m('rows') - .1 + i * .3, .3);
+    });
+  }],
+
+  ['reduce', 'Row reduction, step by step', m => {
+    const p = panel(0);
+    LA.title(p, 'Make zeros below each pivot');
+    const A = LA.matrix(p, S3, { x: 640, y: 390, size: 66, cw: 126, bar: 3, colors: j => j === 3 ? C.rhs : COL.chalk });
+    A.show(.1);
+    rowNames(A, .5);
+    A.ring(0, 0, m('p1'));
+    A.op(1, 'R₂ → R₂ − 2R₁', m('s1'), { until: m('s2') - .3 });
+    A.add(1, 0, [-2, -2, -2, -12], [0, 1, -1, -1], m('s1') + .1);
+    A.op(2, 'R₃ → R₃ − R₁', m('s2'), { until: m('p2') - .2 });
+    A.add(2, 0, [-1, -1, -1, -6], [0, -2, 1, -1], m('s2') + .1);
+    tw(A.line[0], { o: .3 }, m('p2') - 2.4, .5);
+    A.ring(1, 1, m('p2'));
+    A.op(2, 'R₃ → R₃ + 2R₂', m('s3'), { until: m('p3') + 1.6 });
+    A.add(2, 1, [0, 2, -2, -2], [0, 0, -1, -3], m('s3') + .1, { dur: 1.9 });
+    A.ring(2, 2, m('p3') + .5);
+    tw(A.line[0], { o: 1 }, m('stair') - 1, .5);
+    A.stair([0, 1, 2], m('stair') - .4, { dur: 1.3 });
+  }],
+
+  ['back', 'Solve from the bottom up', m => {
+    const p = panel(0), R = [[1, 1, 1, 6], [0, 1, -1, -1], [0, 0, -1, -3]];
+    LA.title(p, 'Solve from the bottom up');
+    const A = LA.matrix(p, R, { x: 370, y: 330, size: 50, cw: 88, rh: 104, bar: 3, colors: j => j === 3 ? C.rhs : COL.chalk });
+    A.show(.1);
+    A.ring(0, 0, .5); A.ring(1, 1, .6); A.ring(2, 2, .7);
+    const row = (i, mark, eq, plug, ans) => {
+      const y = 330 + A.ry(i);
+      path(p, `M648 ${y}h56m-12 -8l12 8l-12 8`, { stroke: COL.faint, 'stroke-width': 3 }, { o: 0 });
+      show(p.lastChild, m(mark) - .1, .3);
+      mx(p, eq, 745, y + 15, m(mark), { size: 42, anchor: 'start' });
+      if (plug) mx(p, plug, 1110, y + 13, m(mark) + 1.9, { size: 32, anchor: 'start', fill: COL.dim });
+      LA.pill(p, ans, 1440, y, C.pivot, m(mark) + 2.7, { size: 34, math: true });
+    };
+    row(2, 'b1', '−z = −3', null, 'z = 3');
+    row(1, 'b2', 'y − z = −1', 'y = −1 + 3', 'y = 2');
+    row(0, 'b3', 'x + y + z = 6', 'x = 6 − 2 − 3', 'x = 1');
+    path(p, 'M612 470V215m-10 14l10 -14l10 14', { stroke: C.c, 'stroke-width': 4 }, { d: 0 });
+    draw(p.lastChild, m('b1') - .8, 1);
+    tx(p, 'Check in the original system', 800, 568, m('chk'), { size: 25, fill: COL.dim });
+    ['1 + 2 + 3 = 6', '2 · 1 + 3 · 2 + 3 = 11', '1 − 2 + 2 · 3 = 5'].forEach((s, i) => {
+      const t0 = m('chk') + 2.1 + i * 3, x = [330, 800, 1270][i];
+      LA.pill(p, s + '  ✓', x, 640, C.c, t0, { size: 30, math: true });
+    });
+  }],
+
+  ['echelon', 'Echelon form', m => {
+    const p = panel(0);
+    LA.title(p, 'The staircase has a name');
+    const E0 = [[2, 6, 4, 18], [0, 0, 4, 8], [0, 0, 0, 0]], opt = { size: 52, cw: 96 };
+    const A = LA.matrix(p, E0, { x: 370, y: 330, ...opt });
+    A.show(.1);
+    tx(p, 'echelon form', 370, 176, m('ech'), { size: 31, fill: C.a });
+    const zero = mk('rect', { x: -A.W / 2 + 8, y: A.ry(2) - 34, width: A.W - 16, height: 68, rx: 12, fill: C.a, 'fill-opacity': .14, stroke: C.a, 'stroke-width': 2.4 }, A.g);
+    put(zero, { o: 0 }); show(zero, m('c1'), .4);
+    A.stair([0, 2], m('c2'), { dur: 1.4 });
+    A.ring(0, 0, m('piv')); A.ring(1, 2, m('piv') + .3);
+    const rule = (x, y, n, s, col, t0) => {
+      const g = G(p, { x, y, o: 0 });
+      mk('circle', { r: 22, fill: col, 'fill-opacity': .2, stroke: col, 'stroke-width': 2 }, g);
+      T(g, String(n), { y: 8, size: 24, fill: col, font: MATH, weight: 700, anchor: 'middle' });
+      T(g, s, { x: 40, y: 9, size: 26, weight: 600 });
+      show(g, t0, .4);
+    };
+    rule(120, 530, 1, 'zero rows at the bottom', C.a, m('c1'));
+    rule(120, 600, 2, 'each pivot strictly further right', C.a, m('c2'));
+    path(p, 'M645 330h110m-16 -12l16 12l-16 12', { stroke: COL.faint, 'stroke-width': 4 }, { o: 0 });
+    show(p.lastChild, m('c3') - 1.2, .4);
+    const B = LA.matrix(p, E0, { x: 1040, y: 330, ...opt });
+    B.show(m('c3') - 1.1);
+    const reduced = tx(p, 'reduced echelon form', 1040, 176, m('c4') + 5, { size: 31, fill: C.c });
+    B.ring(0, 0, m('c3') - .4, { col: C.c }); B.ring(1, 2, m('c3') - .2, { col: C.c });
+    B.op(0, 'R₁ → ½ R₁', m('c3'), { until: m('c4') - .3, size: 24 });
+    B.op(1, 'R₂ → ¼ R₂', m('c3') + .3, { until: m('c4') - .3, size: 24 });
+    B.setRow(0, [1, 3, 2, 9], m('c3') + .5); B.setRow(1, [0, 0, 1, 2], m('c3') + .8);
+    B.op(0, 'R₁ → R₁ − 2R₂', m('c4'), { size: 24, until: m('c4') + 5 });
+    B.add(0, 1, [0, 0, -2, -4], [1, 3, 0, 5], m('c4') + .2);
+    rule(800, 530, 3, 'every pivot is 1', C.c, m('c3'));
+    rule(800, 600, 4, 'only zeros above and below a pivot', C.c, m('c4'));
+  }],
+
+  ['q2', 'Quick check: find the reduced form', () => {
+    const p = panel(0);
+    LA.title(p, 'Which one is in reduced echelon form?');
+    S.pick = [
+      [[1, 0, 2], [0, 0, 0], [0, 1, 4]],
+      [[1, 2, 3], [0, 1, 4], [0, 0, 0]],
+      [[1, 2, 0], [0, 0, 1], [0, 0, 0]],
+      [[2, 0, 3], [0, 4, 1], [0, 0, 5]],
+    ].map((r, i) => {
+      const x = 250 + i * 367, A = LA.matrix(p, r, { x, y: 350, size: 46, cw: 80 });
+      A.show(.2 + i * .15);
+      tx(p, 'ABCD'[i], x, 535, .3 + i * .15, { size: 28, fill: COL.dim });
+      return { el: A.g, box: [x - 168, 226, 336, 248], label: 'Matrix ' + 'ABCD'[i] };
+    });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'c-rref', prompt: ['Click the matrix in reduced echelon form.'],
+      build: pickEls(S.pick, 2,
+        'The pivots are 1, they step to the right, and the rest of each pivot column is zero. The 2 is in a column without a pivot, so it may stay.',
+        i => ['In A the zero row is in the middle. It belongs at the bottom.',
+          'B is in echelon form, but there is a 2 above the second pivot.',
+          '', 'D is in echelon form, but its pivots are 2, 4 and 5, not 1.'][i]),
+    }], done),
+  }],
+
+  ['recipe', 'The whole method', m => {
+    const p = panel(0);
+    LA.title(p, 'Gauss row reduction');
+    const A = LA.matrix(p, [[0, 1, 2, 8], [1, 1, 1, 6], [2, 1, -1, 1]], { x: 390, y: 360, size: 56, cw: 102, bar: 3, colors: j => j === 3 ? C.rhs : COL.chalk });
+    A.show(.1);
+    const steps = [['g1', 'Pick the pivot', 'First non-zero column. Swap rows if needed.'], ['g2', 'Clear below it', 'Subtract multiples of the pivot row.'],
+      ['g3', 'Cover and repeat', 'Same idea on the smaller matrix.'], ['g4', 'Solve', 'From the bottom up, or keep clearing.']];
+    steps.forEach(([mark, a, b], i) => {
+      const col = [C.pivot, C.a, C.free, C.c][i], g = LA.card(p, 1270, 210 + i * 126, 560, 108, col, m(mark) - .2);
+      T(g, String(i + 1), { x: -240, y: 14, size: 40, fill: col, font: MATH, weight: 700, anchor: 'middle' });
+      T(g, a, { x: -200, y: -10, size: 27, weight: 700 });
+      T(g, b, { x: -200, y: 27, size: 21, fill: COL.dim });
+    });
+    A.op(0, 'R₁ ↔ R₂', m('g1') + 3.2, { until: m('g2') - .2, size: 27 });
+    A.swap(0, 1, m('g1') + 3.9, 1.1);
+    A.ring(0, 0, m('g1') + 5.2);
+    A.op(2, 'R₃ → R₃ − 2R₁', m('g2') + .1, { until: m('g3') - .1, size: 27 });
+    A.add(2, 0, [-2, -2, -2, -12], [0, -1, -3, -11], m('g2') + .3);
+    const cover = G(A.g, { o: 0 });
+    mk('rect', { x: -A.W / 2 - 2, y: -A.H / 2 - 2, width: A.W + 4, height: A.rh || A.H / 3, rx: 10, fill: COL.board, 'fill-opacity': .72 }, cover);
+    mk('rect', { x: A.cx(1) - 48, y: -A.H / 2 + A.H / 3 + 4, width: A.W / 2 - A.cx(1) + 42, height: A.H * 2 / 3 - 4, rx: 12, fill: 'none', stroke: C.free, 'stroke-width': 3, 'stroke-dasharray': '9 7' }, cover);
+    show(cover, m('g3') + .3, .4);
+    A.op(2, 'R₃ → R₃ + R₂', m('g3') + 1.2, { until: m('g4') - .1, size: 27 });
+    A.add(2, 1, [0, 1, 2, 8], [0, 0, -1, -3], m('g3') + 1.3, { dur: 1.9 });
+    hide(cover, m('g4') - .2, .3);
+    A.stair([0, 1, 2], m('g4'), { dur: 1 });
+    ['z = 3', 'y = 8 − 2 · 3 = 2', 'x = 6 − 2 − 3 = 1'].forEach((s, i) => LA.pill(p, s, [140, 390, 740][i], 640, C.c, m('g4') + 1.1 + i * .9, { size: 28, math: true }));
+  }],
+
+  ['free', 'When a variable is free', m => {
+    const p = panel(0);
+    LA.title(p, 'Fewer pivots than variables');
+    const s = LA.system(p, [['x', '+ 2y', '− z', '= 4'], ['', 'y', '+ z', '= 1']], { x: 360, y: 210, size: 42, rh: 62, cw: [60, 110, 100, 100] });
+    s.show(m('sys') - .3);
+    const A = LA.matrix(p, [[1, 2, -1, 4], [0, 1, 1, 1]], { x: 360, y: 385, size: 50, cw: 96, bar: 3, colors: j => j === 3 ? C.rhs : COL.chalk });
+    A.show(m('sys') + 1.2);
+    A.ring(0, 0, m('piv')); A.ring(1, 1, m('piv') + .25);
+    const tag = (j, label, col, t0) => tx(A.g, label, A.cx(j), A.H / 2 + 40, t0, { size: 23, fill: col, weight: 700 });
+    tag(0, 'basic', C.pivot, m('bas')); tag(1, 'basic', C.pivot, m('bas') + .15);
+    tag(2, 'free', C.free, m('fre')); A.tint([[0, 2], [1, 2]], C.free, m('fre'));
+    [['z = t', m('fre') + 2.4], ['y = 1 − t', m('sol') + .2], ['x = 2 + 3t', m('sol') + 2]].forEach(([e, t0], i) => LA.pill(p, e, [170, 355, 580][i], 590, C.free, t0, { size: 32, math: true }));
+    const V = LA.space(p, { cx: 1120, cy: 385, u: 64, yaw: 52, pitch: 24, len: 3.7, t0: m('sol') - .4 });
+    const at = t => [2 + 3 * t, 1 - t, t];
+    V.seg(at(-1.15), at(1.25), { col: C.free, t0: m('line'), w: 5, dur: 1.4 });
+    const walk = path(V.g, '', { stroke: C.pivot, 'stroke-width': 2.4, 'stroke-dasharray': '6 6' }, { o: 0 });
+    show(walk, m('line') + 1.2, .3);
+    const dot = V.pt(at(-1), { t0: m('line') + 1.2, r: 11 });
+    const label = mk('text', { x: 1120, y: 650, 'text-anchor': 'middle', 'font-size': 32, 'font-family': MATH, fill: C.pivot }, p);
+    put(label, { o: 0 }); show(label, m('line') + 1.2, .3);
+    let last = null;
+    prog(q => {
+      const t = -1 + 2 * q; const [X, Y, Z] = at(t);
+      dot.move([X, Y, Z]); walk.setAttribute('d', V.pathOf([[X, 0, 0], [X, Y, 0], [X, Y, Z]]) );
+      const k = Math.round(t * 10) / 10;
+      if (k !== last) { last = k; const [x, y, z] = at(k).map(v => LA.str(+v.toFixed(1))); label.textContent = `t = ${LA.str(k)}   →   (${x}, ${y}, ${z})`; }
+    }, m('line') + 1.6, 4.6, io);
+  }],
+
+  ['q3', 'Quick check: one row operation', () => {
+    const p = panel(0);
+    LA.title(p, 'Make a zero under the pivot');
+    const A = LA.matrix(p, [[1, 2, 5], [3, 4, 11]], { x: 640, y: 350, size: 72, cw: 140, bar: 2, colors: [COL.chalk, COL.chalk, C.rhs] });
+    A.show(.2); A.ring(0, 0, .6); A.op(1, 'R₂ → R₂ − 3R₁', .8, { size: 36 });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'c-rowop', prompt: ['Write the new second row.'],
+      build: blanks([{
+        parts: ['(  ', { box: '0' }, '   ', { box: '-2' }, '   |   ', { box: '-4' }, '  )'],
+        why: '3 − 3·1 = 0,   4 − 3·2 = −2,   11 − 3·5 = −4.',
+        hint: 'Take each entry of row 2 and subtract 3 times the entry above it. The constant too.',
+      }]),
+    }], done),
+  }],
+
+  ['lab', 'Turning-lines lab', () => {
+    const p = panel(0);
+    LA.title(p, 'Add k times the first equation to the second');
+    LAB.g = G(p);
+    drawLab(LAB.state);
+  }, {
+    ask: BOOK_STUDY.labAsk({
+      title: 'Which k makes x disappear?',
+      prompt: 'Try the first system, then look at what happens when the lines are parallel, or the same.',
+      initial: { sys: 'cafe', k: 0 },
+      controls: [
+        { type: 'pills', key: 'sys', label: 'System:', options: [['cafe', 'The café', C.a], ['none', 'Parallel lines', C.bad], ['same', 'The same line', C.free]] },
+        { type: 'range', key: 'k', label: 'k', min: -3, max: 3, step: .25 },
+      ],
+      readout: s => { const n = LAB[s.sys].e2.map((v, i) => v + Number(s.k) * LAB[s.sys].e1[i]); return 'New second equation:  ' + labEq(n); },
+      onChange: drawLab,
+      onLock: () => { LAB.g = null; },
+    }),
+  }],
+
+  ['why_apply', 'Exam corner', m => {
+    const p = panel(0);
+    LA.title(p, 'Four ideas examiners like');
+    LA.exam(p, m, [
+      ['Why?', 'Why must the multiplier be non-zero?', 'Multiplying by 0 turns an equation into 0 = 0. It is erased, and no move brings it back.'],
+      ['What if?', 'What if a whole row becomes zero?', 'That equation repeated what the others already said. You can drop it.'],
+      ['Compare', 'Echelon or reduced echelon?', 'Both solve the system. A matrix has many echelon forms, but only one reduced form.'],
+      ['Method', 'In which direction do you work?', 'Make zeros from left to right. Then solve from bottom to top.'],
+    ]);
+  }],
+
+  ['wrap', 'Summary', m => {
+    const p = panel(0);
+    LA.title(p, 'Four things to keep');
+    LA.wrap(p, m, [
+      ['Row operations never change the solutions.', 'R₂ → R₂ + k R₁'],
+      ['The complete matrix holds the whole system.', '(A | b)'],
+      ['Pivots form a staircase. Their columns belong to the basic variables.', null],
+      ['Columns without a pivot belong to free variables: one free choice each.', 'z = t'],
+    ]);
+  }],
+
+  ['final1', 'Chapter practice', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      {
+        id: 'p-size', prompt: ['A system has 2 equations in 3 variables. What is the size of its complete matrix?'],
+        build: choice([[LA.f('2 × 3')], [LA.f('3 × 2')], [LA.f('2 × 4')], [LA.f('3 × 4')]], 2,
+          'Two equations give two rows. Three variables and the constants give four columns.', [
+            'That is the matrix of coefficients. The complete matrix has one more column.',
+            'Rows come first, and there is one row for each equation.',
+            null,
+            'There is one row for each equation, so two rows, not three.',
+          ]),
+      },
+      {
+        id: 'p-build', prompt: ['Which is the complete matrix of the system ', LA.f('2x − y = 1'), ' and ', LA.f('x + 4y = 14'), '?'],
+        build: choice([
+          [LA.mat([[2, -1, 1], [1, 4, 14]], { bar: 2 })],
+          [LA.mat([[2, 1, 1], [1, 4, 14]], { bar: 2 })],
+          [LA.mat([[-1, 2, 1], [4, 1, 14]], { bar: 2 })],
+          [LA.mat([[2, 1, -1], [1, 14, 4]], { bar: 2 })],
+        ], 0, 'Each row is one equation, the sign belongs to the number, and the constants stand last.', [
+          null,
+          'The coefficient of y in the first equation is −1, not 1.',
+          'The first column must hold the coefficients of x, the second those of y.',
+          'The constants go after the vertical line.',
+        ]),
+      },
+      {
+        id: 'p-op', prompt: ['Which operation makes a zero under the pivot of ', LA.mat([[3, 1, 4], [6, 5, 2]], { bar: 2 }), '?'],
+        build: choice([[LA.f('R₂ → R₂ + 2R₁')], [LA.f('R₂ → R₂ − 3R₁')], [LA.f('R₁ → R₁ − 2R₂')], [LA.f('R₂ → R₂ − 2R₁')]], 3,
+          'The multiplier is 6 ÷ 3 = 2, and we subtract: 6 − 2 · 3 = 0.', [
+            'That gives 6 + 6 = 12. The sign must cancel the 6.',
+            'That gives 6 − 9 = −3. Divide the entry to clear by the pivot: 6 ÷ 3.',
+            'That changes the first row. The zero must appear in the second.',
+            null,
+          ]),
+      },
+      {
+        id: 'p-back', prompt: ['Solve from the bottom up: ', LA.f('x + 2y − z = 3'), ',  ', LA.f('y + 3z = 7'), ',  ', LA.f('2z = 4'), '.'],
+        build: blanks([
+          { parts: ['z = ', { box: '2' }], why: '2z = 4, so z = 2.', hint: 'Start with the last equation: it has only one variable.' },
+          { parts: ['y = ', { box: '1' }], why: 'y = 7 − 3·2 = 1.', hint: 'Put z = 2 in the second equation.' },
+          { parts: ['x = ', { box: '3' }], why: 'x = 3 − 2·1 + 2 = 3.', hint: 'Put y = 1 and z = 2 in the first equation. Mind the sign of z.' },
+        ]),
+      },
+      {
+        id: 'p-free', prompt: ['Basic or free? Look at the pivots of ', LA.mat([[1, 4, 0, 2, 5], [0, 0, 1, 3, 6]], { bar: 4 }), '.'],
+        build: grid([
+          { parts: ['x₁'], ans: ['b'], why: 'The first column contains the pivot of row 1.' },
+          { parts: ['x₂'], ans: ['f'], why: 'The second column has no pivot.' },
+          { parts: ['x₃'], ans: ['b'], why: 'The third column contains the pivot of row 2.' },
+          { parts: ['x₄'], ans: ['f'], why: 'The fourth column has no pivot.' },
+        ], [['b', 'basic', C.pivot], ['f', 'free', C.free]], { multi: false }),
+      },
+      {
+        id: 'p-param', prompt: ['Row reduction gives ', LA.mat([[1, 0, -2, 3], [0, 1, 1, 4]], { bar: 3 }), '. With ', LA.f('z = t'), ', what are the solutions?'],
+        build: choice([[LA.f('(3 − 2t, 4 + t, t)')], [LA.f('(3 + 2t, 4 − t, t)')], [LA.f('(3, 4, 0)'), '  only'], [LA.f('(2t, −t, t)')]], 1,
+          'x − 2z = 3 gives x = 3 + 2t, and y + z = 4 gives y = 4 − t.', [
+            'The terms with z change sign when they move to the other side.',
+            null,
+            'That is one solution, for t = 0. The variable z is free, so there are infinitely many.',
+            'The constants 3 and 4 are missing. Try t = 0: the system asks for x = 3.',
+          ]),
+      },
+    ], done, 'Chapter practice'),
+  }],
+
+  ['finish', 'Chapter complete', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+if (window.VOICE_PICK) window.VOICE_PICK.apply(CHAPTER);
+boot();
+</script>
+</body>
+</html>
