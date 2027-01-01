@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-book-slug="linear-algebra-geometry">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 9: Rank and the dimension theorem | Linear Algebra and Geometry</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314122b'/%3E%3Cpath d='M14 50L50 14M50 14H34M50 14V30' fill='none' stroke='%23fbbf24' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M14 50H52' stroke='%2360a5fa' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/voice-picker.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/linalg.js"></script>
+<script src="../lib/study-kit.js"></script>
+<script src="../lib/student-card.js"></script>
+<script src="../lib/noor-bridge.js"></script>
+<script src="audio/en/timings.js"></script>
+<script>window.TIMINGS_EN = window.TIMINGS;</script>
+<script src="audio/en-m/timings.js"></script>
+<script>window.TIMINGS_ENM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'en-m') ? window.TIMINGS_ENM : window.TIMINGS_EN;</script>
+<script>
+'use strict';
+// Built from content/linear-algebra-geometry/ch09/chapter.txt by tools/linear-algebra-geometry/make.py: change that file, then build again.
+const CHAPTER = { number: 9, title: "Rank and the dimension theorem", minutes: 12, language: 'en', next: '../ch10/' };
+const { C, tx, mx, para, pill, matrix, system, plane, space, expr, warp, sets, mat, colv, f } = LA;
+BOOK_STUDY.configure({ slug: 'linear-algebra-geometry', labTag: "🧪 Rank lab", tabLabels: { terms: 'Definitions', laws: 'Rules', comparisons: 'Comparisons', why: 'Why & what if' } });
+BOOK_STUDY.register({ title: "Chapter 9: Rank and the dimension theorem", subtitle: "Unit 3 · Linear transformations", ...{
+  terms: [
+    ['Column space', 'col(A) = Im(A)', 'The span of the columns. It lives in ℝᵐ.'],
+    ['Row space', 'row(A)', 'The span of the rows. It lives in ℝⁿ.'],
+    ['Rank', 'rk(A)', 'The dimension of the column space, and also of the row space: the number of pivots.'],
+    ['Dimension of the kernel', 'dim Ker(A)', 'The number of free variables. Some books call it the nullity.'],
+  ],
+  laws: [
+    ['Rank', 'dim col(A) = dim row(A) = rk(A)', 'Rows and columns always give the same number.'],
+    ['Limits', 'rk(A) ≤ m and rk(A) ≤ n', 'At most one pivot in each row and in each column.'],
+    ['Dimension theorem', 'dim Ker(A) + rk(A) = n', 'n is the number of columns: every column is free or has a pivot.'],
+    ['Rouché–Capelli', 'A x = b is consistent ⇔ rk(A | b) = rk(A)', 'If not, rk(A | b) = rk(A) + 1.'],
+    ['Solutions', 'n − rk(A) parameters', 'If the system is consistent.'],
+  ],
+  comparisons: [
+    { title: 'What the rank tells you (T : ℝⁿ → ℝᵐ)', headers: ['Rank', 'Map'], rows: [
+      ['rk = n', 'injective'], ['rk = m', 'surjective'], ['rk = n = m', 'bijective'], ['rk smaller than both', 'neither'] ] },
+    { title: 'Bases from one reduction', headers: ['Space', 'Basis'], rows: [
+      ['col(A)', 'the pivot columns of the original A'], ['row(A)', 'the non-zero rows of the reduced matrix'], ['Ker(A)', 'one solution for each free variable'] ] },
+  ],
+  whyList: [
+    ['Why can we take the reduced rows, but not the reduced columns?', 'Row operations mix the rows, so their span stays the same. The span of the columns changes.'],
+    ['Why does the rank not depend on how I reduce?', 'It is the dimension of the row space, and row operations never change that space.'],
+    ['Why is a square map injective exactly when it is surjective?', 'With m = n, both mean rk(A) = n.'],
+    ['How can the rank jump for one value of a parameter?', 'For that value a pivot becomes zero.'],
+  ],
+} });
+
+const LAB = { g: null, state: { k: 3, yaw: 50 } };
+const rankOf = k => k === 1 ? 1 : k === -2 ? 2 : 3;
+function drawLab(s) {
+  LAB.state = { ...s };
+  const g = LAB.g; if (!g) return;
+  g.replaceChildren();
+  const k = +s.k, r = rankOf(k), col = [0, C.bad, C.pivot, C.c][r], V = space(g, { cx: 440, cy: 480, u: 74, yaw: +s.yaw, pitch: 24, len: 4, t0: null });
+  const q = [[k, 1, 1], [1, k, 1], [1, 1, k]], add = (...v) => v.reduce((a, b) => a.map((x, i) => x + b[i]), [0, 0, 0]), F = (o, a, b) => V.poly([o, add(o, a), add(o, a, b), add(o, b)], { t0: null, col, op: .13 });
+  if (r === 3) { const [a, b, c] = q, z = [0, 0, 0]; F(z, a, b); F(z, a, c); F(z, b, c); F(c, a, b); F(b, a, c); F(a, b, c); }
+  if (r === 2) { const a = q[0].map(v => v * .8), b = add(q[1], q[2].map(v => -v)).map(v => v * .45); V.sheet([0, 0, 0], a, b, { s: [-1.5, 1.5], t: [-1.6, 1.6], t0: null, col, op: .2 }); }
+  if (r === 1) V.seg([-2.4, -2.4, -2.4], [3, 3, 3], { t0: null, col, w: 4 });
+  q.forEach((v, i) => V.vec(...v, { t0: null, col: [C.a, C.b, C.free][i], w: 6 }));
+  matrix(g, [[k, 1, 1], [1, k, 1], [1, 1, k]], { x: 1190, y: 275, size: 50, cw: 96, colors: [C.a, C.b, C.free], o: 1 });
+  pill(g, `rk(A) = ${r}`, 1060, 450, col, null, { size: 34, math: true }); pill(g, `dim Ker(A) = ${3 - r}`, 1330, 450, C.free, null, { size: 34, math: true });
+  tx(g, ['', 'the image is a line', 'the image is a plane', 'the image is the whole space'][r], 1190, 545, null, { size: 27, fill: col, weight: 700 });
+}
+
+const BEATS = [
+  ['intro', "Rank and the dimension theorem", (m, D) => {
+    const p = panel(0);
+    LA.intro(p, m, { unit: 'Unit 3 · Chapter 9', title: 'Rank and the dimension theorem', sub: 'One number that answers almost every question.',
+      art: g => { [C.pivot, C.pivot, C.free, C.pivot, C.free].forEach((c, i) => mk('rect', { x: 250 + i * 230, y: 590, width: 190, height: 110, rx: 18, fill: c, 'fill-opacity': .14, stroke: c, 'stroke-width': 3 }, g)); } });
+  }],
+
+  ['spaces', "Columns here, rows there", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Two subspaces in one matrix');
+    const O = [[1, 2, 0, 1], [0, 0, 1, 3], [1, 2, 1, 4]], A = matrix(p, O, { x: 800, y: 290, size: 64, cw: 118, o: 1 });
+    [0, 1, 2, 3].forEach(j => A.colBox(j, j, C.a, m('c') + .2 + j * .12)); 
+    [0, 1, 2].forEach(i => { const e = mk('rect', { x: -A.W / 2 + 2, y: A.ry(i) - 40, width: A.W - 4, height: 80, rx: 14, fill: C.b, 'fill-opacity': .12, stroke: C.b, 'stroke-width': 2, 'stroke-dasharray': '7 6' }, A.g); put(e, { o: 0 }); show(e, m('r') + .2 + i * .15, .4); });
+    const g1 = LA.card(p, 430, 560, 660, 170, C.a, m('c') + 1), g2 = LA.card(p, 1170, 560, 660, 170, C.b, m('r') + .8);
+    M(g1, ['col(A) = Im(A)'], { y: -18, size: 44, fill: C.a }); M(g2, ['row(A)'], { y: -18, size: 44, fill: C.b });
+    mx(g1, 'inside ℝ³', 0, 52, m('where') + 3, { size: 36, fill: COL.dim }); mx(g2, 'inside ℝ⁴', 0, 52, m('where') + 5, { size: 36, fill: COL.dim });
+  }],
+
+  ['same', "The same dimension", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Rows and columns agree');
+    const O = [[1, 2, 0, 1], [0, 0, 1, 3], [1, 2, 1, 4]], A = matrix(p, O, { x: 400, y: 285, size: 54, cw: 100, o: 1 }), B = matrix(p, [[1, 2, 0, 1], [0, 0, 1, 3], [0, 0, 0, 0]], { x: 1170, y: 285, size: 54, cw: 100, o: 1 });
+    path(p, 'M735 285h90m-16 -12l16 12l-16 12', { stroke: COL.faint, 'stroke-width': 4 });
+    B.ring(0, 0, .4); B.ring(1, 2, .7);
+    [0, 1].forEach(i => { const e = mk('rect', { x: -B.W / 2 + 2, y: B.ry(i) - 37, width: B.W - 4, height: 74, rx: 14, fill: C.b, 'fill-opacity': .13, stroke: C.b, 'stroke-width': 2, 'stroke-dasharray': '7 6' }, B.g); put(e, { o: 0 }); show(e, m('row') + 3 + i * .3, .4); });
+    pill(p, 'basis of row(A): 2 rows', 1170, 455, C.b, m('row') + 5, { size: 28 });
+    A.colBox(0, 0, C.a, m('col') + 5); A.colBox(2, 2, C.a, m('col') + 5.3); pill(p, 'basis of col(A): 2 columns', 400, 455, C.a, m('col') + 7, { size: 28 });
+    pill(p, 'dim col(A) = dim row(A) = number of pivots', 800, 560, C.c, m('th') + .4, { size: 31 });
+    pill(p, 'rk(A) = 2', 800, 655, C.pivot, m('rk') + .2, { size: 42, math: true });
+  }],
+
+  ['q1', "Quick check: find the rank", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Count the pivots');
+    expr(p, ['A =', { m: [[1, 2, 3], [2, 4, 7]] }], { x: 800, y: 350, size: 80, t0: .2 });
+  }, {
+    ask: done => quiz(BAND, [{ id: 'c-rank', prompt: ['What is rk(A)?'],
+      build: blanks([{ parts: ['rk(A) = ', { box: '2' }], why: 'R₂ − 2R₁ gives (0, 0, 1): a second pivot.', hint: 'Subtract two times the first row. Is anything left?' }]) }], done),
+  }],
+
+  ['theorem', "The dimension theorem", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Every column is free, or has a pivot');
+    const kinds = [1, 0, 1, 0, 0], B = matrix(p, [['●', '∗', 0, '∗', '∗'], [0, 0, '●', '∗', '∗'], [0, 0, 0, 0, 0]], { x: 800, y: 285, size: 60, cw: 150, o: 1, colors: (j, i) => (i === 0 && j === 0) || (i === 1 && j === 2) ? C.pivot : COL.dim });
+    kinds.forEach((k, j) => B.colBox(j, j, k ? C.c : C.free, (k ? m('piv') : m('free')) + .3 + j * .12, k ? 'pivot' : 'free'));
+    pill(p, 'rk(A) = 2', 470, 535, C.c, m('piv') + 2.5, { size: 36, math: true }); pill(p, 'dim Ker(A) = 3', 800, 535, C.free, m('free') + 4, { size: 36, math: true }); pill(p, 'n = 5 columns', 1130, 535, COL.chalk, m('sum') + 1.5, { size: 36, math: true });
+    const g = LA.card(p, 800, 655, 860, 110, C.pivot, m('th')); M(g, ['dim Ker(A) + rk(A) = n'], { y: 17, size: 54, fill: C.pivot });
+  }],
+
+  ['example', "See it in space", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'One direction is crushed, two survive');
+    expr(p, ['A =', { m: [[1, 0, 1], [0, 1, 1], [1, 1, 2]], colors: [C.a, C.b, C.free] }], { x: 800, y: 250, size: 46, t0: .2 });
+    const V = space(p, { cx: 330, cy: 480, u: 70, yaw: 20, pitch: 20, len: 2.7, t0: .2 }), W = space(p, { cx: 1260, cy: 510, u: 70, yaw: 20, pitch: 20, len: 2.9, t0: .2 });
+    tx(p, 'inputs', 330, 200, .3, { size: 26, fill: COL.dim }); tx(p, 'outputs', 1260, 200, .3, { size: 26, fill: COL.dim });
+    V.seg([-1.7, -1.7, 1.7], [1.35, 1.35, -1.35], { t0: m('ker') + 4.5, col: C.free, w: 6 }); pill(p, 'Ker(A): a line, dimension 1', 330, 700, C.free, m('ker') + 5.5, { size: 26 });
+    W.sheet([0, 0, 0], [1, 0, 1], [0, 1, 1], { s: [-.9, 1.4], t: [-.9, 1.5], col: C.c, t0: m('img') + .3, op: .25 }); pill(p, 'Im(A): a plane, dimension 2', 1260, 700, C.c, m('img') + 1.4, { size: 26 });
+    mx(p, 'x = t,  y = t,  z = −t', 800, 430, m('ker') + 2.6, { size: 38, fill: C.free }); mx(p, '1 + 2 = 3', 800, 540, m('sum') + .2, { size: 56, fill: C.pivot });
+  }],
+
+  ['q2', "Quick check: use the theorem", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Complete the count');
+    mx(p, 'A  has 4 rows and 7 columns,  rk(A) = 4', 800, 350, .2, { size: 54 });
+  }, {
+    ask: done => quiz(BAND, [{ id: 'c-dimthm', prompt: ['Find the dimension of the kernel.'],
+      build: blanks([{ parts: ['dim Ker(A) = ', { box: '3' }], why: '7 columns − 4 pivots = 3 free variables.', hint: 'Use the number of columns, not the number of rows.' }]) }], done),
+  }],
+
+  ['maps', "What the rank says about the map", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'T : ℝⁿ → ℝᵐ, and its rank');
+    [['i', 'injective', 'rk(A) = n', 'dim Ker(A) = 0', 'needs n ≤ m', C.a], ['s', 'surjective', 'rk(A) = m', 'dim Im(A) = m', 'needs m ≤ n', C.b], ['b', 'bijective', 'rk(A) = n = m', 'both', 'needs m = n', C.c]].forEach(([k, a, b, c, d, col], i) => {
+      const g = LA.card(p, 290 + i * 510, 360, 470, 350, col, m(k) - .2); T(g, a, { y: -115, size: 33, weight: 700, fill: col, anchor: 'middle' }); M(g, [b], { y: -30, size: 48 }); M(g, [c], { y: 45, size: 34, fill: COL.dim }); M(g, [d], { y: 115, size: 34, fill: COL.dim });
+    });
+    pill(p, 'square matrix:  injective  ⇔  surjective  ⇔  bijective', 800, 630, C.pivot, m('sq') + .8, { size: 31 });
+  }],
+
+  ['rc', "The Rouché–Capelli theorem", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Two ranks decide the system');
+    mx(p, 'rk(A)   and   rk(A | b)', 800, 205, m('ab') + .3, { size: 52 });
+    const L = LA.card(p, 420, 395, 690, 270, C.c, m('eq') - .2), R = LA.card(p, 1180, 395, 690, 270, C.bad, m('ne') - .2);
+    matrix(L, [['●', '∗', '∗'], [0, '●', '∗'], [0, 0, 0]], { x: -170, y: 0, size: 42, cw: 76, bar: 2, o: 1, colors: (j, i) => i === j && i < 2 ? C.pivot : COL.dim }); matrix(R, [['●', '∗', '∗'], [0, '●', '∗'], [0, 0, '●']], { x: -170, y: 0, size: 42, cw: 76, bar: 2, o: 1, colors: (j, i) => i === j ? (i === 2 ? C.bad : C.pivot) : COL.dim });
+    M(L, ['rk(A | b) = rk(A)'], { x: 165, y: -20, size: 36, fill: C.c }); T(L, 'consistent', { x: 165, y: 45, size: 30, weight: 700, anchor: 'middle' });
+    M(R, ['rk(A | b) = rk(A) + 1'], { x: 165, y: -20, size: 36, fill: C.bad }); T(R, 'no solution', { x: 165, y: 45, size: 30, weight: 700, anchor: 'middle' });
+    pill(p, 'n − rk(A)  parameters', 800, 625, C.pivot, m('count') + 1.4, { size: 40, math: true });
+  }],
+
+  ['param', "Rank with a parameter", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'For which k does the rank drop?');
+    const A = matrix(p, [['k', 1, 1], [1, 'k', 1], [1, 1, 'k']], { x: 520, y: 300, size: 46, cw: 205, rh: 84 }); A.show(.2);
+    A.swap(0, 2, m('sw') + .3);
+    A.op(1, 'R₂ − R₁', m('red'), { until: m('sum') - .2, size: 27 }); A.setRow(1, [0, 'k − 1', '1 − k'], m('red') + 1);
+    A.op(2, 'R₃ − k R₁', m('red') + 2.2, { until: m('sum') - .2, size: 27 }); A.setRow(2, [0, '1 − k', '1 − k²'], m('red') + 3.4);
+    A.op(2, 'R₃ + R₂', m('sum'), { until: m('fac') + 1, size: 27 }); A.setRow(2, [0, 0, '2 − k − k²'], m('sum') + 1);
+    mx(p, '2 − k − k² = −(k − 1)(k + 2)', 520, 510, m('fac') + .5, { size: 42, fill: C.pivot });
+    [['k1', 'k = 1', 'rk(A) = 1', C.bad], ['k2', 'k = −2', 'rk(A) = 2', C.pivot], ['else', 'every other k', 'rk(A) = 3', C.c]].forEach(([k, a, b, col], i) => { const g = LA.card(p, 1275, 235 + i * 130, 480, 106, col, m(k) - .1); M(g, [a], { x: -210, y: 13, size: 36, fill: col, anchor: 'start' }); M(g, [b], { x: 210, y: 13, size: 36, anchor: 'end' }); });
+  }],
+
+  ['given', "A map given on other vectors", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Use linearity to reach e₁ and e₂');
+    expr(p, ['T(1, 1) =', { m: [[4], [2]], col: C.a }, ',   T(1, −1) =', { m: [[2], [0]], col: C.b }], { x: 800, y: 230, size: 50, t0: m('q') - .3 });
+    expr(p, ['2 T(e₁) =', { m: [[6], [2]] }, ',   T(e₁) =', { m: [[3], [1]], col: C.c }], { x: 430, y: 410, size: 42, t0: m('add') + 1.2 });
+    expr(p, ['2 T(e₂) =', { m: [[2], [2]] }, ',   T(e₂) =', { m: [[1], [1]], col: C.c }], { x: 1170, y: 410, size: 42, t0: m('sub') + 1.2 });
+    expr(p, ['A =', { m: [[3, 1], [1, 1]], col: C.c }], { x: 640, y: 600, size: 58, t0: m('a') }); pill(p, 'rk(A) = 2:  bijective', 1080, 600, C.pivot, m('rk') + .6, { size: 34, math: true });
+  }],
+
+  ['q3', "Quick check: compare the ranks", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'What does the theorem say?');
+    mx(p, 'rk(A) = 3      rk(A | b) = 3      n = 5', 800, 350, .2, { size: 54 });
+  }, {
+    ask: done => quiz(BAND, [{ id: 'c-rc', prompt: ['How many solutions?'],
+      build: choice([['None'], ['Exactly one'], ['Infinitely many, with 3 parameters'], ['Infinitely many, with 2 parameters']], 3, 'Consistent, and n − rk(A) = 5 − 3 = 2.', ['The ranks are equal, so the system is consistent.', 'That needs rk(A) = n.', '3 is the number of pivots. Count the free variables.', null]) }], done),
+  }],
+
+  ['lab', "Rank lab", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'When does the box collapse?');
+    LAB.g = G(p); drawLab(LAB.state);
+  }, {
+    ask: BOOK_STUDY.labAsk({
+      title: 'Find the two special values', prompt: 'Blue, orange and purple are the three columns of A.',
+      initial: { k: 3, yaw: 50 },
+      controls: [{ type: 'range', key: 'k', label: 'k', min: -3, max: 3, step: 1 }, { type: 'range', key: 'yaw', label: 'turn the view', min: -40, max: 80, step: 10, unit: '°' }],
+      readout: s => `dim Ker(A) + rk(A) = ${3 - rankOf(+s.k)} + ${rankOf(+s.k)} = 3`,
+      onChange: drawLab, onLock: () => { LAB.g = null; },
+    }),
+  }],
+
+  ['why_apply', "Exam corner", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Four ideas examiners like');
+    LA.exam(p, m, [
+      ['Why?', 'Why is dim Ker(A) + rk(A) = n?', 'Each of the n columns has a pivot or gives a free variable.'],
+      ['What if?', 'A is square and Ker(A) = {0}?', 'Then rk(A) = n = m, and the map is bijective.'],
+      ['Compare', 'Basis of row(A) or of col(A)?', 'Rows: take them from the reduced matrix. Columns: take them from the original.'],
+      ['Method', 'How do I treat a parameter?', 'Reduce without dividing by it. Then ask where each pivot is zero.'],
+    ]);
+  }],
+
+  ['wrap', "Summary", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Four things to keep');
+    LA.wrap(p, m, [['The rank is the number of pivots, for rows and columns.', 'rk(A)'], ['Kernel and rank add up to the number of columns.', 'dim Ker(A) + rk(A) = n'], ['Consistent: the two ranks are equal.', 'rk(A | b) = rk(A)'], ['Number of parameters in the solution.', 'n − rk(A)']]);
+  }],
+
+  ['final1', "Chapter practice", () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      { id: 'p-rank', prompt: ['Find the rank of ', mat([[1, 1, 2], [0, 1, 1], [1, 2, 3]]), '.'],
+        build: blanks([{ parts: ['rank = ', { box: '2' }], why: 'The third row is the sum of the first two.', hint: 'Look for a relation between the rows.' }]) },
+      { id: 'p-map', prompt: ['A has 3 rows and 5 columns, and rank 3. The map is …'],
+        build: choice([['injective, not surjective'], ['surjective, not injective'], ['bijective'], ['neither']], 1, 'rk = m = 3: surjective. rk < n = 5: not injective.', ['Injective needs rank 5.', null, 'Only square matrices can be bijective.', 'The rank is equal to the number of rows.']) },
+      { id: 'p-rc', prompt: ['How many solutions?'],
+        build: grid([
+          { parts: [f('rk(A) = 2, rk(A | b) = 3, n = 3')], ans: ['n'], why: 'The ranks are different.' },
+          { parts: [f('rk(A) = 3, rk(A | b) = 3, n = 3')], ans: ['o'], why: '3 − 3 = 0 parameters.' },
+          { parts: [f('rk(A) = 2, rk(A | b) = 2, n = 4')], ans: ['i'], why: '4 − 2 = 2 parameters.' },
+          { parts: [f('rk(A) = 1, rk(A | b) = 1, n = 2')], ans: ['i'], why: '2 − 1 = 1 parameter.' },
+        ], [['n', 'none', C.bad], ['o', 'exactly one', C.c], ['i', 'infinitely many', C.free]], { multi: false, text: true }) },
+      { id: 'p-row', prompt: ['A is reduced to ', mat([[1, 0, 2], [0, 1, 5], [0, 0, 0]]), '. Which list is a basis of ', f('row(A)'), '?'],
+        build: choice([['columns 1 and 2 of A'], ['columns 1 and 2 of the reduced matrix'], ['(1, 0, 2) and (0, 1, 5)'], ['all three rows of A']], 2, 'Row operations do not change the row space.', ['That is a basis of the column space.', 'Columns are not rows.', null, 'The three rows of A are dependent: the rank is 2.']) },
+      { id: 'p-k', prompt: ['For which k does ', mat([[1, 2], [3, 'k']]), ' have rank 1?'],
+        build: blanks([{ parts: ['k = ', { box: '6' }], why: 'R₂ − 3R₁ gives (0, k − 6).', hint: 'The second row must be 3 times the first.' }]) },
+      { id: 'p-max', prompt: ['What is the largest possible rank of a matrix with 4 rows and 6 columns?'],
+        build: choice([['4'], ['6'], ['10'], ['24']], 0, 'At most one pivot in each row.', [null, 'There are only 4 rows, so at most 4 pivots.', 'Ranks do not add rows and columns.', 'That is the number of entries.']) },
+    ], done, 'Chapter practice'),
+  }],
+
+  ['finish', "Chapter complete", () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+if (window.VOICE_PICK) window.VOICE_PICK.apply(CHAPTER);
+boot();
+</script>
+</body>
+</html>

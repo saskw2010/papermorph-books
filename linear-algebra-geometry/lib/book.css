@@ -866,3 +866,6 @@
 .la-f i { font-style: italic; margin-inline-end: .1em; }
 .la-f { word-spacing: .06em; }
 :root .opts button .la-mat { font-size: .86em; }
+
+/* a lab with a choice and four sliders: the choice gets a row of its own */
+:root .lab-controls:has(.lab-ctrl-pills):has(.lab-ctrl-range ~ .lab-ctrl-range ~ .lab-ctrl-range ~ .lab-ctrl-range) .lab-ctrl-pills { flex-basis: 100%; }

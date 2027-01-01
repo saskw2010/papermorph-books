@@ -81,13 +81,13 @@ window.LA = (() => {
   const SUB = '₀₁₂₃₄₅₆₇₈₉';
   const sub = n => String(n).replace(/\d/g, d => SUB[d]);
   const str = v => typeof v === 'number' ? String(v).replace('-', '−') : String(v).replace(/^-/, '−');
-  function matrix(p, rows, { x = 800, y = 400, size = 42, cw = size * 1.85, rh = size * 1.5, bar = null, colors = null, name = null, o = 0 } = {}) {
+  function matrix(p, rows, { x = 800, y = 400, size = 42, cw = size * 1.85, rh = size * 1.5, bar = null, colors = null, name = null, o = 0, det = false } = {}) {   // det: straight bars, for a determinant
     const m = rows.length, n = rows[0].length, gap = bar === null ? 0 : size * .7;
     const W = n * cw + gap, H = m * rh, g = G(p, { x, y, o });
     const cx = j => -W / 2 + cw * (j + .5) + (bar !== null && j >= bar ? gap : 0);
     const ry = i => -H / 2 + rh * (i + .5);
-    const colour = j => !colors ? COL.chalk : typeof colors === 'function' ? colors(j) : colors[j] || COL.chalk;
-    const paren = s => path(g, `M${s * (W / 2 + size * .05)} ${-H / 2 - 4}Q${s * (W / 2 + size * .62)} 0 ${s * (W / 2 + size * .05)} ${H / 2 + 4}`, { stroke: COL.chalk, 'stroke-width': Math.max(2.5, size * .075) });
+    const colour = (j, i) => !colors ? COL.chalk : typeof colors === 'function' ? colors(j, i) : colors[j] || COL.chalk;
+    const paren = s => path(g, det ? `M${s * (W / 2 + size * .05)} ${-H / 2 - 2}V${H / 2 + 2}` : `M${s * (W / 2 + size * .05)} ${-H / 2 - 4}Q${s * (W / 2 + size * .62)} 0 ${s * (W / 2 + size * .05)} ${H / 2 + 4}`, { stroke: COL.chalk, 'stroke-width': Math.max(2.5, size * .075) });
     const parens = [paren(-1), paren(1)];
     const barLine = bar === null ? null
       : path(g, `M${cx(bar) - cw / 2 - gap / 2} ${-H / 2}V${H / 2}`, { stroke: COL.dim, 'stroke-width': 2.5 });
@@ -102,7 +102,7 @@ window.LA = (() => {
     rows.forEach((r, i) => {
       line[i] = G(g, { x: 0, y: ry(i) });
       cell[i] = r.map((_, j) => G(line[i], { x: cx(j), y: 0 }));
-      cur[i] = r.map((v, j) => ({ v, e: glyph(cell[i][j], v, colour(j)) }));
+      cur[i] = r.map((v, j) => ({ v, e: glyph(cell[i][j], v, colour(j, i)) }));
     });
     const A = {
       g, W, H, size, cell, line, parens, barLine, cx, ry,
@@ -110,7 +110,7 @@ window.LA = (() => {
       show(t0, dur = .5) { show(g, t0, dur); return A; },
       // one entry becomes another where it stands
       set(i, j, v, t0, fill) {
-        const old = cur[i][j].e, e = glyph(cell[i][j], v, fill || colour(j), 0);
+        const old = cur[i][j].e, e = glyph(cell[i][j], v, fill?.col || fill || colour(j, i), 0);
         put(e, { s: .5 });
         tw(old, { o: 0, s: .5 }, t0, .22);
         tw(e, { o: 1, s: 1 }, t0 + .12, .32, back);
@@ -318,6 +318,12 @@ window.LA = (() => {
         if (t0 !== null) show(e, t0, .6);
         return e;
       },
+      // the piece of a plane o + s u + t v, for s and t in the two ranges
+      sheet(o, u, v, { s = [-1, 1], t = [-1, 1], ...opt } = {}) {
+        const c = (a, b) => o.map((q, i) => q + a * u[i] + b * v[i]);
+        return this.poly([c(s[0], t[0]), c(s[1], t[0]), c(s[1], t[1]), c(s[0], t[1])], opt);
+      },
+      turn(yaw, t0, dur = 3) { const from = V.yaw0 ?? V.yaw; V.yaw0 = yaw; prog(k => { V.yaw = from + (yaw - from) * k; redraw(); }, t0, dur, io); },
       // a point that may move: where(t) gives its coordinates
       pt(pos, { col = C.pivot, t0 = 0, r = 9 } = {}) {
         const e = mk('circle', { r, fill: col, stroke: COL.board, 'stroke-width': 2.5 }, g);
@@ -329,6 +335,89 @@ window.LA = (() => {
         return e;
       },
     };
+  }
+
+  /* ---------- a linear map of the plane, seen on the grid ---------- */
+  // P: a plane. The grid, a figure, the two unit arrows and any vector follow the matrix [[a, b], [c, d]].
+  // .to(M, t0, dur, { turn: degrees }) moves to the matrix M (with turn: by a rotation); t0 null sets it at once.
+  const FLAG = [[0, 0], [0, 3], [2, 3], [2, 2.4], [.6, 2.4], [.6, 1.8], [1.6, 1.8], [1.6, 1.2], [.6, 1.2], [.6, 0]];
+  let clips = 0;
+  function warp(P, { n = 8, fig = FLAG, col = C.free, grid = true, basis = true, ghost = true, t0 = 0, from = [[1, 0], [0, 1]], op = .3 } = {}) {
+    const id = 'la-clip' + ++clips, outer = mk('g', {}, P.layer), cp = mk('clipPath', { id }, outer), g = G(outer, { o: t0 === null ? 1 : 0 });
+    mk('rect', { x: P.X(P.x0), y: P.Y(P.y1), width: (P.x1 - P.x0) * P.u, height: (P.y1 - P.y0) * P.u }, cp);
+    const inner = mk('g', { 'clip-path': `url(#${id})` }, g);
+    const line = pts => 'M' + pts.map(q => `${P.X(q[0]).toFixed(1)} ${P.Y(q[1]).toFixed(1)}`).join('L');
+    if (ghost && fig) path(inner, line(fig) + 'Z', { stroke: COL.faint, 'stroke-width': 2, 'stroke-dasharray': '6 6', fill: 'none' });
+    const lines = grid ? path(inner, '', { stroke: col, 'stroke-width': 1.6, 'stroke-opacity': .45 }) : null;
+    const shape = fig ? path(inner, '', { stroke: col, 'stroke-width': 3, fill: col, 'fill-opacity': op }) : null;
+    const arrows = [], W = { g, M: from, now: from };
+    const at = (M, [x, y]) => [M[0][0] * x + M[0][1] * y, M[1][0] * x + M[1][1] * y];
+    W.set = M => {
+      W.now = M;
+      if (lines) { let d = ''; for (let v = -n; v <= n; v++) d += line([at(M, [v, -n]), at(M, [v, n])]) + line([at(M, [-n, v]), at(M, [n, v])]); lines.setAttribute('d', d); }
+      if (shape) shape.setAttribute('d', line(fig.map(q => at(M, q))) + 'Z');
+      for (const a of arrows) { const [x, y] = at(M, a.v); a.e.setAttribute('d', P.arrowPath(0, 0, x, y)); if (a.label) { const L = Math.hypot(x, y) || 1; put(a.label, { x: P.X(x) + x / L * 26 + a.lx, y: P.Y(y) - y / L * 26 + 9 + a.ly }); } }
+    };
+    W.vec = (v, { col: c = C.pivot, label, t0: t = null, lx = 0, ly = 0, w = 6, size = 32 } = {}) => {
+      const a = { v, lx, ly, e: path(g, '', { stroke: c, 'stroke-width': w }, { o: t === null ? 1 : 0 }), label: label ? mx(g, label, 0, 0, t, { size, fill: c }) : null };
+      if (t !== null) show(a.e, t, .4);
+      arrows.push(a); W.set(W.now); return a;
+    };
+    if (basis) { W.vec([1, 0], { col: C.a }); W.vec([0, 1], { col: C.b }); }
+    W.to = (M, t, dur = 1.8, { turn = null } = {}) => {
+      const F = W.M; W.M = M;
+      if (t === null) { W.set(M); return W; }
+      prog(q => {
+        if (turn !== null && q < 1) { const a = turn * q * Math.PI / 180, c = Math.cos(a), z = Math.sin(a); W.set([[c * F[0][0] - z * F[1][0], c * F[0][1] - z * F[1][1]], [z * F[0][0] + c * F[1][0], z * F[0][1] + c * F[1][1]]]); }
+        else W.set(F.map((r, i) => r.map((v, j) => v + (M[i][j] - v) * q)));
+      }, t, dur);
+      return W;
+    };
+    W.set(from);
+    if (t0 !== null) show(g, t0, .5);
+    return W;
+  }
+
+  /* ---------- two sets and arrows between them ---------- */
+  // left, right: number of points; arrows: [[i, j], ...]; colours of single points through mark: { right: { 2: colour } }
+  function sets(p, { x = 800, y = 400, w = 420, h = 250, left = 3, right = 3, arrows = [], t0 = 0, col = C.pivot, names = ['ℝⁿ', 'ℝᵐ'], mark = {} } = {}) {
+    const g = G(p, { x, y, o: 0 }), rx = w * .19, X = w * .31, py = (i, n) => (i - (n - 1) / 2) * h * .8 / Math.max(n, 2);
+    mk('ellipse', { cx: -X, cy: 0, rx, ry: h / 2, fill: C.a, 'fill-opacity': .1, stroke: C.a, 'stroke-width': 2.4 }, g);
+    mk('ellipse', { cx: X, cy: 0, rx, ry: h / 2, fill: C.b, 'fill-opacity': .1, stroke: C.b, 'stroke-width': 2.4 }, g);
+    names.forEach((s, i) => M(g, [s], { x: i ? X : -X, y: h / 2 + 36, size: 29, fill: i ? C.b : C.a }));
+    for (let i = 0; i < left; i++) mk('circle', { cx: -X, cy: py(i, left), r: 8, fill: mark.left?.[i] || COL.chalk }, g);
+    for (let j = 0; j < right; j++) mk('circle', { cx: X, cy: py(j, right), r: 8, fill: mark.right?.[j] || COL.chalk }, g);
+    arrows.forEach(([i, j], k) => {
+      const a = py(i, left), b = py(j, right), e = path(g, `M${-X + 14} ${a}C${-X * .3} ${a - 22} ${X * .3} ${b - 22} ${X - 15} ${b - 2}m-15 -6l15 6l-11 11`, { stroke: col, 'stroke-width': 3 }, { d: 0 });
+      draw(e, t0 + .4 + k * .25, .6);
+    });
+    show(g, t0, .5);
+    return g;
+  }
+
+  /* ---------- a line of mathematics with matrices and column vectors in it ---------- */
+  // parts: 'x' or { s, col, t } for text, { m: rows, col, bar, t } for a matrix. t: when it appears; without one, t0 (null: at once).
+  // Returns { g, W, items: [{ e, A, x, w }] }, A being the matrix of a matrix part.
+  function expr(p, parts, { x = 800, y = 400, size = 44, gap = null, t0 = null, align = 'middle' } = {}) {
+    const g = G(p, { x, y }), sp = gap ?? size * .3;
+    const items = parts.map(a => {
+      const q = typeof a === 'string' ? { s: a } : a, e = G(g), z = q.size || size;
+      if (q.m) {
+        const A = matrix(e, q.m, { x: 0, y: 0, size: z * .88, cw: q.cw || z * (q.m[0].length === 1 ? 1.25 : 1.5), rh: q.rh || z * 1.2, bar: q.bar ?? null, det: q.det, colors: q.colors || (q.col ? () => q.col : null), o: 1 });
+        return { q, e, A, w: A.W + z * .62 };
+      }
+      const s = M(e, [].concat(q.s), { x: 0, y: z * .32 + (q.dy || 0), size: z, fill: q.col || COL.chalk, anchor: 'middle' });
+      return { q, e, A: null, w: s._w };
+    });
+    const W = items.reduce((s, i) => s + i.w, 0) + sp * (items.length - 1);
+    let at = align === 'middle' ? -W / 2 : 0;
+    for (const i of items) {
+      i.x = at + i.w / 2; at += i.w + sp;
+      const t = i.q.t ?? t0;
+      put(i.e, { x: i.x, o: t === null ? 1 : 0 });
+      if (t !== null) show(i.e, t, .45);
+    }
+    return { g, W, items };
   }
 
   /* ---------- scenes every chapter shares ---------- */
@@ -372,7 +461,7 @@ window.LA = (() => {
   // a column vector in a card
   const colv = (...v) => mat(v.map(x => [x]));
   // a formula in a card, in the book's math face; single letters are italic
-  const f = s => { const e = h('span', 'la-f'); for (const part of String(s).replace(/-/g, '−').split(/([A-Za-z]+)/)) { if (/^[A-Za-z]$/.test(part)) { const i = h('i'); i.textContent = part; e.append(i); } else e.append(part); } return e; };
+  const f = s => { const e = h('span', 'la-f'); for (const part of String(s).replace(/-/g, '−').replace(/([A-Zdfiklb])(?=[ᵀᵏⁿᵈ²³⁴⁵⁶⁷⁸⁹⁻])/g, '$1\u200a').split(/([A-Za-z]+\u0304?)/)) { if (/^[A-Za-z]\u0304?$/.test(part)) { const i = h('i'); i.textContent = part; e.append(i); } else e.append(part); } return e; };
 
-  return { C, tx, mx, para, title, card, pill, matrix, system, plane, space, intro, exam, wrap, mat, colv, f, sub, str, width, wrapText };
+  return { C, tx, mx, para, title, card, pill, matrix, system, plane, space, expr, warp, sets, FLAG, intro, exam, wrap, mat, colv, f, sub, str, width, wrapText };
 })();

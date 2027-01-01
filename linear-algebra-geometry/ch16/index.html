@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-book-slug="linear-algebra-geometry">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 16: Matrices of linear transformations | Linear Algebra and Geometry</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314122b'/%3E%3Cpath d='M14 50L50 14M50 14H34M50 14V30' fill='none' stroke='%23fbbf24' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M14 50H52' stroke='%2360a5fa' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/voice-picker.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/linalg.js"></script>
+<script src="../lib/study-kit.js"></script>
+<script src="../lib/student-card.js"></script>
+<script src="../lib/noor-bridge.js"></script>
+<script src="audio/en/timings.js"></script>
+<script>window.TIMINGS_EN = window.TIMINGS;</script>
+<script src="audio/en-m/timings.js"></script>
+<script>window.TIMINGS_ENM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'en-m') ? window.TIMINGS_ENM : window.TIMINGS_EN;</script>
+<script>
+'use strict';
+// Built from content/linear-algebra-geometry/ch16/chapter.txt by tools/linear-algebra-geometry/make.py: change that file, then build again.
+const CHAPTER = { number: 16, title: "Matrices of linear transformations", minutes: 13, language: 'en', next: '../ch17/' };
+const { C, tx, mx, para, pill, matrix, system, plane, space, expr, warp, sets, mat, colv, f } = LA;
+BOOK_STUDY.configure({ slug: 'linear-algebra-geometry', labTag: "🧪 Two-basis lab", tabLabels: { terms: 'Definitions', laws: 'Rules', comparisons: 'Comparisons', why: 'Why & what if' } });
+BOOK_STUDY.register({ title: "Chapter 16: Matrices of linear transformations", subtitle: "Unit 5 · Spaces and coordinates", ...{
+  terms: [
+    ['Linear transformation', 'T: V → W', 'T(v + w) = T(v) + T(w) and T(λv) = λT(v), for any two vector spaces.'],
+    ['Matrix of T', 'M', 'Column j holds the coordinates of T(vⱼ) in the basis of W.'],
+    ['Change of basis', 'A′ = W⁻¹ A W', 'The same map, written in the basis given by the columns of W.'],
+    ['Similar matrices', 'A′ = C⁻¹ A C', 'Two matrices of the same map in two bases.'],
+  ],
+  laws: [
+    ['Use of the matrix', '[T(v)] = M · [v]', 'Coordinates in, coordinates out.'],
+    ['Size', 'm × n', 'n = dim V columns, m = dim W rows.'],
+    ['Dimension theorem', 'dim V = dim Ker(T) + dim Im(T)', 'True for every finite-dimensional V.'],
+    ['Similar matrices', 'same determinant, rank and trace', 'These numbers belong to the map, not to the basis.'],
+  ],
+  comparisons: [
+    { title: 'The map and its matrix', headers: ['', 'T', 'M'], rows: [
+      ['Works on', 'vectors (arrows, polynomials, …)', 'columns of coordinates'], ['Depends on the basis?', 'no', 'yes'], ['Kernel and image', 'subspaces of V and W', 'the same subspaces, in coordinates'] ] },
+  ],
+  whyList: [
+    ['Why do the images of a basis decide everything?', 'If v = λ₁v₁ + … + λₙvₙ, then T(v) = λ₁T(v₁) + … + λₙT(vₙ).'],
+    ['Why is the order W⁻¹ A W?', 'Read from the right: W takes new coordinates to usual ones, A applies the map, W⁻¹ goes back to new coordinates.'],
+    ['Why do similar matrices have the same determinant?', 'Binet: det(C⁻¹ A C) = det(C)⁻¹ · det(A) · det(C) = det(A).'],
+    ['Why look for another basis?', 'In a good basis the matrix is diagonal, and the map is easy to understand.'],
+  ],
+} });
+
+const MAPS = { mirror: [[0, 1], [1, 0]], proj: [[.5, .5], [.5, .5]], shear: [[1, 1], [0, 1]] };
+const WS = { std: [[1, 0], [0, 1]], turn: [[1, -1], [1, 1]], skew: [[1, 1], [0, 1]] };
+const mul = (A, B) => A.map(r => B[0].map((_, j) => r.reduce((s, v, k) => s + v * B[k][j], 0)));
+const inv2 = ([[a, b], [c, d]]) => { const D0 = a * d - b * c; return [[d / D0, -b / D0], [-c / D0, a / D0]]; };
+const fr2 = v => { const r = Math.round(v * 2) / 2; return Number.isInteger(r) ? r + 0 : `${r < 0 ? '-' : ''}${Math.abs(r * 2)}/2`; };
+const LAB = { g: null, state: { T: 'mirror', B: 'std' } };
+const isDiag = s => { const R = mul(inv2(WS[s.B]), mul(MAPS[s.T], WS[s.B])); return Math.abs(R[0][1]) < .01 && Math.abs(R[1][0]) < .01; };
+function drawLab(s) {
+  LAB.state = { ...s };
+  const g = LAB.g; if (!g) return;
+  g.replaceChildren();
+  const A = MAPS[s.T], W = WS[s.B], R = mul(inv2(W), mul(A, W)), ok = isDiag(s);
+  const P = plane(g, { cx: 430, cy: 430, u: 74, x0: -4, x1: 4, y0: -2.8, y1: 3.4, t0: null, labels: false });
+  const F = warp(P, { t0: null, from: A, grid: false, basis: false, op: .3, fig: [[.5, 1], [.5, 2.5], [1.5, 2.5], [1.5, 2.2], [.8, 2.2], [.8, 1.9], [1.3, 1.9], [1.3, 1.6], [.8, 1.6], [.8, 1]] });
+  for (const [j, col, name] of [[0, C.a, 'w₁'], [1, C.b, 'w₂']]) { const x = W[0][j], y = W[1][j], L = Math.hypot(x, y); path(P.layer, P.arrowPath(0, 0, x, y), { stroke: col, 'stroke-width': 7 }); M(P.layer, [name], { x: P.X(x) + x / L * 30, y: P.Y(y) - y / L * 30 + 9, size: 32, fill: col }); }
+  tx(g, 'the figure, before and after the map', 430, 672, null, { size: 23, fill: COL.dim });
+  tx(g, 'matrix in the usual basis', 1180, 180, null, { size: 27, weight: 700, fill: COL.dim });
+  expr(g, ['A =', { m: A.map(r => r.map(fr2)) }], { x: 1180, y: 275, size: 50 });
+  tx(g, 'matrix in the basis w₁, w₂', 1180, 400, null, { size: 27, weight: 700, fill: C.pivot });
+  expr(g, ['W⁻¹ A W =', { m: R.map(r => r.map(fr2)), col: ok ? C.c : C.pivot }], { x: 1180, y: 500, size: 50 });
+  pill(g, ok ? 'diagonal' : 'not diagonal', 1180, 625, ok ? C.c : C.bad, null, { size: 30 });
+}
+
+const BEATS = [
+  ['intro', "Matrices of linear transformations", (m, D) => {
+    const p = panel(0);
+    LA.intro(p, m, { unit: 'Unit 5 · Chapter 16', title: 'Matrices of linear transformations', sub: 'One map, and a different matrix in every basis.',
+      art: g => { expr(g, [{ m: [[0, 1], [1, 0]], col: C.a }, { s: '⟷' }, { m: [[1, 0], [0, -1]], col: C.b }], { x: 800, y: 660, size: 66, gap: 50 }); } });
+  }],
+
+  ['maps', "Linear maps everywhere", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'The derivative is a linear map');
+    pill(p, 'T(v + w) = T(v) + T(w)      T(λ v) = λ T(v)', 800, 200, C.pivot, .8, { size: 38, math: true });
+    mx(p, 'T(p) = p′', 800, 320, m('d') + .3, { size: 62 }); mx(p, 'P₃  →  P₂', 800, 410, m('deg') + 1, { size: 50, fill: COL.dim });
+    const box = (x, t, s, col, k, dt) => { const g = LA.card(p, x, 540, 520, 130, col, m(k)); T(g, t, { y: -18, size: 28, weight: 700, fill: col, anchor: 'middle' }); M(g, [s], { y: 36, size: 36 }); };
+    box(470, 'kernel: the constants', 'dim Ker(T) = 1', C.a, 'k'); box(1130, 'image: all of P₂', 'dim Im(T) = 3', C.b, 'i');
+    mx(p, '4 = 1 + 3', 800, 690, m('dim') + 2.5, { size: 52, fill: C.c });
+  }],
+
+  ['basis', "The images of a basis decide everything", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'It is enough to know T on a basis');
+    pill(p, 'T(λ₁v₁ + … + λₙvₙ) = λ₁T(v₁) + … + λₙT(vₙ)', 800, 205, C.pivot, m('l') + .6, { size: 38, math: true });
+    expr(p, [{ m: [[1], [1]], col: C.a }, '→', { m: [[2], [0]], col: C.a }], { x: 440, y: 360, size: 48, t0: m('ex') + 1 }); expr(p, [{ m: [[1], [-1]], col: C.b }, '→', { m: [[0], [4]], col: C.b }], { x: 1160, y: 360, size: 48, t0: m('ex') + 3.4 });
+    expr(p, ['T(e₁) = ½', { m: [[2], [4]] }, '=', { m: [[1], [2]], col: C.c }], { x: 440, y: 520, size: 46, t0: m('add') + 2.6 }); expr(p, ['T(e₂) = ½', { m: [[2], [-4]] }, '=', { m: [[1], [-2]], col: C.c }], { x: 1160, y: 520, size: 46, t0: m('sub') + 1 });
+    pill(p, 'any images are allowed, and they give exactly one linear map', 800, 665, C.free, m('any') + 1, { size: 29 });
+  }],
+
+  ['matrix', "The matrix of T", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Column j is the image of vⱼ, in coordinates');
+    mx(p, 'T(p) = p(x + 1),    basis  1, x, x²', 800, 200, m('ex') + .4, { size: 42, fill: C.pivot });
+    mx(p, 'T(1) = 1', 400, 330, m('c1'), { size: 46, fill: C.a }); mx(p, 'T(x) = 1 + x', 400, 425, m('c2'), { size: 46, fill: C.b }); mx(p, 'T(x²) = 1 + 2x + x²', 400, 520, m('c3'), { size: 46, fill: C.c });
+    expr(p, ['M =', { m: [[1, 1, 1], [0, 1, 2], [0, 0, 1]], colors: [C.a, C.b, C.c] }], { x: 1120, y: 425, size: 62, t0: m('m') }); ['1', 'x', 'x²'].forEach((s, i) => mx(p, s, 1408, 362 + i * 65, m('m') + 1.5, { size: 32, fill: COL.dim }));
+    pill(p, 'dim(W) rows,  dim(V) columns', 800, 660, C.free, m('size') + 1, { size: 32, math: true });
+  }],
+
+  ['use', "Coordinates in, coordinates out", (m, D) => {
+    const p = panel(0);
+    LA.title(p, '[T(v)] = M · [v]');
+    mx(p, 'p = 2 − x + x²', 420, 215, m('p') + .6, { size: 46, fill: C.pivot });
+    expr(p, [{ m: [[1, 1, 1], [0, 1, 2], [0, 0, 1]], colors: [C.a, C.b, C.c] }, { m: [[2], [-1], [1]], col: C.pivot }, { s: '=', t: m('res') }, { m: [[2], [1], [1]], col: C.free, t: m('res') }], { x: 420, y: 395, size: 50, t0: m('mul') });
+    mx(p, 'T(p) = 2 + x + x²', 420, 590, m('back') + .8, { size: 46, fill: C.free });
+    const q = G(p, { o: 0 }); show(q, m('sq') - .2, .6); const ar = (d, c) => path(q, d, { stroke: c, 'stroke-width': 4 });
+    M(q, ['V'], { x: 980, y: 290, size: 56, fill: C.pivot }); M(q, ['W'], { x: 1400, y: 290, size: 56, fill: C.free }); M(q, ['ℝⁿ'], { x: 980, y: 590, size: 52, fill: C.pivot }); M(q, ['ℝᵐ'], { x: 1400, y: 590, size: 52, fill: C.free });
+    ar('M1030 272H1345m-16 -11l16 11l-16 11', COL.chalk); ar('M1030 572H1345m-16 -11l16 11l-16 11', COL.chalk); ar('M980 320V525m-11 -16l11 16l11 -16', COL.dim); ar('M1400 320V525m-11 -16l11 16l11 -16', COL.dim);
+    M(q, ['T'], { x: 1188, y: 250, size: 42 }); M(q, ['M'], { x: 1188, y: 630, size: 42 }); T(q, 'coordinates', { x: 996, y: 432, size: 23, fill: COL.dim, weight: 600 });
+  }],
+
+  ['q1', "Quick check: a column", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'The third column');
+    mx(p, 'T(p) = p′ :   P₂ → P₁', 800, 270, .2, { size: 56 }); mx(p, 'bases:  1, x, x²   and   1, x', 800, 390, .6, { size: 44, fill: COL.dim });
+  }, {
+    ask: done => quiz(BAND, [{ id: 'c-col', prompt: ['The third column is the image of ', f('x²'), '.'],
+      build: blanks([{ parts: ['(  ', { box: '0' }, '  ,  ', { box: '2' }, '  )'], why: 'The derivative of x² is 2x = 0 · 1 + 2 · x.', hint: 'The derivative of x² is 2x. Write it as a number times 1 plus a number times x.' }]) }], done),
+  }],
+
+  ['kerim', "Kernel and image through the matrix", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Work with M, then translate back');
+    mx(p, 'T(p) = p(x + 1) − p(x)', 800, 205, m('t') + .8, { size: 46, fill: C.pivot });
+    const E = expr(p, ['M =', { m: [[0, 1, 1], [0, 0, 2], [0, 0, 0]] }], { x: 330, y: 400, size: 60, t0: m('m') }), Q = E.items[1].A; Q.ring(0, 1, m('rk') + .3); Q.ring(1, 2, m('rk') + .6); pill(p, 'rk(M) = 2', 360, 570, C.c, m('rk') + 1, { size: 36, math: true });
+    const row = (y, t, a, b, col, k) => { const g = LA.card(p, 1070, y, 820, 130, col, m(k)); T(g, t, { x: -370, y: 10, size: 29, weight: 700, fill: col }); M(g, [a], { x: -60, y: 12, size: 36 }); M(g, [b], { x: 240, y: 12, size: 38, fill: col }); };
+    row(345, 'kernel', 'Span (1, 0, 0)', 'the constants', C.a, 'k'); row(505, 'image', '(1, 0, 0),  (1, 2, 0)', '1,   1 + 2x', C.b, 'i');
+    pill(p, 'columns → vectors:  do not forget to translate', 800, 680, C.free, m('tr') + 1, { size: 28 });
+  }],
+
+  ['change', "The same map in a better basis", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Choose a basis that fits the map');
+    const P = plane(p, { cx: 430, cy: 440, u: 84, x0: -4, x1: 4, y0: -2.9, y1: 3.2, t0: .1, labels: false });
+    P.line(1, -1, 0, { col: C.c, t0: m('mir') + .4, dash: '12 9' });
+    const F = warp(P, { t0: m('mir') + .8, grid: false, basis: false, op: .3, fig: [[.5, 1.2], [.5, 2.7], [1.5, 2.7], [1.5, 2.4], [.8, 2.4], [.8, 2.1], [1.3, 2.1], [1.3, 1.8], [.8, 1.8], [.8, 1.2]] }); F.to([[0, 1], [1, 0]], m('mir') + 2, 1.6);
+    P.vec(1, 1, { t0: m('w') + 1.6, col: C.a, w: 7, label: 'w₁', lx: 12, ly: 12 }); P.vec(1, -1, { t0: m('w') + 4, col: C.b, w: 7, label: 'w₂', lx: 10 }); P.vec(-1, 1, { t0: m('w') + 5.4, col: C.rhs, w: 5, label: '−w₂', lx: -22 });
+    expr(p, ['usual basis:', { m: [[0, 1], [1, 0]] }], { x: 1190, y: 260, size: 46, t0: m('mir') + 3.6 }); mx(p, 'T(w₁) = w₁', 1060, 400, m('w') + 2.6, { size: 42, fill: C.a }); mx(p, 'T(w₂) = −w₂', 1340, 400, m('w') + 5.6, { size: 42, fill: C.b });
+    expr(p, ['basis w₁, w₂ :', { m: [[1, 0], [0, -1]], col: C.c }], { x: 1190, y: 540, size: 46, t0: m('d') + .8 }); pill(p, 'same map, simpler matrix', 1190, 665, C.pivot, m('say') + 1, { size: 29 });
+  }],
+
+  ['rule', "W inverse, A, W", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'A′ = W⁻¹ A W');
+    const S3 = [['W⁻¹', 'back to new', C.b, 550], ['A', 'the map', C.pivot, 800], ['W', 'new → usual', C.a, 1050]]; mx(p, 'A′ =', 362, 238, m('f') + .3, { size: 58 });
+    S3.forEach(([s, t, col, x], i) => { const g = LA.card(p, x, 230, 220, 130, col, m('f') + .6 + i * .4); M(g, [s], { y: 6, size: 54, fill: col }); const e = T(g, t, { y: 48, size: 22, weight: 600, fill: COL.dim, anchor: 'middle' }); put(e, { o: 0 }); show(e, m('r') + 1.4 + (2 - i) * 1.8, .4); });
+    expr(p, ['A =', { m: [[1, 2], [3, 0]], col: C.pivot }, '    W =', { m: [[1, 1], [0, 1]], col: C.a }, { s: '    A W =', t: m('ex') + 1.4 }, { m: [[1, 3], [3, 3]], t: m('ex') + 1.4 }], { x: 800, y: 405, size: 48, t0: m('ex') });
+    expr(p, ['A′ =', { m: [[1, -1], [0, 1]], col: C.b }, { m: [[1, 3], [3, 3]] }, '=', { m: [[-2, 0], [3, 3]], col: C.c }], { x: 800, y: 550, size: 48, t0: m('res') + .6 });
+    pill(p, 'A and A′ are similar', 800, 680, C.free, m('def') + 1, { size: 30 });
+  }],
+
+  ['q2', "Quick check: read the matrix", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Write the coordinates in columns');
+    mx(p, 'T(v₁) = 2 v₁', 800, 285, .2, { size: 58, fill: C.a }); mx(p, 'T(v₂) = v₁ + 3 v₂', 800, 395, .6, { size: 58, fill: C.b });
+  }, {
+    ask: done => quiz(BAND, [{ id: 'c-read', prompt: ['The matrix of T in the basis ', f('v₁, v₂'), ' is …'],
+      build: choice([[mat([[2, 0], [1, 3]])], [mat([[1, 3], [2, 0]])], [mat([[3, 1], [0, 2]])], [mat([[2, 1], [0, 3]])]], 3, 'The columns are (2, 0) and (1, 3).', ['You wrote the coordinates in rows. They belong in columns.', 'The first column must be the coordinates of T(v₁): (2, 0).', 'Here the basis vectors are in the wrong order.', null]) }], done),
+  }],
+
+  ['same', "What similar matrices share", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Numbers that belong to the map');
+    ['determinant', 'rank', 'trace'].forEach((s, i) => { const g = LA.card(p, 320 + i * 480, 245, 440, 140, [C.a, C.b, C.c][i], m(['det', 'rk', 'tr'][i]) - .1); T(g, s, { y: -12, size: 33, weight: 700, fill: [C.a, C.b, C.c][i], anchor: 'middle' }); M(g, [['det(W⁻¹) det(A) det(W)', 'dim Im(T)', 'a₁₁ + a₂₂ + … + aₙₙ'][i]], { y: 40, size: 31, fill: COL.dim }); });
+    expr(p, ['A =', { m: [[1, 2], [3, 0]], col: C.pivot }, '     A′ =', { m: [[-2, 0], [3, 3]], col: C.c }], { x: 430, y: 480, size: 52, t0: m('chk') });
+    mx(p, 'det :   0 − 6 = −6 − 0 = −6', 1110, 445, m('chk') + 1.5, { size: 42, fill: C.a }); mx(p, 'trace :   1 + 0 = −2 + 3 = 1', 1110, 525, m('chk') + 4, { size: 42, fill: C.c });
+    pill(p, 'a good check, but not a proof of similarity', 800, 665, C.bad, m('use') + 2, { size: 28 });
+  }],
+
+  ['q3', "Quick check: similar matrices", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'What never changes?');
+    expr(p, ['A =', { m: [[4, 1], [2, 2]], col: C.a }, '      B = W⁻¹ A W'], { x: 800, y: 340, size: 62, t0: .2 });
+  }, {
+    ask: done => quiz(BAND, [{ id: 'c-sim', prompt: ['Find the determinant and the trace of B.'],
+      build: blanks([{ parts: ['det = ', { box: '6' }, '    trace = ', { box: '6' }], why: 'det(A) = 8 − 2 = 6, and 4 + 2 = 6.', hint: 'Compute them for A: they are the same for B.' }]) }], done),
+  }],
+
+  ['lab', "Two-basis lab", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'The matrix depends on the basis');
+    LAB.g = G(p); drawLab(LAB.state);
+  }, {
+    ask: BOOK_STUDY.labAsk({
+      title: 'Make the matrix diagonal', prompt: 'One of the three maps never becomes diagonal. Which one?',
+      initial: { T: 'mirror', B: 'std' },
+      controls: [{ type: 'pills', key: 'T', label: 'Map:', options: [['mirror', 'Mirror', C.a], ['proj', 'Projection', C.b], ['shear', 'Shear', C.rhs]] }, { type: 'pills', key: 'B', label: 'Basis:', options: [['std', 'Usual', C.pivot], ['turn', 'Turned', C.c], ['skew', 'Skew', C.free]] }],
+      readout: s => isDiag(s) ? 'diagonal' : 'not diagonal',
+      onChange: drawLab, onLock: () => { LAB.g = null; },
+    }),
+  }],
+
+  ['why_apply', "Exam corner", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Four ideas examiners like');
+    LA.exam(p, m, [
+      ['Why?', 'Why are the images of a basis enough?', 'Every v is a combination of the basis, and T keeps combinations.'],
+      ['What if?', 'dim V ≠ dim W?', 'The matrix is not square, and T cannot be bijective.'],
+      ['Compare', 'W⁻¹AW or WAW⁻¹?', 'If W has the new vectors as columns: W⁻¹AW. Read it from the right.'],
+      ['Method', 'Kernel of a map on polynomials?', 'Write M, solve M x = 0, then turn the columns back into polynomials.'],
+    ]);
+  }],
+
+  ['wrap', "Summary", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Four things to keep');
+    LA.wrap(p, m, [['Columns: images of the basis vectors.', '[T(vⱼ)]'], ['Coordinates in, coordinates out.', '[T(v)] = M [v]'], ['Another basis, another matrix.', 'A′ = W⁻¹ A W'], ['Similar: same determinant, rank, trace.', 'det(A′) = det(A)']]);
+  }],
+
+  ['final1', "Chapter practice", () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      { id: 'p-size', prompt: ['T goes from the polynomials of degree at most 3 to the polynomials of degree at most 2. What is the size of its matrix?'],
+        build: choice([['4 × 3'], ['3 × 4'], ['3 × 3'], ['2 × 3']], 1, 'Three rows (dim W) and four columns (dim V).', ['Rows belong to W, and columns to V.', null, 'The dimension of V is 4: 1, x, x², x³.', 'Count the basis vectors, not the degrees.']) },
+      { id: 'p-second', prompt: [f('T(p) = p″'), ' goes from degree at most 3 to degree at most 1. Find the coordinates of ', f('T(x³)'), ' in the basis ', f('1, x'), '.'],
+        build: blanks([{ parts: ['(  ', { box: '0' }, '  ,  ', { box: '6' }, '  )'], why: 'The second derivative of x³ is 6x.', hint: 'Derive twice: x³, then 3x², then …' }]) },
+      { id: 'p-ker', prompt: ['In the basis ', f('1, x, x²'), ', T has the matrix ', mat([[1, 2, 3], [0, 1, 1], [0, 0, 0]]), '. Which polynomial is in the kernel?'],
+        build: choice([['1 + x + x²'], ['1 − x'], ['x² − x − 1'], ['x²']], 2, 'M · (−1, −1, 1) = (0, 0, 0).', ['M · (1, 1, 1) = (6, 2, 0), not zero.', 'M · (1, −1, 0) = (−1, −1, 0), not zero.', null, 'x² has coordinates (0, 0, 1). Its image is the third column.']) },
+      { id: 'p-share', prompt: ['Similar matrices always have the same …'],
+        build: grid([
+          { parts: ['determinant'], ans: ['y'], why: 'By Binet.' },
+          { parts: ['first column'], ans: ['n'], why: 'It depends on the basis.' },
+          { parts: ['rank'], ans: ['y'], why: 'It is the dimension of the image.' },
+          { parts: ['sum of all the entries'], ans: ['n'], why: 'Only the sum of the diagonal is the same.' },
+        ], [['y', 'yes', C.c], ['n', 'no', C.bad]], { multi: false, text: true }) },
+      { id: 'p-form', prompt: ['W has the new basis vectors as columns, and A is the matrix of T in the usual basis. The matrix of T in the new basis is …'],
+        build: choice([[f('W⁻¹ A W')], [f('W A W⁻¹')], [f('A W')], [f('W⁻¹ A')]], 0, 'From the right: new to usual, the map, and back.', [null, 'W takes new coordinates. So W must be on the right, next to the vector.', 'The result is still in usual coordinates.', 'A needs usual coordinates, so first multiply by W.']) },
+      { id: 'p-find', prompt: ['T is linear, ', f('T(1, 0) = (2, 1)'), ' and ', f('T(1, 1) = (0, 3)'), '. Find ', f('T(0, 1)'), '.'],
+        build: blanks([{ parts: ['(  ', { box: '-2' }, '  ,  ', { box: '2' }, '  )'], why: '(0, 1) = (1, 1) − (1, 0), so T(0, 1) = (0, 3) − (2, 1).', hint: 'Write (0, 1) as (1, 1) − (1, 0), and use linearity.' }]) },
+    ], done, 'Chapter practice'),
+  }],
+
+  ['finish', "Chapter complete", () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+if (window.VOICE_PICK) window.VOICE_PICK.apply(CHAPTER);
+boot();
+</script>
+</body>
+</html>

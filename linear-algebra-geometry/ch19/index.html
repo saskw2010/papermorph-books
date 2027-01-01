@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-book-slug="linear-algebra-geometry">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 19: The spectral theorem | Linear Algebra and Geometry</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314122b'/%3E%3Cpath d='M14 50L50 14M50 14H34M50 14V30' fill='none' stroke='%23fbbf24' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M14 50H52' stroke='%2360a5fa' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/voice-picker.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/linalg.js"></script>
+<script src="../lib/study-kit.js"></script>
+<script src="../lib/student-card.js"></script>
+<script src="../lib/noor-bridge.js"></script>
+<script src="audio/en/timings.js"></script>
+<script>window.TIMINGS_EN = window.TIMINGS;</script>
+<script src="audio/en-m/timings.js"></script>
+<script>window.TIMINGS_ENM = window.TIMINGS; window.TIMINGS = (window.VOICE_PICK && window.VOICE_PICK.lang === 'en-m') ? window.TIMINGS_ENM : window.TIMINGS_EN;</script>
+<script>
+'use strict';
+// Built from content/linear-algebra-geometry/ch19/chapter.txt by tools/linear-algebra-geometry/make.py: change that file, then build again.
+const CHAPTER = { number: 19, title: "The spectral theorem", minutes: 14, language: 'en', next: '../ch20/' };
+const { C, tx, mx, para, pill, matrix, system, plane, space, expr, warp, sets, mat, colv, f } = LA;
+BOOK_STUDY.configure({ slug: 'linear-algebra-geometry', labTag: "🧪 Right-angle lab", tabLabels: { terms: 'Definitions', laws: 'Rules', comparisons: 'Comparisons', why: 'Why & what if' } });
+BOOK_STUDY.register({ title: "Chapter 19: The spectral theorem", subtitle: "Unit 6 · Diagonalization", ...{
+  terms: [
+    ['Scalar product', 'v · w = v₁w₁ + … + vₙwₙ', 'A number. It is 0 exactly when the two vectors are orthogonal.'],
+    ['Length', '|v| = √(v · v)', 'Divide v by its length, and you get a vector of length 1.'],
+    ['Orthonormal basis', 'eᵢ · eⱼ = 0,  |eᵢ| = 1', 'Every vector has length 1, and any two are orthogonal.'],
+    ['Symmetric matrix', 'Aᵀ = A', 'The entries are mirrored in the main diagonal.'],
+    ['Orthogonal matrix', 'Pᵀ P = I', 'Its columns are an orthonormal basis, so P⁻¹ = Pᵀ.'],
+  ],
+  laws: [
+    ['Spectral theorem', 'A symmetric ⇔ orthonormal basis of eigenvectors', 'For real matrices. All the eigenvalues are real.'],
+    ['In matrices', 'Pᵀ A P = D', 'The columns of P are the orthonormal eigenvectors.'],
+    ['Gram–Schmidt, one step', 'w − (w · u) u', 'u has length 1. The result is orthogonal to u.'],
+    ['Determinant', 'det(P) = 1 or −1', 'In the plane: rotations have 1, reflections have −1.'],
+  ],
+  comparisons: [
+    { title: 'Diagonalizing in general, and with a symmetric matrix', headers: ['', 'any diagonalizable A', 'A symmetric'], rows: [
+      ['Always possible?', 'no, test it', 'yes, always'], ['Change of basis', 'C invertible', 'P orthogonal'], ['Inverse', 'compute C⁻¹', 'just transpose: Pᵀ'] ] },
+  ],
+  whyList: [
+    ['Why are eigenvectors of different eigenvalues orthogonal?', 'λ(v · w) = Av · w = v · Aw = μ(v · w). If λ ≠ μ, then v · w = 0.'],
+    ['Why do we use Gram–Schmidt only inside one eigenspace?', 'Different eigenspaces are orthogonal already. And inside one eigenspace, every combination is still an eigenvector.'],
+    ['Why is Pᵀ P = I the same as orthonormal columns?', 'Entry (i, j) of Pᵀ P is the scalar product of column i and column j.'],
+    ['Why must A be symmetric if P and D exist?', 'A = P D Pᵀ, and its transpose is P D Pᵀ again.'],
+  ],
+} });
+
+const LAB = { g: null, state: { b: 1.5, c: .5 } };
+// eigenlines of the matrix with rows (2, b), (c, 1)
+const eig = s => { const b = +s.b, c = +s.c, q = 1 + 4 * b * c; if (q < -1e-9) return []; const r = Math.sqrt(Math.max(0, q)); return (r < 1e-9 ? [1.5] : [(3 + r) / 2, (3 - r) / 2]).map(l => b ? [b, l - 2] : c ? [l - 1, c] : l === 2 ? [1, 0] : [0, 1]); };
+const angle = s => { const e = eig(s); if (e.length < 2) return null; const [u, v] = e, k = Math.abs(u[0] * v[0] + u[1] * v[1]) / Math.hypot(...u) / Math.hypot(...v); return Math.round(Math.acos(Math.min(1, k)) * 180 / Math.PI); };
+function drawLab(s) {
+  LAB.state = { ...s };
+  const g = LAB.g; if (!g) return;
+  g.replaceChildren();
+  const e = eig(s), a = angle(s), sym = +s.b === +s.c, P = plane(g, { cx: 450, cy: 420, u: 78, x0: -4, x1: 4, y0: -2.8, y1: 3.2, t0: null, labels: false });
+  e.forEach(([x, y], i) => path(P.layer, P.cut(y, -x, 0), { stroke: i ? C.b : C.a, 'stroke-width': 6 }));
+  expr(g, ['A =', { m: [[2, +s.b], [+s.c, 1]], cw: 100, colors: (j, i) => i === j ? COL.chalk : sym ? C.c : C.pivot }], { x: 1190, y: 225, size: 54 });
+  tx(g, sym ? 'symmetric' : 'not symmetric', 1190, 350, null, { size: 31, weight: 700, fill: sym ? C.c : COL.dim });
+  mx(g, a === null ? (e.length ? 'only one line' : 'no real eigenvectors') : `angle :  ${a}°`, 1190, 450, null, { size: 48, fill: a === 90 ? C.c : C.pivot });
+  pill(g, sym ? 'a right angle' : 'not a right angle', 1190, 570, sym ? C.c : C.bad, null, { size: 30 });
+}
+
+const BEATS = [
+  ['intro', "The spectral theorem", (m, D) => {
+    const p = panel(0);
+    LA.intro(p, m, { unit: 'Unit 6 · Chapter 19', title: 'The spectral theorem', sub: 'Symmetric matrices have perpendicular eigenvectors.',
+      art: g => { const P = plane(g, { cx: 800, cy: 690, u: 60, x0: -6, x1: 6, y0: -.8, y1: 2, t0: null, labels: false }); path(P.layer, P.arrowPath(0, 0, 1.8, .9), { stroke: C.a, 'stroke-width': 8 }); path(P.layer, P.arrowPath(0, 0, -.9, 1.8), { stroke: C.b, 'stroke-width': 8 }); } });
+  }],
+
+  ['recap', "Lengths and right angles", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'The scalar product');
+    expr(p, [{ m: [[1], [2], [2]], col: C.a }, '·', { m: [[2], [1], [-2]], col: C.b }, '= 2 + 2 − 4 = 0'], { x: 520, y: 270, size: 48, t0: m('s') + .6 }); pill(p, 'v · w = 0  ⇔  right angle', 1180, 270, C.c, m('z') + 1, { size: 34, math: true });
+    mx(p, '|v| = √(1 + 4 + 4) = 3', 450, 460, m('l') + 1, { size: 48, fill: C.a }); expr(p, ['v / |v| =', { m: [['1/3'], ['2/3'], ['2/3']], col: C.a, rh: 80 }], { x: 1130, y: 455, size: 50, t0: m('n') + .8 });
+    pill(p, 'orthonormal basis:  length 1, and right angles', 800, 660, C.pivot, m('o') + 1.5, { size: 31 });
+  }],
+
+  ['gs', "How to make a right angle", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Gram–Schmidt: subtract the projection');
+    const P = plane(p, { cx: 260, cy: 590, u: 165, x0: -.9, x1: 2.6, y0: -.3, y1: 2.3, t0: .1, labels: false });
+    P.vec(2, .5, { t0: .6, col: C.a, w: 7, label: 'u' }); P.vec(1.2, 2, { t0: 1, col: C.b, w: 7, label: 'w' }); P.seg(1.2, 2, 1.6, .4, { t0: m('pr') + .8 }); P.vec(1.6, .4, { t0: m('pr') + 1.4, col: C.free, w: 9 }); P.vec(-.4, 1.6, { t0: m('sub') + 1, col: C.c, w: 7, label: 'w′' });
+    pill(p, 'w′ = w − (w · u / u · u) u', 1150, 205, C.pivot, m('sub') + .4, { size: 40, math: true });
+    expr(p, ['u =', { m: [[1], [1], [0]], col: C.a }, '    w =', { m: [[0], [1], [1]], col: C.b }], { x: 1150, y: 350, size: 42, t0: m('ex') });
+    expr(p, ['w′ =', { m: [[0], [1], [1]], col: C.b }, '− ½', { m: [[1], [1], [0]], col: C.a }, { s: '= ½', t: m('res') }, { m: [[-1], [1], [2]], col: C.c, t: m('res') }], { x: 1150, y: 540, size: 42, t0: m('ex') + 4.5 });
+    tx(p, 'then divide each vector by its length', 1150, 680, m('n') + .5, { size: 27, weight: 700, fill: COL.dim });
+  }],
+
+  ['q1', "Quick check: make them orthogonal", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'The scalar product must be zero');
+    expr(p, [{ m: [[1], [2], ['k']], col: C.a }, '·', { m: [[4], [-1], [2]], col: C.b }, '= 0'], { x: 800, y: 350, size: 64, t0: .2 });
+  }, {
+    ask: done => quiz(BAND, [{ id: 'c-ort', prompt: ['Find k.'],
+      build: blanks([{ parts: ['k = ', { box: '-1' }], why: '4 − 2 + 2k = 0.', hint: 'The scalar product is 4 − 2 + 2k. It must be 0.' }]) }], done),
+  }],
+
+  ['orth', "Orthogonal matrices", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'The inverse is the transpose');
+    pill(p, 'Pᵀ P = I', 420, 210, C.pivot, m('t') + .6, { size: 50, math: true }); pill(p, 'P⁻¹ = Pᵀ', 420, 320, C.c, m('i') + 1, { size: 50, math: true });
+    expr(p, [{ m: [['3/5', '4/5'], ['-4/5', '3/5']], rh: 76 }, { m: [['3/5', '-4/5'], ['4/5', '3/5']], colors: [C.a, C.b], rh: 76 }, '=', { m: [[1, 0], [0, 1]], col: C.c }], { x: 1110, y: 262, size: 46, t0: m('t') + 2 });
+    const fl = [[.3, .2], [.3, 2], [1.5, 2], [1.5, 1.6], [.7, 1.6], [.7, 1.25], [1.25, 1.25], [1.25, .85], [.7, .85], [.7, .2]];
+    [[330, 'rotation', 'det = 1', [[.6, -.8], [.8, .6]], C.a, 53.13], [1060, 'reflection', 'det = −1', [[.6, .8], [.8, -.6]], C.b, null]].forEach(([x, s, d, M0, col, turn], i) => { const P = plane(p, { cx: x, cy: 592, u: 70, x0: -2.4, x1: 2.6, y0: -1.1, y1: 2.5, t0: m('g') + i * .3, labels: false }), W = warp(P, { t0: m('g') + .6 + i * .3, grid: false, basis: false, op: .35, col, fig: fl }); W.to(M0, m('g') + 2.6 + i * 1.2, 1.5, turn ? { turn } : {}); tx(p, s, x + 330, 560, m('g') + 4.5 + i * .8, { size: 30, weight: 700, fill: col }); mx(p, d, x + 330, 620, m('d') + .8 + i * 1.5, { size: 36 }); });
+  }],
+
+  ['q2', "Quick check: recognise an orthogonal matrix", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Which matrix is orthogonal?');
+    S.pick = [[[1, 1], [0, 1]], [[1, 1], [1, -1]], [['3/5', '-4/5'], ['4/5', '3/5']], [[2, 0], [0, '1/2']]].map((A, i) => { const x = 250 + i * 367, g = LA.card(p, x, 350, 335, 210, C.line, .2 + i * .12); expr(g, [{ m: A }], { x: 0, y: 0, size: 54 }); return { el: g, box: [x - 167, 245, 335, 210], label: 'matrix with rows ' + A.map(r => r.join(' ')).join(' and ') }; });
+  }, {
+    ask: done => quiz(BAND, [{ id: 'c-orth', prompt: ['Click the orthogonal matrix.'],
+      build: pickEls(S.pick, 2, '9/25 + 16/25 = 1, and the scalar product of the columns is 0.', i => ['The columns (1, 0) and (1, 1) do not make a right angle.', 'The right angle is there, but the length of each column is √2.', '', 'The columns have lengths 2 and ½, not 1.'][i]) }], done),
+  }],
+
+  ['thm', "The spectral theorem", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Symmetric: always diagonalizable');
+    pill(p, 'Aᵀ = A', 330, 300, C.a, 2.5, { size: 60, math: true }); const r1 = mx(p, '⇒', 560, 318, m('b') - .2, { size: 60, fill: C.pivot }); hide(r1, m('c') + .6, .3); mx(p, '⇔', 560, 318, m('c') + .9, { size: 60, fill: C.pivot });
+    const g = LA.card(p, 1040, 300, 760, 190, C.c, m('b') - .2); T(g, 'an orthonormal basis', { y: -25, size: 38, weight: 700, fill: C.c, anchor: 'middle' }); T(g, 'made of eigenvectors', { y: 35, size: 34, weight: 600, anchor: 'middle' });
+    tx(p, 'all eigenvalues are real', 330, 400, m('r') + .6, { size: 27, weight: 700, fill: COL.dim });
+    pill(p, 'Pᵀ A P = D', 800, 510, C.pivot, m('p') + 1.5, { size: 56, math: true }); tx(p, 'no test is needed: just look at the matrix', 800, 650, m('u') + 1.5, { size: 31, weight: 700, fill: C.a });
+  }],
+
+  ['why', "Why a right angle?", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'A jumps to the other side');
+    pill(p, 'A v · w = v · A w', 800, 215, C.pivot, m('m') + 1.5, { size: 54, math: true });
+    mx(p, 'λ (v · w) = μ (v · w)', 800, 345, m('l') + 2.5, { size: 54 }); mx(p, '(λ − μ)(v · w) = 0   ⇒   v · w = 0', 800, 445, m('d') + 1, { size: 48, fill: C.c });
+    expr(p, [{ m: [['a', 'b'], ['b', 'c']], col: C.a }, ' :   (a + c)² − 4(ac − b²) = (a − c)² + 4b² ≥ 0'], { x: 800, y: 610, size: 42, t0: m('t') + 2 });
+  }],
+
+  ['two', "A two by two example", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Two eigenvalues, two perpendicular lines');
+    const P = plane(p, { cx: 380, cy: 480, u: 92, x0: -3.2, x1: 3.4, y0: -2.2, y1: 2.9, t0: .1, labels: false });
+    P.line(1, -2, 0, { col: C.a, t0: m('v') + 1.5, w: 3, dash: '12 9' }); P.line(2, 1, 0, { col: C.b, t0: m('v') + 4, w: 3, dash: '12 9' }); P.vec(2, 1, { t0: m('v') + 1, col: C.a, w: 7, label: 'λ = 6', lx: 26, ly: 52, size: 30 }); P.vec(-1, 2, { t0: m('v') + 3.5, col: C.b, w: 7, label: 'λ = 1', lx: -44, ly: 4, size: 30 });
+    path(P.layer, `M${P.X(.36)} ${P.Y(.18)}L${P.X(.18)} ${P.Y(.54)}L${P.X(-.18)} ${P.Y(.36)}`, { stroke: C.pivot, 'stroke-width': 4 }, { o: 0 }) && show(P.layer.lastChild, m('o') + .5, .4);
+    expr(p, ['A =', { m: [[5, 2], [2, 2]] }], { x: 1160, y: 225, size: 54, t0: .4 }); mx(p, 'λ² − 7λ + 6 = (λ − 6)(λ − 1)', 1160, 350, m('e') + 2, { size: 40 });
+    expr(p, [{ m: [[2], [1]], col: C.a }, '·', { m: [[-1], [2]], col: C.b }, '= 0'], { x: 1160, y: 455, size: 44, t0: m('o') }); expr(p, ['P = (1/√5)', { m: [[2, -1], [1, 2]], colors: [C.a, C.b] }], { x: 1160, y: 590, size: 48, t0: m('n') + 1.5 });
+    pill(p, 'P is a rotation', 1160, 695, C.c, m('r') + .3, { size: 27 });
+  }],
+
+  ['three', "A repeated eigenvalue", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Gram–Schmidt inside one eigenspace');
+    expr(p, ['A =', { m: [[3, -1, 1], [-1, 3, -1], [1, -1, 3]] }], { x: 330, y: 270, size: 52, t0: .4 }); mx(p, 'λ = 5,  2,  2', 330, 445, m('e') + 1.5, { size: 46, fill: C.pivot });
+    const g1 = LA.card(p, 1060, 250, 900, 170, C.a, m('l') - .1); M(g1, ['λ = 5'], { x: -350, y: 14, size: 42, fill: C.a }); expr(g1, [{ m: [[1], [-1], [1]], col: C.a }], { x: -60, y: 0, size: 38 }); T(g1, 'a line', { x: 270, y: 10, size: 28, weight: 700, fill: COL.dim, anchor: 'middle' });
+    const g2 = LA.card(p, 1060, 460, 900, 200, C.b, m('p') - .1); M(g2, ['λ = 2'], { x: -350, y: -10, size: 42, fill: C.b }); M(g2, ['x − y + z = 0'], { x: -330, y: 60, size: 27, fill: COL.dim }); expr(g2, [{ m: [[1], [1], [0]], col: C.b }, { m: [[0], [1], [1]], col: C.b }, { s: '→', t: m('b') + 3 }, { m: [[1], [1], [0]], col: C.c, t: m('b') + 3 }, { m: [[-1], [1], [2]], col: C.c, t: m('b') + 3 }], { x: 110, y: 0, size: 36 });
+    mx(p, 'lengths:   √3,   √2,   √6', 480, 645, m('n') + .5, { size: 38, fill: COL.dim }); pill(p, 'the columns of P', 1060, 635, C.pivot, m('n') + 2.5, { size: 29 });
+  }],
+
+  ['q3', "Quick check: the other eigenvector", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Use the right angle');
+    expr(p, ['λ = 1 :', { m: [[1], [3]], col: C.a }, '          λ = 4 :   ?'], { x: 800, y: 350, size: 66, t0: .2 });
+  }, {
+    ask: done => quiz(BAND, [{ id: 'c-other', prompt: ['Which vector is an eigenvector for λ = 4?'],
+      build: choice([[mat([[3], [1]])], [mat([[-3], [1]])], [mat([[1], [-3]])], [mat([[3], [3]])]], 1, '(1, 3) · (−3, 1) = −3 + 3 = 0.', ['The scalar product with (1, 3) is 6, not 0.', null, 'The scalar product with (1, 3) is −8, not 0.', 'The scalar product with (1, 3) is 12, not 0.']) }], done),
+  }],
+
+  ['lab', "Right-angle lab", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'When is the angle 90°?');
+    LAB.g = G(p); drawLab(LAB.state);
+  }, {
+    ask: BOOK_STUDY.labAsk({
+      title: 'Make a right angle', prompt: 'Blue and orange are the two lines of eigenvectors.',
+      initial: { b: 1.5, c: .5 },
+      controls: [{ type: 'range', key: 'b', label: 'top right', min: -2, max: 2, step: .5 }, { type: 'range', key: 'c', label: 'bottom left', min: -2, max: 2, step: .5 }],
+      readout: s => { const a = angle(s); return a === null ? (eig(s).length ? 'only one line' : 'no real eigenvectors') : `angle ${a}°`; },
+      onChange: drawLab, onLock: () => { LAB.g = null; },
+    }),
+  }],
+
+  ['why_apply', "Exam corner", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Four ideas examiners like');
+    LA.exam(p, m, [
+      ['Why?', 'Why is P easy to invert?', 'Its columns are orthonormal, so Pᵀ P = I.'],
+      ['What if?', 'An orthonormal basis of eigenvectors, and a parameter k?', 'Ask only: for which k is A = Aᵀ?'],
+      ['Compare', 'Diagonalizable or symmetric?', 'Symmetric ⇒ diagonalizable. The other way is false.'],
+      ['Method', 'How do I find P?', 'Eigenvalues, eigenspaces, Gram–Schmidt inside each one, then lengths 1.'],
+    ]);
+  }],
+
+  ['wrap', "Summary", (m, D) => {
+    const p = panel(0);
+    LA.title(p, 'Four things to keep');
+    LA.wrap(p, m, [['Orthogonal: the inverse is the transpose.', 'P⁻¹ = Pᵀ'], ['Symmetric: all eigenvalues are real.', 'A = Aᵀ'], ['Different eigenvalues: a right angle.', 'v · w = 0'], ['The spectral theorem.', 'Pᵀ A P = D']]);
+  }],
+
+  ['final1', "Chapter practice", () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      { id: 'p-len', prompt: ['Find the length of ', mat([[2], [-1], [2]]), '.'],
+        build: blanks([{ parts: ['length = ', { box: '3' }], why: '√(4 + 1 + 4) = 3.', hint: 'Add the squares of the entries, then take the root.' }]) },
+      { id: 'p-facts', prompt: ['P is an orthogonal matrix. Is it always true?'],
+        build: grid([
+          { parts: [f('P⁻¹ = Pᵀ')], ans: ['y'], why: 'This is the definition.' },
+          { parts: [f('det(P) = 1')], ans: ['n'], why: 'It can also be −1, for a reflection.' },
+          { parts: ['P keeps the length of every vector.'], ans: ['y'], why: 'Lengths and angles do not change.' },
+          { parts: ['P is symmetric.'], ans: ['n'], why: 'A rotation by 90° is not symmetric.' },
+        ], [['y', 'always', C.c], ['n', 'not always', C.bad]], { multi: false, text: true }) },
+      { id: 'p-which', prompt: ['Which matrix has an orthonormal basis of eigenvectors?'],
+        build: choice([[mat([[1, 2], [3, 4]])], [mat([[0, 1], [-1, 0]])], [mat([[1, 1], [0, 1]])], [mat([[1, 2], [2, -7]])]], 3, 'It is the only symmetric one.', ['Compare the two entries outside the diagonal.', 'The two entries outside the diagonal have different signs.', 'The matrix is not equal to its transpose.', null]) },
+      { id: 'p-form', prompt: ['P is orthogonal and ', f('Pᵀ A P = D'), '. Then A is …'],
+        build: choice([[f('P D Pᵀ')], [f('Pᵀ D P')], [f('P D P')], [f('D P Pᵀ')]], 0, 'Multiply by P on the left and by Pᵀ on the right.', [null, 'To remove Pᵀ on the left, multiply by P on the left.', 'To remove P on the right, multiply by Pᵀ on the right.', 'P Pᵀ = I, so this is only D.']) },
+      { id: 'p-param', prompt: ['For which k does ', mat([[2, '3k'], ['k + 4', 1]]), ' have an orthonormal basis of eigenvectors?'],
+        build: blanks([{ parts: ['k = ', { box: '2' }], why: 'Symmetric means 3k = k + 4.', hint: 'The matrix must be equal to its transpose: 3k = k + 4.' }]) },
+      { id: 'p-plane', prompt: ['A is symmetric, 3 × 3. The eigenspace of λ = 3 is the plane ', f('x + 2y − z = 0'), '. The other eigenvalue is 7. Which vector belongs to 7?'],
+        build: choice([[mat([[1], [0], [1]])], [mat([[2], [-1], [0]])], [mat([[1], [2], [-1]])], [mat([[1], [1], [1]])]], 2, 'It must be orthogonal to the plane: take the coefficients.', ['This vector is in the plane: 1 + 0 − 1 = 0.', 'This vector is in the plane: 2 − 2 − 0 = 0.', null, 'It is not orthogonal to (1, 0, 1), a vector of the plane.']) },
+    ], done, 'Chapter practice'),
+  }],
+
+  ['finish', "Chapter complete", () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+if (window.VOICE_PICK) window.VOICE_PICK.apply(CHAPTER);
+boot();
+</script>
+</body>
+</html>
