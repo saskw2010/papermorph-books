@@ -1,0 +1,552 @@
+# Linear Algebra and Geometry: ideas and relations. The format is explained in build.js.
+
+== book
+? What is the whole course about?
+! One object, the matrix, in three roles: a system, a map and a quadratic form. Row reduction reads it, and good coordinates make it simple.
+*A = Matrix | A | A table of numbers. It can stand for a system, a linear map or a quadratic form. | ch01
+red = Row reduction | pivots | Simple changes of the rows that keep the solutions. | ch01
+rank = Rank | rk(A) = r | The number of pivots. | ch02
+sol = Solutions of A x = b | none, one or infinitely many | All the vectors x that satisfy every equation. | ch02
+map = Linear map | T(x) = A x | A function that respects sums and multiples. | ch07
+bas = Basis | independent + spanning | The smallest set of vectors that builds a whole space. | ch08
+det = Determinant | det(A) | One number for a square matrix. It is zero exactly when the matrix cannot be undone. | ch12
+eig = Eigenvectors | A v = λ v | Non-zero vectors that the map only stretches. | ch17
+diag = Diagonal form | C⁻¹ A C = D | The same map, written in a basis of eigenvectors. | ch18
+A > red : is simplified by | Every tool of the course starts with this: make zeros without changing the answer.
+red > rank : shows the | After the reduction, count the pivots.
+rank > sol : decides how many | If the system is consistent, n − r variables are free. None free: one solution. Some free: infinitely many.
+A > map : is also a | Column j of A is T(eⱼ), so the table and the map hold the same information.
+map ~ bas : needs, to have a matrix, a | Another basis gives another matrix of the same map.
+rank > map : measures the image of the | rk(A) is the dimension of everything the map can reach.
+det > eig : helps to find the | The equation det(A − λI) = 0 gives the eigenvalues, and then each eigenspace.
+eig > diag : if enough, give the | n independent eigenvectors form a basis, and in that basis the matrix is diagonal.
+bas > diag : well chosen, gives the | The aim of the last unit: choose the basis that fits the map.
+
+== unit-1
+? How do we solve a system, and how many answers does it have?
+! Row reduction brings out the pivots, and the pivots answer every question about the system.
+sys = Linear system | A x = b | m equations in n variables that must all be true together. | ch01
+*red = Row reduction | echelon form | Use the rows to make zeros, without changing the solutions. | ch01
+piv = Pivots | leading entries | The first non-zero entry of each row in echelon form. | ch01
+rank = Rank | r | The number of pivots of the matrix of coefficients. | ch02
+cons = Consistent system | at least one solution | A system without contradictions. | ch02
+free = Free variables | n − r | Variables whose column has no pivot. We choose their values. | ch02
+num = Number of solutions | 0, 1 or ∞ | Never 2 or 5: only none, one or infinitely many. | ch02
+sys > red : is solved by | The reduced system is easier and has the same solutions.
+red > piv : brings out the | The staircase shape shows one pivot in each non-zero row.
+piv > cons : tell if it is a | A pivot in the last column means 0 = 1, so there is no solution.
+piv > rank : counted, give the | r = number of pivots in the columns of A.
+rank > free : leaves n − r | Each pivot fixes one variable. The others stay free.
+cons > num : comes before the | First ask if there is a solution. Only then count.
+free > num : then decide the | None free: one solution. At least one free: infinitely many.
+
+== ch01
+? How can we solve any linear system without luck?
+! Replace the rows with simpler rows that keep the same solutions, until the answer can be read.
+sys = Linear system | m equations, n variables | Equations in which every variable has power 1. A solution satisfies all of them at once.
+mat = Complete matrix | (A ¦ b) | The coefficients, then the column of constants.
+*ops = Row operations | Rᵢ → Rᵢ + k Rₖ | Swap two rows, multiply a row by k ≠ 0, or add a multiple of another row.
+eq = Equivalent system | same solutions | Another system with exactly the same set of solutions.
+ech = Echelon form | a staircase | Zero rows at the bottom, and every pivot strictly to the right of the pivot above.
+red = Reduced echelon form | unique | Echelon form with every pivot equal to 1 and zeros above it too.
+piv = Pivot | leading entry | The first non-zero entry of a row in echelon form.
+basic = Basic variable | column with a pivot | A variable that the equations compute.
+free = Free variable | column without a pivot | A variable whose value we choose. We call it t, s, …
+sys > mat : is written as a | The letters x, y, z only hold places. The numbers do all the work.
+mat > ops : is changed by | We work on rows because each row is one equation.
+ops > eq : always give an | Each operation can be undone, so no solution is lost and none is added.
+ops > ech : lead to the | Use each pivot to make zeros below it: Rᵢ → Rᵢ − (a / p) Rₖ.
+ech > red : is finished as the | Go back up: make every pivot 1 and put zeros above it. Then you can read the answer.
+ech > piv : shows each | One pivot in each non-zero row.
+piv > basic : marks a | The equation of that row computes this variable.
+basic x free : is not a | One is computed, the other is chosen. Every variable is one of the two.
+
+== ch02
+? None, one or infinitely many: how do we know without solving?
+! Ask two things in order. Is there a pivot in the last column? If not, how many variables are free?
+inc = Inconsistent system | no solution | The reduction gives a row (0 … 0 ¦ c) with c ≠ 0.
+cons = Consistent system | at least one solution | There is no pivot in the last column.
+*rank = Rank | r | The number of pivots. It is never more than m or n.
+free = Free variables | n − r | The variables without a pivot.
+one = One solution | n − r = 0 | Every variable is basic.
+inf = Infinitely many | ∞ⁿ⁻ʳ | We write n − r as the number of parameters.
+hom = Homogeneous system | A x = 0 | All the constants are zero.
+par = Parameter in the system | k | A letter in the coefficients. Each value of k is a different system.
+inc x cons : is the opposite of a | The row (0 0 ¦ 5) says 0 = 5, and no x can repair that.
+cons ~ rank : needs equal | rk(A ¦ b) = rk(A): the last column adds no new pivot.
+rank > free : leaves n − r | There are n variables and r of them are fixed by pivots.
+free > one : if none, give | In a consistent system, no free variable means exactly one solution.
+free > inf : if any, give | But only if the system is consistent. Free variables alone prove nothing.
+hom > cons : is always a | x = 0 is a solution every time. The question is whether there are others.
+par > rank : can change the | Ask first when a pivot becomes zero. Never divide by an expression with k before that.
+
+== unit-2
+? What can a few vectors build, and do we need all of them?
+! Two different questions about the same vectors: do they reach everything (span), and is one of them wasted (independence)?
+vec = Vectors in ℝⁿ | v₁, …, vₘ | Lists of n numbers that we can add and multiply by a number. | ch03
+*comb = Linear combination | λ₁ v₁ + … + λₘ vₘ | A sum of multiples of the given vectors. | ch04
+par = Parametric solutions | x = v₀ + t v₁ | All the solutions of a system in one line. | ch03
+span = Span | Span{v₁, …, vₘ} | Everything the vectors can build. | ch04
+ind = Independence | no vector is wasted | Only zero coefficients give the zero vector. | ch05
+sys = System with these columns | x₁ v₁ + … + xₘ vₘ = b | The unknowns are the coefficients. | ch04
+piv = Pivots | count them | The answer to both questions. | ch05
+vec > comb : are mixed in a | Only two operations are allowed: sum and multiple.
+comb > par : writes the | The parameters are the coefficients of the direction vectors.
+comb > span : all together form the | Let the coefficients take every value.
+comb > ind : equal to 0, tests | Is there a way to get 0 without using only zeros?
+comb > sys : with unknown amounts is a | To find the coefficients is to solve a system.
+sys > piv : is decided by the | Put the vectors as columns and reduce.
+piv > span : one per row, test the | A pivot in every row: the vectors span all of ℝⁿ.
+piv > ind : one per column, test | A pivot in every column: the vectors are independent.
+
+== ch03
+? How can we write infinitely many solutions in one line?
+! Every solution is one fixed point plus free movement along some directions.
+vec = Vector in ℝⁿ | (a₁, …, aₙ) | An ordered list of n numbers.
+ops = Sum and multiple | v + w,  λ v | Both work entry by entry.
+sys = Linear system | A x = b | Equations that describe the solutions from outside (implicit form).
+free = Free variables | t, s, … | The variables that we may choose.
+*par = Parametric form | x = v₀ + t v₁ | A recipe that produces all the solutions.
+pt = Fixed point | v₀ | One solution of A x = b. Put every parameter equal to 0.
+dir = Direction vector | v₁ | The coefficients of one parameter.
+hom = Homogeneous system | A x = 0 | The same left side with zeros on the right.
+vec > ops : is combined by | These two operations are the base of the whole course.
+ops > par : build the | v₀ + t v₁ uses only one sum and one multiple.
+sys > free : may leave | One for each column without a pivot.
+free > par : are the letters of the | Each free variable gets its own letter. Never use the same letter twice.
+par > pt : starts from a | Different books may choose a different v₀, and both answers can be right.
+par > dir : moves along each | There are as many directions as free variables.
+pt x dir : is not a | v₀ solves A x = b, but v₁ solves A x = 0. Keep the constants out of the direction.
+hom > dir : is solved by every | Take away v₀ and only the movement is left.
+
+== ch04
+? Which vectors can we build from a few given ones?
+! All the vectors you can build form the span. To ask if b is inside is to solve a system.
+gen = Given vectors | a₁, …, aₘ | The material we may use.
+coef = Coefficients | x₁, …, xₘ | The amount of each vector.
+comb = Linear combination | x₁ a₁ + … + xₘ aₘ | One vector built with given amounts.
+*span = Span | Span{a₁, …, aₘ} | The set of all the linear combinations. It always contains 0.
+b = Target vector | b | The vector that we would like to build.
+sys = System | (a₁ … aₘ ¦ b) | The given vectors are the columns, and b goes last.
+piv = Pivots | count them | They tell us when the system has a solution.
+all = All of ℝⁿ | every target | The best case: nothing is out of reach.
+gen > comb : are mixed in a | Each one is multiplied by a number, then we add.
+coef > comb : set the amounts in a | A coefficient can be zero or negative.
+comb > span : of every kind form the | Change the coefficients in every possible way.
+gen > sys : are the columns of the | The vectors are columns, not rows. This is the usual mistake.
+b > sys : is the last column of the | The system asks: which amounts give exactly b?
+sys > span : if consistent, puts b in the | b ∈ Span{a₁, …, aₘ} exactly when the system has a solution.
+sys > piv : is decided by the | No pivot in the last column: b can be built.
+piv > all : one in each row gives | Count pivots, not vectors. Many vectors can still lie in one plane.
+
+== ch05
+? Do we need all the vectors, or is one of them wasted?
+! Vectors are independent when the only way to get 0 is to use zero of each.
+rel = Linear relation | λ₁ v₁ + … + λₖ vₖ = 0 | A combination that gives the zero vector.
+*ind = Independent vectors | only all λ = 0 | No vector can be built from the others.
+dep = Dependent vectors | some λ ≠ 0 | At least one vector can be built from the others.
+waste = Wasted vector | v = mix of the others | A vector that can go without making the span smaller.
+many = More than n vectors | k > n in ℝⁿ | There are more vectors than entries.
+piv = Pivot columns | after reduction | The columns of the matrix that have a pivot.
+max = Maximal independent subset | keep these | The vectors that are enough and not wasted.
+rel > ind : only with zeros, means | “The zero solution exists” proves nothing. It must be the only one.
+rel > dep : not all zero, means | One non-zero coefficient lets us solve for that vector.
+ind x dep : are the opposite of | Every list of vectors is exactly one of the two.
+dep > waste : always contain a | Choose one with a non-zero coefficient in the relation. Not every vector can go.
+many > dep : are always | There are at most n pivots, so some column has none.
+piv > ind : one per column means | k vectors are independent when there are k pivots. To check the vectors in pairs is not enough.
+piv > max : choose the | Take the original columns, not the columns of the echelon form.
+waste > max : removed, leaves the | Remove wasted vectors one at a time until nothing is wasted.
+
+== unit-3
+? What does a matrix do to space, and what does it lose?
+! A matrix is a map. The image is what it reaches, the kernel is what it loses, and together they use all n dimensions.
+*map = Linear map | T : ℝⁿ → ℝᵐ | A function that respects sums and multiples. | ch06
+mat = Matrix | A = (T(e₁) … T(eₙ)) | The images of e₁, …, eₙ, written as columns. | ch07
+im = Image | Im(T) ⊆ ℝᵐ | Every vector that the map reaches. | ch07
+ker = Kernel | Ker(T) ⊆ ℝⁿ | Every vector that the map sends to 0. | ch07
+sub = Subspace | 0, sums, multiples stay inside | A flat part of the space through 0. | ch08
+dim = Basis and dimension | dim(W) | The dimension is the number of vectors in a basis. | ch08
+rk = Rank | rk(A) | The number of pivots. | ch09
+thm = Dimension theorem | rk(A) + dim Ker(A) = n | Nothing disappears without being counted. | ch09
+map > mat : is stored in a | If you know where e₁, …, eₙ go, you know everything.
+map > im : reaches only its | The image is the span of the columns.
+map > ker : sends to 0 its | It is found by solving A x = 0.
+im - sub : is a | It is a span, so sums and multiples stay inside.
+ker - sub : is a | If A x = 0 and A y = 0, then A (x + y) = 0.
+sub > dim : is measured by | All the bases of a subspace have the same number of vectors.
+im > rk : has as dimension the | The pivot columns are a basis of the image.
+rk > thm : is one part of the | Columns with a pivot.
+ker > thm : gives the other part of the | Columns without a pivot: n − rk(A) of them.
+
+== ch06
+? What does a matrix do to a vector?
+! A x mixes the columns of A with the amounts in x. So a matrix is a machine that turns x into T(x).
+cols = Columns of A | a₁, …, aₙ | n vectors of ℝᵐ.
+rows = Rows of A | one for each entry | m rows with n entries each.
+*Ax = Matrix times vector | A x = x₁ a₁ + … + xₙ aₙ | A combination of the columns with coefficients x₁, …, xₙ.
+sys = System | A x = b | The unknown is the vector x.
+map = Linear map | T(x) = A x | It takes a vector of ℝⁿ and gives a vector of ℝᵐ.
+two = The two rules | sum and multiple | T(x + y) = T(x) + T(y) and T(λ x) = λ T(x).
+im = Image | Im(T) | All the results that T can give.
+hom = Solutions of A x = 0 | always contain 0 | Everything that T sends to zero.
+cols > Ax : are mixed in | This is the meaning of the product.
+rows > Ax : compute each entry of | Entry i is row i times x. This is the quick way to compute.
+Ax > sys : is the short form of a | Three ways to write one thing: equations, columns, A x = b.
+Ax > map : defines a | n columns: the input has n entries. m rows: the output has m entries.
+two > map : are the test for a | T(0) = 0 is not enough. Check both rules.
+map > im : reaches only its | Some vectors of ℝᵐ may stay out of reach.
+cols > im : span the | The pivot columns are enough.
+sys ~ im : needs b inside the | A x = b has a solution exactly when b is an image.
+hom > sys : gives all the answers of a | One solution x₀ plus every solution of A x = 0.
+
+== ch07
+? How do we find the matrix of a map, and does the map lose anything?
+! It is enough to know where e₁, …, eₙ go. Then the kernel shows what is lost and the image shows what is reached.
+e = Canonical basis | e₁, …, eₙ | The columns of the identity matrix.
+T = Linear map | T : ℝⁿ → ℝᵐ | n numbers in, m numbers out.
+*A = Matrix of T | A = (T(e₁) … T(eₙ)) | It has m rows and n columns.
+ker = Kernel | T(x) = 0 | A subspace of the input space ℝⁿ.
+im = Image | all the T(x) | A subspace of the output space ℝᵐ.
+inj = Injective | n pivots | Different inputs give different outputs.
+sur = Surjective | m pivots | Every vector of ℝᵐ is an output.
+bij = Bijective | n = m pivots | Every output comes from exactly one input.
+e > A : sent by T, fills the | Write the images as columns, never as rows.
+T > A : is stored in the | Each x is a mix of e₁, …, eₙ, so T(x) is the same mix of the columns.
+T > ker : sends to 0 its | Solve A x = 0.
+T > im : reaches exactly its | Take the pivot columns of A.
+ker x im : is in another space than the | The kernel is in ℝⁿ, the image in ℝᵐ. Do not mix them.
+ker > inj : if only {0}, means | If T(x) = T(y), then x − y is in the kernel, so x = y.
+im > sur : if all of ℝᵐ, means | A pivot in every row.
+inj > bij : is one half of | A pivot in every column.
+sur > bij : is the other half of | Both together are possible only when n = m.
+
+== ch08
+? How can a few vectors describe a whole subspace?
+! A basis is the exact amount: enough vectors to build everything and none wasted. That number is the dimension.
+test = Three checks | 0, x + y, λ x | 0 is inside, and sums and multiples stay inside.
+sub = Subspace | W ⊆ ℝⁿ | A line, a plane, … through 0.
+ind = Independent vectors | none wasted | Only zero coefficients give 0.
+gen = Spanning vectors | enough | Their combinations fill all of W.
+*bas = Basis | w₁, …, wₖ | Independent vectors that span W.
+dim = Dimension | dim(W) = k | The number of vectors in any basis of W.
+coo = Coordinates | λ₁, …, λₖ | The amounts of w₁, …, wₖ that give w.
+ent = Number of entries | n | How many numbers each vector has.
+test > sub : prove that we have a | If one check fails, W is not a subspace.
+ind > bas : are one half of a | This means: nothing too much.
+gen > bas : are the other half of a | This means: nothing missing.
+bas > sub : builds all of the | Every vector of W is a combination of the basis.
+bas > coo : gives each vector its | They are unique, because the basis is independent.
+bas > dim : counted, gives the | W has many bases, but all have the same number of vectors.
+dim > ind : is the maximum for | More than k vectors in W are always dependent.
+dim > gen : is the minimum for | Fewer than k vectors never span W. Shortcut: k independent vectors of W are a basis.
+dim x ent : is not the | A plane in ℝ³ has dimension 2, but its vectors have 3 entries.
+
+== ch09
+? What does the rank say about a matrix and its system?
+! The n columns split in two groups: those with a pivot give the image, the others give the kernel. So rk(A) + dim Ker(A) = n.
+*rk = Rank | rk(A) | The number of pivots of A.
+col = Column space | col(A) ⊆ ℝᵐ | The span of the columns. It is the image of the map.
+row = Row space | row(A) ⊆ ℝⁿ | The span of the rows.
+ker = Kernel | dim Ker(A) | The solutions of A x = 0.
+thm = Dimension theorem | rk(A) + dim Ker(A) = n | A count of the columns: with a pivot or without.
+n = Number of columns | n | The dimension of the input space.
+rou = Rouché–Capelli | rk(A ¦ b) = rk(A) | The test for a consistent system, with ranks.
+par = Number of parameters | n − rk(A) | How many letters the solution needs.
+rk - col : is the dimension of the | The pivot columns of A are a basis of it.
+rk - row : is the dimension of the | The non-zero rows of the echelon form are a basis of it.
+row x col : is in another space than the | The two spaces are different, but the dimension is always the same.
+rk > thm : is one part of the | One for each column with a pivot.
+ker > thm : gives the other part of the | One for each column without a pivot.
+thm > n : always adds up to the | It is n, the input side, and not m.
+rou ~ rk : compares two values of the | If b adds a new pivot, the system has no solution.
+rou > par : if it holds, gives the | One solution exists, and the kernel gives all the others.
+ker > par : has as dimension the | Each vector in a basis of the kernel carries one parameter.
+
+== unit-4
+? What happens when one map follows another, and can we go back?
+! To multiply is to do one map after another. The inverse goes back, and the determinant says if that is possible.
+*prod = Matrix product | A B | First B, then A. | ch10
+tr = Transpose | Aᵀ | Rows become columns. | ch10
+inv = Inverse matrix | A⁻¹ | The matrix that undoes A. | ch11
+red = Row reduction | the tool | The same row operations as in the first lesson. | ch11
+det = Determinant | det(A) | One number for a square matrix. | ch12
+vol = Area and volume | ¦det(A)¦ | The size of the figure made by the columns. | ch13
+bin = Binet’s theorem | det(A B) = det(A) det(B) | Determinants multiply. | ch13
+cra = Cramer’s rule | xᵢ = det(Aᵢ(b)) / det(A) | A formula for each unknown. | ch13
+prod > inv : equal to I, defines the | A A⁻¹ = I: do and undo.
+tr > prod : reverses the order of a | (A B)ᵀ = Bᵀ Aᵀ. The inverse does the same.
+red > inv : computes the | (A ¦ I) → (I ¦ A⁻¹).
+red > det : computes the | Reduce to a triangle and remember the changes.
+det > inv : if not zero, allows the | det(A) = 0 means that A has no inverse.
+tr > det : does not change the | So every rule for rows is also true for columns.
+det > vol : measures | A zero determinant means a flat figure with no area.
+prod > bin : is measured by | Two stretches, one after the other, multiply.
+det > bin : multiplies in | It works for products, never for sums.
+det > cra : divides in | So the rule needs det(A) ≠ 0.
+
+== ch10
+? Why do we multiply matrices row by column?
+! Because A B must mean “first B, then A”. The product is the matrix of the two maps together.
+comp = Two maps in a row | x → B x → A (B x) | The output of B is the input of A.
+*AB = Matrix product | A B | Its columns are A times the columns of B.
+size = Sizes that fit | (m × n)(n × k) = m × k | The two inner numbers must be equal.
+ent = One entry | row i of A × column j of B | Multiply in pairs, then add.
+BA = The other order | B A | First A, then B.
+rk = Rank | rk(A B) | The dimension of what we can reach.
+tr = Transpose | Aᵀ | Row i becomes column i.
+sym = Symmetric matrix | Aᵀ = A | The diagonal is a mirror.
+comp > AB : are written as the | (A B) x = A (B x) for every x. This fixes the rule of the product.
+AB ~ size : needs | The output of B must have as many entries as A has columns.
+ent > AB : by entry, builds the | It is not entry times entry.
+AB x BA : is usually not | Put on socks, then shoes: the order matters. B A may not even exist.
+AB > rk : cannot raise the | rk(A B) ≤ rk(A) and rk(A B) ≤ rk(B). What is lost stays lost.
+tr > AB : reverses the order in the | (A B)ᵀ = Bᵀ Aᵀ, because rows and columns change places.
+tr > rk : does not change the | Rows and columns have the same rank.
+tr > sym : if it changes nothing, gives a | These matrices return in the last unit.
+
+== ch11
+? When can we undo a matrix?
+! When nothing is lost: the matrix is square and its rank is full. Then A⁻¹ takes every result back to its start.
+*inv = Inverse matrix | A⁻¹ A = A A⁻¹ = I | The matrix that undoes A.
+sq = Square matrix | n × n | As many rows as columns.
+full = Full rank | rk(A) = n | A pivot in every row and every column.
+d2 = Number for 2 × 2 | ad − bc | The determinant of a 2 × 2 matrix.
+gj = Gauss–Jordan | (A ¦ I) → (I ¦ A⁻¹) | Reduce A and I together.
+sol = Solution of A x = b | x = A⁻¹ b | The only one, for every b.
+prod = Inverse of a product | (A B)⁻¹ = B⁻¹ A⁻¹ | The order is reversed.
+div = Division by a matrix | does not exist | We can only multiply by an inverse, on a fixed side.
+inv ~ sq : exists only for a | Otherwise the map cannot be both injective and surjective.
+inv ~ full : needs a | If some x ≠ 0 goes to 0, we cannot go back.
+d2 > full : if not zero, proves | For 2 × 2, A⁻¹ = 1/(ad − bc) · (d, −b ; −c, a).
+gj > full : also tests the | If the left side cannot become I, there is no inverse.
+gj > inv : computes the | The row operations that turn A into I turn I into A⁻¹.
+inv > sol : gives at once the | Multiply both sides by A⁻¹ on the left.
+inv > prod : reversed, gives the | To undo “first B, then A”, undo A first.
+inv x div : is not a | A X = B gives X = A⁻¹ B, but X A = B gives X = B A⁻¹. The side matters.
+
+== ch12
+? Can one number tell if a matrix can be undone?
+! Yes, the determinant. Zero means that the columns are flat; any other number means that A is invertible.
+*det = Determinant | det(A) | One number, only for square matrices.
+invt = Invertible matrix | A⁻¹ exists | A matrix that can be undone.
+row = Row operations | swap, multiply, add | The same three operations as always.
+tri = Triangular matrix | zeros below the diagonal | The echelon form of a square matrix.
+diag = Product of the diagonal | a₁₁ · a₂₂ · … · aₙₙ | One multiplication.
+lap = Laplace expansion | along one row or column | A sum of smaller determinants.
+cof = Cofactor | Cᵢⱼ = (−1)ⁱ⁺ʲ Mᵢⱼ | A smaller determinant with its sign.
+mul = Multiple of a matrix | λ A | Every row is multiplied by λ.
+det > invt : if not zero, means | This is the key fact. Everything else is a way to compute it.
+row > det : change in a known way the | Swap: the sign changes. Row times λ: times λ. Add a multiple of another row: no change.
+row > tri : lead to a | Make zeros below the diagonal.
+tri > diag : has as determinant the | No expansion is needed.
+diag > det : with corrections, gives the | Put back the signs and the factors that you changed on the way.
+lap > det : also computes the | Best with a row or column full of zeros.
+lap ~ cof : needs each | The signs follow a chessboard: + − +, then − + −.
+mul > det : by λⁿ multiplies the | There are n rows and each gives one λ. So det(2A) = 2ⁿ det(A).
+
+== ch13
+? What can we do with a determinant?
+! It is the factor by which A changes areas and volumes. That is why determinants of products multiply.
+*det = Determinant | det(A) | The signed stretch factor of the map.
+area = Area or volume | ¦det(a ¦ b)¦ | The parallelogram or the box made by the columns.
+bin = Binet’s theorem | det(A B) = det(A) det(B) | Stretch twice: multiply the factors.
+pow = Powers and inverse | det(Aᵏ) = det(A)ᵏ | And det(A⁻¹) = 1 / det(A).
+sum = Sum of matrices | A + B | There is no rule for det(A + B).
+cra = Cramer’s rule | xᵢ = det(Aᵢ(b)) / det(A) | Column i is replaced by b.
+cof = Cofactor matrix | (Cᵢⱼ) | One cofactor for each entry.
+Ainv = Inverse matrix | (Cᵢⱼ)ᵀ / det(A) | A formula, useful for small matrices.
+rk = Rank by minors | size of the biggest one ≠ 0 | A minor is a smaller determinant inside A.
+det > area : without its sign, is an | An area is never negative. The sign only shows the orientation.
+area > bin : explains | B stretches by det(B), then A stretches by det(A).
+bin > pow : gives the rule for | det(A) · det(A⁻¹) = det(I) = 1.
+bin x sum : does not work for a | det(I + I) = det(2I) = 2ⁿ, and not 1 + 1.
+det > cra : is the divisor in | So the rule works only when det(A) ≠ 0.
+det > Ainv : if not zero, allows the | This is the same divisor again.
+cof > Ainv : transposed, gives the | Do not forget the transpose and the factor 1 / det(A).
+det > rk : on smaller squares, gives the | The biggest non-zero minor has size r.
+
+== unit-5
+? What changes when we choose another basis?
+! Vectors and maps stay the same. Only the numbers that describe them change.
+*bas = Basis | v₁, …, vₙ | The choice that turns a space into lists of numbers. | ch14
+coo = Coordinates | [v]_B | The numbers of a vector in that basis. | ch14
+W = Change of basis | W | Its columns are the new basis vectors. | ch14
+C = Complex numbers | a + b i | Numbers in which every polynomial has all its roots. | ch15
+T = Linear map | T : V → V | The map itself, without numbers. | ch16
+M = Matrix of the map | M | The numbers of the map in that basis. | ch16
+sim = Similar matrices | A′ = W⁻¹ A W | Two matrices of the same map. | ch16
+same = What never changes | det, rank, trace | Numbers that belong to the map, not to the basis. | ch16
+bas > coo : gives every vector its | Another basis, other numbers, same vector.
+bas > M : gives every map its | Another basis, another matrix, same map.
+T > M : is written as a | Column j holds the coordinates of T(vⱼ).
+W > coo : translates the | v = W [v]_B′, and back with W⁻¹.
+C > coo : can also be the | We need them in the last unit, when a polynomial has no real roots.
+M > sim : in two bases, gives | They look different and do the same thing.
+W > sim : joins two | Go to the old basis, apply A, come back.
+sim > same : always share | Use these numbers as a quick check.
+
+== ch14
+? How does the same vector look in another basis?
+! The vector does not move. Only its coordinates change, and one matrix translates them.
+vs = Vector space | V | Any set with a good sum and multiple: ℝⁿ, polynomials, matrices, …
+bas = New basis | B′ = (w₁, …, wₙ) | The order of the vectors counts.
+*coo = New coordinates | [v]_B′ | The amounts of w₁, …, wₙ that give v.
+std = Usual coordinates | v | The entries of v in the standard basis.
+W = Matrix of the basis | W = (w₁ … wₙ) | The new basis vectors, as columns.
+sum = Sum of subspaces | U + V | All the vectors u + v.
+int = Intersection | U ∩ V | The vectors that are in both.
+gra = Grassmann formula | dim U + dim V − dim(U ∩ V) | It gives dim(U + V).
+vs > bas : can be described by a | Then every vector becomes a list of n numbers.
+bas > coo : decides the | Change the order of the basis and the order of the numbers changes too.
+bas > W : fills the columns of the | They are written in the usual coordinates.
+W > std : times [v]_B′ gives the | v = W [v]_B′: from new to usual.
+std > coo : times W⁻¹, give the | [v]_B′ = W⁻¹ v: from usual to new. The inverse belongs here.
+vs > sum : contains every | U + V is again a subspace.
+gra > sum : gives the dimension of the | It is not simply dim U + dim V.
+int > gra : is taken away in the | Otherwise it is counted twice. If it is only {0}, the sum is direct: U ⊕ V.
+
+== ch15
+? What if x² = −1 must have a solution?
+! A complex number is a point in the plane. We add it like a vector, and we multiply by turning and stretching.
+i = Imaginary unit | i² = −1 | A new number, not on the real line.
+*z = Complex number | z = a + b i | The point (a, b) of the plane.
+conj = Conjugate | z̄ = a − b i | The mirror image in the real axis.
+mod = Modulus | ¦z¦ = √(a² + b²) | The distance from 0.
+arg = Argument | arg(z) = α | The angle with the positive real axis.
+inv = Inverse | 1/z = z̄ / ¦z¦² | It exists for every z ≠ 0.
+prod = Product | z w | Turn and stretch.
+pow = De Moivre’s formula | zⁿ | Modulus to the power n, angle times n.
+root = Roots of order n | n of them | The corners of a regular polygon around 0.
+i > z : builds every | A real part, plus i times another real number.
+z > conj : has as mirror image its | Only the sign of b changes.
+z > mod : has as length its | Pythagoras in the plane.
+z > arg : has as angle its | Look at the quadrant before you use the tangent.
+conj > inv : over ¦z¦², gives the | z · z̄ = ¦z¦² is a real number, so we can divide by it.
+mod > prod : multiplies in a | ¦z w¦ = ¦z¦ ¦w¦.
+arg > prod : adds up in a | arg(z w) = arg(z) + arg(w).
+prod > pow : repeated, gives | Do the same turn n times.
+pow > root : read backwards, gives the | The angles are (α + k · 360°) / n. There are n roots, not one.
+
+== ch16
+? How can any linear map become a matrix?
+! Choose a basis. Then the map is a table of numbers, and another basis gives another table for the same map.
+T = Linear map | T : V → W | Between any two vector spaces.
+bas = Chosen bases | of V and of W | The choice comes first.
+*M = Matrix of T | M | Column j holds the coordinates of T(vⱼ).
+coo = Coordinates of v | [T(v)] = M [v] | The list of numbers that stands for v.
+new = Matrix in a new basis | A′ = W⁻¹ A W | For a map from a space to itself.
+sim = Similar matrices | A and A′ | Matrices of the same map in two bases.
+same = Shared numbers | det, rank, trace | They belong to the map.
+dim = Dimension theorem | dim Ker(T) + dim Im(T) | It always gives dim V.
+T > M : becomes a | This works for polynomials and matrices too, not only for ℝⁿ.
+bas > M : decide the | Apply T to each basis vector and write the result in coordinates.
+bas > coo : give the | The same bases must be used for the vectors and for the matrix.
+M > coo : multiplies the | It works on the coordinates, not on the vector itself.
+M > new : in another basis is the | Read from the right: to the old basis (W), apply A, and back (W⁻¹).
+new > sim : and the old one are | The order is W⁻¹ A W and not W A W⁻¹.
+sim > same : always have | The opposite is false: the same trace does not prove that two matrices are similar.
+T > dim : obeys the | What is lost plus what is reached is the whole input.
+
+== unit-6
+? Can a good basis make a matrix simple?
+! Yes, when there are enough eigenvectors. Symmetric matrices always have enough, and they can be chosen perpendicular.
+poly = Characteristic polynomial | det(A − λI) | Its degree is n. | ch17
+lam = Eigenvalues | λ | The stretch factors. | ch17
+*v = Eigenvectors | A v = λ v | The directions that the map keeps. | ch17
+dia = Diagonal form | D | Only the eigenvalues, on the diagonal. | ch18
+pow = Powers | Aᵏ = C Dᵏ C⁻¹ | A long calculation made short. | ch18
+sym = Symmetric matrix | Aᵀ = A | The best case of all. | ch19
+on = Orthonormal basis | perpendicular, length 1 | The best kind of axes. | ch19
+qf = Quadratic form | xᵀ A x | A formula with squares and mixed products. | ch20
+sign = Sign of the form | always positive? | The question of the last lesson. | ch20
+poly > lam : has as roots the | First the numbers …
+lam > v : each has its own | … then, for each number, the vectors.
+v > dia : if they form a basis, give the | n independent eigenvectors are needed.
+dia > pow : makes easy the | Only the numbers on the diagonal are raised to the power.
+sym > on : always has an | Made of eigenvectors. This is the spectral theorem.
+on > dia : with Pᵀ, gives the | Pᵀ A P = D, without computing an inverse.
+qf > sym : is stored in a | Each mixed coefficient is split into two halves.
+lam > sign : decide the | All positive: the form is positive definite. Both signs: indefinite.
+
+== ch17
+? Which directions does a map leave in place?
+! An eigenvector stays on its own line: the map only multiplies it by λ. To find every λ, ask when A − λI cannot be undone.
+*v = Eigenvector | A v = λ v,  v ≠ 0 | A non-zero vector that stays on its line.
+lam = Eigenvalue | λ | The factor. It can be negative or zero.
+mat = Matrix A − λI | λ taken off the diagonal | Subtract λ from each diagonal entry and nothing else.
+poly = Characteristic polynomial | p(λ) = det(A − λI) | For 2 × 2: λ² − tr(A) λ + det(A).
+spa = Eigenspace | Ker(A − λI) | All the eigenvectors of λ, together with 0.
+zero = Zero vector | 0 | A 0 = λ 0 is true for every λ.
+chk = Trace and determinant | sum and product | The sum of the λ is tr(A), and the product is det(A).
+ind = Independent vectors | a good start for a basis | No vector is wasted.
+v ~ lam : is multiplied by its | One eigenvector has one eigenvalue, but one eigenvalue has many eigenvectors.
+lam > mat : makes singular the | A v = λ v is the same as (A − λI) v = 0, with v ≠ 0.
+mat > poly : has as determinant the | Use A itself. Row reduction before this step changes the eigenvalues.
+poly > lam : has as root each | Factor it. Do not divide by something that can be zero, or you lose a root.
+mat > spa : has as kernel the | Solve (A − λI) x = 0 for each λ.
+spa > v : contains every | Only the vectors that belong to this λ.
+zero x v : is never an | It would work for every λ and tell us nothing.
+chk > lam : checks each | A quick control before you go on.
+v > ind : with different λ, are | Eigenvectors of different eigenvalues are always independent.
+
+== ch18
+? When does a good basis make a matrix diagonal?
+! When there are enough eigenvectors to form a basis.
+*dia = Diagonalizable matrix | C⁻¹ A C = D | Similar to a diagonal matrix.
+bas = Basis of eigenvectors | n of them | n independent eigenvectors.
+C = Matrix C | eigenvectors as columns | It translates to the new basis.
+D = Diagonal matrix D | eigenvalues | In the same order as the columns of C.
+ma = Algebraic multiplicity | ma(λ) | How many times λ is a root.
+mg = Geometric multiplicity | mg(λ) = dim Vλ | How many independent eigenvectors λ has.
+dif = Different eigenvalues | n of them | No root is repeated.
+pow = Powers of A | Aᵏ = C Dᵏ C⁻¹ | C and C⁻¹ cancel in the middle.
+real = Real roots | all of them | The polynomial splits over ℝ.
+dia ~ bas : needs a | In this basis the map only stretches along each axis.
+bas > C : fills the columns of | Any order is fine …
+C > D : turns A into | … but D must use the same order.
+mg x ma : is never more than the | 1 ≤ mg(λ) ≤ ma(λ).
+mg > bas : if equal to ma, gives a | It must be equal for every λ. A double root is not bad by itself.
+dif > dia : are enough for a | But they are not necessary: I has only one eigenvalue, and it is already diagonal.
+dia ~ real : over ℝ, needs | If some root is not real, try over ℂ.
+D > pow : makes easy the | Dᵏ has λᵏ on the diagonal.
+
+== ch19
+? Which matrices have perpendicular eigenvectors?
+! Exactly the real symmetric ones. Their eigenvectors can form an orthonormal basis, so the inverse is only a transpose.
+sym = Symmetric matrix | Aᵀ = A | Easy to see: the diagonal is a mirror.
+*spec = Spectral theorem | symmetric ⇔ such a basis | It joins a shape (symmetric) and a geometry (perpendicular).
+on = Orthonormal basis | eᵢ · eⱼ = 0,  ¦eᵢ¦ = 1 | Perpendicular vectors of length 1.
+sc = Scalar product | v · w | It gives lengths and right angles.
+gs = Gram–Schmidt | w − (w · u) u | Take away the part along u. Then make the length 1.
+P = Orthogonal matrix P | Pᵀ P = I | Its columns are an orthonormal basis.
+pt = Easy inverse | P⁻¹ = Pᵀ | No calculation.
+D = Diagonal form | Pᵀ A P = D | The eigenvalues are on the diagonal.
+spec ~ sym : needs a | Check this first. Without it the theorem says nothing.
+spec > on : promises an | Made of eigenvectors of A, and all the eigenvalues are real.
+sc > on : checks an | Product 0 for different vectors, length 1 for each.
+gs > on : repairs vectors into an | Needed only inside one eigenspace. Different eigenvalues are perpendicular already.
+on > P : fills the columns of the | If the lengths are not 1, then Pᵀ is not the inverse.
+P > pt : has an | Rows times columns are the scalar products eᵢ · eⱼ.
+pt > D : shortens the way to the | Pᵀ A P replaces C⁻¹ A C.
+
+== ch20
+? Is x² + 4xy + y² always positive? How can we know?
+! Write the form as a symmetric matrix. The signs of its eigenvalues give the answer.
+*phi = Quadratic form | φ(x) = xᵀ A x | Only squares and mixed products.
+half = Half of a mixed coefficient | aᵢⱼ = aⱼᵢ | The term 4xy gives 2 and 2.
+A = Symmetric matrix | A | Squares on the diagonal, halves outside.
+eig = Signs of the eigenvalues | + , − , 0 | All the eigenvalues are real.
+des = Rule of signs | Descartes | Count the sign changes in the polynomial.
+pos = Positive definite | φ(x) > 0 for x ≠ 0 | A bowl.
+ind = Indefinite | both signs | A saddle.
+deg = Degenerate form | det(A) = 0 | It is flat in some direction.
+can = Canonical form | λ₁ y₁² + … + λₙ yₙ² | Only squares are left.
+phi > A : is stored in a | One form, exactly one symmetric matrix.
+half > A : goes twice into the | The two entries together give the whole coefficient.
+A > eig : gives the | Here (1, 2 ; 2, 1) has the eigenvalues 3 and −1.
+des > eig : without solving, counts the | It is exact here, because all the roots are real.
+eig > pos : all positive, mean | det(A) > 0 is not enough: two negative numbers also have a positive product.
+eig > ind : of both kinds, mean | So x² + 4xy + y² is not always positive: try x = 1, y = −1.
+eig > deg : with a zero, mean a | The determinant is the product of the eigenvalues.
+phi > can : in the best axes, becomes the | Use x = P y. For a form the new matrix is Cᵀ A C. For a map it is C⁻¹ A C.

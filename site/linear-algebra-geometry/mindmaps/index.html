@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mind Maps — Linear Algebra and Geometry</title>
-<meta name="description" content="Interactive curriculum and unit mind maps for Linear Algebra and Geometry with recall mode, search, print and PNG/SVG export.">
+<meta name="description" content="The idea of every lesson and how its concepts are related: every arrow reads as a sentence and has its reason.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314122b'/%3E%3Cpath d='M14 50L50 14M50 14H34M50 14V30' fill='none' stroke='%23fbbf24' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M14 50H52' stroke='%2360a5fa' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="mindmap-kit.css">
+<link rel="stylesheet" href="idea-map.css">
 <style>
 :root {
   --mm-bg: #0b0a18;
@@ -21,10 +21,10 @@
 </head>
 <body>
 <div id="mindmapRoot"></div>
-<script src="mindmap-data.js"></script>
-<script src="mindmap-kit.js"></script>
+<script src="idea-data.js"></script>
+<script src="idea-map.js"></script>
 <script>
-  NOOR_MINDMAP.mount(window.MINDMAP_DATA, document.getElementById('mindmapRoot'));
+  IDEA_MAP.mount(window.IDEA_DATA, document.getElementById('mindmapRoot'));
 </script>
 </body>
 </html>
