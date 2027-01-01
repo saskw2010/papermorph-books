@@ -162,7 +162,7 @@ const BEATS = [
     T(g, 'Read the full clinical vignette & 4 options below', { x: 0, y: 28, size: 20, fill: COL.dim, anchor: 'middle', weight: 600 });
   }, {
     ask: done => quiz(BAND, [{
-      id: 'ch05-q1',
+      id: 'c-ch05-q1',
       prompt: ["A 61-year-old man admitted with confirmed Methicillin-Resistant Staphylococcus aureus (MRSA) pneumonia has a vancomycin Minimum Inhibitory Concentration (MIC) of 2 mg/L. The resident suggests switching to daptomycin 6 mg/kg Intravenous (IV) every 24 hours (Q24H). Which of the following is the MOST appropriate pharmacist response?"],
       build: choice([["Reject daptomycin because it is inactivated by pulmonary surfactant and causes treatment failure in pneumonia"], ["Approve daptomycin 6 mg/kg Intravenous (IV) every 24 hours (Q24H) and monitor Creatine Phosphokinase (CPK) weekly"], ["Switch to oral (Per Os [PO]) vancomycin 125 mg four times daily (QID) for systemic lung penetration"], ["Switch to clindamycin without requesting a D-test because MRSA is uniformly susceptible"]], 0, "Correct! Daptomycin MUST NEVER be used for pneumonia because it is irreversibly inactivated by pulmonary surfactant. Vancomycin MIC ≥2 mg/L warrants an alternative such as linezolid (600 mg IV/PO Q12H — check CBC weekly and SSRI/MAOI interactions!). Oral vancomycin is NOT absorbed systemically (C. difficile colitis only), and clindamycin requires a NEGATIVE D-test for MRSA.", [null, "Incorrect: Even though CPK (Creatine Phosphokinase) monitoring is right for daptomycin, daptomycin fails in pneumonia due to surfactant inactivation.", "Incorrect: Oral vancomycin is NOT absorbed from the gastrointestinal tract and treats only Clostridioides difficile colitis.", "Incorrect: Never use clindamycin for MRSA without confirming a NEGATIVE D-test (inducible resistance)."]),
     }], done, 'PEBC Quick Case'),
@@ -220,32 +220,32 @@ const BEATS = [
     ask: done => quiz(BAND, [
 
       {
-        id: 'ch05-f1',
+        id: 'p-ch05-f1',
         prompt: ["A 55-year-old woman taking sertraline (a Selective Serotonin Reuptake Inhibitor [SSRI]) is prescribed linezolid 600 mg Per Os (PO) Twice Daily (BID) for 3 weeks for Vancomycin-Resistant Enterococci (VRE) infection. Which monitoring and safety statement is MOST accurate?"],
         build: choice([["Monitor serum trough 15–20 mg/L and infuse over ≥1 hour to prevent Red Man reaction"], ["Monitor Complete Blood Count (CBC) weekly for myelosuppression, assess vision for optic neuropathy, and watch closely for serotonin syndrome with sertraline"], ["Reduce the oral dose by 50% compared to Intravenous (IV) because of poor oral absorption"], ["Linezolid requires aggressive renal dose reduction when Creatinine Clearance (CrCl) <30 mL/min"]], 1, "Correct! Linezolid is a weak reversible Monoamine Oxidase Inhibitor (MAOI) — contraindicated within 2 weeks of MAOIs and high caution with SSRIs (Selective Serotonin Reuptake Inhibitors) such as sertraline (serotonin syndrome). Monitor CBC (Complete Blood Count) weekly (especially >2 weeks), lactic acidosis, and baseline eye exam. Oral bioavailability is 100% (IV = PO), with NO renal dose adjustment.", ["Trough 15–20 mg/L and Red Man reaction belong to vancomycin, not linezolid.", null, "Linezolid has 100% oral bioavailability (Intravenous [IV] = Per Os [PO]).", "Linezolid requires NO renal dose adjustment per CPS."]),
       },
       {
-        id: 'ch05-f2',
+        id: 'p-ch05-f2',
         prompt: ["A 49-year-old man receiving Intravenous (IV) vancomycin for Methicillin-Resistant Staphylococcus aureus (MRSA) meningitis develops flushing and erythema of the neck and chest 25 minutes into a 30-minute infusion. Which action is MOST appropriate?"],
         build: choice([["Document a permanent true Immunoglobulin E (IgE)-mediated allergy and avoid all glycopeptides for life"], ["Discontinue ceftriaxone immediately and maintain vancomycin trough <10 mg/L"], ["Slow the infusion to run over at least 1 hour (Red Man infusion reaction — NOT a true allergy), targeting meningitis trough 15–20 mg/L"], ["Switch to oral (Per Os [PO]) vancomycin for meningitis"]], 2, "Correct! Rapid infusion (<1 hour) causes histamine-mediated 'Red Man' infusion reaction — NOT a true IgE allergy. Infuse vancomycin over ≥1 hour. Bacterial meningitis requires target trough 15–20 mg/L (higher than endocarditis 10–15 mg/L), AND ceftriaxone/cefotaxime should be given 2 hours BEFORE vancomycin.", ["Red Man syndrome is NOT a true IgE-mediated allergy.", "Never discontinue the 3rd-generation cephalosporin; vancomycin alone is insufficient for meningitis.", null, "Oral vancomycin is NOT absorbed and cannot treat meningitis."]),
       },
       {
-        id: 'ch05-f3',
+        id: 'p-ch05-f3',
         prompt: ["A laboratory culture reports community-acquired Methicillin-Resistant Staphylococcus aureus (MRSA) from a skin abscess as 'erythromycin-resistant, clindamycin-susceptible, D-test POSITIVE'. What is the correct pharmacist interpretation?"],
         build: choice([["Clindamycin is ideal first-line oral therapy because it shows susceptible initially"], ["Use clindamycin exclusively for endocarditis prophylaxis in this patient"], ["Double the clindamycin dose to overcome the D-test result"], ["Do NOT use clindamycin because a positive D-test confirms inducible resistance"]], 3, "Correct! A POSITIVE D-test detects inducible clindamycin resistance in MRSA (Methicillin-Resistant Staphylococcus aureus); do NOT use clindamycin. Also remember CPS 2024: clindamycin is NOT recommended for Infective Endocarditis (IE) prophylaxis.", ["Initial susceptibility alone misses inducible resistance revealed by the D-test.", "CPS 2024 explicitly recommends AGAINST clindamycin for endocarditis prophylaxis.", "Increasing the dose does not overcome inducible MLSB resistance.", null]),
       },
       {
-        id: 'ch05-f4',
+        id: 'p-ch05-f4',
         prompt: ["A 66-year-old man on atorvastatin 40 mg daily is started on daptomycin 6 mg/kg Intravenous (IV) every 24 hours (Q24H) for Methicillin-Resistant Staphylococcus aureus (MRSA) infective endocarditis. Which monitoring action is MOST critical?"],
         build: choice([["Check weekly Creatine Phosphokinase (CPK) and consider holding atorvastatin during daptomycin therapy"], ["Perform weekly audiometry and avoid calcium-containing IV (Intravenous) fluids"], ["Check weekly serum amylase and discontinue aspirin"], ["Measure daily vancomycin trough 15–20 mg/L"]], 0, "Correct! Daptomycin causes myopathy/rhabdomyolysis — monitor Creatine Phosphokinase (CPK) weekly and consider holding statins (atorvastatin) during therapy. Calcium-containing IV fluid precipitation applies to ceftriaxone in neonates.", [null, "Calcium IV fluid incompatibility applies to ceftriaxone in neonates.", "Amylase/pancreatitis is a warning for tigecycline, not the primary weekly monitor for daptomycin.", "Vancomycin trough monitoring does not apply to daptomycin."]),
       },
       {
-        id: 'ch05-f5',
+        id: 'p-ch05-f5',
         prompt: ["A hospitalized patient is empirically started on linezolid for suspected Methicillin-Resistant Staphylococcus aureus (MRSA) pneumonia. Per CPS (Compendium of Pharmaceuticals and Specialties), when should empiric linezolid be stopped/re-evaluated if MRSA has NOT been confirmed?"],
         build: choice([["Continue empirically for at least 14 days regardless of negative cultures"], ["Do NOT use linezolid as empiric MRSA pneumonia therapy for more than 48 hours unless MRSA is confirmed"], ["Add clindamycin for double Gram-positive coverage"], ["Switch to daptomycin after 72 hours even if MRSA is unconfirmed"]], 1, "Correct! Page 1 & §14 of the CPS (Compendium of Pharmaceuticals and Specialties) summary explicitly warn: do NOT use linezolid as empiric MRSA pneumonia therapy >48 hours unless MRSA is confirmed. Linezolid is on the Public Health Agency of Canada (PHAC) Reserve List.", ["Continuing linezolid empirically >48 h without confirmed MRSA promotes toxicity and resistance.", null, "Adding clindamycin increases C. difficile risk without justification.", "Daptomycin must NEVER be used for pneumonia (inactivated by surfactant)."]),
       },
       {
-        id: 'ch05-f6',
+        id: 'p-ch05-f6',
         prompt: ["Which statement correctly describes the antibacterial activity of vancomycin, linezolid, and daptomycin as a group?"],
         build: choice([["Anaerobes only (including Bacteroides fragilis) and protozoa"], ["Broad Gram-negative including Pseudomonas aeruginosa and ESBL producers"], ["Gram-positive ONLY (no systemic Gram-negative coverage)"], ["Atypical respiratory pathogens (Mycoplasma, Legionella, Chlamydia)"]], 2, "Correct! Vancomycin, linezolid, and daptomycin cover Gram-positive organisms ONLY (MRSA, MSSA, streptococci; linezolid/daptomycin also cover VRE). None cross the outer membrane of Gram-negative bacilli, and none cover atypicals or systemic anaerobes (only oral vancomycin treats Clostridioides difficile colitis locally in the gut).", ["Anaerobes-only + protozoa describes metronidazole.", "All three lack Gram-negative activity (including Pseudomonas and ESBL).", null, "Atypicals are covered by macrolides, tetracyclines, and respiratory fluoroquinolones."]),
       }

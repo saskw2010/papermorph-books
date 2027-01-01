@@ -130,7 +130,7 @@ for qi, fq in enumerate(FINAL, start=1):
     fbs = [None if j == fq["r"] else "تذكّر قاعدة السلامة وحاول مرة أخرى!" for j in range(4)]
     final_items_js.append(
         f"      {{\n"
-        f"        id: 'ch01-f{qi}',\n"
+        f"        id: 'p-ch01-f{qi}',\n"
         f"        prompt: [{js(fq['p'])}],\n"
         f"        build: choice({js([[o] for o in fq['o']])}, {fq['r']}, {js(fq['fb'])}, {js(fbs)}),\n"
         f"      }}"
@@ -395,7 +395,7 @@ const BEATS = [
     pl.forEach((ln, i) => T(g, ln, {{ x: 0, y: (pl.length === 1 ? 10 : -14 + i * 42), size: 30, fill: COL.chalk, anchor: 'middle', weight: 800 }}));
   }}, {{
     ask: done => quiz(BAND, [{{
-      id: 'ch01-q1',
+      id: 'c-ch01-q1',
       prompt: [{js(CHECK['prompt'])}],
       build: choice({js([[o] for o in CHECK['opts']])}, {CHECK['right']}, {js(CHECK['ok'])}, {js(CHECK['bad'])}),
     }}], done, 'تحقّق سريع'),

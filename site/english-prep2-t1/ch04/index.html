@@ -148,7 +148,7 @@ const BEATS = [
     pl.forEach((ln, i) => T(g, ln, { x: 0, y: (pl.length === 1 ? 10 : -14 + i * 42), size: 32, fill: COL.chalk, anchor: 'middle', weight: 800 }));
   }, {
     ask: done => quiz(BAND, [{
-      id: 'ch04-q1',
+      id: 'c-ch04-q1',
       prompt: ["If something online makes you feel uncomfortable, you should ............ ."],
       build: choice([["tell a trusted adult"], ["ignore it silently"], ["share your password"], ["post it publicly"]], 0, "Correct! Always report uncomfortable online events to a trusted adult.", [null, "Ignoring risks can make problems worse.", "Never share passwords!", "Do not spread unsafe content."]),
     }], done, 'Quick Check'),
@@ -206,32 +206,32 @@ const BEATS = [
     ask: done => quiz(BAND, [
 
       {
-        id: 'ch04-f1',
+        id: 'p-ch04-f1',
         prompt: ["In Chapter 2, what did Amal do when the wires kept breaking?"],
         build: choice([["She quit immediately"], ["She blamed Yara"], ["She persevered and fixed them"], ["She bought a toy"]], 2, "Amal decided not to give up and repaired the robot step by step.", ["Review the lesson rule and try again!", "Review the lesson rule and try again!", null, "Review the lesson rule and try again!"]),
       },
       {
-        id: 'ch04-f2',
+        id: 'p-ch04-f2',
         prompt: ["Which value did Yara show when Amal felt frustrated?"],
         build: choice([["Anger"], ["Empathy"], ["Jealousy"], ["Laziness"]], 1, "Yara understood Amal's feelings and cheered her on.", ["Review the lesson rule and try again!", null, "Review the lesson rule and try again!", "Review the lesson rule and try again!"]),
       },
       {
-        id: 'ch04-f3',
+        id: 'p-ch04-f3',
         prompt: ["A strong password is like a ............ ."],
         build: choice([["public poster"], ["blog comment"], ["open door"], ["secret code"]], 3, "Passwords must be secret, unique, and hard to guess.", ["Review the lesson rule and try again!", "Review the lesson rule and try again!", "Review the lesson rule and try again!", null]),
       },
       {
-        id: 'ch04-f4',
+        id: 'p-ch04-f4',
         prompt: ["What happened on the night before the Creative Fair?"],
         build: choice([["The robot blinked and said Hello!"], ["The robot broke forever"], ["The fair was canceled"], ["Yara left town"]], 0, "Amal's hard work succeeded — the robot came to life!", [null, "Review the lesson rule and try again!", "Review the lesson rule and try again!", "Review the lesson rule and try again!"]),
       },
       {
-        id: 'ch04-f5',
+        id: 'p-ch04-f5',
         prompt: ["Listening Tip: Focus on the ............ instead of every single word."],
         build: choice([["spelling rules"], ["big picture"], ["font color"], ["page number"]], 1, "Grasping the overall message keeps listening comprehension smooth.", ["Review the lesson rule and try again!", null, "Review the lesson rule and try again!", "Review the lesson rule and try again!"]),
       },
       {
-        id: 'ch04-f6',
+        id: 'p-ch04-f6',
         prompt: ["Amal checked her sources online to make sure they were ............ ."],
         build: choice([["copied"], ["noisy"], ["trustworthy"], ["secret"]], 2, "Checking sources prevents misinformation and protects honesty.", ["Review the lesson rule and try again!", "Review the lesson rule and try again!", null, "Review the lesson rule and try again!"]),
       }

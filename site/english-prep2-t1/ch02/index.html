@@ -148,7 +148,7 @@ const BEATS = [
     pl.forEach((ln, i) => T(g, ln, { x: 0, y: (pl.length === 1 ? 10 : -14 + i * 42), size: 32, fill: COL.chalk, anchor: 'middle', weight: 800 }));
   }, {
     ask: done => quiz(BAND, [{
-      id: 'ch02-q1',
+      id: 'c-ch02-q1',
       prompt: ["Amal asked ............ permission before downloading anything online."],
       build: choice([["on"], ["in"], ["at"], ["for"]], 3, "Correct! The fixed collocation is 'ask for permission'.", ["'ask on' is incorrect.", "'ask in' is incorrect.", "'ask at' is incorrect.", null]),
     }], done, 'Quick Check'),
@@ -206,32 +206,32 @@ const BEATS = [
     ask: done => quiz(BAND, [
 
       {
-        id: 'ch02-f1',
+        id: 'p-ch02-f1',
         prompt: ["Which word best describes Amal in Chapter 1?"],
         build: choice([["lazy"], ["curious"], ["weak"], ["careless"]], 1, "Amal loved building things and learning how machines work.", ["Review the lesson rule and try again!", null, "Review the lesson rule and try again!", "Review the lesson rule and try again!"]),
       },
       {
-        id: 'ch02-f2',
+        id: 'p-ch02-f2',
         prompt: ["Amal's parents advised her to ............ herself."],
         build: choice([["hide"], ["tease"], ["punish"], ["express"]], 3, "They said: 'Never be afraid to express who you are.'", ["Review the lesson rule and try again!", "Review the lesson rule and try again!", "Review the lesson rule and try again!", null]),
       },
       {
-        id: 'ch02-f3',
+        id: 'p-ch02-f3',
         prompt: ["Which word means 'who you are'?"],
         build: choice([["identity"], ["meme"], ["fair"], ["wire"]], 0, "Identity means your unique personality and values.", [null, "Review the lesson rule and try again!", "Review the lesson rule and try again!", "Review the lesson rule and try again!"]),
       },
       {
-        id: 'ch02-f4',
+        id: 'p-ch02-f4',
         prompt: ["Who encouraged Amal to be herself?"],
         build: choice([["A stranger"], ["The shopkeeper"], ["Yara"], ["A robot"]], 2, "Her friend Yara supported and encouraged her.", ["Review the lesson rule and try again!", "Review the lesson rule and try again!", null, "Review the lesson rule and try again!"]),
       },
       {
-        id: 'ch02-f5',
+        id: 'p-ch02-f5',
         prompt: ["What was the 'Creative Fair'?"],
         build: choice([["A sports match"], ["An event to show creative work"], ["A music concert"], ["A math exam"]], 1, "Each child presented a creative project at the fair.", ["Review the lesson rule and try again!", null, "Review the lesson rule and try again!", "Review the lesson rule and try again!"]),
       },
       {
-        id: 'ch02-f6',
+        id: 'p-ch02-f6',
         prompt: ["In Saja's interview, memes and emojis can be ............ ."],
         build: choice([["always illegal"], ["only for teachers"], ["impossible to share"], ["funny and creative"]], 3, "Saja explained they help express feelings in a fun, creative way.", ["Review the lesson rule and try again!", "Review the lesson rule and try again!", "Review the lesson rule and try again!", null]),
       }

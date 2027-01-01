@@ -148,7 +148,7 @@ const BEATS = [
     pl.forEach((ln, i) => T(g, ln, { x: 0, y: (pl.length === 1 ? 10 : -14 + i * 42), size: 32, fill: COL.chalk, anchor: 'middle', weight: 800 }));
   }, {
     ask: done => quiz(BAND, [{
-      id: 'ch07-q1',
+      id: 'c-ch07-q1',
       prompt: ["Omar didn't study, ............ he failed the test."],
       build: choice([["because"], ["so"], ["but"], ["although"]], 1, "Correct! Failing is the result of not studying, so use 'so'.", ["'because' introduces a cause, not a result.", null, "'but' shows contrast.", "'although' shows contrast."]),
     }], done, 'Quick Check'),
@@ -206,32 +206,32 @@ const BEATS = [
     ask: done => quiz(BAND, [
 
       {
-        id: 'ch07-f1',
+        id: 'p-ch07-f1',
         prompt: ["I felt tired, ............ I went to bed early."],
         build: choice([["because"], ["but"], ["although"], ["so"]], 3, "Going to bed early is the logical result → so.", ["Review the lesson rule and try again!", "Review the lesson rule and try again!", "Review the lesson rule and try again!", null]),
       },
       {
-        id: 'ch07-f2',
+        id: 'p-ch07-f2',
         prompt: ["Rahma was smiling ............ she wasn't feeling well."],
         build: choice([["although"], ["and"], ["so"], ["because"]], 0, "Smiling while unwell is a contrast → although.", [null, "Review the lesson rule and try again!", "Review the lesson rule and try again!", "Review the lesson rule and try again!"]),
       },
       {
-        id: 'ch07-f3',
+        id: 'p-ch07-f3',
         prompt: ["I failed my first test, ............ I didn't give up."],
         build: choice([["because"], ["so"], ["but"], ["if"]], 2, "Continuing after failing shows contrast → but.", ["Review the lesson rule and try again!", "Review the lesson rule and try again!", null, "Review the lesson rule and try again!"]),
       },
       {
-        id: 'ch07-f4',
+        id: 'p-ch07-f4',
         prompt: ["I was nervous ............ it was my first time on stage."],
         build: choice([["so"], ["because"], ["but"], ["although"]], 1, "Being on stage first time is the cause → because.", ["Review the lesson rule and try again!", null, "Review the lesson rule and try again!", "Review the lesson rule and try again!"]),
       },
       {
-        id: 'ch07-f5',
+        id: 'p-ch07-f5',
         prompt: ["Choose the grammatically CORRECT sentence:"],
         build: choice([["Although he was tired, but he worked."], ["Because he was tired, so he slept."], ["Although he was tired, he worked."], ["He worked because, he was tired."]], 2, "Never double 'although + but' or 'because + so'.", ["Review the lesson rule and try again!", "Review the lesson rule and try again!", null, "Review the lesson rule and try again!"]),
       },
       {
-        id: 'ch07-f6',
+        id: 'p-ch07-f6',
         prompt: ["A place where paintings and sculptures are shown is a ............ ."],
         build: choice([["gallery"], ["monorail"], ["compass"], ["lagoon"]], 0, "An art gallery exhibits paintings, sculptures, and crafts.", [null, "Review the lesson rule and try again!", "Review the lesson rule and try again!", "Review the lesson rule and try again!"]),
       }

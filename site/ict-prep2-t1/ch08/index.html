@@ -148,7 +148,7 @@ const BEATS = [
     T(g, 'Text command written to an AI website tool', { x: 0, y: 12, size: 32, fill: COL.chalk, anchor: 'middle', weight: 800 });
   }, {
     ask: done => quiz(BAND, [{
-      id: 'ict8-q1',
+      id: 'c-ict8-q1',
       prompt: ['The text commands we write to an AI tool to create a website are called:'],
       build: choice([['Word'], ['Key'], ['Prompt'], ['Paragraph']], 2,
         'Correct! A Prompt guides AI to design or update your site.', ['Word is a document app.', 'Not the term.', null, 'Generic text block.']),
@@ -167,7 +167,7 @@ const BEATS = [
     panel(0);   // the question fills the screen and carries its own title
   }, {
     ask: done => quiz(SCREEN, [{
-      id: 'ict8-q2',
+      id: 'c-ict8-q2',
       prompt: ['Match each item from Weeks 14 & 15 to its correct description:'],
       build: grid(
         [
@@ -230,22 +230,22 @@ const BEATS = [
   /* Official MOE Week 14 & 15 items — balanced right indices: 3, 1, 0, 2, 1, 3 */
   ['final1', 'Lesson 8 Assessment', () => { panel(0); }, {
     ask: done => quiz(SCREEN, [
-      { id: 'ict8-f1', prompt: ['Which easy AI platform generates websites and works on mobile phones?'],
+      { id: 'p-ict8-f1', prompt: ['Which easy AI platform generates websites and works on mobile phones?'],
         build: choice([['Microsoft Word'], ['Windows'], ['Data sheet'], ['Jimdo Dolphin']], 3,
           'Correct! Jimdo Dolphin uses AI and supports mobile devices.', ['Word processor.', 'Operating system.', 'Spreadsheet.', null]) },
-      { id: 'ict8-f2', prompt: ['Which of the following is an AI tool used to build websites from prompts?'],
+      { id: 'p-ict8-f2', prompt: ['Which of the following is an AI tool used to build websites from prompts?'],
         build: choice([['Paint'], ['Wegic.ai'], ['Word'], ['PowerPoint']], 1,
           'Exact! Wegic.ai builds simple websites from text prompts.', ['Drawing app.', null, 'Document app.', 'Slide app.']) },
-      { id: 'ict8-f3', prompt: ['Which is NOT considered contact information to put on a website?'],
+      { id: 'p-ict8-f3', prompt: ['Which is NOT considered contact information to put on a website?'],
         build: choice([['Website designer\'s name'], ['Email address'], ['Phone number'], ['Social media page link']], 0,
           'Right! Designer\'s name is credit, not contact info.', [null, 'Contact info.', 'Contact info.', 'Contact info.']) },
-      { id: 'ict8-f4', prompt: ['What is the main purpose of the "About Us" page?'],
+      { id: 'p-ict8-f4', prompt: ['What is the main purpose of the "About Us" page?'],
         build: choice([['Blocking users'], ['Deleting backups'], ['Displaying club mission & activity photos'], ['Writing DDoS code']], 2,
           'Yes! About Us showcases activities and pictures.', ['Unrelated.', 'Unrelated.', null, 'Malicious.']) },
-      { id: 'ict8-f5', prompt: ['Can an AI-created website be modified AFTER it is generated?'],
+      { id: 'p-ict8-f5', prompt: ['Can an AI-created website be modified AFTER it is generated?'],
         build: choice([['No, it is locked forever'], ['Yes, you can edit sections and colors anytime'], ['Only by buying a server'], ['Only with assembly code']], 1,
           'Correct! AI tools allow ongoing edits and custom sections.', ['False.', null, 'Not needed.', 'Not needed.']) },
-      { id: 'ict8-f6', prompt: ['Creating a website with AI tools requires you to:'],
+      { id: 'p-ict8-f6', prompt: ['Creating a website with AI tools requires you to:'],
         build: choice([['Memorize 5 coding languages'], ['Own a data center'], ['Avoid picking colors early'], ['Write clear text prompts (no expert coding)']], 3,
           'Awesome! Clear prompts replace complex coding.', ['Not required.', 'Not required.', 'Plan colors early.', null]) },
     ], done, 'Lesson 8 Quiz'),

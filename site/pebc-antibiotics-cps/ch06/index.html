@@ -162,7 +162,7 @@ const BEATS = [
     T(g, 'Read the full clinical vignette & 4 options below', { x: 0, y: 28, size: 20, fill: COL.dim, anchor: 'middle', weight: 600 });
   }, {
     ask: done => quiz(BAND, [{
-      id: 'ch06-q1',
+      id: 'c-ch06-q1',
       prompt: ["A 69-year-old man taking lisinopril (an Angiotensin-Converting Enzyme Inhibitor [ACEi]), spironolactone, and warfarin is prescribed Trimethoprim-Sulfamethoxazole (TMP-SMX) 1 Double-Strength (DS) tablet Per Os (PO) Twice Daily (BID) for 3 days. Which of the following laboratory abnormalities is MOST urgent to monitor?"],
       build: choice([["Orange discoloration of contact lenses and tears"], ["Acute rhabdomyolysis with markedly elevated Creatine Phosphokinase (CPK)"], ["Irreversible vestibular ototoxicity and hearing loss"], ["Severe hyperkalaemia and elevated International Normalized Ratio (INR)"]], 3, "Correct! Trimethoprim-Sulfamethoxazole (TMP-SMX) causes hyperkalaemia (especially dangerous with Angiotensin-Converting Enzyme Inhibitors [ACEi], Angiotensin II Receptor Blockers [ARB], and spironolactone) AND elevates warfarin International Normalized Ratio (INR). Rhabdomyolysis/CPK = daptomycin; ototoxicity = aminoglycosides; orange body fluids = rifampin.", ["Incorrect: Orange discoloration of urine/tears/sweat is caused by rifampin.", "Incorrect: Rhabdomyolysis requiring weekly CPK (Creatine Phosphokinase) monitoring is associated with daptomycin.", "Incorrect: Irreversible vestibular/auditory ototoxicity is associated with aminoglycosides.", null]),
     }], done, 'PEBC Quick Case'),
@@ -220,32 +220,32 @@ const BEATS = [
     ask: done => quiz(BAND, [
 
       {
-        id: 'ch06-f1',
+        id: 'p-ch06-f1',
         prompt: ["A 76-year-old woman with recurrent uncomplicated cystitis has a Creatinine Clearance (CrCl) of 24 mL/min (millilitres per minute). Which statement regarding nitrofurantoin is TRUE per CPS (Compendium of Pharmaceuticals and Specialties)?"],
         build: choice([["Contraindicated because Creatinine Clearance (CrCl) is <30 mL/min (millilitres per minute) — urinary concentration is too low and toxicity risk rises"], ["Ideal choice if her infection progresses to acute pyelonephritis"], ["Safe and first-line at 100 mg Per Os (PO) Twice Daily (BID) × 5 days regardless of renal function"], ["Safe in the final 2 weeks of pregnancy and in Glucose-6-Phosphate Dehydrogenase (G6PD) deficiency"]], 0, "Correct! Nitrofurantoin is CONTRAINDICATED when Creatinine Clearance (CrCl) <30 mL/min (ineffective urinary levels + increased toxicity: pulmonary pneumonitis/fibrosis, hepatotoxicity, peripheral neuropathy). It is NEVER used for pyelonephritis and should be avoided near term (last 2–4 weeks) and in Glucose-6-Phosphate Dehydrogenase (G6PD) deficiency (haemolysis).", [null, "Nitrofurantoin achieves NO renal tissue levels and must NEVER treat pyelonephritis.", "Contraindicated when CrCl (Creatinine Clearance) <30 mL/min.", "Avoid near term (last 2–4 weeks) and in G6PD deficiency due to neonatal haemolysis and kernicterus."]),
       },
       {
-        id: 'ch06-f2',
+        id: 'p-ch06-f2',
         prompt: ["A 29-year-old woman is treated with metronidazole 500 mg Per Os (PO) Twice Daily (BID) for 7 days for trichomoniasis. Which counselling point and pregnancy statement accurately reflect CPS (Compendium of Pharmaceuticals and Specialties)?"],
         build: choice([["Alcohol may be consumed safely 2 hours after each dose"], ["Avoid alcohol during therapy and for 48 hours after completion; the STI (Sexually Transmitted Infections) chapter considers 500 mg Twice Daily (BID) × 7 days safe and preferred in pregnancy, whereas the CAP (Community-Acquired Pneumonia) chapter says avoid in the 1st trimester"], ["Metronidazole is first-line monotherapy for aerobic Escherichia coli Urinary Tract Infection (UTI)"], ["Single-dose 2 g is preferred over 7-day therapy for trichomoniasis due to higher cure rate"]], 1, "Correct! Metronidazole causes a disulfiram-like reaction with ethanol — avoid alcohol during therapy and for 48 hours after! Know the EXACT dual CPS nuance: STI (Sexually Transmitted Infections) chapter calls 500 mg PO BID × 7 d safe/treatment of choice in pregnancy (preferred over 2 g single dose!), while CAP (Community-Acquired Pneumonia) chapter advises avoiding in 1st trimester. Zero aerobic activity.", ["Alcohol must be avoided during therapy AND for 48 hours after the final dose.", null, "Metronidazole covers anaerobes/protozoa ONLY — zero aerobic E. coli coverage.", "CPS prefers 500 mg BID × 7 days over 2 g single dose (higher cure, fewer adverse effects)."]),
       },
       {
-        id: 'ch06-f3',
+        id: 'p-ch06-f3',
         prompt: ["A 45-year-old woman with acute uncomplicated cystitis asks about fosfomycin tromethamine. Which dose, mechanism, and limitation are TRUE?"],
         build: choice([["3 g Per Os (PO) Twice Daily (BID) for 7 days; treats acute pyelonephritis effectively"], ["200 mg Per Os (PO) Three Times Daily (TID) for 3 days; covers Pseudomonas aeruginosa reliably"], ["3 g Per Os (PO) single dose; inhibits MurA (early peptidoglycan synthesis); covers ESBL (Extended-Spectrum Beta-Lactamase) E. coli; NOT for pyelonephritis"], ["1,500 mg Intravenous (IV) single dose with a 14-day half-life for bacterial skin infections"]], 2, "Correct! Fosfomycin tromethamine = 3 g PO single dose inhibiting MurA (early peptidoglycan synthesis) — covers Extended-Spectrum Beta-Lactamase (ESBL)-producing E. coli, E. faecalis, S. aureus; NOT Pseudomonas reliably and NEVER pyelonephritis. Note: 200 mg TID × 3 d = pivmecillinam; 1,500 mg IV single dose = dalbavancin (skin!).", ["Fosfomycin is a SINGLE 3 g dose for uncomplicated cystitis ONLY — NOT pyelonephritis.", "200 mg PO TID × 3 days is pivmecillinam (Gram-negative only).", null, "1,500 mg IV single dose (t½ ~14 days) is dalbavancin for acute bacterial skin infections."]),
       },
       {
-        id: 'ch06-f4',
+        id: 'p-ch06-f4',
         prompt: ["A 63-year-old patient with prosthetic-valve staphylococcal Infective Endocarditis (IE) is prescribed adjunctive rifampin 300 mg Per Os (PO) every 8 hours (Q8H) × 6 weeks. What must the pharmacist counsel AND verify?"],
         build: choice([["Stop vancomycin and use rifampin as oral monotherapy to reduce toxicity"], ["Reassure her that rifampin has zero Cytochrome P450 (CYP) drug interactions"], ["Expect nephrotoxicity requiring daily Creatine Phosphokinase (CPK) checks"], ["NEVER use rifampin as monotherapy (rapid resistance); expect orange urine/tears/sweat; verify potent CYP induction (warfarin, oral contraceptives, anticonvulsants)"]], 3, "Correct! Rifampin is NEVER used as monotherapy (rapid resistance — always combination!). It is a potent Cytochrome P450 (CYP) inducer lowering warfarin, oral contraceptives, anticonvulsants, and antiretrovirals, and causes harmless orange discoloration of urine, tears, and sweat (warn contact lens wearers!).", ["Rifampin monotherapy rapidly selects resistant mutants and causes treatment failure.", "Rifampin is one of the strongest Cytochrome P450 (CYP) inducers in pharmacology.", "Weekly CPK (Creatine Phosphokinase) monitoring applies to daptomycin, not rifampin.", null]),
       },
       {
-        id: 'ch06-f5',
+        id: 'p-ch06-f5',
         prompt: ["Which agent is NOT in any CPS (Compendium of Pharmaceuticals and Specialties) Therapeutic Choices chapter (no CPS dose) AND carries a black-box warning for increased mortality while lacking Pseudomonas aeruginosa, Proteus spp., and urinary/bloodstream utility?"],
         build: choice([["Tigecycline (glycylcycline)"], ["Pivmecillinam"], ["Dalbavancin"], ["Fosfomycin tromethamine"]], 0, "Correct! Tigecycline (glycylcycline, §17) has NO Therapeutic Choices chapter/dose in CPS (only a CPhA Drug Summary). It covers MRSA/VRE/ESBL/anaerobes/atypicals, but NOT Pseudomonas, Proteus, or Providencia — and poor serum/urine levels preclude bacteraemia/Urinary Tract Infection (UTI) use, plus increased mortality black-box warning!", [null, "Pivmecillinam IS in the CPS UTI chapter (200 mg PO TID × 3 d).", "Dalbavancin IS in the CPS Skin chapter (1,500 mg IV single dose, $3,000/vial).", "Fosfomycin IS in the CPS UTI chapter (3 g PO single dose)."]),
       },
       {
-        id: 'ch06-f6',
+        id: 'p-ch06-f6',
         prompt: ["A 19-year-old student presents with acute exudative pharyngitis caused by Group A Streptococcus (GAS / Streptococcus pyogenes). Why should Trimethoprim-Sulfamethoxazole (TMP-SMX) NOT be used?"],
         build: choice([["TMP-SMX is inactivated by pulmonary surfactant"], ["TMP-SMX is NOT effective against Group A Streptococcus (GAS) — treatment failures occur"], ["TMP-SMX covers ONLY anaerobes and protozoa"], ["TMP-SMX has no Gram-positive activity against any staphylococci or streptococci"]], 1, "Correct! Per CPS (Compendium of Pharmaceuticals and Specialties), Trimethoprim-Sulfamethoxazole (TMP-SMX) is NOT effective for Group A Streptococcal (GAS) pharyngitis (treatment failures) and also does NOT cover Pseudomonas aeruginosa. Pulmonary surfactant = daptomycin; anaerobes/protozoa only = metronidazole.", ["Pulmonary surfactant inactivates daptomycin, NOT TMP-SMX.", null, "Anaerobes and protozoa only describes metronidazole.", "TMP-SMX DOES cover community MRSA (Methicillin-Resistant Staphylococcus aureus) and MSSA."]),
       }

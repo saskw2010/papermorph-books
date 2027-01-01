@@ -1141,7 +1141,7 @@ for les in LESSONS:
         fbs = [None if j == fq["r"] else "راجع الدرس وحاول مرة أخرى!" for j in range(4)]
         final_items_js.append(
             f"      {{\n"
-            f"        id: '{ch_id}-f{qi}',\n"
+            f"        id: 'p-{ch_id}-f{qi}',\n"
             f"        prompt: [{js(fq['p'])}],\n"
             f"        build: choice({js([[o] for o in fq['o']])}, {fq['r']}, {js(fq['fb'])}, {js(fbs)}),\n"
             f"      }}"
@@ -1300,7 +1300,7 @@ const BEATS = [
     pl.forEach((ln, i) => T(g, ln, {{ x: 0, y: (pl.length === 1 ? 10 : -14 + i * 42), size: 32, fill: COL.chalk, anchor: 'middle', weight: 800 }}));
   }}, {{
     ask: done => quiz(BAND, [{{
-      id: '{ch_id}-q1',
+      id: 'c-{ch_id}-q1',
       prompt: [{js(q_chk['prompt'])}],
       build: choice({js(chk_opts)}, {q_chk['right']}, {js(q_chk['ok'])}, {js(q_chk['bad'])}),
     }}], done, 'تحقّق سريع'),

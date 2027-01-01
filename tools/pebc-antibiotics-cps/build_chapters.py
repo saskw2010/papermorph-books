@@ -141,7 +141,7 @@ for les in LESSONS:
         fbs = fq.get("why_wrong") or [None if j == fq["r"] else "Review the CPS (Compendium of Pharmaceuticals and Specialties) clinical rule." for j in range(4)]
         final_items_js.append(
             f"      {{\n"
-            f"        id: '{ch_id}-f{qi}',\n"
+            f"        id: 'p-{ch_id}-f{qi}',\n"
             f"        prompt: [{js(fq['p'])}],\n"
             f"        build: choice({js([[o] for o in fq['o']])}, {fq['r']}, {js(fq['fb'])}, {js(fbs)}),\n"
             f"      }}"
@@ -321,7 +321,7 @@ const BEATS = [
     T(g, 'Read the full clinical vignette & 4 options below', {{ x: 0, y: 28, size: 20, fill: COL.dim, anchor: 'middle', weight: 600 }});
   }}, {{
     ask: done => quiz(BAND, [{{
-      id: '{ch_id}-q1',
+      id: 'c-{ch_id}-q1',
       prompt: [{js(q_chk['prompt'])}],
       build: choice({js(chk_opts)}, {q_chk['right']}, {js(q_chk['ok'])}, {js(q_chk['bad'])}),
     }}], done, 'PEBC Quick Case'),

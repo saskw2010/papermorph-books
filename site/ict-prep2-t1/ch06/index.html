@@ -140,7 +140,7 @@ const BEATS = [
     T(g, 'One file styles 50 linked pages!', { x: 0, y: 12, size: 34, fill: COL.chalk, anchor: 'middle', weight: 800 });
   }, {
     ask: done => quiz(BAND, [{
-      id: 'ict6-q1',
+      id: 'c-ict6-q1',
       prompt: ['Which method lets one single CSS file format an entire multi-page website?'],
       build: choice([['Inline CSS'], ['Internal CSS'], ['External CSS'], ['HTML comment']], 2,
         'Correct! External CSS links one .css file across all pages.', ['Only styles one element.', 'Only styles one page.', null, 'Comments are ignored.']),
@@ -159,7 +159,7 @@ const BEATS = [
     panel(0);   // the question fills the screen and carries its own title
   }, {
     ask: done => quiz(SCREEN, [{
-      id: 'ict6-q2',
+      id: 'c-ict6-q2',
       prompt: ['In `p { color: blue; }`, match each piece to its name:'],
       build: grid(
         [
@@ -222,22 +222,22 @@ const BEATS = [
   /* Balanced right indices: 0, 2, 1, 3, 2, 0 */
   ['final1', 'Lesson 6 Assessment', () => { panel(0); }, {
     ask: done => quiz(SCREEN, [
-      { id: 'ict6-f1', prompt: ['Which organization created CSS to separate formatting from HTML?'],
+      { id: 'p-ict6-f1', prompt: ['Which organization created CSS to separate formatting from HTML?'],
         build: choice([['W3C (World Wide Web Consortium)'], ['Adobe'], ['Paint team'], ['ISPs']], 0,
           'Correct! W3C introduced CSS to solve messy HTML tags.', [null, 'Graphics firm.', 'Unrelated.', 'Internet providers.']) },
-      { id: 'ict6-f2', prompt: ['Which tag links an external CSS file inside the <head> section?'],
+      { id: 'p-ict6-f2', prompt: ['Which tag links an external CSS file inside the <head> section?'],
         build: choice([['<img src="style.css">'], ['<font href="style.css">'], ['<link rel="stylesheet" href="style.css">'], ['<p>style.css</p>']], 2,
           'Exact! <link rel="stylesheet" href="..."> attaches external CSS.', ['For images.', 'Deprecated tag.', null, 'Displays plain text.']) },
-      { id: 'ict6-f3', prompt: ['Which CSS syntax line is written CORRECTLY?'],
+      { id: 'p-ict6-f3', prompt: ['Which CSS syntax line is written CORRECTLY?'],
         build: choice([['h1 ( color = red )'], ['h1 { color: red; }'], ['h1 { color; red: }'], ['<h1: red>']], 1,
           'Yes! Curly braces, colon, and semicolon.', ['Wrong brackets & equals.', null, 'Swapped punctuation.', 'Invalid syntax.']) },
-      { id: 'ict6-f4', prompt: ['Why does External CSS make websites load faster?'],
+      { id: 'p-ict6-f4', prompt: ['Why does External CSS make websites load faster?'],
         build: choice([['It deletes images'], ['It turns off Wi-Fi'], ['It hides content'], ['The browser caches the CSS file once']], 3,
           'Right! Cached CSS is reused across linked pages.', ['False.', 'False.', 'False.', null]) },
-      { id: 'ict6-f5', prompt: ['CSS placed inside a <style> tag in the <head> is called:'],
+      { id: 'p-ict6-f5', prompt: ['CSS placed inside a <style> tag in the <head> is called:'],
         build: choice([['External CSS'], ['Inline CSS'], ['Internal CSS'], ['No CSS']], 2,
           'Correct! Internal CSS applies to one page only.', ['Separate file.', 'Inside element attribute.', null, 'It is CSS.']) },
-      { id: 'ict6-f6', prompt: ['CSS stands for:'],
+      { id: 'p-ict6-f6', prompt: ['CSS stands for:'],
         build: choice([['Cascading Style Sheets'], ['Computer Security System'], ['Central Style Server'], ['Cyber Script Source']], 0,
           'Awesome! Cascading Style Sheets.', [null, 'Made up.', 'Made up.', 'Made up.']) },
     ], done, 'Lesson 6 Quiz'),

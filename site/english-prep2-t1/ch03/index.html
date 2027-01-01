@@ -148,7 +148,7 @@ const BEATS = [
     pl.forEach((ln, i) => T(g, ln, { x: 0, y: (pl.length === 1 ? 10 : -14 + i * 42), size: 32, fill: COL.chalk, anchor: 'middle', weight: 800 }));
   }, {
     ask: done => quiz(BAND, [{
-      id: 'ch03-q1',
+      id: 'c-ch03-q1',
       prompt: ["Personal photos ............ without permission."],
       build: choice([["have not shared"], ["should not share"], ["should not be shared"], ["not shared"]], 2, "Correct! Modal passive negative is 'should not be + past participle'.", ["Wrong tense/voice.", "Missing 'be' makes it active.", null, "Missing auxiliary verb."]),
     }], done, 'Quick Check'),
@@ -206,32 +206,32 @@ const BEATS = [
     ask: done => quiz(BAND, [
 
       {
-        id: 'ch03-f1',
+        id: 'p-ch03-f1',
         prompt: ["Passwords ............ by users often."],
         build: choice([["should be changed"], ["should change"], ["are changing"], ["change"]], 0, "Passive after 'should' requires 'be + P.P.' (should be changed).", [null, "Review the lesson rule and try again!", "Review the lesson rule and try again!", "Review the lesson rule and try again!"]),
       },
       {
-        id: 'ch03-f2',
+        id: 'p-ch03-f2',
         prompt: ["Important data ............ by the system every hour."],
         build: choice([["save"], ["are saving"], ["be saved"], ["is saved"]], 3, "Present simple passive with singular 'data' → is saved.", ["Review the lesson rule and try again!", "Review the lesson rule and try again!", "Review the lesson rule and try again!", null]),
       },
       {
-        id: 'ch03-f3',
+        id: 'p-ch03-f3',
         prompt: ["Online profiles ............ carefully."],
         build: choice([["should design"], ["should be designed"], ["are design"], ["designed"]], 1, "Use modal passive: should + be + P.P.", ["Review the lesson rule and try again!", null, "Review the lesson rule and try again!", "Review the lesson rule and try again!"]),
       },
       {
-        id: 'ch03-f4',
+        id: 'p-ch03-f4',
         prompt: ["Which word means 'believed to be honest and safe'?"],
         build: choice([["clue"], ["trace"], ["trusted"], ["update"]], 2, "A trusted adult or website is honest and reliable.", ["Review the lesson rule and try again!", "Review the lesson rule and try again!", null, "Review the lesson rule and try again!"]),
       },
       {
-        id: 'ch03-f5',
+        id: 'p-ch03-f5',
         prompt: ["What is the opposite of 'comfortable' using a prefix?"],
         build: choice([["uncomfortable"], ["imcomfortable"], ["discomfortable"], ["recomfortable"]], 0, "The prefix 'un-' forms the antonym 'uncomfortable'.", [null, "Review the lesson rule and try again!", "Review the lesson rule and try again!", "Review the lesson rule and try again!"]),
       },
       {
-        id: 'ch03-f6',
+        id: 'p-ch03-f6',
         prompt: ["A word that means 'personal and not shared with everyone' is ............ ."],
         build: choice([["public"], ["noisy"], ["empty"], ["private"]], 3, "Private information must stay protected from strangers.", ["Review the lesson rule and try again!", "Review the lesson rule and try again!", "Review the lesson rule and try again!", null]),
       }

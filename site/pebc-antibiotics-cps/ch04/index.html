@@ -162,7 +162,7 @@ const BEATS = [
     T(g, 'Read the full clinical vignette & 4 options below', { x: 0, y: 28, size: 20, fill: COL.dim, anchor: 'middle', weight: 600 });
   }, {
     ask: done => quiz(BAND, [{
-      id: 'ch04-q1',
+      id: 'c-ch04-q1',
       prompt: ["A 73-year-old man taking chronic oral prednisone 20 mg daily for polymyalgia rheumatica presents with a prescription for ciprofloxacin 500 mg Per Os (PO) Twice Daily (BID) for uncomplicated cystitis. He takes calcium carbonate daily. Which of the following represents the MOST serious safety risk prompting reassessment of this fluoroquinolone?"],
       build: choice([["High risk of irreversible biliary sludge and kernicterus"], ["Risk of Achilles tendinopathy and tendon rupture amplified by older age and concurrent corticosteroid therapy"], ["Disulfiram-like reaction with ethanol up to 48 hours after dosing"], ["Severe serotonin syndrome with selective serotonin reuptake inhibitors (SSRIs)"]], 1, "Correct! Per CPS (Compendium of Pharmaceuticals and Specialties), fluoroquinolones are RESERVED agents (avoid as first-line for uncomplicated cystitis) and carry serious warnings including tendinopathy/Achilles tendon rupture (markedly increased in older adults and concurrent corticosteroid users) and aortic aneurysm/dissection. Biliary sludge/kernicterus = ceftriaxone; disulfiram-like reaction = metronidazole; serotonin syndrome = linezolid.", ["Incorrect: Biliary sludge and neonatal kernicterus are adverse effects of ceftriaxone, not fluoroquinolones.", null, "Incorrect: The 48-hour disulfiram-like alcohol reaction is characteristic of metronidazole.", "Incorrect: Serotonin syndrome is a major warning of linezolid (weak MAOI)."]),
     }], done, 'PEBC Quick Case'),
@@ -220,32 +220,32 @@ const BEATS = [
     ask: done => quiz(BAND, [
 
       {
-        id: 'ch04-f1',
+        id: 'p-ch04-f1',
         prompt: ["A 66-year-old man with severe Diabetic Foot Infection (DFI) requires oral coverage that includes Bacteroides fragilis (anaerobes) AND atypical respiratory pathogens, but cultures show NO Pseudomonas aeruginosa. Which fluoroquinolone fits this spectrum?"],
         build: choice([["Ciprofloxacin 750 mg Per Os (PO) Twice Daily (BID)"], ["Levofloxacin 750 mg Per Os (PO) once daily"], ["Moxifloxacin 400 mg Per Os (PO) once daily"], ["All fluoroquinolones cover Bacteroides fragilis equally"]], 2, "Correct! Moxifloxacin (400 mg PO/IV once daily) is the ONLY commonly used fluoroquinolone with reliable anaerobic coverage (including Bacteroides fragilis), alongside Gram-positive, Gram-negative, and atypical activity — but it has NO Pseudomonas aeruginosa activity. Ciprofloxacin lacks anaerobes and atypicals; levofloxacin lacks anaerobes.", ["Ciprofloxacin covers Pseudomonas aeruginosa strongly but lacks anaerobes and atypicals.", "Levofloxacin covers S. pneumoniae, atypicals, and Pseudomonas, NOT Bacteroides fragilis anaerobes.", null, "Only moxifloxacin among the three covers Bacteroides fragilis anaerobes."]),
       },
       {
-        id: 'ch04-f2',
+        id: 'p-ch04-f2',
         prompt: ["A patient taking oral ciprofloxacin 500 mg Per Os (PO) Twice Daily (BID) also takes a magnesium-aluminum antacid and oral iron tablets. What is the correct separation interval to prevent chelation?"],
         build: choice([["Wait 48 hours between doses of ciprofloxacin and antacids"], ["Take ciprofloxacin at the exact same time as iron to improve absorption"], ["Separate by 15 minutes only"], ["Take ciprofloxacin at least 2 hours BEFORE or 6 hours AFTER antacids/iron"]], 3, "Correct! Per CPS (Compendium of Pharmaceuticals and Specialties), polyvalent cations (antacids, iron, magnesium, calcium, sucralfate) chelate fluoroquinolones — separate fluoroquinolones by 2 hours BEFORE or 6 hours AFTER cation-containing products.", ["48 hours is the alcohol avoidance rule after metronidazole, not cation separation.", "Co-administration drastically lowers fluoroquinolone absorption and risks treatment failure.", "15 minutes is insufficient to prevent chelation in the gastrointestinal tract.", null]),
       },
       {
-        id: 'ch04-f3',
+        id: 'p-ch04-f3',
         prompt: ["Which statement accurately explains why gentamicin is ineffective as monotherapy against intra-abdominal abscesses caused by Bacteroides fragilis?"],
         build: choice([["Aminoglycosides require oxygen-dependent active transport into bacterial cells, which anaerobes lack"], ["Aminoglycosides bind Penicillin-Binding Protein 2a (PBP2a) poorly"], ["Aminoglycosides are inactivated by gastric acid when given Intravenously (IV)"], ["Aminoglycosides are strictly bacteriostatic against Gram-negative rods"]], 0, "Correct! Aminoglycosides bind the 30S ribosomal subunit irreversibly (bactericidal, concentration-dependent) but require oxygen-dependent active transport into the cell — therefore they have ZERO activity against strict anaerobes like Bacteroides fragilis.", [null, "PBP2a binding relates to MRSA beta-lactam resistance, not aminoglycosides.", "Intravenous (IV) dosing bypasses gastric acid entirely.", "Aminoglycosides are bactericidal, NOT bacteriostatic."]),
       },
       {
-        id: 'ch04-f4',
+        id: 'p-ch04-f4',
         prompt: ["A 62-year-old man (weight 110 kg, Ideal Body Weight [IBW] 72 kg) is started on Intravenous (IV) gentamicin for complicated Urinary Tract Infection (UTI) alongside loop diuretic therapy (furosemide). Which dosing and monitoring strategy is MOST appropriate?"],
         build: choice([["Dose strictly by actual body weight divided four times daily with no level monitoring"], ["Dose by Ideal Body Weight (IBW), prefer once-daily dosing (3–5 mg/kg/day), monitor serum levels/renal function, and flag concurrent furosemide ototoxicity/nephrotoxicity"], ["Use gentamicin monotherapy to treat Enterococcus faecalis endocarditis"], ["Use in pregnancy as first-line to protect fetal hearing"]], 1, "Correct! Per CPS (Compendium of Pharmaceuticals and Specialties), aminoglycosides are dosed by Ideal Body Weight (IBW) using once-daily dosing (3–5 mg/kg/day gentamicin/tobramycin; 15–20 mg/kg/day amikacin) for higher peak and less nephrotoxicity, with level and renal monitoring. Avoid concurrent nephrotoxins/ototoxins (loop diuretics, vancomycin, amphotericin B, cisplatin) and avoid in pregnancy (fetal ototoxicity/nephrotoxicity).", ["Using actual body weight in obesity and ignoring levels sharply raises nephro/ototoxicity risk.", null, "Aminoglycosides are NEVER monotherapy for enterococci (require cell-wall agent synergy).", "Aminoglycosides are AVOIDED in pregnancy due to fetal ototoxicity and nephrotoxicity."]),
       },
       {
-        id: 'ch04-f5',
+        id: 'p-ch04-f5',
         prompt: ["A 24-year-old man with severe cephalosporin allergy is diagnosed with uncomplicated gonorrhoea (Neisseria gonorrhoeae). What is the alternative CPS (Compendium of Pharmaceuticals and Specialties) regimen using an aminoglycoside?"],
         build: choice([["Amikacin 500 mg Per Os (PO) daily for 7 days"], ["Tobramycin 100 mg Per Os (PO) Twice Daily (BID) for 3 days"], ["Gentamicin 240 mg Intramuscular (IM) single dose + azithromycin 2 g Per Os (PO) single dose"], ["Gentamicin 1 mg/kg Intravenous (IV) monotherapy every 8 hours (Q8H) × 2 weeks"]], 2, "Correct! Per CPS (Compendium of Pharmaceuticals and Specialties) Sexually Transmitted Infections (STI) chapter, the alternative gonorrhoea regimen for cephalosporin allergy is gentamicin 240 mg Intramuscular (IM) single dose + azithromycin 2 g Per Os (PO) single dose. Aminoglycosides have negligible oral bioavailability.", ["Aminoglycosides are NOT absorbed orally for systemic infections.", "Tobramycin is not given orally for gonorrhoea.", null, "That regimen is endocarditis synergy dosing, not gonorrhoea."]),
       },
       {
-        id: 'ch04-f6',
+        id: 'p-ch04-f6',
         prompt: ["A 38-year-old man with asthma taking chronic theophylline starts ciprofloxacin 500 mg Per Os (PO) Twice Daily (BID). Which drug-drug interaction must the pharmacist monitor closely?"],
         build: choice([["Ciprofloxacin rapidly induces Cytochrome P450 3A4 (CYP3A4), causing subtherapeutic theophylline levels"], ["Ciprofloxacin precipitates with calcium in the bile duct causing pseudolithiasis"], ["Ciprofloxacin causes acute optic neuropathy within 24 hours with theophylline"], ["Ciprofloxacin decreases theophylline and caffeine clearance, raising toxicity risk"]], 3, "Correct! Per CPS (Compendium of Pharmaceuticals and Specialties), ciprofloxacin decreases the clearance of theophylline and caffeine (risk of tachycardia, tremor, seizures) and may elevate the International Normalized Ratio (INR) with warfarin. Optic neuropathy = prolonged linezolid; biliary pseudolithiasis = ceftriaxone.", ["Ciprofloxacin inhibits clearance (raises levels), rather than inducing metabolism.", "Biliary pseudolithiasis is associated with ceftriaxone.", "Optic/peripheral neuropathy is associated with prolonged linezolid therapy.", null]),
       }

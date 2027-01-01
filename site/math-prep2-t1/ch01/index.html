@@ -278,7 +278,7 @@ const BEATS = [
     T(g, 'والجذور الكاملة والكسور الدائرة أعداد نسبية!', { x: 0, y: 36, size: 25, fill: MC.rat, anchor: 'middle' });
   }, {
     ask: done => quiz(BAND, [{
-      id: 'q1-irr',
+      id: 'c-q1-irr',
       prompt: ['أي من الأعداد التالية يُعد عدداً غير نسبي (\u2066∈ Q\\\u2069)؟'],
       build: choice(
         [
@@ -375,7 +375,7 @@ const BEATS = [
     panel(0);   // the question fills the screen and carries its own title
   }, {
     ask: done => quiz(SCREEN, [{
-      id: 'q2-map',
+      id: 'c-q2-map',
       prompt: ['صنّف كل عدد إلى المجموعة المناسبة له:'],
       build: grid(
         [
@@ -471,7 +471,7 @@ const BEATS = [
   ['final1', 'تقييم الدرس الأول', () => { panel(0); }, {
     ask: done => quiz(SCREEN, [
       {
-        id: 'f1-irr',
+        id: 'p-f1-irr',
         prompt: ['أي من الأعداد التالية عدد غير نسبي؟'],
         build: choice(
           [
@@ -491,7 +491,7 @@ const BEATS = [
         ),
       },
       {
-        id: 'f2-bound',
+        id: 'p-f2-bound',
         prompt: ['يقع العدد غير النسبي \u2066√11\u2069 بين أي عددين صحيحين متتاليين؟'],
         build: choice(
           [
@@ -511,7 +511,7 @@ const BEATS = [
         ),
       },
       {
-        id: 'f3-inter',
+        id: 'p-f3-inter',
         prompt: ['ما ناتج تقاطع مجموعة الأعداد النسبية وغير النسبية (\u2066Q ∩ Q\\\u2069)؟'],
         build: choice(
           [
@@ -531,7 +531,7 @@ const BEATS = [
         ),
       },
       {
-        id: 'f4-eq-q',
+        id: 'p-f4-eq-q',
         prompt: ['ما مجموعة حل المعادلة \u20664x³ = −32\u2069 إذا كانت مجموعة التعويض هي \u2066Q\\\u2069؟'],
         build: choice(
           [
@@ -551,7 +551,7 @@ const BEATS = [
         ),
       },
       {
-        id: 'f5-neg-sqrt',
+        id: 'p-f5-neg-sqrt',
         prompt: ['ما مجموعة حل المعادلة \u2066½x² + 1 = −4\u2069 في \u2066R\u2069؟'],
         build: choice(
           [
@@ -571,7 +571,7 @@ const BEATS = [
         ),
       },
       {
-        id: 'f6-cbrt',
+        id: 'p-f6-cbrt',
         prompt: ['أوجد أقرب عدد صحيح للعدد غير النسبي \u2066∛20\u2069:'],
         build: choice(
           [
