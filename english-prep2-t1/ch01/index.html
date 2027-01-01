@@ -148,7 +148,7 @@ const BEATS = [
     pl.forEach((ln, i) => T(g, ln, { x: 0, y: (pl.length === 1 ? 10 : -14 + i * 42), size: 32, fill: COL.chalk, anchor: 'middle', weight: 800 }));
   }, {
     ask: done => quiz(BAND, [{
-      id: 'ch01-q1',
+      id: 'c-ch01-q1',
       prompt: ["Look! Many children ............ in the library right now."],
       build: choice([["reads"], ["are reading"], ["is reading"], ["read"]], 1, "Correct! 'Children' is plural and 'Look!' signals an action happening now.", ["'reads' is singular present simple.", null, "'is' is for singular subjects.", "'read' omits 'are + V-ing'."]),
     }], done, 'Quick Check'),
@@ -206,32 +206,32 @@ const BEATS = [
     ask: done => quiz(BAND, [
 
       {
-        id: 'ch01-f1',
+        id: 'p-ch01-f1',
         prompt: ["What does 'digital natives' mean?"],
         build: choice([["People who grow up with technology"], ["People who never use phones"], ["People born before 1950"], ["Tourists visiting Cairo"]], 0, "Digital natives grow up using computers, internet, and smartphones.", [null, "Review the lesson rule and try again!", "Review the lesson rule and try again!", "Review the lesson rule and try again!"]),
       },
       {
-        id: 'ch01-f2',
+        id: 'p-ch01-f2',
         prompt: ["At the moment, Sara ............ her homework online."],
         build: choice([["do"], ["does"], ["is doing"], ["did"]], 2, "'At the moment' signals Present Continuous: is + V-ing.", ["Review the lesson rule and try again!", "Review the lesson rule and try again!", null, "Review the lesson rule and try again!"]),
       },
       {
-        id: 'ch01-f3',
+        id: 'p-ch01-f3',
         prompt: ["We ............ to Alexandria next Friday. Everything is booked."],
         build: choice([["travel"], ["are traveling"], ["traveled"], ["travels"]], 1, "Arranged future plans use Present Continuous with a future time expression.", ["Review the lesson rule and try again!", null, "Review the lesson rule and try again!", "Review the lesson rule and try again!"]),
       },
       {
-        id: 'ch01-f4',
+        id: 'p-ch01-f4',
         prompt: ["Small digital icons used to express emotions are called ............ ."],
         build: choice([["balances"], ["generations"], ["screens"], ["emojis"]], 3, "Emojis visually express feelings in online chats.", ["Review the lesson rule and try again!", "Review the lesson rule and try again!", "Review the lesson rule and try again!", null]),
       },
       {
-        id: 'ch01-f5',
+        id: 'p-ch01-f5',
         prompt: ["Choose the correct negative sentence:"],
         build: choice([["I am not watching TV now."], ["I not watching TV now."], ["I don't watching TV now."], ["I am no watch TV now."]], 0, "Negative Present Continuous = am/is/are + not + V-ing.", [null, "Review the lesson rule and try again!", "Review the lesson rule and try again!", "Review the lesson rule and try again!"]),
       },
       {
-        id: 'ch01-f6',
+        id: 'p-ch01-f6',
         prompt: ["The ship ............ on Monday next week. It is arranged."],
         build: choice([["sail"], ["sailed"], ["is sailing"], ["sailing"]], 2, "Confirmed timetable/arrangement uses 'is sailing'.", ["Review the lesson rule and try again!", "Review the lesson rule and try again!", null, "Review the lesson rule and try again!"]),
       }

@@ -148,7 +148,7 @@ const BEATS = [
     pl.forEach((ln, i) => T(g, ln, { x: 0, y: (pl.length === 1 ? 10 : -14 + i * 42), size: 32, fill: COL.chalk, anchor: 'middle', weight: 800 }));
   }, {
     ask: done => quiz(BAND, [{
-      id: 'ch12-q1',
+      id: 'c-ch12-q1',
       prompt: ["The Nobel Prize Dr. Ahmed Zewail received in 1999 was in ............ ."],
       build: choice([["Physics"], ["Medicine"], ["Chemistry"], ["Literature"]], 2, "Correct! Dr. Ahmed Zewail won the 1999 Nobel Prize in Chemistry.", ["Not Physics.", "Not Medicine.", null, "Not Literature."]),
     }], done, 'Quick Check'),
@@ -206,32 +206,32 @@ const BEATS = [
     ask: done => quiz(BAND, [
 
       {
-        id: 'ch12-f1',
+        id: 'p-ch12-f1',
         prompt: ["Where was Dr. Ahmed Zewail born?"],
         build: choice([["Cairo"], ["Damanhur"], ["Luxor"], ["Giza"]], 1, "He was born in Damanhur, Egypt.", ["Review the lesson rule and try again!", null, "Review the lesson rule and try again!", "Review the lesson rule and try again!"]),
       },
       {
-        id: 'ch12-f2',
+        id: 'p-ch12-f2',
         prompt: ["Zewail became a professor of chemistry at ............ ."],
         build: choice([["Oxford University"], ["Harvard University"], ["California Institute of Technology"], ["Alexandria School"]], 2, "He taught and conducted Nobel-winning research at Caltech.", ["Review the lesson rule and try again!", "Review the lesson rule and try again!", null, "Review the lesson rule and try again!"]),
       },
       {
-        id: 'ch12-f3',
+        id: 'p-ch12-f3',
         prompt: ["What did the four friends become known as?"],
         build: choice([["The Island Explorers"], ["The Bridge Builders"], ["The Desert Pilots"], ["The Silent Teachers"]], 0, "They returned home celebrated as 'The Island Explorers'.", [null, "Review the lesson rule and try again!", "Review the lesson rule and try again!", "Review the lesson rule and try again!"]),
       },
       {
-        id: 'ch12-f4',
+        id: 'p-ch12-f4',
         prompt: ["They sailed back home under the ............ sky."],
         build: choice([["stormy"], ["gray"], ["pitch-black"], ["pink"]], 3, "At sunset, they sailed home together under the pink sky.", ["Review the lesson rule and try again!", "Review the lesson rule and try again!", "Review the lesson rule and try again!", null]),
       },
       {
-        id: 'ch12-f5',
+        id: 'p-ch12-f5',
         prompt: ["According to Hany, leadership is about helping others ............ ."],
         build: choice([["disappear"], ["shine"], ["hide"], ["quit"]], 1, "True leaders care for teammates and help everyone succeed.", ["Review the lesson rule and try again!", null, "Review the lesson rule and try again!", "Review the lesson rule and try again!"]),
       },
       {
-        id: 'ch12-f6',
+        id: 'p-ch12-f6',
         prompt: ["Zewail's discovery opened the door for new ............ research."],
         build: choice([["scientific"], ["imaginary"], ["careless"], ["hidden"]], 0, "His work transformed modern scientific chemistry research.", [null, "Review the lesson rule and try again!", "Review the lesson rule and try again!", "Review the lesson rule and try again!"]),
       }

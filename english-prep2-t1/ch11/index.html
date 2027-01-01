@@ -148,7 +148,7 @@ const BEATS = [
     pl.forEach((ln, i) => T(g, ln, { x: 0, y: (pl.length === 1 ? 10 : -14 + i * 42), size: 32, fill: COL.chalk, anchor: 'middle', weight: 800 }));
   }, {
     ask: done => quiz(BAND, [{
-      id: 'ch11-q1',
+      id: 'c-ch11-q1',
       prompt: ["If I ............ a car, I would drive to school."],
       build: choice([["have"], ["had"], ["has"], ["will have"]], 1, "Correct! 'would drive' signals Type 2, so the If-clause needs Past Simple ('had').", ["Present 'have' pairs with 'will', not 'would'.", null, "Present singular mismatch.", "Never put 'will' after 'If'."]),
     }], done, 'Quick Check'),
@@ -206,32 +206,32 @@ const BEATS = [
     ask: done => quiz(BAND, [
 
       {
-        id: 'ch11-f1',
+        id: 'p-ch11-f1',
         prompt: ["If she ............ hard, she will pass the exam."],
         build: choice([["study"], ["studied"], ["studies"], ["will study"]], 2, "Type 1 singular 'she' takes Present Simple 'studies'.", ["Review the lesson rule and try again!", "Review the lesson rule and try again!", null, "Review the lesson rule and try again!"]),
       },
       {
-        id: 'ch11-f2',
+        id: 'p-ch11-f2',
         prompt: ["If it rained tomorrow, we ............ at home."],
         build: choice([["would stay"], ["will stay"], ["stay"], ["stayed"]], 0, "Past 'rained' in Type 2 pairs with 'would stay'.", [null, "Review the lesson rule and try again!", "Review the lesson rule and try again!", "Review the lesson rule and try again!"]),
       },
       {
-        id: 'ch11-f3',
+        id: 'p-ch11-f3',
         prompt: ["If I ............ a bird, I would fly to school."],
         build: choice([["am"], ["will be"], ["been"], ["were"]], 3, "Unreal Type 2 wish uses 'were'.", ["Review the lesson rule and try again!", "Review the lesson rule and try again!", "Review the lesson rule and try again!", null]),
       },
       {
-        id: 'ch11-f4',
+        id: 'p-ch11-f4',
         prompt: ["If you help me, I ............ faster."],
         build: choice([["would finish"], ["will finish"], ["finished"], ["finishing"]], 1, "Real Type 1: Present 'help' → 'will finish'.", ["Review the lesson rule and try again!", null, "Review the lesson rule and try again!", "Review the lesson rule and try again!"]),
       },
       {
-        id: 'ch11-f5',
+        id: 'p-ch11-f5',
         prompt: ["Find the CORRECT sentence:"],
         build: choice([["If I had a bike, I will ride it."], ["If it will snow, we stay home."], ["If I won the race, I would cheer."], ["If he wins, he would celebrate."]], 2, "Type 2 pairs Past Simple ('won') with 'would cheer'.", ["Review the lesson rule and try again!", "Review the lesson rule and try again!", null, "Review the lesson rule and try again!"]),
       },
       {
-        id: 'ch11-f6',
+        id: 'p-ch11-f6',
         prompt: ["Thinking of many creative ideas together as a group is called ............ ."],
         build: choice([["brainstorming"], ["copying"], ["ignoring"], ["sleeping"]], 0, "Brainstorming sparks innovative teamwork ideas.", [null, "Review the lesson rule and try again!", "Review the lesson rule and try again!", "Review the lesson rule and try again!"]),
       }

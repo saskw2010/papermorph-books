@@ -148,7 +148,7 @@ const BEATS = [
     pl.forEach((ln, i) => T(g, ln, { x: 0, y: (pl.length === 1 ? 10 : -14 + i * 42), size: 32, fill: COL.chalk, anchor: 'middle', weight: 800 }));
   }, {
     ask: done => quiz(BAND, [{
-      id: 'ch08-q1',
+      id: 'c-ch08-q1',
       prompt: ["A material used for making pottery and sculptures is ............ ."],
       build: choice([["clay"], ["plastic wrap"], ["paper clip"], ["glass jar"]], 0, "Correct! Clay is shaped and baked to create pottery and sculptures.", [null, "Plastic wrap is for food.", "Not a sculpting material.", "Not the soft material described."]),
     }], done, 'Quick Check'),
@@ -206,32 +206,32 @@ const BEATS = [
     ask: done => quiz(BAND, [
 
       {
-        id: 'ch08-f1',
+        id: 'p-ch08-f1',
         prompt: ["Which friend loved sketching the scenery on the boat?"],
         build: choice([["Hany"], ["Faris"], ["Malik"], ["Youssef"]], 2, "Malik brought notebooks to draw everything they discovered.", ["Review the lesson rule and try again!", "Review the lesson rule and try again!", null, "Review the lesson rule and try again!"]),
       },
       {
-        id: 'ch08-f2',
+        id: 'p-ch08-f2',
         prompt: ["What was the friends' golden rule on the trip?"],
         build: choice([["Hany makes all rules"], ["No one is the boss"], ["Never talk to Sami"], ["Throw away the map"]], 1, "They worked together and listened to every idea.", ["Review the lesson rule and try again!", null, "Review the lesson rule and try again!", "Review the lesson rule and try again!"]),
       },
       {
-        id: 'ch08-f3',
+        id: 'p-ch08-f3',
         prompt: ["Which word means 'allowing people to take part directly'?"],
         build: choice([["silent"], ["interactive"], ["hidden"], ["lonely"]], 1, "Interactive exhibits invite visitors to touch or respond.", ["Review the lesson rule and try again!", null, "Review the lesson rule and try again!", "Review the lesson rule and try again!"]),
       },
       {
-        id: 'ch08-f4',
+        id: 'p-ch08-f4',
         prompt: ["In a friendly email, which closing fits best?"],
         build: choice([["To Whom It May Concern,"], ["End of Memo."], ["Section 4 Complete."], ["Write back soon! Yours, ..."]], 3, "Friendly emails end warmly with your first name.", ["Review the lesson rule and try again!", "Review the lesson rule and try again!", "Review the lesson rule and try again!", null]),
       },
       {
-        id: 'ch08-f5',
+        id: 'p-ch08-f5',
         prompt: ["Which tool helped the explorers find direction at sea?"],
         build: choice([["compass"], ["brush"], ["keyboard"], ["ruler"]], 0, "A compass always points toward magnetic north.", [null, "Review the lesson rule and try again!", "Review the lesson rule and try again!", "Review the lesson rule and try again!"]),
       },
       {
-        id: 'ch08-f6',
+        id: 'p-ch08-f6',
         prompt: ["Why did shy Sami enjoy the trip?"],
         build: choice([["He stayed home"], ["He had the fastest phone"], ["He felt free to share ideas"], ["He worked alone"]], 2, "Respecting everyone's thoughts gave Sami confidence.", ["Review the lesson rule and try again!", "Review the lesson rule and try again!", null, "Review the lesson rule and try again!"]),
       }

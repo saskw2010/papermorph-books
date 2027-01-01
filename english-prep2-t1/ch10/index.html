@@ -148,7 +148,7 @@ const BEATS = [
     pl.forEach((ln, i) => T(g, ln, { x: 0, y: (pl.length === 1 ? 10 : -14 + i * 42), size: 32, fill: COL.chalk, anchor: 'middle', weight: 800 }));
   }, {
     ask: done => quiz(BAND, [{
-      id: 'ch10-q1',
+      id: 'c-ch10-q1',
       prompt: ["Where is the Grand Egyptian Museum located?"],
       build: choice([["In Khan El-Khalili Bazaar"], ["In Tahrir Square"], ["In the New Administrative Capital"], ["Near the Pyramids of Giza"]], 3, "Correct! The GEM sits right near the famous Pyramids of Giza.", ["That's the historic souvenir bazaar.", "That's the older Egyptian Museum.", "The New Capital is a separate modern city.", null]),
     }], done, 'Quick Check'),
@@ -206,32 +206,32 @@ const BEATS = [
     ask: done => quiz(BAND, [
 
       {
-        id: 'ch10-f1',
+        id: 'p-ch10-f1',
         prompt: ["What can visitors do at Khan El-Khalili Bazaar?"],
         build: choice([["Buy souvenirs"], ["See ancient mummies"], ["Ride the monorail"], ["Climb Mount Fuji"]], 0, "Khan El-Khalili is famous for traditional crafts and souvenirs.", [null, "Review the lesson rule and try again!", "Review the lesson rule and try again!", "Review the lesson rule and try again!"]),
       },
       {
-        id: 'ch10-f2',
+        id: 'p-ch10-f2',
         prompt: ["In Chapter 2, how did the friends explore safely?"],
         build: choice([["Each went alone"], ["They stayed on the boat"], ["They split into pairs"], ["They left at night"]], 2, "Hany suggested splitting into pairs and staying close.", ["Review the lesson rule and try again!", "Review the lesson rule and try again!", null, "Review the lesson rule and try again!"]),
       },
       {
-        id: 'ch10-f3',
+        id: 'p-ch10-f3',
         prompt: ["What is the New Administrative Capital?"],
         build: choice([["An ancient cave"], ["A modern city to help with life in Cairo"], ["A hidden island"], ["A desert bazaar"]], 1, "It was built as a modern hub to ease pressure on Cairo.", ["Review the lesson rule and try again!", null, "Review the lesson rule and try again!", "Review the lesson rule and try again!"]),
       },
       {
-        id: 'ch10-f4',
+        id: 'p-ch10-f4',
         prompt: ["Which sentence is an OPINION?"],
         build: choice([["Egypt has many pyramids."], ["A compass shows north."], ["The trip had 4 friends."], ["The waterfall was the coolest sight!"]], 3, "'Coolest' reflects personal judgment, not a measurable fact.", ["Review the lesson rule and try again!", "Review the lesson rule and try again!", "Review the lesson rule and try again!", null]),
       },
       {
-        id: 'ch10-f5',
+        id: 'p-ch10-f5',
         prompt: ["Dead bodies preserved in ancient Egypt are called ............ ."],
         build: choice([["mummies"], ["glaciers"], ["trends"], ["sculptors"]], 0, "Ancient Egyptian mummies are preserved in museums.", [null, "Review the lesson rule and try again!", "Review the lesson rule and try again!", "Review the lesson rule and try again!"]),
       },
       {
-        id: 'ch10-f6',
+        id: 'p-ch10-f6',
         prompt: ["True freedom in Chapter 2 means ............ ."],
         build: choice([["breaking every rule"], ["ignoring others"], ["respecting & working together"], ["doing anything alone"]], 2, "The friends learned freedom goes hand in hand with respect.", ["Review the lesson rule and try again!", "Review the lesson rule and try again!", null, "Review the lesson rule and try again!"]),
       }

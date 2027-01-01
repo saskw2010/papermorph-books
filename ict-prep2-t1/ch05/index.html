@@ -146,7 +146,7 @@ const BEATS = [
     T(g, 'Easy navigation · Fast tasks · Happy visitor', { x: 0, y: 12, size: 32, fill: COL.chalk, anchor: 'middle', weight: 800 });
   }, {
     ask: done => quiz(BAND, [{
-      id: 'ict5-q1',
+      id: 'c-ict5-q1',
       prompt: ['Which concept focuses on how easy and enjoyable a website feels to use?'],
       build: choice([['DDoS'], ['User Experience (UX)'], ['Botnet'], ['CSV']], 1,
         'Correct! UX focuses on ease of use and satisfaction.', ['Cyber attack.', null, 'Malware network.', 'Data file format.']),
@@ -164,7 +164,7 @@ const BEATS = [
     panel(0);   // the question fills the screen and carries its own title
   }, {
     ask: done => quiz(SCREEN, [{
-      id: 'ict5-q2',
+      id: 'c-ict5-q2',
       prompt: ['Match each design principle with its real benefit:'],
       build: grid(
         [
@@ -227,22 +227,22 @@ const BEATS = [
   /* Balanced right indices: 3, 1, 0, 2, 1, 3 */
   ['final1', 'Lesson 5 Assessment', () => { panel(0); }, {
     ask: done => quiz(SCREEN, [
-      { id: 'ict5-f1', prompt: ['Choosing matching fonts and button colors across every page is:'],
+      { id: 'p-ict5-f1', prompt: ['Choosing matching fonts and button colors across every page is:'],
         build: choice([['Clutter'], ['Phishing'], ['Latency'], ['Consistency']], 3,
           'Correct! Consistency builds visual unity and trust.', ['Opposite.', 'Cyber threat.', 'Network delay.', null]) },
-      { id: 'ict5-f2', prompt: ['Making main headings larger than body paragraphs demonstrates:'],
+      { id: 'p-ict5-f2', prompt: ['Making main headings larger than body paragraphs demonstrates:'],
         build: choice([['Ransomware'], ['Visual hierarchy'], ['Data cleaning'], ['Unstructured data']], 1,
           'Right! Hierarchy guides readers effortlessly.', ['Malware.', null, 'Big Data stage.', 'Data type.']) },
-      { id: 'ict5-f3', prompt: ['Why are organized websites compared to neat libraries?'],
+      { id: 'p-ict5-f3', prompt: ['Why are organized websites compared to neat libraries?'],
         build: choice([['Users find what they need quickly and stay happy'], ['They hide every menu'], ['They ban search bars'], ['They break on phones']], 0,
           'Exact! Good UX removes frustration.', [null, 'Bad UX.', 'Bad UX.', 'Not responsive.']) },
-      { id: 'ict5-f4', prompt: ['Which choice ensures high readability on a web card?'],
+      { id: 'p-ict5-f4', prompt: ['Which choice ensures high readability on a web card?'],
         build: choice([['White text on white card'], ['Pale yellow on light gray'], ['Strong contrast between text & background'], ['Tiny 6px fonts']], 2,
           'Yes! Strong contrast makes reading effortless.', ['Unreadable.', 'Hard to read.', null, 'Too small.']) },
-      { id: 'ict5-f5', prompt: ['Adapting a website smoothly to phones, tablets, and laptops is:'],
+      { id: 'p-ict5-f5', prompt: ['Adapting a website smoothly to phones, tablets, and laptops is:'],
         build: choice([['Static printing'], ['Responsive design'], ['Social engineering'], ['Malware']], 1,
           'Correct! Responsive design fits every viewport.', ['Paper.', null, 'Threat.', 'Virus.']) },
-      { id: 'ict5-f6', prompt: ['Which UI/UX decision drives visitors AWAY from a website?'],
+      { id: 'p-ict5-f6', prompt: ['Which UI/UX decision drives visitors AWAY from a website?'],
         build: choice([['Clear menus'], ['Fast navigation'], ['Readable fonts'], ['Cluttered, confusing layout']], 3,
           'Awesome! Confusion makes visitors abandon the site.', ['Helpful.', 'Helpful.', 'Helpful.', null]) },
     ], done, 'Lesson 5 Quiz'),

@@ -148,7 +148,7 @@ const BEATS = [
     pl.forEach((ln, i) => T(g, ln, { x: 0, y: (pl.length === 1 ? 10 : -14 + i * 42), size: 32, fill: COL.chalk, anchor: 'middle', weight: 800 }));
   }, {
     ask: done => quiz(BAND, [{
-      id: 'ch06-q1',
+      id: 'c-ch06-q1',
       prompt: ["After the race, Laila felt proud because she ............ ."],
       build: choice([["lost the race"], ["won against her fear"], ["forgot to train"], ["gave up early"]], 1, "Correct! Her real victory was conquering her fear.", ["Losing wasn't the reason.", null, "She actually trained hard.", "She never gave up."]),
     }], done, 'Quick Check'),
@@ -206,32 +206,32 @@ const BEATS = [
     ask: done => quiz(BAND, [
 
       {
-        id: 'ch06-f1',
+        id: 'p-ch06-f1',
         prompt: ["What did Amal's robot say at the Creative Fair?"],
         build: choice([["Be yourself. Never give up!"], ["Go home right now!"], ["Follow everyone else!"], ["Stop building machines!"]], 0, "Its inspiring message made the whole room clap.", [null, "Review the lesson rule and try again!", "Review the lesson rule and try again!", "Review the lesson rule and try again!"]),
       },
       {
-        id: 'ch06-f2',
+        id: 'p-ch06-f2',
         prompt: ["Which word best describes Laila's attitude in the race?"],
         build: choice([["lazy"], ["careless"], ["determined"], ["negative"]], 2, "Determined means staying strong and refusing to quit.", ["Review the lesson rule and try again!", "Review the lesson rule and try again!", null, "Review the lesson rule and try again!"]),
       },
       {
-        id: 'ch06-f3',
+        id: 'p-ch06-f3',
         prompt: ["Which word means 'to put work where others can see it'?"],
         build: choice([["hide"], ["display"], ["break"], ["annoy"]], 1, "All children displayed their projects at the fair.", ["Review the lesson rule and try again!", null, "Review the lesson rule and try again!", "Review the lesson rule and try again!"]),
       },
       {
-        id: 'ch06-f4',
+        id: 'p-ch06-f4',
         prompt: ["To feel a speaker's mood in listening, notice their ............ ."],
         build: choice([["desk color"], ["shoe size"], ["page margin"], ["tone and emotion"]], 3, "Tone reveals excitement, worry, pride, or sadness.", ["Review the lesson rule and try again!", "Review the lesson rule and try again!", "Review the lesson rule and try again!", null]),
       },
       {
-        id: 'ch06-f5',
+        id: 'p-ch06-f5',
         prompt: ["Which quality did the teacher praise in Amal?"],
         build: choice([["Honesty & determination"], ["Rudeness"], ["Impatience"], ["Fear"]], 0, "The teacher highlighted Amal's determination and honesty.", [null, "Review the lesson rule and try again!", "Review the lesson rule and try again!", "Review the lesson rule and try again!"]),
       },
       {
-        id: 'ch06-f6',
+        id: 'p-ch06-f6',
         prompt: ["How did Amal change her classmates' minds?"],
         build: choice([["By shouting loudly"], ["By copying online"], ["Through creativity & hard work"], ["By quitting"]], 2, "They admired her effort and creative talking robot.", ["Review the lesson rule and try again!", "Review the lesson rule and try again!", null, "Review the lesson rule and try again!"]),
       }

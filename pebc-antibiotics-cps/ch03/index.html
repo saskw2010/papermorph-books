@@ -162,7 +162,7 @@ const BEATS = [
     T(g, 'Read the full clinical vignette & 4 options below', { x: 0, y: 28, size: 20, fill: COL.dim, anchor: 'middle', weight: 600 });
   }, {
     ask: done => quiz(BAND, [{
-      id: 'ch03-q1',
+      id: 'c-ch03-q1',
       prompt: ["A 26-year-old woman who is 16 weeks pregnant tests positive for uncomplicated urogenital Chlamydia trachomatis infection. She has no known drug allergies. Which of the following is the MOST appropriate regimen per CPS (Compendium of Pharmaceuticals and Specialties) Sexually Transmitted Infections (STI) guidelines?"],
       build: choice([["Doxycycline 100 mg Per Os (PO, by mouth) Twice Daily (BID) for 7 days"], ["Clarithromycin 500 mg Per Os (PO, by mouth) Twice Daily (BID) for 7 days"], ["Azithromycin 1 g Per Os (PO, by mouth) single dose (re-dose if vomiting occurs)"], ["Ciprofloxacin 500 mg Per Os (PO, by mouth) Twice Daily (BID) for 7 days"]], 2, "Correct! Although doxycycline 100 mg Per Os (PO) Twice Daily (BID) × 7 days is first-line in NON-pregnant adults, it is CONTRAINDICATED in pregnancy (fetal teeth discoloration/bone growth inhibition). Azithromycin 1 g PO single dose (or amoxicillin 500 mg PO TID × 7 days) is safe and preferred in pregnancy. Clarithromycin should be avoided in pregnancy (animal teratogenicity), and fluoroquinolones are avoided in pregnancy (cartilage toxicity).", ["Incorrect: Doxycycline is first-line for non-pregnant adults only; it is CONTRAINDICATED in pregnancy.", "Incorrect: Clarithromycin should be AVOIDED in pregnancy due to animal teratogenicity data.", null, "Incorrect: Fluoroquinolones lack chlamydia efficacy here and are avoided in pregnancy (cartilage toxicity)."]),
     }], done, 'PEBC Quick Case'),
@@ -220,32 +220,32 @@ const BEATS = [
     ask: done => quiz(BAND, [
 
       {
-        id: 'ch03-f1',
+        id: 'p-ch03-f1',
         prompt: ["A 69-year-old man taking simvastatin, amlodipine, and warfarin is prescribed a macrolide for Community-Acquired Pneumonia (CAP). Which macrolide presents the GREATEST risk of severe drug-drug interactions via potent Cytochrome P450 3A4 (CYP3A4) inhibition?"],
         build: choice([["Nitrofurantoin (not a macrolide)"], ["Azithromycin"], ["Doxycycline (tetracycline, not a macrolide)"], ["Clarithromycin"]], 3, "Correct! Clarithromycin is a potent Cytochrome P450 3A4 (CYP3A4) inhibitor causing major interactions with statins (simvastatin → myopathy), calcium-channel blockers (amlodipine), benzodiazepines, theophylline, and warfarin (↑ International Normalized Ratio [INR]). Azithromycin causes far fewer CYP interactions.", ["Nitrofurantoin is a urinary-only antibiotic without CYP3A4 inhibition.", "Azithromycin has minimal Cytochrome P450 (CYP) inhibition compared with clarithromycin.", "Doxycycline is a tetracycline (not a potent CYP3A4 inhibitor; watch inducers & warfarin).", null]),
       },
       {
-        id: 'ch03-f2',
+        id: 'p-ch03-f2',
         prompt: ["A 23-year-old non-pregnant woman is prescribed doxycycline 100 mg Per Os (PO) Twice Daily (BID) for 7 days for Chlamydia trachomatis. She also takes an iron supplement and a magnesium-containing antacid every morning. Which counselling point is MOST accurate?"],
         build: choice([["Separate doxycycline from iron and magnesium by at least 2 hours, take with a full glass of water, and stay upright for 30 minutes"], ["Take doxycycline together with the antacid to protect the esophagus, then lie down immediately"], ["Double the dose if taken with iron to overcome chelation"], ["Discontinue doxycycline immediately if her Creatinine Clearance (CrCl) is 40 mL/min (millilitres per minute)"]], 0, "Correct! Aluminium, bismuth, iron, and magnesium reduce doxycycline absorption — separate by 2 hours. Take with a full glass of water and remain upright ≥30 minutes to prevent esophageal injury. Doxycycline requires NO renal dose adjustment (tetracycline of choice in renal impairment).", [null, "Taking with antacids blocks absorption, and lying down increases esophageal ulceration risk.", "Doubling the dose is unsafe; separate timing by 2 hours instead.", "Doxycycline is the tetracycline of choice in renal impairment (no dose adjustment needed)."]),
       },
       {
-        id: 'ch03-f3',
+        id: 'p-ch03-f3',
         prompt: ["A 6-year-old child requires oral antibiotic therapy. Which drug class should be AVOIDED in children under 8 years of age unless no other oral option exists, due to tooth discoloration and inhibition of bone growth?"],
         build: choice([["Penicillins (amoxicillin)"], ["Tetracyclines (doxycycline)"], ["Macrolides (azithromycin)"], ["First-generation cephalosporins (cephalexin)"]], 1, "Correct! Tetracyclines (doxycycline, tetracycline, minocycline) are contraindicated/avoided in pregnancy and children <8 years due to permanent tooth discoloration and inhibition of bone growth. Amoxicillin, azithromycin, and cephalexin do not cause these defects.", ["Penicillins are safe and first-line in young children.", null, "Macrolides like azithromycin are safe in children under 8 years.", "Cephalexin is safe in children under 8 years."]),
       },
       {
-        id: 'ch03-f4',
+        id: 'p-ch03-f4',
         prompt: ["A 58-year-old man with Chronic Obstructive Pulmonary Disease (COPD) who took amoxicillin 6 weeks ago presents with outpatient Community-Acquired Pneumonia (CAP). Why should azithromycin MONOTHERAPY be avoided?"],
         build: choice([["Azithromycin has zero activity against Mycoplasma pneumoniae or Chlamydia pneumoniae"], ["Azithromycin is inactivated by pulmonary surfactant"], ["Rising Canadian Streptococcus pneumoniae resistance, comorbidities, and antibiotics in the prior 3 months contraindicate macrolide monotherapy"], ["Macrolides are strictly contraindicated in patients over age 50"]], 2, "Correct! Per CPS (Compendium of Pharmaceuticals and Specialties), macrolide resistance in Streptococcus pneumoniae and Streptococcus pyogenes is rising in Canada — NEVER use macrolide monotherapy for CAP in patients with comorbidities, high local resistance, or antibiotics received within the previous 3 months. Pulmonary surfactant inactivates daptomycin (not azithromycin).", ["Azithromycin DOES cover Mycoplasma pneumoniae and Chlamydia pneumoniae excellently.", "Pulmonary surfactant inactivates daptomycin, NOT macrolides.", null, "Age >50 alone is not a contraindication to macrolides."]),
       },
       {
-        id: 'ch03-f5',
+        id: 'p-ch03-f5',
         prompt: ["Which pathogen is INTRINSICALLY resistant to tetracyclines (including doxycycline)?"],
         build: choice([["Mycoplasma pneumoniae"], ["Chlamydia trachomatis"], ["Borrelia burgdorferi (Lyme disease)"], ["Pseudomonas aeruginosa (and Proteus spp., Serratia, Providencia)"]], 3, "Correct! Tetracyclines do NOT cover Pseudomonas aeruginosa, Proteus spp., Serratia, or Providencia (intrinsically resistant). They strongly cover atypicals (Mycoplasma, Chlamydia, Rickettsia) and Borrelia (Lyme disease).", ["Mycoplasma pneumoniae is an atypical pathogen covered by doxycycline.", "Doxycycline is first-line for Chlamydia trachomatis in non-pregnant adults.", "Borrelia (Lyme) is covered by doxycycline.", null]),
       },
       {
-        id: 'ch03-f6',
+        id: 'p-ch03-f6',
         prompt: ["A 30-year-old man treated with azithromycin 1 g Per Os (PO) single dose for chlamydia vomits 20 minutes after swallowing the tablets. What is the MOST appropriate pharmacist action per CPS (Compendium of Pharmaceuticals and Specialties)?"],
         build: choice([["Re-dose the azithromycin 1 g Per Os (PO) single dose"], ["Reassure him that sufficient drug is already absorbed and no action is needed"], ["Switch to intravenous (IV) clarithromycin monotherapy"], ["Start nitrofurantoin 100 mg Per Os (PO) Twice Daily (BID) for 5 days"]], 0, "Correct! CPS (Compendium of Pharmaceuticals and Specialties) Sexually Transmitted Infections (STI) chapter explicitly states: if a patient vomits after receiving azithromycin 1 g single dose for chlamydia, RE-DOSE. Nitrofurantoin is a lower urinary tract-only drug and does not treat chlamydia.", [null, "Vomiting shortly after the single 1 g dose risks treatment failure; CPS instructs to re-dose.", "Intravenous (IV) clarithromycin is inappropriate for uncomplicated outpatient chlamydia.", "Nitrofurantoin has NO activity against Chlamydia trachomatis."]),
       }

@@ -172,7 +172,7 @@ const BEATS = [
     T(g, 'Thinks · Analyzes · Decides', { x: 0, y: 12, size: 36, fill: COL.chalk, anchor: 'middle', weight: 800 });
   }, {
     ask: done => quiz(BAND, [{
-      id: 'ict1-q1',
+      id: 'c-ict1-q1',
       prompt: ['Which technology enables machines to analyze data and make human-like decisions?'],
       build: choice([['IoT only'], ['Artificial Intelligence (AI)'], ['Manual switches'], ['Paper logs']], 1,
         'Correct! AI analyzes sensor data and chooses the smartest action.',
@@ -193,7 +193,7 @@ const BEATS = [
     panel(0);   // the question fills the screen and carries its own title
   }, {
     ask: done => quiz(SCREEN, [{
-      id: 'ict1-q2',
+      id: 'c-ict1-q2',
       prompt: ['Match each environmental challenge with the right intelligent system:'],
       build: grid(
         [
@@ -257,22 +257,22 @@ const BEATS = [
   /* Final quiz — balanced right indices: 2, 0, 3, 1, 2, 0 */
   ['final1', 'Lesson 1 Assessment', () => { panel(0); }, {
     ask: done => quiz(SCREEN, [
-      { id: 'ict1-f1', prompt: ['Which technology connects everyday devices to the internet to exchange data?'],
+      { id: 'p-ict1-f1', prompt: ['Which technology connects everyday devices to the internet to exchange data?'],
         build: choice([['Robotics'], ['Photoshop'], ['Internet of Things (IoT)'], ['CSS']], 2,
           'Correct! IoT links devices and sensors online.', ['Robotics performs physical motion.', 'Photoshop edits images.', null, 'CSS styles web pages.']) },
-      { id: 'ict1-f2', prompt: ['What makes smart irrigation better than fixed water timers?'],
+      { id: 'p-ict1-f2', prompt: ['What makes smart irrigation better than fixed water timers?'],
         build: choice([['It reads soil moisture to prevent waste'], ['It sprays all day continuously'], ['It never uses sensors'], ['It turns off Wi-Fi']], 0,
           'Great! It waters crops only when moisture drops.', [null, 'Continuous spraying wastes water.', 'Sensors are its core feature.', 'IoT connects it online.']) },
-      { id: 'ict1-f3', prompt: ['In a smart home, AI turns on the AC before you return at 2 PM because it:'],
+      { id: 'p-ict1-f3', prompt: ['In a smart home, AI turns on the AC before you return at 2 PM because it:'],
         build: choice([['Ignores user habits'], ['Moves physical walls'], ['Only stores photos'], ['Learns patterns from data']], 3,
           'Right! AI learns your daily routine from IoT sensor data.', ['AI relies on habits.', 'Not its role.', 'Unrelated.', null]) },
-      { id: 'ict1-f4', prompt: ['Which three technologies combine to form interconnected intelligent systems?'],
+      { id: 'p-ict1-f4', prompt: ['Which three technologies combine to form interconnected intelligent systems?'],
         build: choice([['Paint, Word, Excel'], ['IoT, AI, Robotics'], ['HTML, CSS, Fonts'], ['Paper, Pens, Files']], 1,
           'Exact match: IoT + AI + Robotics!', ['Office tools.', null, 'Web styling tools.', 'Offline tools.']) },
-      { id: 'ict1-f5', prompt: ['How can drones help reduce climate change damage?'],
+      { id: 'p-ict1-f5', prompt: ['How can drones help reduce climate change damage?'],
         build: choice([['Increasing car exhaust'], ['Deleting weather records'], ['Early detection of wildfires'], ['Turning off solar panels']], 2,
           'Correct! Drones spot heat spikes and fires early.', ['Opposite effect.', 'Not helpful.', null, 'Wastes clean energy.']) },
-      { id: 'ict1-f6', prompt: ['Smart energy grids help protect the environment by:'],
+      { id: 'p-ict1-f6', prompt: ['Smart energy grids help protect the environment by:'],
         build: choice([['Balancing solar and wind power supply'], ['Using only coal plants'], ['Cutting internet access'], ['Ignoring peak hours']], 0,
           'Awesome! Smart grids cut energy waste and integrate renewables.', [null, 'Coal increases emissions.', 'Unrelated.', 'They manage peak hours.']) },
     ], done, 'Lesson 1 Quiz'),

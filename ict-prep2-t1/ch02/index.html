@@ -146,7 +146,7 @@ const BEATS = [
     T(g, 'Files encrypted + ransom message shown', { x: 0, y: 12, size: 34, fill: COL.chalk, anchor: 'middle', weight: 800 });
   }, {
     ask: done => quiz(BAND, [{
-      id: 'ict2-q1',
+      id: 'c-ict2-q1',
       prompt: ['Which cyber threat encrypts your files and demands money to unlock them?'],
       build: choice([['Firewall'], ['DDoS'], ['Ransomware'], ['Backup']], 2,
         'Correct! Ransomware encrypts data and demands a ransom.', ['Firewalls protect networks.', 'DDoS floods servers with traffic.', null, 'Backups protect your data.']),
@@ -173,7 +173,7 @@ const BEATS = [
     panel(0);   // the question fills the screen and carries its own title
   }, {
     ask: done => quiz(SCREEN, [{
-      id: 'ict2-q2',
+      id: 'c-ict2-q2',
       prompt: ['Match each attack with its strongest defense:'],
       build: grid(
         [
@@ -235,22 +235,22 @@ const BEATS = [
   /* Balanced right indices: 1, 3, 0, 2, 1, 3 */
   ['final1', 'Lesson 2 Assessment', () => { panel(0); }, {
     ask: done => quiz(SCREEN, [
-      { id: 'ict2-f1', prompt: ['"Hacking human minds rather than hardware" describes:'],
+      { id: 'p-ict2-f1', prompt: ['"Hacking human minds rather than hardware" describes:'],
         build: choice([['Offline backup'], ['Social engineering'], ['CSS styling'], ['Smart grid']], 1,
           'Correct! Social engineering exploits trust and psychology.', ['Protective measure.', null, 'Web formatting.', 'Energy system.']) },
-      { id: 'ict2-f2', prompt: ['A network of infected devices used in a DDoS attack is called a:'],
+      { id: 'p-ict2-f2', prompt: ['A network of infected devices used in a DDoS attack is called a:'],
         build: choice([['Firewall'], ['Browser'], ['Router'], ['Botnet']], 3,
           'Exact! Hackers control botnets remotely.', ['Blocks attacks.', 'Displays web pages.', 'Directs traffic.', null]) },
-      { id: 'ict2-f3', prompt: ['What is the safest recovery plan against ransomware?'],
+      { id: 'p-ict2-f3', prompt: ['What is the safest recovery plan against ransomware?'],
         build: choice([['Restore from clean offline backups'], ['Pay the ransom twice'], ['Click more links'], ['Disable antivirus']], 0,
           'Right! Offline backups defeat ransomware.', [null, 'Never guaranteed.', 'Worsens infection.', 'Removes protection.']) },
-      { id: 'ict2-f4', prompt: ['Sending a fake email from a "bank" asking for your password is called:'],
+      { id: 'p-ict2-f4', prompt: ['Sending a fake email from a "bank" asking for your password is called:'],
         build: choice([['DDoS'], ['Encryption'], ['Phishing'], ['Debugging']], 2,
           'Correct! Phishing impersonates trusted brands.', ['Traffic flood.', 'Scrambling data.', null, 'Fixing code.']) },
-      { id: 'ict2-f5', prompt: ['What makes a DDoS attack different from a basic DoS attack?'],
+      { id: 'p-ict2-f5', prompt: ['What makes a DDoS attack different from a basic DoS attack?'],
         build: choice([['It uses paper mail'], ['It comes from many infected devices'], ['It makes websites faster'], ['It edits photos']], 1,
           'Yes! Distributed = multiple worldwide sources.', ['Digital attack.', null, 'It crashes websites.', 'Unrelated.']) },
-      { id: 'ict2-f6', prompt: ['Which action stops a stolen password from opening your account?'],
+      { id: 'p-ict2-f6', prompt: ['Which action stops a stolen password from opening your account?'],
         build: choice([['Sharing it publicly'], ['Using 123456'], ['Reusing passwords'], ['Enabling two-factor authentication (2FA)']], 3,
           'Awesome! 2FA adds a crucial second verification layer.', ['Insecure.', 'Weak.', 'Risky.', null]) },
     ], done, 'Lesson 2 Quiz'),

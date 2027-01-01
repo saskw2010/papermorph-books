@@ -146,7 +146,7 @@ const BEATS = [
     T(g, 'Formats School.htm AND Student.htm together', { x: 0, y: 12, size: 30, fill: COL.chalk, anchor: 'middle', weight: 800 });
   }, {
     ask: done => quiz(BAND, [{
-      id: 'ict7-q1',
+      id: 'c-ict7-q1',
       prompt: ['Which file stores the shared formatting rules for both project pages?'],
       build: choice([['School.htm'], ['Student.htm'], ['sc.jpg'], ['Style.css']], 3,
         'Correct! Style.css styles both linked HTML pages.', ['HTML content page 1.', 'HTML content page 2.', 'Image file.', null]),
@@ -165,7 +165,7 @@ const BEATS = [
     panel(0);   // the question fills the screen and carries its own title
   }, {
     ask: done => quiz(SCREEN, [{
-      id: 'ict7-q2',
+      id: 'c-ict7-q2',
       prompt: ['Match each tag to its exact purpose:'],
       build: grid(
         [
@@ -226,22 +226,22 @@ const BEATS = [
   /* Balanced right indices: 1, 3, 0, 2, 1, 3 */
   ['final1', 'Lesson 7 Assessment', () => { panel(0); }, {
     ask: done => quiz(SCREEN, [
-      { id: 'ict7-f1', prompt: ['Which tag defines the text shown in the browser tab bar?'],
+      { id: 'p-ict7-f1', prompt: ['Which tag defines the text shown in the browser tab bar?'],
         build: choice([['<footer>'], ['<title>'], ['<img src>'], ['<br>']], 1,
           'Correct! <title> sets the browser tab label.', ['Page bottom.', null, 'Displays images.', 'Line break.']) },
-      { id: 'ict7-f2', prompt: ['Which tag is the root element containing the entire HTML document?'],
+      { id: 'p-ict7-f2', prompt: ['Which tag is the root element containing the entire HTML document?'],
         build: choice([['<p>'], ['<section>'], ['<footer>'], ['<html>']], 3,
           'Exact! <html> wraps both <head> and <body>.', ['Paragraph.', 'Section block.', 'Footer block.', null]) },
-      { id: 'ict7-f3', prompt: ['Which attribute specifies the image filename inside <img>?'],
+      { id: 'p-ict7-f3', prompt: ['Which attribute specifies the image filename inside <img>?'],
         build: choice([['src'], ['href'], ['color'], ['title']], 0,
           'Yes! <img src="sc.jpg">.', [null, 'Used on <a> & <link>.', 'CSS property.', 'Tab/tooltip text.']) },
-      { id: 'ict7-f4', prompt: ['Which file stores the CSS rules shared by School.htm and Student.htm?'],
+      { id: 'p-ict7-f4', prompt: ['Which file stores the CSS rules shared by School.htm and Student.htm?'],
         build: choice([['index.txt'], ['school.pdf'], ['Style.css'], ['note.docx']], 2,
           'Correct! External Style.css formats both pages.', ['Plain text.', 'Document.', null, 'Word file.']) },
-      { id: 'ict7-f5', prompt: ['Where should <link rel="stylesheet" href="style.css"> be placed?'],
+      { id: 'p-ict7-f5', prompt: ['Where should <link rel="stylesheet" href="style.css"> be placed?'],
         build: choice([['Inside <footer>'], ['Inside <head>'], ['After </html>'], ['Inside an image']], 1,
           'Right! Placing it in <head> loads styles early.', ['Wrong place.', null, 'Invalid HTML.', 'Invalid.']) },
-      { id: 'ict7-f6', prompt: ['Which semantic tag displays copyright details like © 2025 at the bottom?'],
+      { id: 'p-ict7-f6', prompt: ['Which semantic tag displays copyright details like © 2025 at the bottom?'],
         build: choice([['<title>'], ['<head>'], ['<link>'], ['<footer>']], 3,
           'Awesome! <footer> holds closing info and copyright.', ['Tab bar.', 'Metadata.', 'Stylesheet link.', null]) },
     ], done, 'Lesson 7 Quiz'),

@@ -163,7 +163,7 @@ const BEATS = [
     T(g, 'Remove duplicates · Fix wrong entries', { x: 0, y: 12, size: 34, fill: COL.chalk, anchor: 'middle', weight: 800 });
   }, {
     ask: done => quiz(BAND, [{
-      id: 'ict4-q1',
+      id: 'c-ict4-q1',
       prompt: ['Which stage removes errors and duplicate records before analysis?'],
       build: choice([['Data cleaning'], ['Data collection'], ['Information extraction'], ['Web hosting']], 0,
         'Correct! Data cleaning prepares accurate datasets for AI.', [null, 'First step (gathering).', 'Final step (insights).', 'Unrelated.']),
@@ -181,7 +181,7 @@ const BEATS = [
     panel(0);   // the question fills the screen and carries its own title
   }, {
     ask: done => quiz(SCREEN, [{
-      id: 'ict4-q2',
+      id: 'c-ict4-q2',
       prompt: ['Match each Big Data stage to its description:'],
       build: grid(
         [
@@ -243,22 +243,22 @@ const BEATS = [
   /* Balanced right indices: 2, 0, 3, 1, 2, 0 */
   ['final1', 'Lesson 4 Assessment', () => { panel(0); }, {
     ask: done => quiz(SCREEN, [
-      { id: 'ict4-f1', prompt: ['Which stage comes immediately AFTER Data Storage?'],
+      { id: 'p-ict4-f1', prompt: ['Which stage comes immediately AFTER Data Storage?'],
         build: choice([['Information extraction'], ['Data collection'], ['Data cleaning'], ['Printing']], 2,
           'Correct! Storage → Cleaning → Analysis.', ['Final stage.', 'First stage.', null, 'Unrelated.']) },
-      { id: 'ict4-f2', prompt: ['Why does Machine Learning need large volumes of clean data?'],
+      { id: 'p-ict4-f2', prompt: ['Why does Machine Learning need large volumes of clean data?'],
         build: choice([['To make more accurate predictions'], ['To slow down computers'], ['To delete backups'], ['To shrink images']], 0,
           'Great! Quality data trains stronger ML models.', [null, 'Not the goal.', 'Opposite of safety.', 'Unrelated.']) },
-      { id: 'ict4-f3', prompt: ['Which system uses Big Data to detect suspicious network traffic?'],
+      { id: 'p-ict4-f3', prompt: ['Which system uses Big Data to detect suspicious network traffic?'],
         build: choice([['Photo editor'], ['Word processor'], ['Slide deck'], ['Cybersecurity monitoring']], 3,
           'Exact! Traffic analysis catches threats early.', ['Unrelated.', 'Text editor.', 'Presentations.', null]) },
-      { id: 'ict4-f4', prompt: ['What is the FIRST stage of Big Data processing?'],
+      { id: 'p-ict4-f4', prompt: ['What is the FIRST stage of Big Data processing?'],
         build: choice([['Analysis'], ['Collection'], ['Extraction'], ['Deletion']], 1,
           'Yes! You must collect data before storing or analyzing it.', ['Fourth stage.', null, 'Fifth stage.', 'Not a stage.']) },
-      { id: 'ict4-f5', prompt: ['Online stores recommending products based on your history use:'],
+      { id: 'p-ict4-f5', prompt: ['Online stores recommending products based on your history use:'],
         build: choice([['Manual catalogs'], ['Paper receipts'], ['Big Data & AI'], ['DDoS attacks']], 2,
           'Correct! E-commerce uses AI + Big Data for recommendations.', ['Static.', 'Offline.', null, 'Cyber attack.']) },
-      { id: 'ict4-f6', prompt: ['What is the FINAL stage that turns analyzed data into strategic decisions?'],
+      { id: 'p-ict4-f6', prompt: ['What is the FINAL stage that turns analyzed data into strategic decisions?'],
         build: choice([['Information extraction'], ['Data duplication'], ['Phishing'], ['Data corruption']], 0,
           'Awesome! Extraction delivers usable insights.', [null, 'Error.', 'Threat.', 'Damage.']) },
     ], done, 'Lesson 4 Quiz'),

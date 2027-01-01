@@ -148,7 +148,7 @@ const BEATS = [
     pl.forEach((ln, i) => T(g, ln, { x: 0, y: (pl.length === 1 ? 10 : -14 + i * 42), size: 32, fill: COL.chalk, anchor: 'middle', weight: 800 }));
   }, {
     ask: done => quiz(BAND, [{
-      id: 'ch09-q1',
+      id: 'c-ch09-q1',
       prompt: ["Mount Fuji is ............ impressive than any mountain I've visited before."],
       build: choice([["most"], ["the most"], ["more"], ["very"]], 2, "Correct! 'than' compares two things, so use 'more impressive'.", ["Missing 'than' rule mismatch.", "'the most' is superlative (no 'than').", null, "'very' cannot precede 'than'."]),
     }], done, 'Quick Check'),
@@ -206,32 +206,32 @@ const BEATS = [
     ask: done => quiz(BAND, [
 
       {
-        id: 'ch09-f1',
+        id: 'p-ch09-f1',
         prompt: ["Cairo is the ............ city in Egypt."],
         build: choice([["biggest"], ["bigger"], ["more big"], ["most big"]], 0, "'the' + comparing all cities → superlative 'biggest'.", [null, "Review the lesson rule and try again!", "Review the lesson rule and try again!", "Review the lesson rule and try again!"]),
       },
       {
-        id: 'ch09-f2',
+        id: 'p-ch09-f2',
         prompt: ["July is usually the ............ month of the year in Egypt."],
         build: choice([["hot"], ["hotter"], ["hottest"], ["most hot"]], 2, "Short CVC adjective in superlative → hottest.", ["Review the lesson rule and try again!", "Review the lesson rule and try again!", null, "Review the lesson rule and try again!"]),
       },
       {
-        id: 'ch09-f3',
+        id: 'p-ch09-f3',
         prompt: ["Traveling by train is ............ than flying."],
         build: choice([["comfortable"], ["more comfortable"], ["the most comfortable"], ["comfortablest"]], 1, "Long adjective with 'than' → more comfortable.", ["Review the lesson rule and try again!", null, "Review the lesson rule and try again!", "Review the lesson rule and try again!"]),
       },
       {
-        id: 'ch09-f4',
+        id: 'p-ch09-f4',
         prompt: ["Small items people buy to remember a trip are called ............ ."],
         build: choice([["glaciers"], ["continents"], ["ceremonies"], ["souvenirs"]], 3, "Souvenirs remind you of places you visited.", ["Review the lesson rule and try again!", "Review the lesson rule and try again!", "Review the lesson rule and try again!", null]),
       },
       {
-        id: 'ch09-f5',
+        id: 'p-ch09-f5',
         prompt: ["Salma is the ............ intelligent girl in the class."],
         build: choice([["most"], ["more"], ["much"], ["many"]], 0, "Superlative of long adjective → the most intelligent.", [null, "Review the lesson rule and try again!", "Review the lesson rule and try again!", "Review the lesson rule and try again!"]),
       },
       {
-        id: 'ch09-f6',
+        id: 'p-ch09-f6',
         prompt: ["Choose the CORRECT irregular sequence:"],
         build: choice([["good → gooder → goodest"], ["bad → more bad → most bad"], ["good → better → best"], ["far → farest → more far"]], 2, "Good → better → best is the correct irregular pattern.", ["Review the lesson rule and try again!", "Review the lesson rule and try again!", null, "Review the lesson rule and try again!"]),
       }

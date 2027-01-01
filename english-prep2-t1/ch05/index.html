@@ -148,7 +148,7 @@ const BEATS = [
     pl.forEach((ln, i) => T(g, ln, { x: 0, y: (pl.length === 1 ? 10 : -14 + i * 42), size: 32, fill: COL.chalk, anchor: 'middle', weight: 800 }));
   }, {
     ask: done => quiz(BAND, [{
-      id: 'ch05-q1',
+      id: 'c-ch05-q1',
       prompt: ["While I ............ to school, I saw my friend."],
       build: choice([["walk"], ["walked"], ["was walking"], ["am walking"]], 2, "Correct! 'While' introduces the ongoing Past Continuous action: was walking.", ["Present simple doesn't match 'saw'.", "Past simple is for the short interruption.", null, "Present continuous doesn't match past 'saw'."]),
     }], done, 'Quick Check'),
@@ -206,32 +206,32 @@ const BEATS = [
     ask: done => quiz(BAND, [
 
       {
-        id: 'ch05-f1',
+        id: 'p-ch05-f1',
         prompt: ["She ............ dinner when the phone rang."],
         build: choice([["cooked"], ["cooks"], ["is cooking"], ["was cooking"]], 3, "The longer action interrupted by 'when + rang' is Past Continuous.", ["Review the lesson rule and try again!", "Review the lesson rule and try again!", "Review the lesson rule and try again!", null]),
       },
       {
-        id: 'ch05-f2',
+        id: 'p-ch05-f2',
         prompt: ["I broke my arm while I ............ my bike."],
         build: choice([["was riding"], ["ride"], ["rode"], ["am riding"]], 0, "After 'while', use was/were + V-ing.", [null, "Review the lesson rule and try again!", "Review the lesson rule and try again!", "Review the lesson rule and try again!"]),
       },
       {
-        id: 'ch05-f3',
+        id: 'p-ch05-f3',
         prompt: ["Zein ............ a movie last night."],
         build: choice([["was watch"], ["watched"], ["watching"], ["watches"]], 1, "A simple completed event 'last night' uses Past Simple.", ["Review the lesson rule and try again!", null, "Review the lesson rule and try again!", "Review the lesson rule and try again!"]),
       },
       {
-        id: 'ch05-f4',
+        id: 'p-ch05-f4',
         prompt: ["Which word means 'something that blocks your way'?"],
         build: choice([["courage"], ["gallery"], ["obstacle"], ["souvenir"]], 2, "An obstacle is a barrier you work to overcome.", ["Review the lesson rule and try again!", "Review the lesson rule and try again!", null, "Review the lesson rule and try again!"]),
       },
       {
-        id: 'ch05-f5',
+        id: 'p-ch05-f5',
         prompt: ["My dad was driving to work when he ............ a flat tire."],
         build: choice([["was having"], ["have"], ["having"], ["had"]], 3, "The interrupting short event after 'when' takes Past Simple ('had').", ["Review the lesson rule and try again!", "Review the lesson rule and try again!", "Review the lesson rule and try again!", null]),
       },
       {
-        id: 'ch05-f6',
+        id: 'p-ch05-f6',
         prompt: ["What is the opposite of 'discouraged'?"],
         build: choice([["determined"], ["bored"], ["tired"], ["weak"]], 0, "Determined means strong-willed and motivated to succeed.", [null, "Review the lesson rule and try again!", "Review the lesson rule and try again!", "Review the lesson rule and try again!"]),
       }
